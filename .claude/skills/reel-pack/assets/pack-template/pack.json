@@ -1,0 +1,139 @@
+{
+  "name": "__NAME__",
+  "label": "__LABEL__",
+  "reference": "__REFERENCE__",
+  "summary": "One or two sentences: what the viewer sees and why the style works.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#101317",
+    "surface": "#FFFFFF",
+    "ink": "#121417",
+    "text": "#FFFFFF",
+    "textMuted": "rgba(255,255,255,0.7)",
+    "accent": "#FFC93C",
+    "bad": "#E5484D"
+  },
+  "fonts": {},
+  "layout": {
+    "faceObjectPosition": "50% 30%",
+    "stage": {
+      "x": 70,
+      "y": 120,
+      "w": 940,
+      "h": 880
+    },
+    "layouts": {
+      "full": {
+        "face": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1920,
+          "radius": 0
+        },
+        "stage": 0,
+        "capTop": 1380
+      },
+      "split": {
+        "face": {
+          "x": 140,
+          "y": 1180,
+          "w": 800,
+          "h": 560,
+          "radius": 28
+        },
+        "stage": 1,
+        "capTop": 1028,
+        "capLines": 2
+      }
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "captionMaxWords": 4,
+    "captionMaxSeconds": 2.4,
+    "minChapterSeconds": 4,
+    "maxRowsPerChapter": 4,
+    "hookFullFaceMax": 2.5
+  },
+  "jumpCuts": "how the pack hides jump cuts (layout switch, punch-in, graphic-only beat)",
+  "motion": {
+    "pop": {
+      "duration": 0.28,
+      "ease": "back.out(1.5)"
+    },
+    "rise": {
+      "duration": 0.34,
+      "ease": "power3.out"
+    },
+    "layout": {
+      "duration": 0.4,
+      "ease": "power3.inOut"
+    }
+  },
+  "sound": {
+    "notes": "Audible but under the voice: cues peak 4–12 dB below voice peaks.",
+    "music": {
+      "intent": "describe the bed: genre, energy, no vocals",
+      "gainDb": -21
+    },
+    "auto": {
+      "minGap": 0.35,
+      "row": {
+        "key": "click-soft",
+        "gainDb": -9
+      },
+      "title": {
+        "key": "whoosh-short",
+        "gainDb": -10
+      },
+      "callout": {
+        "key": "pop",
+        "gainDb": -8
+      },
+      "chapter": {
+        "key": "whoosh-short",
+        "gainDb": -11
+      },
+      "break": {
+        "key": "error",
+        "gainDb": -7
+      }
+    }
+  },
+  "components": [
+    "title",
+    "card",
+    "callout",
+    "logos",
+    "map"
+  ],
+  "gallery": {
+    "tagline": "One line a creator would understand.",
+    "bestFor": [
+      "content type 1",
+      "content type 2"
+    ],
+    "tags": [
+      "pace",
+      "look",
+      "graphics",
+      "sound"
+    ],
+    "references": [
+      {
+        "creator": "__CREATOR__",
+        "platform": "instagram",
+        "url": "https://…",
+        "title": "…"
+      }
+    ]
+  }
+}
