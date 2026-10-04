@@ -1,0 +1,9 @@
+{
+  "name": "reel-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=22" }
+}

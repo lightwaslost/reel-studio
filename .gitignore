@@ -6,3 +6,4 @@ library/models/
 .DS_Store
 library/images/generated/
 references/
+data/

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const LIB = path.join(ROOT, "library");
 export const PACKS = path.join(ROOT, "packs");
-export const CREATORS = path.join(ROOT, "creators");
+export const CREATORS = process.env.REEL_CREATORS_DIR || path.join(ROOT, "creators");
 
 // CLIs installed by vendor scripts (heygen) land in ~/.local/bin, which non-login shells may not have.
 const localBin = path.join(process.env.HOME || "", ".local", "bin");
@@ -22,7 +22,7 @@ if (fs.existsSync(envFile)) {
 }
 
 export function projectDir(slug) {
-  return path.join(ROOT, "projects", slug);
+  return path.join(process.env.REEL_PROJECTS_DIR || path.join(ROOT, "projects"), slug);
 }
 
 export function parseArgs(argv = process.argv.slice(2)) {
