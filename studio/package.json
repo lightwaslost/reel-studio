@@ -3,14 +3,25 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test test/*.test.mjs",
+    "postinstall": "cp node_modules/@hyperframes/core/dist/hyperframe.runtime.iife.js public/hf-runtime.js"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
+    "@hyperframes/core": "^0.8.124",
+    "@hyperframes/player": "^0.8.124",
     "@openrouter/ai-sdk-provider": "^3.1.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.117.2",
     "ai": "^7.0.127",
+    "next": "^16.3.8",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
     "zod": "^4.6.5"
   }
 }

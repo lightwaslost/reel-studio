@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+data
+projects
+references
+gallery
+.env
+.git
+library/models
+library/images/generated
