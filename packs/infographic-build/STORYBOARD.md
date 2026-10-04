@@ -42,6 +42,16 @@ Use `dim` when the speaker singles one item out of a set ("…but TSMC is far su
 Give `wikidata` the company's full legal-ish name when the short name is ambiguous
 ("Toto Ltd." not "TOTO", "KLA Corporation" not "KLA") and `domain` as a fallback.
 
+## Layout rules (hard — the creator rejected violations)
+1. **Captions never cover the face or any other element.** They live in their own band
+   (`layout.captionBand`, under the face box). Nothing else may be placed in that band, and no
+   graphic may overlap a caption. Full-screen hook captions sit low on the chest, never on the face.
+2. **A cropped face stays clearly visible.** Whenever the face box crops the footage, choose
+   `face.objectPosition` so the whole head, eyes to chin, is inside the box with a little headroom,
+   roughly centred, and not cut by the box edge or hidden by the mic. Check it in the visual check
+   stills; if the speaker moves, pick the position that keeps the face in frame for the whole clip.
+3. **Graphics never overlap each other** — rows stack; callouts sit between rows, not on top of them.
+
 ## Captions
 Captions come from the transcript automatically. `emphasis` lists ≤ 5 words to colour with the accent —
 the brand keyword, the CTA keyword, the one concept the video is about. Fix misheard words in

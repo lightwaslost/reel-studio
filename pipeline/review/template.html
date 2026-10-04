@@ -1,0 +1,421 @@
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column edit-suite sheet — header + gate stepper, then the active gate's work surface. */
+:root {
+  --ground: #EEF0EC;
+  --sheet: #FAFBF8;
+  --ink: #1B1F1D;
+  --ink-2: #545B57;
+  --line: #D5D9D3;
+  --accent: #2F5D50;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #DCE7E2;
+  --cut: #B5432F;
+  --cut-soft: #F4DED8;
+  --ok: #2E6B3C;
+  --ok-soft: #DCEBDD;
+  --warn: #8A6514;
+  --warn-soft: #F2E7CC;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #121614; --sheet: #1A1F1C; --ink: #E7EBE8; --ink-2: #9CA59F; --line: #2E3531;
+    --accent: #7FB5A3; --accent-ink: #0E1A16; --accent-soft: #23352F;
+    --cut: #E58A76; --cut-soft: #3A2420; --ok: #8CCB98; --ok-soft: #20332A; --warn: #E0BC6A; --warn-soft: #382F1B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #121614; --sheet: #1A1F1C; --ink: #E7EBE8; --ink-2: #9CA59F; --line: #2E3531;
+  --accent: #7FB5A3; --accent-ink: #0E1A16; --accent-soft: #23352F;
+  --cut: #E58A76; --cut-soft: #3A2420; --ok: #8CCB98; --ok-soft: #20332A; --warn: #E0BC6A; --warn-soft: #382F1B;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px; display: grid; gap: 20px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.1; }
+h2 { font-size: 22px; }
+h3 { font-size: 16px; font-family: var(--body); font-weight: 600; letter-spacing: 0; }
+.mono, .tc { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tc { font-size: 13px; color: var(--ink-2); }
+.label { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+.muted { color: var(--ink-2); }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.top { display: grid; gap: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--sheet); border: 1px solid var(--line); font-size: 13px; }
+.notice { padding: 10px 14px; border-radius: 10px; background: var(--warn-soft); color: var(--ink); font-size: 14px; }
+
+ol.gates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+ol.gates a { display: grid; gap: 2px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--sheet); color: inherit; text-decoration: none; min-width: 0; }
+ol.gates a .g { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+ol.gates a .n { font-weight: 600; }
+ol.gates a .s { font-size: 12.5px; color: var(--ink-2); }
+ol.gates a[aria-current="step"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+ol.gates a.done .s { color: var(--ok); }
+ol.gates a.locked { opacity: 0.55; }
+
+section.gate { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 22px; min-width: 0; }
+.gate-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+.block { display: grid; gap: 10px; min-width: 0; }
+.block > p { margin: 0; max-width: 68ch; }
+
+.brief-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 720px) { .brief-grid { grid-template-columns: 1fr; } }
+ol.structure { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { padding: 2px 9px; border-radius: 6px; background: var(--accent-soft); font-size: 13px; }
+
+.q { display: grid; gap: 8px; padding-block: 12px; border-top: 1px solid var(--line); }
+.q:first-child { border-top: 0; padding-top: 0; }
+.q legend { padding: 0; font-weight: 600; }
+.q .help { font-size: 13px; color: var(--ink-2); margin: 0; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opts label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: var(--ground); font-size: 14px; }
+.opts input { accent-color: var(--accent); margin: 0; }
+.opts label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+input[type="text"], textarea { width: 100%; font: inherit; color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+textarea { min-height: 64px; resize: vertical; }
+.mode-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.mode-toggle button { border: 0; background: transparent; color: var(--ink-2); padding: 5px 12px; font-size: 13px; }
+.mode-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+.notes { display: grid; gap: 8px; }
+.note { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); }
+.note .kind { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--warn); }
+.note p { margin: 2px 0 0; }
+.note .sugg { color: var(--ink-2); font-size: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+.seg button { border: 0; background: var(--sheet); color: var(--ink-2); padding: 5px 11px; font-size: 13px; }
+.seg button[aria-pressed="true"].yes { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+.seg button[aria-pressed="true"].no { background: var(--line); color: var(--ink); font-weight: 600; }
+.seg button[aria-pressed="true"].chg { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+
+.cutstats { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; }
+.cutstats b { font-family: var(--mono); font-size: 18px; }
+.transcript { display: grid; gap: 2px; max-height: 460px; overflow-y: auto; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); }
+.sent { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 6px 8px; border-radius: 6px; }
+.sent:hover { background: var(--sheet); }
+.sent .tc { padding-top: 2px; }
+.words { line-height: 1.9; }
+.w { border: 0; background: none; color: inherit; padding: 1px 2px; border-radius: 4px; font-size: 15px; }
+.w:hover { background: var(--accent-soft); }
+.w.cut { color: var(--cut); text-decoration: line-through; background: var(--cut-soft); }
+.w.changed { box-shadow: inset 0 -2px 0 var(--warn); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); }
+
+.beats { display: grid; gap: 12px; }
+.chapter-h { display: flex; gap: 10px; align-items: baseline; padding-top: 6px; }
+.beat { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--ground); }
+.beat img { width: 108px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; background: var(--line); }
+.beat .body { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.beat .line { margin: 0; font-style: italic; color: var(--ink-2); }
+.beat .what { margin: 0; font-weight: 500; }
+.beat .src { font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.beat.flagged { border-color: var(--warn); }
+@media (max-width: 520px) { .beat { grid-template-columns: 84px minmax(0, 1fr); } .beat img { width: 84px; } }
+
+.player { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 720px) { .player { grid-template-columns: 1fr; } }
+.player video { width: 100%; max-width: 340px; aspect-ratio: 9 / 16; background: #000; border-radius: 12px; display: block; }
+.comments { display: grid; gap: 8px; }
+.cmt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); }
+.cmt .tc { border: 0; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 6px; font-weight: 500; }
+.cmt.resolved { opacity: 0.55; }
+.cmt .x { border: 0; background: none; color: var(--ink-2); padding: 0 4px; }
+.add-cmt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--line); }
+.btn { border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: 9px 16px; border-radius: 9px; font-weight: 600; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.status { font-size: 14px; color: var(--ink-2); }
+.status.ok { color: var(--ok); font-weight: 600; }
+.empty { padding: 18px; border: 1px dashed var(--line); border-radius: 12px; color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) { .btn, .w, .opts label { transition: background-color .12s, border-color .12s; } }
+</style>
+
+<div class="wrap" id="app">
+  <header class="top">
+    <div class="label">Reel review</div>
+    <h1 id="title"></h1>
+    <div class="meta" id="meta"></div>
+    <div class="notice" id="ro-note" hidden>You can view this review but not change it. Ask the editor for Contributor access to answer questions and approve.</div>
+    <nav aria-label="Review gates"><ol class="gates" id="gates"></ol></nav>
+  </header>
+  <main id="gate-root"></main>
+</div>
+
+<script type="application/json" id="reel-data">__DATA__</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("reel-data").textContent);
+  const $ = (s, el = document) => el.querySelector(s);
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === false || v == null) continue;
+      if (k === "class") el.className = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (k === "text") el.textContent = v;
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    return el;
+  };
+  const tc = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(1).padStart(4, "0")}`; };
+
+  // ---------- shared state (db) ----------
+  let db = null, canWrite = false, uid = null;
+  const docs = { g1: {}, g2: {}, g3: {} };
+  let comments = [];
+  const pending = {};
+
+  async function save(gate, patch) {
+    if (!db || !canWrite) return;
+    const ref = db.doc("gates/" + gate);
+    docs[gate] = merge(docs[gate], patch);
+    try {
+      const snap = await ref.get();
+      if (snap.exists) await ref.update(patch);
+      else await ref.set(docs[gate]);
+      setStatus(gate, "Saved");
+    } catch (e) {
+      if (e && e.code === "invalid_argument") { canWrite = false; $("#ro-note").hidden = false; render(); }
+      else setStatus(gate, "Not saved — check your connection and try again");
+    }
+  }
+  function saveSoon(gate, patch, key) {
+    clearTimeout(pending[key]);
+    docs[gate] = merge(docs[gate], patch);
+    render(false);
+    pending[key] = setTimeout(() => save(gate, patch), 600);
+  }
+  function merge(a, b) {
+    const out = { ...(a || {}) };
+    for (const [k, v] of Object.entries(b)) out[k] = v && typeof v === "object" && !Array.isArray(v) ? merge(out[k], v) : v;
+    return out;
+  }
+  const approved = (g) => docs[g]?.approvedRound === D.round[g];
+
+  // ---------- header ----------
+  $("#title").textContent = D.title;
+  const meta = $("#meta");
+  meta.append(
+    h("span", { class: "chip" }, h("span", { class: "label" }, "Creator"), D.creator),
+    h("span", { class: "chip" }, h("span", { class: "label" }, "Style"), D.packLabel),
+    h("span", { class: "chip tc" }, `${tc(D.sourceDuration)} raw → ${tc(D.duration)} cut`),
+  );
+
+  const GATES = [
+    { id: "g1", name: "Brief & rough cut", ready: true },
+    { id: "g2", name: "Storyboard", ready: !!D.beats },
+    { id: "g3", name: "Preview", ready: !!D.preview },
+  ];
+  let view = location.hash.replace("#", "") || D.gate;
+  if (!GATES.some((g) => g.id === view && g.ready)) view = D.gate;
+  addEventListener("hashchange", () => { const v = location.hash.replace("#", ""); if (GATES.some((g) => g.id === v && g.ready)) { view = v; render(); } });
+
+  function renderGates() {
+    const ol = $("#gates"); ol.replaceChildren();
+    GATES.forEach((g, k) => {
+      const done = approved(g.id);
+      const s = !g.ready ? "Not ready yet" : done ? "Approved" : g.id === D.gate ? "Waiting for you" : "Open";
+      ol.append(h("li", {}, h("a", {
+        href: g.ready ? "#" + g.id : null, class: [done ? "done" : "", g.ready ? "" : "locked"].join(" "),
+        "aria-current": view === g.id ? "step" : null, "aria-disabled": g.ready ? null : "true",
+      }, h("span", { class: "g" }, `G${k + 1}`), h("span", { class: "n" }, g.name), h("span", { class: "s" }, s))));
+    });
+  }
+
+  const statusEls = {};
+  function setStatus(gate, text) { if (statusEls[gate]) statusEls[gate].textContent = text; }
+
+  function approveBar(gate, label, note) {
+    const st = h("span", { class: "status" + (approved(gate) ? " ok" : "") }, approved(gate) ? "Approved — Claude will pick this up" : note);
+    statusEls[gate] = st;
+    const btn = h("button", {
+      class: "btn primary", disabled: !canWrite || approved(gate),
+      onclick: () => save(gate, { approvedRound: D.round[gate], approvedAt: new Date().toISOString(), approvedBy: uid }).then(() => render()),
+    }, approved(gate) ? "Approved" : label);
+    const undo = approved(gate) && canWrite ? h("button", { class: "btn", onclick: () => save(gate, { approvedRound: 0 }).then(() => render()) }, "Reopen") : null;
+    return h("div", { class: "actions" }, st, h("div", { class: "opts" }, undo, btn));
+  }
+
+  // ---------- G1 ----------
+  function renderG1() {
+    const g = docs.g1;
+    const answers = { ...D.interview.defaults, ...(g.answers || {}) };
+    const mode = g.mode || "quick";
+    const qs = mode === "deep" ? [...D.interview.quick, ...D.interview.deep] : D.interview.quick;
+
+    const brief = h("div", { class: "block" },
+      h("h2", {}, "What this video is"),
+      h("div", { class: "brief-grid" },
+        h("div", { class: "block" }, h("p", {}, D.brief.summary),
+          h("ol", { class: "structure" }, D.brief.structure.map((s) => h("li", {}, h("b", {}, s.label + ": "), s.text)))),
+        h("div", { class: "block" }, Object.entries(D.brief.entities).filter(([, v]) => v.length).map(([k, v]) =>
+          h("div", { class: "block" }, h("span", { class: "label" }, k), h("div", { class: "tags" }, v.map((x) => h("span", { class: "tag" }, x)))))),
+      ));
+
+    const form = h("div", { class: "block" },
+      h("div", { class: "gate-head" }, h("h2", {}, "A few questions"),
+        h("div", { class: "mode-toggle", role: "group", "aria-label": "Interview length" },
+          ...["quick", "deep"].map((m) => h("button", { "aria-pressed": String(mode === m), disabled: !canWrite, onclick: () => saveSoon("g1", { mode: m }, "mode") }, m === "quick" ? `Quick · ${D.interview.quick.length}` : `Deep · ${D.interview.quick.length + D.interview.deep.length}`)))),
+      h("div", {}, qs.map((q) => question(q, answers[q.id]))));
+
+    const notes = D.notes.length ? h("div", { class: "block" },
+      h("h2", {}, "Script notes"),
+      h("p", { class: "muted" }, "Things Claude noticed in the script. Accept the ones you want handled in the edit."),
+      h("div", { class: "notes" }, D.notes.map((n) => {
+        const v = g.notes?.[n.id];
+        return h("div", { class: "note" },
+          h("div", {}, h("div", { class: "kind" }, n.kind), h("p", {}, n.text), n.suggestion ? h("p", { class: "sugg" }, "Suggestion: " + n.suggestion) : null),
+          h("div", { class: "seg" },
+            h("button", { class: "yes", "aria-pressed": String(v === "accept"), disabled: !canWrite, onclick: () => saveSoon("g1", { notes: { [n.id]: "accept" } }, "n" + n.id) }, "Accept"),
+            h("button", { class: "no", "aria-pressed": String(v === "ignore"), disabled: !canWrite, onclick: () => saveSoon("g1", { notes: { [n.id]: "ignore" } }, "n" + n.id) }, "Ignore")));
+      }))) : null;
+
+    const toggled = new Set(g.toggled || []);
+    let cutWords = 0;
+    const lines = D.transcript.map((s) => h("div", { class: "sent" },
+      h("span", { class: "tc" }, tc(s.start)),
+      h("div", { class: "words" }, s.words.map((w) => {
+        const flip = toggled.has(w.i);
+        const isCut = Boolean(w.removed) !== flip;
+        if (isCut) cutWords++;
+        return h("button", {
+          class: "w" + (isCut ? " cut" : "") + (flip ? " changed" : ""), disabled: !canWrite,
+          title: w.removed ? `Removed: ${w.removed}` : "Click to remove",
+          onclick: () => { const t = new Set(docs.g1.toggled || []); t.has(w.i) ? t.delete(w.i) : t.add(w.i); saveSoon("g1", { toggled: [...t].sort((a, b) => a - b) }, "toggled"); },
+        }, w.t);
+      }))));
+    const cut = h("div", { class: "block" },
+      h("h2", {}, "Rough cut"),
+      h("div", { class: "cutstats" },
+        h("span", {}, h("b", {}, tc(D.duration)), " cut length"),
+        h("span", { class: "muted" }, `${D.cut.segments} segments · ${cutWords} words removed · pauses tightened to ${D.cut.maxGap}s`),
+        D.targetLength ? h("span", { class: "muted" }, `target ${D.targetLength}s`) : null),
+      h("div", { class: "legend" }, h("span", {}, "Click a word to remove it, or click a struck word to bring it back."), h("span", {}, toggled.size ? `${toggled.size} change${toggled.size > 1 ? "s" : ""} since this cut` : "")),
+      h("div", { class: "transcript", tabindex: "0", "aria-label": "Transcript" }, lines));
+
+    return h("section", { class: "gate", id: "g1" },
+      brief, form, notes, cut,
+      approveBar("g1", "Approve brief & cut", "Your answers save as you go. Approve when you're done."));
+  }
+
+  function question(q, value) {
+    const set = (v) => saveSoon("g1", { answers: { [q.id]: v } }, "q" + q.id);
+    let control;
+    if (q.type === "text") {
+      control = h("input", { type: "text", id: "q-" + q.id, value: value || "", placeholder: q.placeholder || "", disabled: !canWrite, oninput: (e) => set(e.target.value) });
+    } else if (q.type === "longtext") {
+      control = h("textarea", { id: "q-" + q.id, placeholder: q.placeholder || "", disabled: !canWrite, oninput: (e) => set(e.target.value) }, value || "");
+    } else {
+      control = h("div", { class: "opts" }, q.options.map((o) => h("label", {},
+        h("input", { type: "radio", name: "q-" + q.id, id: `q-${q.id}-${o.value}`, value: o.value, checked: String(value) === String(o.value), disabled: !canWrite, onchange: () => set(o.value) }),
+        o.label)));
+    }
+    return h("fieldset", { class: "q" }, h("legend", {}, q.label), q.help ? h("p", { class: "help" }, q.help) : null, control);
+  }
+
+  // ---------- G2 ----------
+  function renderG2() {
+    if (!D.beats) return h("section", { class: "gate" }, h("div", { class: "empty" }, "The storyboard appears here once the brief and rough cut are approved."));
+    const g = docs.g2;
+    let lastCh = null;
+    const list = [];
+    for (const b of D.beats) {
+      if (b.chapter !== lastCh) { list.push(h("div", { class: "chapter-h" }, h("h3", {}, b.chapterTitle), h("span", { class: "tc" }, tc(b.chapterStart)))); lastCh = b.chapter; }
+      const fb = g.beats?.[b.id] || {};
+      list.push(h("article", { class: "beat" + (fb.status === "change" ? " flagged" : "") },
+        b.still ? h("img", { src: b.still, alt: `Frame at ${tc(b.t)}: ${b.what}`, loading: "lazy" }) : h("div", {}),
+        h("div", { class: "body" },
+          h("span", { class: "tc" }, tc(b.t)),
+          h("p", { class: "what" }, b.what),
+          h("p", { class: "line" }, "“" + b.line + "”"),
+          b.source ? h("span", { class: "src" }, "Source: " + b.source) : null,
+          h("div", { class: "seg" },
+            h("button", { class: "yes", "aria-pressed": String(fb.status === "ok"), disabled: !canWrite, onclick: () => saveSoon("g2", { beats: { [b.id]: { status: "ok" } } }, "b" + b.id) }, "Looks good"),
+            h("button", { class: "chg", "aria-pressed": String(fb.status === "change"), disabled: !canWrite, onclick: () => saveSoon("g2", { beats: { [b.id]: { status: "change" } } }, "b" + b.id) }, "Change")),
+          fb.status === "change" ? h("textarea", { id: "c-" + b.id, placeholder: "What should change?", disabled: !canWrite, oninput: (e) => saveSoon("g2", { beats: { [b.id]: { status: "change", comment: e.target.value } } }, "c" + b.id) }, fb.comment || "") : null)));
+    }
+    const flagged = Object.values(g.beats || {}).filter((x) => x.status === "change").length;
+    return h("section", { class: "gate", id: "g2" },
+      h("div", { class: "gate-head" }, h("h2", {}, "Storyboard"), h("span", { class: "muted" }, `${D.beats.length} beats · each frame is a real render`)),
+      h("div", { class: "beats" }, list),
+      approveBar("g2", flagged ? `Send ${flagged} change${flagged > 1 ? "s" : ""}` : "Approve storyboard", flagged ? "Claude will revise the flagged beats, then render a preview." : "Mark any beat you want changed, or approve as is."));
+  }
+
+  // ---------- G3 ----------
+  let video = null;
+  function renderG3() {
+    if (!D.preview) return h("section", { class: "gate" }, h("div", { class: "empty" }, "The preview appears here once the storyboard is approved."));
+    if (!video) video = h("video", { src: D.preview, controls: true, playsinline: true, preload: "metadata" });
+    const mine = comments.filter((c) => c.round === D.round.g3);
+    const input = h("input", { type: "text", id: "new-comment", placeholder: "What should change at this moment?", disabled: !canWrite });
+    const stamp = h("span", { class: "tc" }, tc(video.currentTime || 0));
+    video.ontimeupdate = () => (stamp.textContent = tc(video.currentTime));
+    const add = async () => {
+      const text = input.value.trim();
+      if (!text || !db) return;
+      input.value = "";
+      try { await db.collection("comments").add({ t: Math.round(video.currentTime * 10) / 10, text, round: D.round.g3, by: uid, createdAt: new Date().toISOString(), resolved: false }); }
+      catch { setStatus("g3", "Comment not saved — try again"); }
+    };
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") add(); });
+    return h("section", { class: "gate", id: "g3" },
+      h("div", { class: "gate-head" }, h("h2", {}, "Preview"), h("span", { class: "muted" }, `Round ${D.round.g3} · 540p draft`)),
+      h("div", { class: "player" }, video,
+        h("div", { class: "block" },
+          h("h3", {}, "Notes on the cut"),
+          h("p", { class: "muted" }, "Pause where something is off and leave a note. It pins to that moment."),
+          h("div", { class: "add-cmt" }, stamp, input, h("button", { class: "btn", disabled: !canWrite, onclick: add }, "Add")),
+          h("div", { class: "comments" }, mine.length ? mine.sort((a, b) => a.t - b.t).map((c) => h("div", { class: "cmt" + (c.resolved ? " resolved" : "") },
+            h("button", { class: "tc", onclick: () => { video.currentTime = c.t; video.focus(); } }, tc(c.t)),
+            h("span", {}, c.text),
+            canWrite && !c.resolved ? h("button", { class: "x", "aria-label": "Delete note", onclick: () => db.doc("comments/" + c.id).delete() }, "×") : null))
+            : h("div", { class: "empty" }, "No notes yet.")))),
+      approveBar("g3", mine.some((c) => !c.resolved) ? "Send notes" : "Approve final", mine.some((c) => !c.resolved) ? "Claude will apply your notes and render a new preview." : "Approve to render the full-quality final."));
+  }
+
+  function render(full = true) {
+    renderGates();
+    const root = $("#gate-root");
+    const active = document.activeElement?.id;
+    root.replaceChildren(view === "g1" ? renderG1() : view === "g2" ? renderG2() : renderG3());
+    if (active && document.getElementById(active)) document.getElementById(active).focus();
+    void full;
+  }
+  render();
+
+  // ---------- connect ----------
+  (async () => {
+    db = await window.claude?.use?.("db");
+    const user = await window.claude?.use?.("user");
+    if (!db) { $("#ro-note").hidden = false; $("#ro-note").textContent = "Sign in to claude.ai to answer and approve. You are seeing a read-only copy."; return; }
+    uid = user ? await user.id() : null;
+    const may = user ? await user.can("data.write") : null;
+    canWrite = may !== false;
+    $("#ro-note").hidden = canWrite;
+    for (const g of ["g1", "g2", "g3"]) db.doc("gates/" + g).onSnapshot((s) => {
+      if (s.metadata.hasPendingWrites) return;
+      docs[g] = s.exists ? structuredClone(s.data()) : {};
+      if (!document.activeElement || !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) render();
+    }, () => {});
+    db.collection("comments").onSnapshot((s) => { comments = s.docs.map((d) => ({ id: d.id, ...d.data() })); if (view === "g3" && document.activeElement?.id !== "new-comment") render(); }, () => {});
+    render();
+  })();
+})();
+</script>
