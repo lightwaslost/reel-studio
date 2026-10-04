@@ -30,8 +30,10 @@ with patch or write_input (e.g. a storyboard row outside its chapter, an unknown
 Do not change anything unrelated. Finish with one line saying what you changed, or "cannot fix: <why>".
 ${RULES}`;
 
-export const VISUAL = `Visual check. Call look to see one still per storyboard row (contact sheets). Look for: overlaps, cut-off text,
-empty zones, poor logos, captions touching the face or any graphic, a face crop that cuts the face.
+export const VISUAL = `Visual check. Call look to see one still per storyboard row (contact sheets) plus a whole-reel timeline sheet.
+Look for: overlaps, cut-off text, poor logos, captions touching the face or any graphic, a face crop that cuts the face,
+and on the timeline sheet any stretch where the graphics zone sits empty or half-built for more than a moment (fix by
+moving the next row earlier, keeping the previous row on screen, or adding a row the speech supports).
 Fix problems with patch / write_input, then call rebuild and look again. At most 3 rounds. If it all looks right, stop.
 Finish with one line listing what you fixed (or "clean").
 ${RULES}`;

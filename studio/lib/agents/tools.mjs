@@ -52,7 +52,35 @@ async function contactSheets(project) {
     sheets.push({ names: group, data: fs.readFileSync(out).toString("base64") });
   }
   const more = files.length > 12 ? ` (showing first 12 of ${files.length})` : "";
-  return { text: `stills, left to right: ${sheets.map((s) => s.names.join(", ")).join(" | ")}${more}`, sheets };
+  const timeline = timelineSheet(project);
+  if (timeline) sheets.push(timeline);
+  return {
+    text: `stills, left to right: ${sheets.slice(0, timeline ? -1 : undefined).map((s) => s.names.join(", ")).join(" | ")}${more}` +
+      (timeline ? `\nlast image: whole-reel timeline, frames at ${timeline.names.join(", ")} (read left to right, top row first) — look for empty zones between beats` : ""),
+    sheets,
+  };
+}
+
+// Per-row stills only show each beat as it lands; evenly spaced frames catch empty stretches between beats.
+function timelineSheet(project) {
+  const D = project.read("cuts")?.cutDuration;
+  if (!D) return null;
+  const n = 12;
+  const times = Array.from({ length: n }, (_, k) => Math.round(((k + 0.5) * D) / n * 100) / 100);
+  const build = path.join(project.dir, "build");
+  const snaps = path.join(build, "snapshots");
+  fs.rmSync(snaps, { recursive: true, force: true });
+  run("npx", ["--yes", "hyperframes@0.8.124", "snapshot", "--at", times.join(","), "--no-end"], { cwd: build });
+  const shots = fs.readdirSync(snaps).filter((f) => /^frame-\d+-at-.*\.png$/.test(f))
+    .sort((a, b) => Number(a.match(/frame-(\d+)/)[1]) - Number(b.match(/frame-(\d+)/)[1]));
+  const out = path.join(project.dir, "review", "stills", "sheet-timeline.jpg");
+  const inputs = shots.flatMap((f) => ["-i", path.join(snaps, f)]);
+  const scaled = shots.map((_, k) => `[${k}:v]scale=-2:400[s${k}]`).join(";");
+  const half = Math.ceil(shots.length / 2);
+  const row = (a, b) => shots.slice(a, b).map((_, k) => `[s${a + k}]`).join("") + `hstack=${b - a}`;
+  const filter = `${scaled};${row(0, half)}[top];${row(half, shots.length)}[bot];[top][bot]vstack=2`;
+  run("ffmpeg", ["-y", "-v", "error", ...inputs, "-filter_complex", filter, "-frames:v", "1", out]);
+  return { names: times.map((t) => `${t}s`), data: fs.readFileSync(out).toString("base64") };
 }
 
 export function editTools({ project, ask, allow }) {
