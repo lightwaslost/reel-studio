@@ -1,0 +1,25 @@
+{
+  "name": "reel-edit",
+  "private": true,
+  "type": "module",
+  "description": "Raw talking-head video in -> styled, motion-graphic reel out. Local pipeline driven by Claude skills, rendered with HyperFrames.",
+  "scripts": {
+    "ingest": "node pipeline/ingest.mjs",
+    "transcribe": "node pipeline/transcribe.mjs",
+    "roughcut": "node pipeline/roughcut.mjs",
+    "build": "node pipeline/build.mjs",
+    "render": "node pipeline/render.mjs",
+    "stills": "node pipeline/stills.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.0",
+    "d3-geo": "^3.1.1",
+    "gsap": "^3.15.0",
+    "simple-icons": "^16.34.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

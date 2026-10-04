@@ -1,0 +1,121 @@
+{
+  "ajinomoto": {
+    "source": "wikidata",
+    "entity": "Q412826",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ajinomoto%20global%20logo.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T17:54:52.776Z"
+  },
+  "toto": {
+    "source": "wikidata",
+    "entity": "Q1751566",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/TOTO%20logo.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T17:54:53.165Z"
+  },
+  "sumco": {
+    "source": "wikidata",
+    "entity": "Q2208172",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sumco%20Logo.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T17:54:53.905Z"
+  },
+  "samsung": {
+    "source": "simple-icons",
+    "license": "CC0-1.0 (brand trademark applies)",
+    "hex": "1428A0",
+    "fetchedAt": "2026-10-04T17:54:54.502Z"
+  },
+  "intel": {
+    "source": "simple-icons",
+    "license": "CC0-1.0 (brand trademark applies)",
+    "hex": "0071C5",
+    "fetchedAt": "2026-10-04T17:54:54.503Z"
+  },
+  "nvidia": {
+    "source": "simple-icons",
+    "license": "CC0-1.0 (brand trademark applies)",
+    "hex": "76B900",
+    "fetchedAt": "2026-10-04T17:54:54.543Z"
+  },
+  "qualcomm": {
+    "source": "simple-icons",
+    "license": "CC0-1.0 (brand trademark applies)",
+    "hex": "3253DC",
+    "fetchedAt": "2026-10-04T17:54:54.544Z"
+  },
+  "broadcom": {
+    "source": "simple-icons",
+    "license": "CC0-1.0 (brand trademark applies)",
+    "hex": "E31837",
+    "fetchedAt": "2026-10-04T17:54:54.545Z"
+  },
+  "asml": {
+    "source": "wikidata",
+    "entity": "Q297879",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ASML%20Holding%20N.V.%20logo.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T17:55:11.910Z"
+  },
+  "appliedmaterials": {
+    "source": "wikidata",
+    "entity": "Q621610",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Applied%20Materials%20Logo.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T17:55:13.922Z"
+  },
+  "lamresearch": {
+    "source": "wikidata",
+    "entity": "Q1342041",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lam-Research-Logo.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T17:55:19.264Z"
+  },
+  "tokyoelectron": {
+    "source": "wikidata",
+    "entity": "Q1351484",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo%20Electron%20logo.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T17:55:21.436Z"
+  },
+  "kla": {
+    "source": "wikidata",
+    "entity": "Q624649",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/KLA%20Corp.%20logo.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T17:56:03.533Z"
+  },
+  "cadence": {
+    "source": "wikidata",
+    "entity": "Q608776",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cadence-Logo.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T18:06:06.181Z"
+  },
+  "synopsys": {
+    "source": "wikidata",
+    "entity": "Q2303478",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Synopsys%20Logo.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T18:06:08.467Z"
+  },
+  "amkor": {
+    "source": "wikidata",
+    "entity": "Q472536",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Amkor%20Technology%20logo.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T18:06:14.011Z"
+  },
+  "ase": {
+    "source": "favicon",
+    "url": "https://aseglobal.com",
+    "fetchedAt": "2026-10-04T18:07:11.034Z"
+  },
+  "tsmc": {
+    "source": "wikidata",
+    "entity": "Q713418",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/TSMC%20wordmark.svg",
+    "license": "see Wikimedia Commons file page",
+    "fetchedAt": "2026-10-04T18:10:53.425Z"
+  }
+}

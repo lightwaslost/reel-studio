@@ -1,0 +1,92 @@
+import { execFileSync, spawnSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+export const LIB = path.join(ROOT, "library");
+export const PACKS = path.join(ROOT, "packs");
+export const CREATORS = path.join(ROOT, "creators");
+
+export function projectDir(slug) {
+  return path.join(ROOT, "projects", slug);
+}
+
+export function parseArgs(argv = process.argv.slice(2)) {
+  const args = { _: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith("--")) {
+      const [k, v] = a.slice(2).split("=");
+      if (v !== undefined) args[k] = v;
+      else if (argv[i + 1] && !argv[i + 1].startsWith("--")) args[k] = argv[++i];
+      else args[k] = true;
+    } else args._.push(a);
+  }
+  return args;
+}
+
+export function run(cmd, args, opts = {}) {
+  const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 1 << 28, ...opts });
+  if (r.status !== 0) {
+    throw new Error(`${cmd} ${args.join(" ")} failed (${r.status}):\n${(r.stderr || "").slice(-2000)}`);
+  }
+  return r.stdout;
+}
+
+export function ffprobeJson(file) {
+  return JSON.parse(
+    execFileSync("ffprobe", ["-v", "error", "-print_format", "json", "-show_format", "-show_streams", file], {
+      encoding: "utf8",
+    }),
+  );
+}
+
+export const readJson = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
+export const writeJson = (f, d) => {
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, JSON.stringify(d, null, 2) + "\n");
+};
+
+export function loadState(slug) {
+  const f = path.join(projectDir(slug), "state.json");
+  if (!fs.existsSync(f)) throw new Error(`No project "${slug}". Run ingest first.`);
+  return readJson(f);
+}
+
+export function saveState(slug, patch) {
+  const f = path.join(projectDir(slug), "state.json");
+  const state = fs.existsSync(f) ? readJson(f) : {};
+  const next = { ...state, ...patch, updatedAt: new Date().toISOString() };
+  writeJson(f, next);
+  return next;
+}
+
+export function markStage(slug, stage, extra = {}) {
+  const state = loadState(slug);
+  const stages = { ...(state.stages || {}), [stage]: { done: true, at: new Date().toISOString(), ...extra } };
+  return saveState(slug, { stages });
+}
+
+export function loadBrand(handle = "default") {
+  const f = path.join(CREATORS, handle, "brand.json");
+  if (!fs.existsSync(f)) throw new Error(`No brand kit for creator "${handle}" (${f}).`);
+  return readJson(f);
+}
+
+export function loadPack(name) {
+  const f = path.join(PACKS, name, "pack.json");
+  if (!fs.existsSync(f)) throw new Error(`Unknown style pack "${name}".`);
+  return readJson(f);
+}
+
+export function slugify(s) {
+  return s
+    .toLowerCase()
+    .replace(/\.[a-z0-9]+$/, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 48);
+}
+
+export const round = (n, d = 3) => Math.round(n * 10 ** d) / 10 ** d;

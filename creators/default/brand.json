@@ -1,0 +1,41 @@
+{
+  "name": "Default",
+  "handle": "default",
+  "colors": {
+    "bgTop": "#081517",
+    "bgMid": "#25474D",
+    "bgBottom": "#3B6A72",
+    "blob": "rgba(120, 220, 200, 0.18)",
+    "surface": "#FFFFFF",
+    "ink": "#111418",
+    "inkMuted": "#5B6470",
+    "text": "#FFFFFF",
+    "textMuted": "rgba(255,255,255,0.66)",
+    "accent": "#4ADE80",
+    "accentInk": "#062B14",
+    "headline": "#1F4E3D",
+    "good": "#296933",
+    "caution": "#8D6C11",
+    "warn": "#7B473C",
+    "bad": "#933F3D",
+    "mapLand": "rgba(255,255,255,0.14)",
+    "mapStroke": "rgba(255,255,255,0.28)"
+  },
+  "fonts": {
+    "family": "Poppins",
+    "files": {
+      "400": "library/fonts/Poppins-400.woff2",
+      "500": "library/fonts/Poppins-500.woff2",
+      "600": "library/fonts/Poppins-600.woff2",
+      "700": "library/fonts/Poppins-700.woff2",
+      "800": "library/fonts/Poppins-800.woff2"
+    }
+  },
+  "captions": {
+    "maxWords": 6,
+    "highlightEmphasis": true
+  },
+  "defaultPack": "infographic-build",
+  "cta": { "format": "Comment {KEYWORD}" },
+  "dont": []
+}

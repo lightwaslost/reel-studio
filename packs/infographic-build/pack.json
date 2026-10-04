@@ -1,0 +1,109 @@
+{
+  "name": "infographic-build",
+  "label": "Infographic build",
+  "reference": "Ankur Warikoo shorts (2025\u201326)",
+  "summary": "Face in a framed box at the top over a brand gradient; below it an infographic grows piece by piece, each piece landing on the word that names it. No jump-cut energy \u2014 the build is the energy.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "layout": {
+    "face": {
+      "x": 108,
+      "y": 96,
+      "w": 864,
+      "h": 560,
+      "border": 3,
+      "objectPosition": "50% 32%"
+    },
+    "hookFace": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920,
+      "border": 0
+    },
+    "captionHook": {
+      "x": 90,
+      "y": 1180,
+      "w": 900
+    },
+    "zone": {
+      "x": 100,
+      "y": 800,
+      "w": 880,
+      "h": 720
+    },
+    "safe": {
+      "bottom": 0.2,
+      "right": 0.12,
+      "top": 0.05
+    },
+    "captionBand": {
+      "x": 60,
+      "y": 674,
+      "w": 960
+    }
+  },
+  "pacing": {
+    "hookFullFaceMax": 2.5,
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "maxRowsPerChapter": 5,
+    "minChapterSeconds": 6,
+    "entryLagMs": [
+      0,
+      120
+    ]
+  },
+  "jumpCuts": "hidden \u2014 the face box is small and the graphics carry attention; never punch in",
+  "motion": {
+    "pop": {
+      "from": {
+        "opacity": 0,
+        "scale": 0.85
+      },
+      "duration": 0.28,
+      "ease": "back.out(1.4)"
+    },
+    "rise": {
+      "from": {
+        "opacity": 0,
+        "y": 36,
+        "filter": "blur(10px)"
+      },
+      "duration": 0.32,
+      "ease": "power3.out"
+    },
+    "grow": {
+      "duration": 0.6,
+      "ease": "power2.out"
+    },
+    "dim": {
+      "opacity": 0.38,
+      "duration": 0.3
+    },
+    "faceSnap": {
+      "duration": 0.42,
+      "ease": "power3.inOut"
+    }
+  },
+  "sound": {
+    "music": "optional low ambient pad, -18 dB under voice",
+    "sfx": "none or a soft tick at -30 dB"
+  },
+  "components": [
+    "title",
+    "pills",
+    "ledger",
+    "logos",
+    "bars",
+    "map",
+    "countUp",
+    "callout",
+    "steps"
+  ]
+}
