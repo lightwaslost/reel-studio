@@ -72,7 +72,7 @@ data/                (gitignored) DATA_DIR: users/<id>/…, jobs.json
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/*.test.mjs"
   },
   "engines": { "node": ">=22" }
 }
