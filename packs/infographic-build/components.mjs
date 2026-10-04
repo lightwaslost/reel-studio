@@ -99,6 +99,15 @@ export const components = {
     return `<div class="ib-callout-wrap" id="${row.id}" ${at(row.at)} data-anim="pop"><div class="ib-callout tone-${row.tone || "surface"}">${esc(row.text)}</div></div>`;
   },
 
+  // Framed still (AI-generated, stock, or creator-supplied) — Warikoo's story stills.
+  image(row, ctx) {
+    const src = ctx.asset(row.asset);
+    const ratio = (row.aspect || "16:9").replace(":", " / ");
+    return `<figure class="ib-image" id="${row.id}" ${at(row.at)} data-anim="rise">
+      <div class="ib-image-frame" style="aspect-ratio:${ratio}">${src ? `<img src="${src}" alt="">` : ""}</div>
+      ${row.caption ? `<figcaption>${esc(row.caption)}</figcaption>` : ""}</figure>`;
+  },
+
   // Horizontal chain of steps (supply chain, process). breakAt marks one node as broken.
   steps(row) {
     const n = row.items.length;

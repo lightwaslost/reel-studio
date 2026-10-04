@@ -63,7 +63,30 @@ for (const ch of sb.chapters)
         logoMap.set(it.id, dest);
       }
 
-const ctx = { brand, pack, zone: L.zone, logo: (it) => logoMap.get(it.id) };
+// ---------- ledger assets (images) + audio cues from assets.mjs ----------
+const ledgerFile = path.join(dir, "assets.json");
+const ledger = fs.existsSync(ledgerFile) ? readJson(ledgerFile).items : [];
+fs.mkdirSync(path.join(out, "assets", "media"), { recursive: true });
+const assetPath = (id) => {
+  const item = ledger.find((x) => x.id === id);
+  if (!item?.path) {
+    if (id) warnings.push(`asset ${id} missing — run pipeline/assets.mjs`);
+    return null;
+  }
+  const name = path.basename(item.path);
+  fs.copyFileSync(path.join(dir, item.path), path.join(out, "assets", "media", name));
+  return `assets/media/${name}`;
+};
+const audioFile = path.join(dir, "audio.json");
+const audio = fs.existsSync(audioFile) ? readJson(audioFile) : { sfx: [], music: null };
+
+// Researched facts must carry a source (spec decision 9).
+for (const ch of sb.chapters)
+  for (const row of ch.rows)
+    for (const x of [row, ...(row.items || []), ...(row.chips || [])])
+      if (x.researched && !x.source) throw new Error(`${row.id}: researched fact without a source — add "source": "<url>" or remove it`);
+
+const ctx = { brand, pack, zone: L.zone, logo: (it) => logoMap.get(it.id), asset: assetPath };
 
 // ---------- chapters ----------
 let chaptersHtml = sb.chapters
@@ -99,6 +122,19 @@ const captionsHtml = chunks
   })
   .join("\n");
 
+// ---------- sound effects ----------
+fs.mkdirSync(path.join(out, "assets", "audio"), { recursive: true });
+const sfxHtml = audio.sfx
+  .filter((c) => c.at < D - 0.05)
+  .map((c, k) => {
+    const name = path.basename(c.path);
+    fs.copyFileSync(path.join(dir, c.path), path.join(out, "assets", "audio", name));
+    const vol = Math.min(1, 10 ** (c.gainDb / 20)).toFixed(4);
+    const len = Math.min(c.duration || 1, D - c.at - 0.01).toFixed(3);
+    return `<audio id="sfx-${k}" src="assets/audio/${name}" data-start="${c.at}" data-duration="${len}" data-volume="${vol}" data-track-index="${4 + (k % 2)}"></audio>`;
+  })
+  .join("\n");
+
 // ---------- fonts + tokens ----------
 const fontFaces = Object.entries(brand.fonts.files)
   .map(([w, f]) => {
@@ -110,6 +146,18 @@ const fontFaces = Object.entries(brand.fonts.files)
 const tokens = Object.entries(brand.colors)
   .map(([k, v]) => `--${k}:${v};`)
   .join("");
+// A pack may own its whole composition: packs/<pack>/compose.mjs exports compose(api) → index.html string.
+// It gets everything computed above, so packs share logos, maps, captions, SFX, fonts and validation.
+const composeFile = path.join(PACKS, packName, "compose.mjs");
+let html;
+if (fs.existsSync(composeFile)) {
+  const { compose } = await import(composeFile);
+  html = await compose({
+    slug, dir, out, sb, pack, brand, words, D, warnings, ctx, components,
+    chaptersHtml, chunks, captionsHtml, sfxHtml, fontFaces, tokens, esc, norm, round,
+    readPackFile: (f) => fs.readFileSync(path.join(PACKS, packName, f), "utf8"),
+  });
+} else {
 const layoutVars =
   `--font:"${brand.fonts.family}";` +
   `--capX:${L.captionBand.x}px;--capW:${L.captionBand.w}px;--capY:${L.captionBand.y}px;` +
@@ -120,7 +168,7 @@ const runtime = fs.readFileSync(path.join(PACKS, packName, "runtime.js"), "utf8"
 const css = fs.readFileSync(path.join(PACKS, packName, "styles.css"), "utf8");
 const objPos = sb.face?.objectPosition || L.face.objectPosition;
 
-const html = `<!doctype html>
+html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -144,6 +192,7 @@ ${css}
 <video id="aroll" src="assets/cut.mp4" data-start="0" data-duration="${D}" data-track-index="0" muted playsinline></video>
 </div>
 <audio id="voice" src="assets/cut.mp4" data-start="0" data-duration="${D}" data-track-index="1"></audio>
+${sfxHtml}
 <div id="zone">
 ${chaptersHtml}
 </div>
@@ -158,6 +207,8 @@ ${runtime}
 </body>
 </html>
 `;
+
+}
 
 fs.writeFileSync(path.join(out, "index.html"), html);
 writeJson(path.join(out, "hyperframes.json"), {

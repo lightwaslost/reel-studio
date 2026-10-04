@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Layout: an editor's contact sheet — phone-sized frames in a grid, each one a style playing live. */
+:root {
+  --ground: #EDEFF1;
+  --sheet: #F8F9FA;
+  --ink: #15181D;
+  --ink-2: #59606B;
+  --line: #D3D8DE;
+  --tally: #E0402B;
+  --frame: #0F1115;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0E1013;
+    --sheet: #16191E;
+    --ink: #E9ECEF;
+    --ink-2: #9AA3AE;
+    --line: #2A2F37;
+    --tally: #FF6A52;
+    --frame: #000000;
+  }
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-tally: var(--tally);
+  --color-frame: var(--frame);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-plex);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-plex), system-ui, sans-serif;
+}
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--tally); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

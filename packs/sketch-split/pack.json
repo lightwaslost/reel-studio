@@ -1,0 +1,196 @@
+{
+  "name": "sketch-split",
+  "label": "Sketch split",
+  "reference": "Behind AI series by Abhyuday (Instagram, 2026)",
+  "summary": "Top half is a sheet of warm paper with a hand-drawn infographic: wobbly ink outlines, pastel fills, a heavy caps title with a red pencil underline. Bottom half is the speaker, framed low so the head sits under the paper. One serif word of caption at a time floats on the wall between the two. Panels hard-cut every 5 to 15 seconds over a continuous soft music bed.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "paper": "#EFEBE1",
+    "paperEdge": "#E4DFD2",
+    "ink": "#2A2826",
+    "inkMuted": "#5A554D",
+    "underline": "#C8483A",
+    "sage": "#A3C58E",
+    "sageInk": "#4C7A3A",
+    "teal": "#6DB8AC",
+    "tealInk": "#2C7A70",
+    "salmon": "#EC8E80",
+    "salmonInk": "#A84638",
+    "mustard": "#EBC86E",
+    "mustardInk": "#8A6812",
+    "sky": "#A3C7E4",
+    "skyInk": "#3B6C93",
+    "caption": "#FFFFFF",
+    "stamp": "#F4C400",
+    "bg": "#1B1714"
+  },
+  "fonts": {
+    "caption": {
+      "family": "Libre Caslon Text",
+      "files": {
+        "400": "fonts/libre-caslon-text-400.woff2"
+      }
+    },
+    "stamp": {
+      "family": "Anton",
+      "files": {
+        "400": "fonts/anton-400.woff2"
+      }
+    }
+  },
+  "layout": {
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 880,
+      "feather": 70,
+      "padX": 64,
+      "padTop": 56,
+      "padBottom": 70
+    },
+    "layouts": {
+      "split": {
+        "videoY": 480,
+        "panel": 1,
+        "capY": 922
+      },
+      "full": {
+        "videoY": 0,
+        "panel": 0,
+        "capY": 1112
+      }
+    },
+    "captionBox": {
+      "x": 60,
+      "w": 960
+    },
+    "faceObjectPosition": "50% 50%",
+    "safe": {
+      "bottom": 0.2,
+      "right": 0.12,
+      "top": 0.05
+    }
+  },
+  "pacing": {
+    "hookFullFaceMax": 2.5,
+    "panelSeconds": [
+      5,
+      15
+    ],
+    "eventsPer10s": [
+      1,
+      3
+    ],
+    "maxRowsPerChapter": 5,
+    "minChapterSeconds": 3,
+    "captionMaxWords": 3,
+    "captionMaxSeconds": 0.9
+  },
+  "jumpCuts": "rare — one continuous take; panels change on hard cuts while the speaker keeps talking",
+  "motion": {
+    "panelIn": {
+      "duration": 0.12
+    },
+    "pop": {
+      "duration": 0.22,
+      "ease": "back.out(1.6)"
+    },
+    "draw": {
+      "duration": 0.5,
+      "ease": "power2.out"
+    },
+    "scroll": {
+      "ease": "none"
+    }
+  },
+  "sound": {
+    "notes": "Continuous soft music bed under the whole video, no silences. A short whoosh on every panel change and a click on anything that pops in, all sitting just under the voice.",
+    "music": {
+      "intent": "soft documentary background, gentle piano and warm pads, steady, no drums, no vocals",
+      "gainDb": -20
+    },
+    "auto": {
+      "minGap": 0.35,
+      "chapter": {
+        "key": "whoosh-short",
+        "gainDb": -11
+      },
+      "row": {
+        "key": "click-soft",
+        "gainDb": -9
+      },
+      "report": {
+        "key": "notification",
+        "gainDb": -9
+      },
+      "stamp": {
+        "key": "impact-bass-1",
+        "gainDb": -10
+      }
+    }
+  },
+  "components": [
+    "title",
+    "bars",
+    "stack",
+    "boxes",
+    "venn",
+    "map",
+    "logos",
+    "chain",
+    "stat",
+    "stamp",
+    "report"
+  ],
+  "gallery": {
+    "tagline": "A hand-drawn paper infographic on top, you underneath, one serif word of caption at a time.",
+    "bestFor": [
+      "tech & AI explainers",
+      "industry breakdowns",
+      "series with a lead-magnet report"
+    ],
+    "tags": [
+      "hand-drawn panels",
+      "split screen",
+      "word-by-word serif captions",
+      "music bed"
+    ],
+    "references": [
+      {
+        "creator": "Abhyuday (Behind AI)",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/p/Dd-vPRgsIt9/",
+        "title": "The data center boom reaches India"
+      },
+      {
+        "creator": "Abhyuday (Behind AI)",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/p/Dd6civXMkwA/",
+        "title": "Why Nvidia really dominates: CUDA"
+      },
+      {
+        "creator": "Abhyuday (Behind AI)",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/p/Dd34UshMj9g/",
+        "title": "AI's water footprint in Bengaluru"
+      },
+      {
+        "creator": "Abhyuday (Behind AI)",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/p/Dd1SvOVz-PB/",
+        "title": "Microsoft sank a data centre"
+      },
+      {
+        "creator": "Abhyuday (Behind AI)",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/p/Ddl3TS0ho4R/",
+        "title": "Who builds the AI server?"
+      }
+    ]
+  }
+}

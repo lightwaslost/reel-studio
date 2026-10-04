@@ -40,7 +40,14 @@ Defaults: creator `default`, pack from `brand.json → defaultPack`. `--express`
 
 6. **Storyboard** — read `packs/<pack>/STORYBOARD.md` + `pack.json`, write `storyboard.json` from
    `words_cut.json` (cut-timeline times; every `at` = onset of the word that names the thing).
-7. **Build** — `node pipeline/build.mjs <slug>`; fix every storyboard `⚠` it prints.
+   If `enrich` is on: research the entities (WebSearch / WebFetch), add only facts that sharpen what the
+   speaker says, each with `researched: true` + `source`. Set `audio.music` from the G1 music answer
+   (`none` → `null`) and add explicit `sfx` only for real moments.
+7. **Assets** — `node pipeline/assets.mjs <slug>`: logos, images (OpenRouter needs `OPENROUTER_API_KEY` in
+   `.env`), sound cues (bundled library via media-use) and music (library/music/ or the HeyGen catalog when
+   the `heygen` CLI is signed in). Everything lands in `assets.json` with source + licence. Fix its `⚠`s or
+   tell the user what is missing (e.g. "no music: sign in to heygen or add a track to library/music/").
+   Then **Build** — `node pipeline/build.mjs <slug>`; fix every storyboard `⚠` it prints.
 8. **Visual check** — `node pipeline/stills.mjs <slug>` (one still per row in `review/stills/`), tile a few
    (`ffmpeg -i a.jpg -i b.jpg -i c.jpg -filter_complex hstack=3 sheet.jpg`) and **look**: overlaps, cut-off text,
    empty zones, logo quality, captions touching the face or any graphic, a face crop that cuts the face.

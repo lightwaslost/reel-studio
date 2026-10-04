@@ -86,6 +86,7 @@ function describe(row) {
     case "map": return `Map lighting up ${names(row.countries, (c) => c.name)}`;
     case "countUp": return `Counter to ${row.prefix || ""}${row.to}${row.suffix || ""}${row.label ? ` (${row.label})` : ""}`;
     case "callout": return `Callout: “${row.text}”`;
+    case "image": return `Image: ${row.caption || row.prompt || row.query || row.file}`;
     case "steps": return `Chain: ${names(row.items, (i) => i.label.replace(/­/g, ""))}`;
     default: return row.type;
   }

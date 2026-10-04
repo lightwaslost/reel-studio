@@ -8,6 +8,19 @@ export const LIB = path.join(ROOT, "library");
 export const PACKS = path.join(ROOT, "packs");
 export const CREATORS = path.join(ROOT, "creators");
 
+// CLIs installed by vendor scripts (heygen) land in ~/.local/bin, which non-login shells may not have.
+const localBin = path.join(process.env.HOME || "", ".local", "bin");
+if (!(process.env.PATH || "").split(":").includes(localBin)) process.env.PATH = `${localBin}:${process.env.PATH}`;
+
+// Keys (OPENROUTER_API_KEY, ELEVENLABS_API_KEY, …) can live in the repo's gitignored .env.
+const envFile = path.join(ROOT, ".env");
+if (fs.existsSync(envFile)) {
+  for (const line of fs.readFileSync(envFile, "utf8").split("\n")) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+    if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+  }
+}
+
 export function projectDir(slug) {
   return path.join(ROOT, "projects", slug);
 }

@@ -1,0 +1,200 @@
+{
+  "name": "cinematic-trend",
+  "label": "Cinematic trend",
+  "reference": "Gaku Lange · Marchal Mboumba (2025–26)",
+  "summary": "Full-frame warm A-roll with big titles that sit behind the speaker's head, glassy icons and kinetic serif type; for logo/map beats the frame flips to a warm off-white stage with the speaker in an arch-masked window below.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "layout": {
+    "full": {
+      "face": {
+        "x": 0,
+        "y": 0,
+        "w": 1080,
+        "h": 1920,
+        "radius": "0px",
+        "inner": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1920
+        }
+      },
+      "embedCenterY": 430,
+      "headingTop": 150,
+      "iconsY": [
+        640,
+        1000
+      ],
+      "ctaTop": 1290,
+      "caption": {
+        "top": 1470,
+        "x": 60,
+        "w": 960
+      }
+    },
+    "insert": {
+      "face": {
+        "x": 190,
+        "y": 1060,
+        "w": 700,
+        "h": 760,
+        "radius": "280px 280px 36px 36px",
+        "inner": {
+          "x": 0,
+          "y": -260,
+          "w": 700,
+          "h": 1244
+        }
+      },
+      "caption": {
+        "top": 948,
+        "x": 60,
+        "w": 960
+      }
+    },
+    "zone": {
+      "x": 90,
+      "y": 90,
+      "w": 900,
+      "h": 820
+    },
+    "safe": {
+      "bottom": 0.2,
+      "right": 0.12,
+      "top": 0.05
+    }
+  },
+  "pacing": {
+    "hookFullFaceMax": 2.5,
+    "eventsPer10s": [
+      4,
+      8
+    ],
+    "maxRowsPerChapter": 5,
+    "minChapterSeconds": 2.5,
+    "maxEmbedsPerChapter": 1
+  },
+  "jumpCuts": "covered by layout flips (full ↔ insert) and blur-in titles; no punch-ins on the face",
+  "motion": {
+    "pop": {
+      "duration": 0.32,
+      "ease": "back.out(1.7)"
+    },
+    "rise": {
+      "duration": 0.4,
+      "ease": "power3.out"
+    },
+    "blurin": {
+      "duration": 0.45,
+      "ease": "power2.out"
+    },
+    "blurout": {
+      "duration": 0.35,
+      "ease": "power2.in"
+    },
+    "grow": {
+      "duration": 0.6,
+      "ease": "power2.out"
+    },
+    "dim": {
+      "opacity": 0.32,
+      "duration": 0.3
+    },
+    "flip": {
+      "duration": 0.55,
+      "ease": "power3.inOut"
+    }
+  },
+  "sound": {
+    "notes": "Trend-edit energy: a whoosh on every layout flip, a bass hit under each behind-head title, pops on cards, a riser into the payoff.",
+    "music": {
+      "intent": "warm cinematic lo-fi ambient, subtle pulse, no vocals",
+      "gainDb": -20
+    },
+    "auto": {
+      "minGap": 0.3,
+      "chapter": {
+        "key": "whoosh",
+        "gainDb": -8
+      },
+      "embed": {
+        "key": "impact-bass-1",
+        "gainDb": -4
+      },
+      "heading": {
+        "key": "whoosh-short",
+        "gainDb": -10
+      },
+      "serif": {
+        "key": "sparkle",
+        "gainDb": -12
+      },
+      "logos": {
+        "key": "pop",
+        "gainDb": -10
+      },
+      "map": {
+        "key": "whoosh-short",
+        "gainDb": -10
+      },
+      "icons": {
+        "key": "click",
+        "gainDb": -12
+      },
+      "chips": {
+        "key": "click-soft",
+        "gainDb": -12
+      },
+      "comment": {
+        "key": "notification",
+        "gainDb": -6
+      },
+      "row": {
+        "key": "click-soft",
+        "gainDb": -14
+      }
+    }
+  },
+  "components": [
+    "embed",
+    "heading",
+    "serif",
+    "icons",
+    "comment",
+    "logos",
+    "map",
+    "chips"
+  ],
+  "gallery": {
+    "tagline": "Cinematic and trend-led: big titles slide behind your head, glassy icons and serif type float around you.",
+    "bestFor": [
+      "story-driven explainers",
+      "personal brand reels",
+      "trend and culture takes"
+    ],
+    "tags": [
+      "text behind subject",
+      "serif accents",
+      "arch-framed insert",
+      "sound-designed"
+    ],
+    "references": [
+      {
+        "creator": "Gaku Lange",
+        "platform": "youtube",
+        "id": "SmsNAtaLR9I",
+        "title": "Recent Visual Editing Trends"
+      },
+      {
+        "creator": "Marchal Mboumba",
+        "platform": "youtube",
+        "id": "PaQy8DY_Dz4",
+        "title": "Motion graphics without coding"
+      }
+    ]
+  }
+}

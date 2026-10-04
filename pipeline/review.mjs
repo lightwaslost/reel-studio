@@ -62,6 +62,7 @@ const data = {
   cut: { segments: cuts.segments.length, maxGap: cuts.maxGap },
   beats: null,
   preview: null,
+  assets: null,
 };
 
 const files = {};
@@ -70,6 +71,15 @@ if (gate === "g2" || gate === "g3") {
   if (!stills) throw new Error("No stills yet — run node pipeline/stills.mjs first");
   data.beats = stills.beats;
   for (const b of stills.beats) if (b.still) files[b.still] = path.join(out, b.still);
+}
+if (gate === "g2" || gate === "g3") {
+  const ledger = read("assets.json", { items: [] }).items;
+  const audioPlan = read("audio.json", { sfx: [], music: null });
+  data.assets = {
+    items: ledger.map((x) => ({ type: x.type, name: x.name || x.description || x.intent || x.prompt || x.id.replace(/^\w+:/, ""), source: x.source, url: x.url || null, license: x.license || null })),
+    sfxCount: audioPlan.sfx.length,
+    music: audioPlan.music ? audioPlan.music.intent : null,
+  };
 }
 if (gate === "g3") {
   const prev = path.join(dir, "out", "preview.mp4");

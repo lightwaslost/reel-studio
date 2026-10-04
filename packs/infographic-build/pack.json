@@ -1,8 +1,8 @@
 {
   "name": "infographic-build",
   "label": "Infographic build",
-  "reference": "Ankur Warikoo shorts (2025\u201326)",
-  "summary": "Face in a framed box at the top over a brand gradient; below it an infographic grows piece by piece, each piece landing on the word that names it. No jump-cut energy \u2014 the build is the energy.",
+  "reference": "Ankur Warikoo shorts (2025–26)",
+  "summary": "Face in a framed box at the top over a brand gradient; below it an infographic grows piece by piece, each piece landing on the word that names it. No jump-cut energy — the build is the energy.",
   "canvas": {
     "width": 1080,
     "height": 1920,
@@ -59,7 +59,7 @@
       120
     ]
   },
-  "jumpCuts": "hidden \u2014 the face box is small and the graphics carry attention; never punch in",
+  "jumpCuts": "hidden — the face box is small and the graphics carry attention; never punch in",
   "motion": {
     "pop": {
       "from": {
@@ -92,8 +92,38 @@
     }
   },
   "sound": {
-    "music": "optional low ambient pad, -18 dB under voice",
-    "sfx": "none or a soft tick at -30 dB"
+    "notes": "Voice first, but every graphic is heard: a soft click as each one lands, a pop on punchlines, a short whoosh between sections, all sitting just under the voice. Quiet ambient music bed.",
+    "music": {
+      "intent": "calm minimal ambient background, soft pads, no drums, no vocals",
+      "gainDb": -22
+    },
+    "auto": {
+      "minGap": 0.35,
+      "row": {
+        "key": "click-soft",
+        "gainDb": -8
+      },
+      "title": {
+        "key": "click-soft",
+        "gainDb": -10
+      },
+      "callout": {
+        "key": "pop",
+        "gainDb": -7
+      },
+      "countUp": {
+        "key": "ping",
+        "gainDb": -9
+      },
+      "chapter": {
+        "key": "whoosh-short",
+        "gainDb": -10
+      },
+      "break": {
+        "key": "error",
+        "gainDb": -6
+      }
+    }
   },
   "components": [
     "title",
@@ -104,6 +134,41 @@
     "map",
     "countUp",
     "callout",
-    "steps"
-  ]
+    "steps",
+    "image"
+  ],
+  "gallery": {
+    "tagline": "Your face up top. Below it, an infographic builds itself word by word.",
+    "bestFor": [
+      "finance & money explainers",
+      "numbers-heavy stories",
+      "step-by-step breakdowns"
+    ],
+    "tags": [
+      "calm pace",
+      "data cards",
+      "maps & logos",
+      "quiet sound"
+    ],
+    "references": [
+      {
+        "creator": "Ankur Warikoo",
+        "platform": "youtube",
+        "id": "l5mS0IV8V3o",
+        "title": "Will ₹1 Crore Be Enough?"
+      },
+      {
+        "creator": "Ankur Warikoo",
+        "platform": "youtube",
+        "id": "J2PztCdK-RE",
+        "title": "50-30-20 Rule"
+      },
+      {
+        "creator": "Ankur Warikoo",
+        "platform": "youtube",
+        "id": "apMWVuzdgNE",
+        "title": "Forex trading at 21"
+      }
+    ]
+  }
 }

@@ -1,0 +1,266 @@
+{
+  "name": "product-dark",
+  "label": "Product dark",
+  "reference": "Kelano (Baptiste) AI-tool reels (2026)",
+  "summary": "Dark grid stage, one lime accent. The layout flips every 2–4 s between a full-frame face punch-in, a split (graphic on top, face as a rounded card below) and graphic-only beats. Kinetic type with an italic-serif emphasis voice, inspector cards, leader-line callouts, a typed comment-box CTA.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#141414",
+    "grid": "rgba(255,255,255,0.045)",
+    "card": "#1D1D1D",
+    "cardLine": "rgba(255,255,255,0.10)",
+    "text": "#F2F1EC",
+    "textMuted": "rgba(242,241,236,0.62)",
+    "accent": "#C6F04A",
+    "accentInk": "#141414",
+    "bad": "#FF5A4E",
+    "mapLand": "rgba(255,255,255,0.09)",
+    "mapStroke": "rgba(255,255,255,0.20)",
+    "capPill": "rgba(10,10,10,0.78)"
+  },
+  "fonts": {
+    "sans": {
+      "family": "Manrope",
+      "files": {
+        "400": "fonts/manrope-400-normal.woff2",
+        "500": "fonts/manrope-500-normal.woff2",
+        "700": "fonts/manrope-700-normal.woff2",
+        "800": "fonts/manrope-800-normal.woff2"
+      }
+    },
+    "serif": {
+      "family": "Instrument Serif",
+      "style": "italic",
+      "files": {
+        "400": "fonts/instrument-serif-400-italic.woff2"
+      }
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "files": {
+        "500": "fonts/jetbrains-mono-500-normal.woff2"
+      }
+    }
+  },
+  "layout": {
+    "zone": {
+      "x": 90,
+      "y": 110,
+      "w": 850,
+      "h": 780
+    },
+    "layouts": {
+      "split": {
+        "face": {
+          "x": 160,
+          "y": 1010,
+          "w": 760,
+          "h": 520,
+          "r": 28,
+          "o": 1,
+          "scale": 1
+        },
+        "stage": {
+          "x": 90,
+          "y": 110,
+          "w": 850,
+          "h": 780,
+          "o": 1
+        },
+        "cap": {
+          "y": 905,
+          "pill": 0
+        }
+      },
+      "fullFace": {
+        "face": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1920,
+          "r": 0,
+          "o": 1,
+          "scale": 1.3
+        },
+        "stage": {
+          "x": 90,
+          "y": 110,
+          "w": 850,
+          "h": 780,
+          "o": 0
+        },
+        "cap": {
+          "y": 1330,
+          "pill": 1
+        }
+      },
+      "graphicOnly": {
+        "face": {
+          "x": 160,
+          "y": 1010,
+          "w": 760,
+          "h": 520,
+          "r": 28,
+          "o": 0,
+          "scale": 1
+        },
+        "stage": {
+          "x": 90,
+          "y": 150,
+          "w": 850,
+          "h": 1150,
+          "o": 1
+        },
+        "cap": {
+          "y": 1360,
+          "pill": 0
+        }
+      }
+    },
+    "faceObjectPosition": "50% 38%",
+    "faceZoomOrigin": "50% 34%",
+    "captionBox": {
+      "x": 90,
+      "w": 850
+    },
+    "safe": {
+      "bottom": 0.2,
+      "right": 0.12,
+      "top": 0.05
+    }
+  },
+  "pacing": {
+    "layoutSwitchSeconds": [
+      2,
+      4
+    ],
+    "eventsPer10s": [
+      4,
+      8
+    ],
+    "maxRowsPerChapter": 4,
+    "minChapterSeconds": 2,
+    "captionMaxWords": 3,
+    "captionMaxSeconds": 1.3
+  },
+  "jumpCuts": "hidden by layout flips — every rough-cut joint should land on a layout change or inside a graphicOnly beat",
+  "motion": {
+    "pop": {
+      "duration": 0.26,
+      "ease": "back.out(1.6)"
+    },
+    "rise": {
+      "duration": 0.34,
+      "ease": "power3.out"
+    },
+    "mask": {
+      "duration": 0.42,
+      "ease": "power4.out"
+    },
+    "grow": {
+      "duration": 0.45,
+      "ease": "power2.out"
+    },
+    "draw": {
+      "duration": 0.4,
+      "ease": "power2.inOut"
+    },
+    "dim": {
+      "opacity": 0.32,
+      "duration": 0.25
+    }
+  },
+  "sound": {
+    "notes": "Product-demo crisp: a click on every element, pops on cards, a short whoosh on each layout scene, typing under typed text.",
+    "music": {
+      "intent": "minimal modern electronic tech beat, light pulse, no vocals",
+      "gainDb": -21
+    },
+    "auto": {
+      "minGap": 0.25,
+      "row": {
+        "key": "click",
+        "gainDb": -12
+      },
+      "titleChip": {
+        "key": "whoosh-short",
+        "gainDb": -10
+      },
+      "kineticType": {
+        "key": "whoosh-short",
+        "gainDb": -12
+      },
+      "logos": {
+        "key": "pop",
+        "gainDb": -10
+      },
+      "callout": {
+        "key": "ping",
+        "gainDb": -12
+      },
+      "inspector": {
+        "key": "click-soft",
+        "gainDb": -10
+      },
+      "stat": {
+        "key": "ping",
+        "gainDb": -10
+      },
+      "commentCta": {
+        "key": "typing",
+        "gainDb": -8
+      },
+      "chapter": {
+        "key": "whoosh-short",
+        "gainDb": -14
+      },
+      "strike": {
+        "key": "glitch-3",
+        "gainDb": -12
+      },
+      "break": {
+        "key": "error",
+        "gainDb": -8
+      }
+    }
+  },
+  "components": [
+    "titleChip",
+    "kineticType",
+    "logos",
+    "chips",
+    "map",
+    "callout",
+    "inspector",
+    "stat",
+    "chain",
+    "commentCta",
+    "image"
+  ],
+  "gallery": {
+    "tagline": "Dark, fast and product-y: the frame keeps switching between you, your graphics, and both.",
+    "bestFor": [
+      "tool & product explainers",
+      "tech news breakdowns",
+      "AI and software tips"
+    ],
+    "tags": [
+      "fast cuts",
+      "kinetic type",
+      "inspector cards",
+      "busy sound"
+    ],
+    "references": [
+      {
+        "creator": "Baptiste (Kelano)",
+        "platform": "x",
+        "url": "https://x.com/kelanoo/status/2105702338451345762",
+        "title": "Claude-edited product reel"
+      }
+    ]
+  }
+}

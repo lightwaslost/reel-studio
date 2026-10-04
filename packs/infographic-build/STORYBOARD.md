@@ -32,11 +32,37 @@ each piece landing on the word that names it. Reference: Ankur Warikoo shorts.
 | `countUp` | one hero number | `from?`, `to`, `prefix?`, `suffix?`, `decimals?`, `label?`, `at`, `duration?` |
 | `callout` | the punchline / the "wait, what" line | `text`, `tone?`, `at` |
 | `steps` | a chain or process (≤ 6) | `items[{label, sub?, at, id?}]` |
+| `image` | a story beat with no data to chart (a place, a moment, an object) | `at`, one of `prompt` (AI, OpenRouter) \| `query` (stock search) \| `file` (creator's), `caption?`, `aspect?` (default `16:9`) — ~520 px tall |
 
 **Actions** (top-level `actions[]`) change things already on screen:
 `{type: "strike" | "dim" | "break", target: "<element id>", at}`. Give the target an explicit `id`.
 Use `dim` when the speaker singles one item out of a set ("…but TSMC is far superior" → dim the others),
 `strike` when a value is superseded, `break` for "lose one and the chain stops".
+
+## Sound
+Top-level `audio`:
+```json
+"audio": { "music": { "intent": "calm minimal ambient, no drums", "gainDb": -22 } | null,
+           "sfx": [{ "at": 41.2, "key": "impact-bass-1", "gainDb": -18 }],
+           "autoSfx": true }
+```
+The pack adds quiet cues automatically (`pack.json → sound.auto`: soft click per row, pop on callouts,
+short whoosh per chapter, error tone on `break`). Add explicit `sfx` only for a real moment — the hook's
+first graphic, the payoff. Keys: chime, click-soft, click, error, glitch-1..3, impact-bass-1..2, key-press,
+notification, ping, pop, riser, sparkle, typing, whoosh-cinematic, whoosh-short, whoosh.
+Omit `music` to use the pack default; `null` for none (creator chose "None" at G1).
+
+## Images
+Use sparingly: one per story beat that has nothing to chart. Prompts describe a photographic scene
+in the video's world ("a cleanroom with workers in white suits under yellow light") — no text, no logos
+(the model can't spell and must not fake brands). Real products and places the creator names are better
+as `query` (stock) than AI.
+
+## Research (only when the creator said yes at G1)
+Any number, label or claim the speaker did not say gets `"researched": true` and `"source": "<url>"`
+on the row or item that shows it. Use primary or reputable sources (company filings, official sites,
+established press). The build refuses a researched fact without a source, and the creator approves
+each one at G2.
 
 ## Logos
 Give `wikidata` the company's full legal-ish name when the short name is ambiguous

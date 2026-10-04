@@ -29,12 +29,31 @@ const t0 = Date.now();
 run("npx", ["--yes", HF, "render", "--quality", preview ? "draft" : "delivery", "--fps", "30", "--output", raw, "--quiet"], { cwd: build });
 console.log(`rendered in ${Math.round((Date.now() - t0) / 1000)}s`);
 
-// Platform loudness: −14 LUFS integrated, −1 dBTP. Video stream copied untouched (scaled for preview).
+// Mix: rendered audio (voice + SFX) + optional music bed ducked under the voice, then platform
+// loudness −14 LUFS / −1 dBTP. Video stream copied untouched (scaled for preview).
 const dest = path.join(out, preview ? "preview.mp4" : "final.mp4");
+const audioFile = path.join(dir, "audio.json");
+const music = fs.existsSync(audioFile) ? readJson(audioFile).music : null;
+const dur = Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", raw]).trim());
+const loud = "loudnorm=I=-14:TP=-1:LRA=11";
+const inputs = ["-i", raw];
+let graph;
+if (music) {
+  inputs.push("-stream_loop", "-1", "-i", path.join(dir, music.path));
+  const fadeOut = Math.max(0, dur - 2.5).toFixed(2);
+  graph = [
+    `[1:a]atrim=0:${dur.toFixed(2)},asetpts=PTS-STARTPTS,volume=${music.gainDb}dB,afade=t=in:d=1.5,afade=t=out:st=${fadeOut}:d=2.5[m]`,
+    `[0:a]asplit=2[v][key]`,
+    music.duck ? `[m][key]sidechaincompress=threshold=0.02:ratio=8:attack=30:release=450[md]` : `[m]anull[md]`,
+    `[v][md]amix=inputs=2:normalize=0:duration=first,${loud}[a]`,
+  ].join(";");
+} else {
+  graph = `[0:a]${loud}[a]`;
+}
 run("ffmpeg", [
-  "-y", "-v", "error", "-i", raw,
+  "-y", "-v", "error", ...inputs, "-filter_complex", graph, "-map", "0:v", "-map", "[a]",
   ...(preview ? ["-vf", "scale=540:960", "-c:v", "libx264", "-preset", "fast", "-crf", "26"] : ["-c:v", "copy"]),
-  "-af", "loudnorm=I=-14:TP=-1:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", preview ? "128k" : "192k",
+  "-ar", "48000", "-c:a", "aac", "-b:a", preview ? "128k" : "192k",
   "-movflags", "+faststart", dest,
 ]);
 fs.rmSync(raw);

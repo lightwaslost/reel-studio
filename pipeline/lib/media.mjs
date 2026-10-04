@@ -1,0 +1,113 @@
+// Asset resolution for a project. Wraps HyperFrames media-use (bundled SFX, HeyGen BGM/image catalog)
+// and OpenRouter image generation, with the user's own library/ as the first stop.
+// Every resolved file is recorded in projects/<slug>/assets.json with its source and licence.
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { LIB, readJson, run, writeJson } from "./util.mjs";
+
+const HF = "hyperframes@0.8.124";
+
+export class AssetLedger {
+  constructor(projectDir) {
+    this.dir = projectDir;
+    this.file = path.join(projectDir, "assets.json");
+    this.items = fs.existsSync(this.file) ? readJson(this.file).items || [] : [];
+  }
+  add(item) {
+    const existing = this.items.find((x) => x.id === item.id);
+    if (existing) Object.assign(existing, item);
+    else this.items.push(item);
+    return item;
+  }
+  save() {
+    writeJson(this.file, { updatedAt: new Date().toISOString(), items: this.items });
+  }
+}
+
+// media-use resolve → absolute path + provenance, or null when no provider could resolve it.
+export function mediaUse(projectDir, type, intent, extra = []) {
+  const root = path.join(projectDir, "media");
+  fs.mkdirSync(root, { recursive: true });
+  try {
+    const out = run("npx", ["--yes", HF, "media-use", "resolve", "--type", type, "--intent", intent, "--project", root, "--json", ...extra], {
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    const line = out.trim().split("\n").filter((l) => l.startsWith("{")).pop();
+    const r = JSON.parse(line);
+    if (!r.ok) return null;
+    return { path: path.join(root, r.path), id: r.id, description: r.description, provider: r.provenance?.provider || r.source, duration: r.duration };
+  } catch {
+    return null;
+  }
+}
+
+export function heygenAvailable() {
+  try {
+    run("heygen", ["--version"], { stdio: ["ignore", "pipe", "pipe"] });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Bundled SFX keys shipped with media-use (no network). Intent text = the key's own name.
+export const SFX_KEYS = [
+  "chime", "click-soft", "click", "error", "glitch-1", "glitch-2", "glitch-3", "impact-bass-1", "impact-bass-2",
+  "key-press", "notification", "ping", "pop", "riser", "sparkle", "typing", "whoosh-cinematic", "whoosh-short", "whoosh",
+];
+
+export function resolveSfx(projectDir, key) {
+  const intent = SFX_KEYS.includes(key) ? key.replace(/-\d$/, "").replace("-", " ") : key;
+  return mediaUse(projectDir, "sfx", intent, ["--local-only"]) || mediaUse(projectDir, "sfx", intent);
+}
+
+// User library first: library/music/index.json [{ file, title, moods[], bpm?, license, source }]
+export function resolveMusic(projectDir, intent) {
+  const idxFile = path.join(LIB, "music", "index.json");
+  if (fs.existsSync(idxFile)) {
+    const words = intent.toLowerCase().split(/\W+/).filter(Boolean);
+    const scored = readJson(idxFile)
+      .map((t) => ({ t, score: words.filter((w) => [...(t.moods || []), t.title || ""].join(" ").toLowerCase().includes(w)).length }))
+      .sort((a, b) => b.score - a.score);
+    if (scored[0]?.score > 0) {
+      const t = scored[0].t;
+      return { path: path.join(LIB, "music", t.file), provider: "library", description: t.title, license: t.license, source: t.source };
+    }
+  }
+  if (!heygenAvailable()) return null;
+  return mediaUse(projectDir, "bgm", intent);
+}
+
+// OpenRouter image generation. Model via OPENROUTER_IMAGE_MODEL (default Gemini 2.5 Flash Image).
+// Cached by prompt+model in library/images/generated/ so re-runs don't re-bill.
+export async function generateImage(prompt, { aspect = "16:9" } = {}) {
+  const key = process.env.OPENROUTER_API_KEY;
+  if (!key) throw new Error("OPENROUTER_API_KEY is not set");
+  const model = process.env.OPENROUTER_IMAGE_MODEL || "google/gemini-2.5-flash-image";
+  const hash = crypto.createHash("sha1").update(`${model}\n${aspect}\n${prompt}`).digest("hex").slice(0, 16);
+  const dir = path.join(LIB, "images", "generated");
+  fs.mkdirSync(dir, { recursive: true });
+  const cached = fs.readdirSync(dir).find((f) => f.startsWith(hash));
+  if (cached) return { path: path.join(dir, cached), provider: `openrouter:${model}`, cached: true };
+
+  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model,
+      modalities: ["image", "text"],
+      image_config: { aspect_ratio: aspect },
+      messages: [{ role: "user", content: `${prompt}\n\nAspect ratio ${aspect}. No text, no logos, no watermarks.` }],
+    }),
+  });
+  if (!res.ok) throw new Error(`OpenRouter ${res.status}: ${(await res.text()).slice(0, 400)}`);
+  const data = await res.json();
+  const url = data.choices?.[0]?.message?.images?.[0]?.image_url?.url;
+  if (!url?.startsWith("data:image/")) throw new Error(`OpenRouter returned no image (model ${model})`);
+  const [, ext, b64] = url.match(/^data:image\/(\w+);base64,(.*)$/s);
+  const file = path.join(dir, `${hash}.${ext === "jpeg" ? "jpg" : ext}`);
+  fs.writeFileSync(file, Buffer.from(b64, "base64"));
+  fs.writeFileSync(`${file}.json`, JSON.stringify({ prompt, model, aspect, createdAt: new Date().toISOString() }, null, 2));
+  return { path: file, provider: `openrouter:${model}` };
+}
