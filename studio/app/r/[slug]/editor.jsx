@@ -135,7 +135,8 @@ export default function Editor({ slug }) {
     const d = drag;
     setDrag(null);
     if (Math.abs(d.dt) < 0.05) return;
-    await patch({ op: "moveItem", id: d.id, at: Math.round((d.at + d.dt) * 1000) / 1000 });
+    const dt = Math.round(d.dt * 1000) / 1000;
+    await patch(d.kind === "gfx" ? { op: "shiftItem", id: d.id, dt } : { op: "moveItem", id: d.id, at: Math.round((d.at + dt) * 1000) / 1000 });
   }
   const shift = (id) => (drag?.id === id ? drag.dt : 0);
 
@@ -256,7 +257,7 @@ export default function Editor({ slug }) {
                 className={`clip gfx${sel?.id === row.id ? " sel" : ""}`}
                 style={{ left: pct(at + shift(row.id)), width: `calc(${pct(Math.max(0.2, end - at))} - 2px)` }}
                 title={label(row)}
-                onPointerDown={(e) => (row.at !== undefined ? startDrag(e, { kind: "gfx", id: row.id, at: row.at }) : (e.stopPropagation(), setSel({ kind: "gfx", id: row.id })))}
+                onPointerDown={(e) => startDrag(e, { kind: "gfx", id: row.id, at })}
                 onClick={(e) => { e.stopPropagation(); seek(at); }}
               >
                 {label(row)}

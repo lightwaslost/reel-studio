@@ -1,6 +1,6 @@
 // PatchOp → changes to input files (edits.json, storyboard.json, brief.json). Pure: callers write the result.
 // Shared by the editor API and the agents, so manual and agent edits can never drift apart.
-import { anchor, backfill, r3, walk } from "./anchors.mjs";
+import { anchor, backfill, r3, subLists, walk } from "./anchors.mjs";
 
 const SOUND = new Set(["setVolume", "setMusic"]);
 
@@ -42,6 +42,17 @@ export function applyPatch(input, op, { words, audio } = {}) {
       const [o] = find(op.id);
       o.at = r3(op.at);
       Object.assign(o, anchor(o.at, words));
+      changed.add("storyboard");
+      break;
+    }
+    case "shiftItem": {
+      // Moves a row and every timed thing inside it (e.g. a map's countries) by dt seconds.
+      const [o] = find(op.id);
+      const all = [o, ...subLists(o).flatMap((k) => o[k])];
+      for (const x of all) {
+        if (x.at !== undefined) Object.assign(x, { at: r3(Math.max(0, x.at + op.dt)) }, anchor(Math.max(0, x.at + op.dt), words));
+        if (x.out !== undefined) x.out = r3(x.out + op.dt);
+      }
       changed.add("storyboard");
       break;
     }

@@ -13,10 +13,17 @@ class Stuck extends Error {}
 export function makeExecute({ channel }) {
   return async (ctx) => {
     try {
-      if (ctx.job.kind === "draft") return await draft(ctx, channel);
-      if (ctx.job.kind === "revise") return await revise(ctx, channel);
-      if (ctx.job.kind === "final") return await final(ctx, channel);
-      throw new Error(`unknown job kind ${ctx.job.kind}`);
+      const run = { draft, revise, final }[ctx.job.kind];
+      if (!run) throw new Error(`unknown job kind ${ctx.job.kind}`);
+      let result = await run(ctx, channel);
+      // Messages steered in while the job was busy are never dropped: keep revising until the inbox is empty.
+      for (let left = ctx.drainInbox(); left.length && !ctx.isCancelled(); left = ctx.drainInbox()) {
+        const project = await openProject(ctx.job.userId, ctx.job.slug);
+        const text = await reviseWith(ctx, channel, project, left.join("\n"));
+        result = { kind: "draft_ready", slug: ctx.job.slug, title: project.read("storyboard")?.title, text, preview: "out/preview.mp4" };
+        await channel.send(ctx.job.userId, result);
+      }
+      return result;
     } catch (e) {
       if (e instanceof Stuck) await channel.send(ctx.job.userId, { kind: "stuck", slug: ctx.job.slug, text: e.message });
       throw e;

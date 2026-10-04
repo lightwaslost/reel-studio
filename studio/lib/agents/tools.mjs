@@ -99,7 +99,7 @@ export function editTools({ project, ask, allow }) {
     }),
     patch: tool({
       description:
-        "Apply one small edit. op is one of: cutWords{ids}, restoreWords{ids}, fixWord{id,text}, moveItem{id,at}, resizeItem{id,duration}, " +
+        "Apply one small edit. op is one of: cutWords{ids}, restoreWords{ids}, fixWord{id,text}, moveItem{id,at}, shiftItem{id,dt} (moves a row and its timed sub-items), resizeItem{id,duration}, " +
         "setItemProps{id,props}, addItem{chapterId|list,item}, removeItem{id}, setEmphasis{words}, setVolume{target,db}, setMusic{intent|null}, setProject{fields}.",
       inputSchema: z.object({ op: z.string() }).catchall(z.any()),
       execute: async (op) => {

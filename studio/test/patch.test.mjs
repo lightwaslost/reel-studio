@@ -96,3 +96,14 @@ test("input files are not mutated", () => {
   applyPatch(f, { op: "cutWords", ids: [1] }, ctx);
   assert.equal(JSON.stringify(f), before);
 });
+
+test("shiftItem moves a row and all its timed sub-items, re-anchored", () => {
+  const f = files();
+  f.storyboard.chapters[0].rows.push({ type: "map", countries: [{ name: "Japan", at: 0.5 }, { name: "USA", at: 1.0 }] });
+  backfill(f.storyboard, words);
+  const r = applyPatch(f, { op: "shiftItem", id: "ch1-r2", dt: 0.6 }, ctx);
+  const c = r.files.storyboard.chapters[0].rows[1].countries;
+  assert.deepEqual(c.map((x) => x.at), [1.1, 1.6]);
+  assert.deepEqual(c.map((x) => x.w), [2, 3]);
+  assert.equal(r.rebuild, "assets");
+});
