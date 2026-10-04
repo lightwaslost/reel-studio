@@ -25,6 +25,10 @@ RUN mkdir -p studio/public && cd studio && npm ci
 COPY . .
 COPY --from=whisper /ggml-small.bin library/models/ggml-small.bin
 RUN npx --yes hyperframes@0.8.124 browser ensure
+# NEXT_PUBLIC_* values are inlined into the browser bundle at build time; Railway passes service variables as build args.
+ARG NEXT_PUBLIC_SUPABASE_URL
+ARG NEXT_PUBLIC_SUPABASE_ANON_KEY
+ENV NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_KEY=$NEXT_PUBLIC_SUPABASE_ANON_KEY
 RUN cd studio && npm run postinstall && npm run build
 
 ENV NODE_ENV=production DATA_DIR=/data PORT=3000
