@@ -176,6 +176,7 @@ export function createChat({ runner, rebuilder }) {
       messages,
       tools: tools(userId),
       stopWhen: isStepCount(8),
+      maxOutputTokens: 4000,
       maxRetries: 3,
     }), [5e3, 20e3]);
     const text = r.text.trim();

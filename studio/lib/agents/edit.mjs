@@ -38,7 +38,7 @@ async function agent({ role = "edit", system, prompt, project, ctx, channel, all
     ctx.setStatus("running");
     return a;
   };
-  const r = await withBackoff(() => generateText({ model: model(role), system, prompt, tools: editTools({ project, ask, allow }), stopWhen: isStepCount(maxSteps), maxRetries: 3 }));
+  const r = await withBackoff(() => generateText({ model: model(role), system, prompt, tools: editTools({ project, ask, allow }), stopWhen: isStepCount(maxSteps), maxOutputTokens: 16000, maxRetries: 3 }));
   return r.text;
 }
 
@@ -48,7 +48,8 @@ export async function withBackoff(fn, waits = [20e3, 60e3, 120e3]) {
     try {
       return await fn();
     } catch (e) {
-      if (k >= waits.length || e instanceof Stuck) throw e;
+      // Billing, auth and bad-request errors won't fix themselves; only wait out rate limits and outages.
+      if (k >= waits.length || e instanceof Stuck || [400, 401, 402, 403].includes(e?.statusCode)) throw e;
       await new Promise((r) => setTimeout(r, waits[k]));
     }
   }
