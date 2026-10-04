@@ -6,6 +6,7 @@ import { generateText, isStepCount, tool } from "ai";
 import { z } from "zod";
 import { slugify } from "../../../pipeline/lib/util.mjs";
 import { model } from "../llm.mjs";
+import { withBackoff } from "./edit.mjs";
 import { openProject } from "../store.mjs";
 import * as thread from "../thread.mjs";
 import { projectsDir, userDir } from "../users.mjs";
@@ -169,14 +170,14 @@ export function createChat({ runner, rebuilder }) {
     const profile = fs.existsSync(profilePath) ? fs.readFileSync(profilePath, "utf8") : "";
     const messages = toMessages(thread.read(userId, 60));
     if (!messages.length) return;
-    const r = await generateText({
+    const r = await withBackoff(() => generateText({
       model: model("chat"),
       system: SYSTEM({ profile, reels: listReels(userId), job: active(userId) }),
       messages,
       tools: tools(userId),
       stopWhen: isStepCount(8),
       maxRetries: 3,
-    });
+    }), [5e3, 20e3]);
     const text = r.text.trim();
     if (text) thread.append(userId, { role: "assistant", text });
   }

@@ -31,8 +31,20 @@ async function agent({ role = "edit", system, prompt, project, ctx, channel, all
     ctx.setStatus("running");
     return a;
   };
-  const r = await generateText({ model: model(role), system, prompt, tools: editTools({ project, ask, allow }), stopWhen: isStepCount(maxSteps), maxRetries: 3 });
+  const r = await withBackoff(() => generateText({ model: model(role), system, prompt, tools: editTools({ project, ask, allow }), stopWhen: isStepCount(maxSteps), maxRetries: 3 }));
   return r.text;
+}
+
+// Provider hiccups (rate limits, "retry shortly") shouldn't fail a job: wait and try again a few times.
+export async function withBackoff(fn, waits = [20e3, 60e3, 120e3]) {
+  for (let k = 0; ; k++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (k >= waits.length || e instanceof Stuck) throw e;
+      await new Promise((r) => setTimeout(r, waits[k]));
+    }
+  }
 }
 
 // The useful part of a failed stage's output: HyperFrames check failures (✗ + Fix lines), else the error lines.
