@@ -6,10 +6,11 @@ description: Turn reference reels (YouTube, Instagram, X, TikTok links) into a n
 # /reel-pack — reference reels in, a new style pack out
 
 Arguments: `<links…> [--name <kebab-name>] [--demo chips-supply-chain] [--no-deploy]`.
-Costs ≈ $3–8 in tokens per pack (measured: 460–630k tokens, 18–32 min) — say so before starting a batch.
+Costs ≈ USD 3–8 in tokens per pack (measured: 460–630k tokens, 18–32 min) — say so before starting a batch.
 
 ## Steps
 
+0. **Read `ANALYSIS.md`** (same folder) — the checklist and the lessons from past misses.
 1. **Fetch** — `node pipeline/fetch-refs.mjs <tmp-name> <links…>` → `references/<tmp-name>/*.mp4` + `refs.json`.
    Instagram uses fastdl.app through `agent-browser`; if a post fails, report it and continue with the rest.
    If the links clearly hold more than one style (different creators, layouts), say so and split them into
@@ -19,8 +20,9 @@ Costs ≈ $3–8 in tokens per pack (measured: 460–630k tokens, 18–32 min) �
    - the reference files and URLs;
    - scope: only `packs/<name>/` and `projects/<demo>-<name>/`; no edits to `pipeline/*`, other packs,
      `.claude/`, `gallery/`, root `package.json`; fonts as OFL woff2 into `packs/<name>/fonts/`;
-   - the analysis method: scene cuts, 2 fps contact sheets plus full-res frames it actually looks at,
-     whisper transcripts, loudness/SFX/music → `packs/<name>/REFERENCE.md` with measured numbers;
+   - the analysis method: **`.claude/skills/reel-pack/ANALYSIS.md` (mandatory — read it first)**: triage grid,
+     motion bursts + cut/layout-change rates, element-source decomposition, caption-vs-face check, measured
+     sound levels, language check → `packs/<name>/REFERENCE.md` with measured numbers;
    - the pack contract: `pack.json` (canvas, layout, pacing incl. `captionMaxWords`, motion, `sound.auto`
      at audible −6…−14 dB per cue, `sound.music` intent, `components`, `gallery` {tagline, bestFor, tags,
      references}), `STORYBOARD.md`, `components.mjs`, `styles.css`, `runtime.js`, optional `compose.mjs`

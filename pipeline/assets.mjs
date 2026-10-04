@@ -45,7 +45,7 @@ for (const ch of sb.chapters)
     let hit = null;
     try {
       if (row.file) hit = { path: path.resolve(dir, row.file), provider: "creator" };
-      else if (row.prompt) hit = await generateImage(row.prompt, { aspect: row.aspect || "16:9" });
+      else if (row.prompt) hit = await generateImage(row.prompt, { aspect: row.aspect || "16:9", project: slug });
       else if (row.query) hit = mediaUse(dir, "image", row.query);
     } catch (e) {
       warnings.push(`image ${row.id || ""}: ${e.message}`);

@@ -81,7 +81,29 @@ export function resolveMusic(projectDir, intent) {
 
 // OpenRouter image generation. Model via OPENROUTER_IMAGE_MODEL (default Gemini 2.5 Flash Image).
 // Cached by prompt+model in library/images/generated/ so re-runs don't re-bill.
-export async function generateImage(prompt, { aspect = "16:9" } = {}) {
+// Guardrails (env, see .env.example): OPENROUTER_MAX_IMAGES_PER_VIDEO (default 6) and
+// OPENROUTER_MONTHLY_BUDGET_USD (default 5). Every paid call is appended to library/images/usage.jsonl
+// with the cost OpenRouter reports, so `node pipeline/usage.mjs` can show spend.
+const USAGE = path.join(LIB, "images", "usage.jsonl");
+const ASSUMED_COST = 0.05; // used for budget checks when a call's cost is unknown
+
+export function imageUsage() {
+  if (!fs.existsSync(USAGE)) return [];
+  return fs.readFileSync(USAGE, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+}
+
+function checkBudget(project) {
+  const maxPerVideo = Number(process.env.OPENROUTER_MAX_IMAGES_PER_VIDEO ?? 6);
+  const monthly = Number(process.env.OPENROUTER_MONTHLY_BUDGET_USD ?? 5);
+  const month = new Date().toISOString().slice(0, 7);
+  const log = imageUsage();
+  const forVideo = log.filter((u) => u.project === project).length;
+  const spent = log.filter((u) => u.at.startsWith(month)).reduce((a, u) => a + (u.cost ?? ASSUMED_COST), 0);
+  if (forVideo >= maxPerVideo) throw new Error(`image cap reached for ${project}: ${forVideo}/${maxPerVideo} (raise OPENROUTER_MAX_IMAGES_PER_VIDEO)`);
+  if (spent + ASSUMED_COST > monthly) throw new Error(`monthly image budget reached: $${spent.toFixed(2)} of $${monthly} (raise OPENROUTER_MONTHLY_BUDGET_USD)`);
+}
+
+export async function generateImage(prompt, { aspect = "16:9", project = "unknown" } = {}) {
   const key = process.env.OPENROUTER_API_KEY;
   if (!key) throw new Error("OPENROUTER_API_KEY is not set");
   const model = process.env.OPENROUTER_IMAGE_MODEL || "google/gemini-2.5-flash-image";
@@ -90,6 +112,7 @@ export async function generateImage(prompt, { aspect = "16:9" } = {}) {
   fs.mkdirSync(dir, { recursive: true });
   const cached = fs.readdirSync(dir).find((f) => f.startsWith(hash));
   if (cached) return { path: path.join(dir, cached), provider: `openrouter:${model}`, cached: true };
+  checkBudget(project);
 
   const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
@@ -98,11 +121,13 @@ export async function generateImage(prompt, { aspect = "16:9" } = {}) {
       model,
       modalities: ["image", "text"],
       image_config: { aspect_ratio: aspect },
+      usage: { include: true },
       messages: [{ role: "user", content: `${prompt}\n\nAspect ratio ${aspect}. No text, no logos, no watermarks.` }],
     }),
   });
   if (!res.ok) throw new Error(`OpenRouter ${res.status}: ${(await res.text()).slice(0, 400)}`);
   const data = await res.json();
+  fs.appendFileSync(USAGE, JSON.stringify({ at: new Date().toISOString(), project, model, hash, cost: data.usage?.cost ?? null }) + "\n");
   const url = data.choices?.[0]?.message?.images?.[0]?.image_url?.url;
   if (!url?.startsWith("data:image/")) throw new Error(`OpenRouter returned no image (model ${model})`);
   const [, ext, b64] = url.match(/^data:image\/(\w+);base64,(.*)$/s);
