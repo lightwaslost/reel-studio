@@ -47,7 +47,9 @@ Defaults: creator `default`, pack from `brand.json → defaultPack`. `--express`
    `.env`), sound cues (bundled library via media-use) and music (library/music/ or the HeyGen catalog when
    the `heygen` CLI is signed in). Everything lands in `assets.json` with source + licence. Fix its `⚠`s or
    tell the user what is missing (e.g. "no music: sign in to heygen or add a track to library/music/").
-   Then **Build** — `node pipeline/build.mjs <slug>`; fix every storyboard `⚠` it prints.
+   Then **Build** — `node pipeline/build.mjs <slug>`; fix every storyboard `⚠` it prints. Build runs the pack's
+   `prepare.mjs` first when it has one (e.g. cinematic-trend's person matte, ~1 min per second of title on first
+   run, cached after).
 8. **Visual check** — `node pipeline/stills.mjs <slug>` (one still per row in `review/stills/`), tile a few
    (`ffmpeg -i a.jpg -i b.jpg -i c.jpg -filter_complex hstack=3 sheet.jpg`) and **look**: overlaps, cut-off text,
    empty zones, logo quality, captions touching the face or any graphic, a face crop that cuts the face.

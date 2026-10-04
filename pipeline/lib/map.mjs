@@ -1,7 +1,7 @@
 // Inline SVG world map: highlighted countries carry data-in so the runtime can light them up.
 import fs from "node:fs";
 import path from "node:path";
-import { geoCentroid, geoNaturalEarth1, geoPath } from "d3-geo";
+import { geoArea, geoCentroid, geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import { ROOT } from "./util.mjs";
 
@@ -50,7 +50,9 @@ export function mapSvg(highlights, { width, height, fit = "highlights", colors, 
 
   const pad = 40;
   const projection = geoNaturalEarth1();
-  const target = fit === "world" ? { type: "Sphere" } : { type: "FeatureCollection", features: hits.map((h) => h.f) };
+  // Fit to each country's mainland (largest polygon) so overseas territories don't zoom the map out
+  // (the Netherlands' Caribbean islands, France's departments, US Pacific islands).
+  const target = fit === "world" ? { type: "Sphere" } : { type: "FeatureCollection", features: hits.map((h) => mainland(h.f)) };
   projection.fitExtent(
     [
       [pad, pad],
@@ -98,4 +100,11 @@ export function mapSvg(highlights, { width, height, fit = "highlights", colors, 
 
 function geoCentroidLon(f) {
   return geoCentroid(f)[0];
+}
+
+function mainland(f) {
+  if (f.geometry.type !== "MultiPolygon") return f;
+  const polys = f.geometry.coordinates.map((c) => ({ type: "Polygon", coordinates: c }));
+  const biggest = polys.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a));
+  return { ...f, geometry: biggest };
 }

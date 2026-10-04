@@ -2,7 +2,7 @@
 // usage: node pipeline/build.mjs <slug>
 import fs from "node:fs";
 import path from "node:path";
-import { LIB, PACKS, ROOT, loadBrand, loadPack, loadState, markStage, parseArgs, projectDir, readJson, round, writeJson } from "./lib/util.mjs";
+import { LIB, PACKS, ROOT, loadBrand, loadPack, loadState, markStage, parseArgs, projectDir, readJson, round, run, writeJson } from "./lib/util.mjs";
 import { resolveLogo } from "./lib/logos.mjs";
 
 const args = parseArgs();
@@ -36,13 +36,13 @@ sb.chapters.forEach((ch, c) => {
   ch.rows.forEach((row, r) => {
     row.id = row.id || `${ch.id}-r${r + 1}`;
     if (!components[row.type]) throw new Error(`unknown component "${row.type}" in ${row.id}`);
-    for (const key of ["items", "chips", "countries"]) {
-      (row[key] || []).forEach((it, k) => {
+    for (const key of subLists(row)) {
+      row[key].forEach((it, k) => {
         it.id = it.id || `${row.id}-${k + 1}`;
         if (it.at === undefined) it.at = row.at;
       });
     }
-    const times = [row.at, ...(row.items || row.chips || row.countries || []).map((i) => i.at)].filter((t) => t !== undefined);
+    const times = [row.at, ...subLists(row).flatMap((key) => row[key].map((i) => i.at))].filter((t) => t !== undefined);
     for (const t of times) if (t < ch.start || t >= ch.end) warnings.push(`${row.id}: at=${t} outside chapter ${ch.start}–${ch.end}`);
   });
 });
@@ -110,7 +110,7 @@ for (const a of sb.actions || []) {
 // ---------- captions ----------
 const hookUntil = sb.hook?.fullFaceUntil ?? 0;
 const emphasis = new Set((sb.emphasis || []).map(norm));
-const chunks = chunkWords(words, brand.captions?.maxWords || 6);
+const chunks = chunkWords(words, pack.pacing?.captionMaxWords ?? brand.captions?.maxWords ?? 6);
 const captionsHtml = chunks
   .map((c, k) => {
     const start = c[0].start;
@@ -124,6 +124,7 @@ const captionsHtml = chunks
 
 // ---------- sound effects ----------
 fs.mkdirSync(path.join(out, "assets", "audio"), { recursive: true });
+const trackEnds = []; // first free audio track per cue, so overlapping sounds never share a track
 const sfxHtml = audio.sfx
   .filter((c) => c.at < D - 0.05)
   .map((c, k) => {
@@ -131,7 +132,10 @@ const sfxHtml = audio.sfx
     fs.copyFileSync(path.join(dir, c.path), path.join(out, "assets", "audio", name));
     const vol = Math.min(1, 10 ** (c.gainDb / 20)).toFixed(4);
     const len = Math.min(c.duration || 1, D - c.at - 0.01).toFixed(3);
-    return `<audio id="sfx-${k}" src="assets/audio/${name}" data-start="${c.at}" data-duration="${len}" data-volume="${vol}" data-track-index="${4 + (k % 2)}"></audio>`;
+    let lane = trackEnds.findIndex((end) => end <= c.at);
+    if (lane < 0) lane = trackEnds.push(0) - 1;
+    trackEnds[lane] = c.at + Number(len) + 0.01;
+    return `<audio id="sfx-${k}" src="assets/audio/${name}" data-start="${c.at}" data-duration="${len}" data-volume="${vol}" data-track-index="${4 + lane}"></audio>`;
   })
   .join("\n");
 
@@ -148,6 +152,11 @@ const tokens = Object.entries(brand.colors)
   .join("");
 // A pack may own its whole composition: packs/<pack>/compose.mjs exports compose(api) → index.html string.
 // It gets everything computed above, so packs share logos, maps, captions, SFX, fonts and validation.
+// A pack may need media prepared first (e.g. cinematic-trend's person matte): packs/<pack>/prepare.mjs <slug>.
+// Prepare scripts cache their own outputs, so this is cheap on rebuilds.
+const prepareFile = path.join(PACKS, packName, "prepare.mjs");
+if (fs.existsSync(prepareFile)) run("node", [prepareFile, slug], { stdio: ["ignore", "inherit", "inherit"] });
+
 const composeFile = path.join(PACKS, packName, "compose.mjs");
 let html;
 if (fs.existsSync(composeFile)) {
@@ -156,6 +165,8 @@ if (fs.existsSync(composeFile)) {
     slug, dir, out, sb, pack, brand, words, D, warnings, ctx, components,
     chaptersHtml, chunks, captionsHtml, sfxHtml, fontFaces, tokens, esc, norm, round,
     readPackFile: (f) => fs.readFileSync(path.join(PACKS, packName, f), "utf8"),
+    packDir: path.join(PACKS, packName),
+    chapters: sb.chapters.map((ch) => ({ id: ch.id, start: ch.start, end: ch.end, layout: ch.layout || null })),
   });
 } else {
 const layoutVars =
@@ -229,6 +240,10 @@ console.log(`built ${path.join(out, "index.html")} · ${D}s · ${chunks.length} 
 for (const w of warnings) console.warn(`⚠ ${w}`);
 
 // ---------- helpers ----------
+// Every array-of-objects field on a row is a timed sub-list (items, chips, countries, cards, …).
+function subLists(row) {
+  return Object.keys(row).filter((k) => Array.isArray(row[k]) && row[k].length && typeof row[k][0] === "object" && !Array.isArray(row[k][0]));
+}
 function chunkWords(ws, maxWords) {
   const out = [];
   let cur = [];

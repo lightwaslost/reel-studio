@@ -23,11 +23,13 @@ sb.chapters.forEach((ch, c) => {
   const chTitle = ch.rows.find((r) => r.type === "title")?.text || chId;
   ch.rows.forEach((row, r) => {
     const id = row.id || `${chId}-r${r + 1}`;
-    const times = [row.at, ...(row.items || row.chips || row.countries || []).map((i) => i.at ?? row.at)].filter((t) => t !== undefined);
-    const first = Math.min(...times);
-    const last = Math.max(...times);
-    // Capture just after the row's last element has landed, inside the chapter.
-    const shot = Math.min(last + 0.6, ch.end - 0.05);
+    const times = [row.at, ...subLists(row).flatMap((k) => row[k].map((i) => i.at ?? row.at))].filter((t) => Number.isFinite(t));
+    // Static rows (no timestamps) are on screen from the chapter start.
+    const first = times.length ? Math.min(...times) : ch.start;
+    const last = times.length ? Math.max(...times) : ch.start;
+    // Capture just after the row's last element has landed, before the row (or its chapter) leaves.
+    const leaves = Math.min(ch.end, row.out ?? Infinity);
+    const shot = Math.max(first, Math.min(last + 0.6, leaves - 0.05));
     beats.push({
       id,
       chapter: chId,
@@ -90,4 +92,9 @@ function describe(row) {
     case "steps": return `Chain: ${names(row.items, (i) => i.label.replace(/­/g, ""))}`;
     default: return row.type;
   }
+}
+
+// Every array-of-objects field on a row is a timed sub-list (items, chips, countries, cards, …).
+function subLists(row) {
+  return Object.keys(row).filter((k) => Array.isArray(row[k]) && row[k].length && typeof row[k][0] === "object" && !Array.isArray(row[k][0]));
 }

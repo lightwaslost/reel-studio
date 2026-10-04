@@ -5,3 +5,4 @@ library/models/
 .env
 .DS_Store
 library/images/generated/
+references/

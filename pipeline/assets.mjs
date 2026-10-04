@@ -70,7 +70,7 @@ if (sb.audio?.autoSfx !== false) {
     if (auto.chapter && ch.start > 0) cues.push({ at: ch.start, key: auto.chapter.key, gainDb: auto.chapter.gainDb, auto: true });
     for (const row of ch.rows) {
       const rule = auto[row.type] || auto.row;
-      const subs = (row.items || row.chips || row.countries || []).map((i) => i.at).filter((t) => t !== undefined);
+      const subs = subLists(row).flatMap((k) => row[k].map((i) => i.at)).filter((t) => Number.isFinite(t));
       const rowAt = row.at ?? (subs.length ? Math.min(...subs) : undefined);
       if (!rule || rowAt === undefined) continue;
       cues.push({ at: rowAt, key: rule.key, gainDb: rule.gainDb, auto: true });
@@ -118,3 +118,8 @@ writeJson(path.join(dir, "storyboard.json"), sb); // image rows now carry their 
 markStage(slug, "assets", { items: ledger.items.length, sfx: sfx.length, music: Boolean(music), warnings });
 console.log(`assets: ${ledger.items.length} in ledger · ${sfx.length} sfx cues · music ${music ? music.intent : "none"}`);
 for (const w of warnings) console.warn(`⚠ ${w}`);
+
+// Every array-of-objects field on a row is a timed sub-list (items, chips, countries, cards, …).
+function subLists(row) {
+  return Object.keys(row).filter((k) => Array.isArray(row[k]) && row[k].length && typeof row[k][0] === "object" && !Array.isArray(row[k][0]));
+}
