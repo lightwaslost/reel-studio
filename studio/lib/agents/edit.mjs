@@ -1,0 +1,134 @@
+// Executors for the job runner. Deterministic stages are code; judgement stages are short LLM runs with fixed tools.
+import { generateText, isStepCount } from "ai";
+import { model } from "../llm.mjs";
+import { runStage } from "../stages.mjs";
+import { openProject } from "../store.mjs";
+import { FIX, REVISE, STORYBOARD, UNDERSTAND, VISUAL } from "./prompts.mjs";
+import { editTools, rebuild } from "./tools.mjs";
+
+export const DRAFT = ["ingest", "transcribe", "understand", "roughcut", "storyboard", "assets", "build", "visual", "preview"];
+
+class Stuck extends Error {}
+
+export function makeExecute({ channel }) {
+  return async (ctx) => {
+    try {
+      if (ctx.job.kind === "draft") return await draft(ctx, channel);
+      if (ctx.job.kind === "revise") return await revise(ctx, channel);
+      if (ctx.job.kind === "final") return await final(ctx, channel);
+      throw new Error(`unknown job kind ${ctx.job.kind}`);
+    } catch (e) {
+      if (e instanceof Stuck) await channel.send(ctx.job.userId, { kind: "stuck", slug: ctx.job.slug, text: e.message });
+      throw e;
+    }
+  };
+}
+
+async function agent({ role = "edit", system, prompt, project, ctx, channel, allow, maxSteps = 40 }) {
+  const ask = async (q) => {
+    ctx.setStatus("waiting_user");
+    const a = await channel.ask(ctx.job.userId, q);
+    ctx.setStatus("running");
+    return a;
+  };
+  const r = await generateText({ model: model(role), system, prompt, tools: editTools({ project, ask, allow }), stopWhen: isStepCount(maxSteps), maxRetries: 3 });
+  return r.text;
+}
+
+const userSaid = (notes) => (notes.length ? `\n\nThe user also said:\n${notes.map((n) => `- ${n}`).join("\n")}` : "");
+
+async function draft(ctx, channel) {
+  const { job } = ctx;
+  ctx.setPlan(DRAFT);
+  let project = null;
+  const pending = [];
+  const warnings = [];
+  const take = () => pending.splice(0);
+  const script = async (stage) => {
+    const r = await runStage(job.userId, job.slug, stage);
+    warnings.push(...r.warnings);
+    return r;
+  };
+  // Run a script stage; on failure (or build warnings) let the model fix it once, then retry once.
+  const withFix = async (stage) => {
+    let r = await script(stage);
+    const bad = (x) => !x.ok || (stage === "build" && x.warnings.length);
+    if (!bad(r)) return;
+    await agent({ system: FIX, prompt: `Stage ${stage} output:\n${r.output.slice(-4000)}`, project, ctx, channel, allow: ["read_project", "patch", "write_input"] });
+    if (stage === "roughcut") await project.remap();
+    r = await script(stage);
+    if (!r.ok) throw new Stuck(`Couldn't get past ${stage}: ${r.output.trim().split("\n").slice(-3).join(" ")}`);
+  };
+
+  const steps = {
+    ingest: async () => {
+      const r = await runStage(job.userId, job.slug, "ingest", { video: job.request.video, pack: job.request.pack });
+      if (!r.ok) throw new Stuck(`Couldn't read that video: ${r.output.trim().split("\n").at(-1)}`);
+    },
+    transcribe: async () => {
+      const r = await script("transcribe");
+      if (!r.ok) throw new Stuck(`Transcription failed: ${r.output.trim().split("\n").at(-1)}`);
+    },
+    understand: () => agent({ system: UNDERSTAND, prompt: `Request: ${job.request.text || "(none)"}${userSaid(take())}`, project, ctx, channel, allow: ["read_project", "write_input", "ask_user"] }),
+    roughcut: async () => { await withFix("roughcut"); await project.remap(); },
+    storyboard: () => agent({ role: "storyboard", system: STORYBOARD, prompt: `Request: ${job.request.text || "(none)"}${userSaid(take())}`, project, ctx, channel, allow: ["read_project", "write_input"], maxSteps: 20 }),
+    assets: () => withFix("assets"),
+    build: () => withFix("build"),
+    visual: () => agent({ system: VISUAL, prompt: `Check the build.${userSaid(take())}`, project, ctx, channel, allow: ["read_project", "patch", "write_input", "rebuild", "look"], maxSteps: 30 }),
+    preview: async () => {
+      const r = await ctx.renderSlot(() => runStage(job.userId, job.slug, "render-preview"));
+      if (!r.ok) throw new Stuck(`Preview render failed: ${r.output.trim().split("\n").slice(-2).join(" ")}`);
+    },
+  };
+
+  const from = job.stage ? DRAFT.indexOf(job.stage) : 0;
+  for (const stage of DRAFT.slice(from)) {
+    if (ctx.isCancelled()) return { cancelled: true };
+    ctx.setStage(stage);
+    pending.push(...ctx.drainInbox());
+    if (stage !== "ingest" && !project) project = await openProject(job.userId, job.slug);
+    await steps[stage]();
+    if (stage === "ingest") project = await openProject(job.userId, job.slug);
+  }
+  // Messages that arrived during the last stages become a revise pass.
+  const late = [...take(), ...ctx.drainInbox()];
+  if (late.length) await reviseWith(ctx, channel, project, late.join("\n"));
+
+  const sb = project.read("storyboard");
+  const result = { kind: "draft_ready", slug: job.slug, title: sb?.title || job.slug, duration: project.read("cuts")?.cutDuration, notes: [...new Set(warnings)], preview: "out/preview.mp4" };
+  await channel.send(job.userId, result);
+  return result;
+}
+
+async function reviseWith(ctx, channel, project, request) {
+  const text = await agent({ system: REVISE, prompt: `Request: ${request}`, project, ctx, channel, allow: ["read_project", "patch", "write_input", "rebuild", "look", "ask_user"], maxSteps: 30 });
+  const r = await ctx.renderSlot(() => runStage(ctx.job.userId, ctx.job.slug, "render-preview"));
+  if (!r.ok) throw new Stuck(`Preview render failed after the change.`);
+  return text;
+}
+
+async function revise(ctx, channel) {
+  ctx.setPlan(["revise", "preview"]);
+  ctx.setStage("revise");
+  const project = await openProject(ctx.job.userId, ctx.job.slug);
+  const extra = ctx.drainInbox();
+  const text = await reviseWith(ctx, channel, project, [ctx.job.request.text, ...extra].join("\n"));
+  const result = { kind: "draft_ready", slug: ctx.job.slug, title: project.read("storyboard")?.title, text, preview: "out/preview.mp4" };
+  await channel.send(ctx.job.userId, result);
+  return result;
+}
+
+async function final(ctx, channel) {
+  ctx.setPlan(["final"]);
+  ctx.setStage("final");
+  const project = await openProject(ctx.job.userId, ctx.job.slug);
+  if (!project.read("state").stages?.build) {
+    const b = await rebuild(project, "assets");
+    if (!b.ok) throw new Stuck("Build failed before the final render.");
+  }
+  const r = await ctx.renderSlot(() => runStage(ctx.job.userId, ctx.job.slug, "render-final"));
+  if (!r.ok) throw new Stuck(`Final render failed: ${r.output.trim().split("\n").slice(-2).join(" ")}`);
+  const result = { kind: "final_ready", slug: ctx.job.slug, file: "out/final.mp4", captions: "out/captions.srt" };
+  await channel.send(ctx.job.userId, result);
+  return result;
+}
