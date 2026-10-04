@@ -1,4 +1,5 @@
 "use client";
+import { createBrowserClient } from "@supabase/ssr";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -110,6 +111,17 @@ export default function Home({ email }) {
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <Link href="/settings" className="btn ghost">Profile & style</Link>
           <span className="muted" style={{ fontSize: 12 }}>{email}</span>
+          {process.env.NEXT_PUBLIC_SUPABASE_URL && (
+            <button
+              className="btn ghost"
+              onClick={async () => {
+                await createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY).auth.signOut();
+                location.href = "/login";
+              }}
+            >
+              Sign out
+            </button>
+          )}
         </div>
       </aside>
     </main>
