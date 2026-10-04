@@ -20,7 +20,12 @@
     "bad": "#FF5A4E",
     "mapLand": "rgba(255,255,255,0.09)",
     "mapStroke": "rgba(255,255,255,0.20)",
-    "capPill": "rgba(10,10,10,0.78)"
+    "capPill": "rgba(10,10,10,0.78)",
+    "glow": "rgba(198,240,74,0)",
+    "gridOn": "1",
+    "capInk": "#F2F1EC",
+    "capWhite": "#FFFFFF",
+    "accentSerif": "#C6F04A"
   },
   "fonts": {
     "sans": {
@@ -73,7 +78,8 @@
         },
         "cap": {
           "y": 905,
-          "pill": 0
+          "pill": 0,
+          "style": "plain"
         }
       },
       "fullFace": {
@@ -95,7 +101,8 @@
         },
         "cap": {
           "y": 1330,
-          "pill": 1
+          "pill": 1,
+          "style": "pill"
         }
       },
       "graphicOnly": {
@@ -117,20 +124,115 @@
         },
         "cap": {
           "y": 1360,
-          "pill": 0
+          "pill": 0,
+          "style": "plain"
+        }
+      },
+      "low": {
+        "face": {
+          "x": 72,
+          "y": 1384,
+          "w": 936,
+          "h": 536,
+          "r": 42,
+          "o": 1,
+          "scale": 1,
+          "pos": "50% 40%"
+        },
+        "stage": {
+          "x": 60,
+          "y": 110,
+          "w": 960,
+          "h": 1110,
+          "o": 1
+        },
+        "cap": {
+          "y": 1250,
+          "pill": 0,
+          "style": "big"
+        }
+      },
+      "half": {
+        "face": {
+          "x": 0,
+          "y": 900,
+          "w": 1080,
+          "h": 1020,
+          "r": 0,
+          "o": 1,
+          "scale": 1,
+          "pos": "50% 26%"
+        },
+        "stage": {
+          "x": 40,
+          "y": 120,
+          "w": 1000,
+          "h": 640,
+          "o": 1
+        },
+        "cap": {
+          "y": 790,
+          "pill": 0,
+          "style": "white"
+        }
+      },
+      "board": {
+        "face": {
+          "x": 72,
+          "y": 1384,
+          "w": 936,
+          "h": 536,
+          "r": 42,
+          "o": 0,
+          "scale": 1,
+          "pos": "50% 40%"
+        },
+        "stage": {
+          "x": 40,
+          "y": 130,
+          "w": 1000,
+          "h": 930,
+          "o": 1
+        },
+        "cap": {
+          "y": 1110,
+          "pill": 0,
+          "style": "big"
         }
       }
     },
     "faceObjectPosition": "50% 38%",
     "faceZoomOrigin": "50% 34%",
     "captionBox": {
-      "x": 90,
-      "w": 850
+      "x": 40,
+      "w": 1000
     },
     "safe": {
       "bottom": 0.2,
       "right": 0.12,
       "top": 0.05
+    },
+    "captionStyles": {
+      "plain": {
+        "size": 58,
+        "bg": "rgba(0,0,0,0)",
+        "ink": "var(--capInk)"
+      },
+      "pill": {
+        "size": 58,
+        "bg": "var(--capPill)",
+        "ink": "var(--capInk)"
+      },
+      "big": {
+        "size": 84,
+        "bg": "rgba(0,0,0,0)",
+        "ink": "var(--capInk)"
+      },
+      "white": {
+        "size": 46,
+        "bg": "#FFFFFF",
+        "ink": "#111111"
+      }
     }
   },
   "pacing": {
@@ -225,6 +327,26 @@
       "break": {
         "key": "error",
         "gainDb": -8
+      },
+      "headline": {
+        "key": "whoosh-short",
+        "gainDb": -10
+      },
+      "iconTiles": {
+        "key": "pop",
+        "gainDb": -10
+      },
+      "metricBars": {
+        "key": "click",
+        "gainDb": -11
+      },
+      "priceList": {
+        "key": "click",
+        "gainDb": -11
+      },
+      "terminal": {
+        "key": "key-press",
+        "gainDb": -10
       }
     }
   },
@@ -239,10 +361,15 @@
     "stat",
     "chain",
     "commentCta",
-    "image"
+    "image",
+    "headline",
+    "iconTiles",
+    "metricBars",
+    "priceList",
+    "terminal"
   ],
   "gallery": {
-    "tagline": "Dark, fast and product-y: the frame keeps switching between you, your graphics, and both.",
+    "tagline": "Dark, fast and product-y: two-tone headlines, icon tiles and UI cards around a face card — in lime, green, black or paper themes.",
     "bestFor": [
       "tool & product explainers",
       "tech news breakdowns",
@@ -251,8 +378,8 @@
     "tags": [
       "fast cuts",
       "kinetic type",
-      "inspector cards",
-      "busy sound"
+      "dashboard cards",
+      "theme switching"
     ],
     "references": [
       {
@@ -260,7 +387,76 @@
         "platform": "x",
         "url": "https://x.com/kelanoo/status/2105702338451345762",
         "title": "Claude-edited product reel"
+      },
+      {
+        "creator": "Instagram reference",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/Dd_RQL7FjxY/",
+        "title": "Claude Code lead finder — dark dashboard cards"
+      },
+      {
+        "creator": "Instagram reference",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/DeFA2xsFZck/",
+        "title": "Claude Code /doctor — green kinetic type"
       }
     ]
+  },
+  "themes": {
+    "lime": {},
+    "green": {
+      "bg": "#060B07",
+      "grid": "rgba(255,255,255,0)",
+      "card": "#0E1A10",
+      "cardLine": "rgba(80,255,110,0.16)",
+      "text": "#FFFFFF",
+      "textMuted": "rgba(255,255,255,0.62)",
+      "accent": "#36E64F",
+      "accentInk": "#04140A",
+      "accentSerif": "#3BEB52",
+      "bad": "#FF5A4E",
+      "mapLand": "rgba(255,255,255,0.08)",
+      "mapStroke": "rgba(120,255,140,0.22)",
+      "capPill": "rgba(6,12,7,0.80)",
+      "glow": "rgba(34,170,52,0.55)",
+      "gridOn": "0",
+      "capInk": "#FFFFFF"
+    },
+    "black": {
+      "bg": "#0A0A0A",
+      "grid": "rgba(255,255,255,0)",
+      "card": "#151515",
+      "cardLine": "rgba(255,255,255,0.10)",
+      "text": "#FFFFFF",
+      "textMuted": "rgba(255,255,255,0.55)",
+      "accent": "#3EE07A",
+      "accentInk": "#06140B",
+      "accentSerif": "#FFFFFF",
+      "bad": "#FF5A4E",
+      "mapLand": "rgba(255,255,255,0.08)",
+      "mapStroke": "rgba(255,255,255,0.18)",
+      "capPill": "rgba(10,10,10,0.8)",
+      "glow": "rgba(0,0,0,0)",
+      "gridOn": "0",
+      "capInk": "#FFFFFF"
+    },
+    "paper": {
+      "bg": "#F2EFEA",
+      "grid": "rgba(0,0,0,0)",
+      "card": "#FFFFFF",
+      "cardLine": "rgba(20,20,20,0.10)",
+      "text": "#141414",
+      "textMuted": "rgba(20,20,20,0.55)",
+      "accent": "#E8553A",
+      "accentInk": "#FFFFFF",
+      "accentSerif": "#E8553A",
+      "bad": "#E5322B",
+      "mapLand": "rgba(0,0,0,0.08)",
+      "mapStroke": "rgba(0,0,0,0.18)",
+      "capPill": "rgba(242,239,234,0.9)",
+      "glow": "rgba(232,85,58,0.10)",
+      "gridOn": "0",
+      "capInk": "#141414"
+    }
   }
 }

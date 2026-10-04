@@ -14,6 +14,34 @@ const initials = (name) =>
     .join("")
     .slice(0, 3);
 
+// Small stroke icon set (24×24, Lucide-style) for tiles, metrics and headline badges.
+const ICONS = {
+  bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  scale: '<path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/>',
+  chip: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+  gem: '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+  factory: '<path d="M2 20V8l6 4V8l6 4V4h8v16z"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  warn: '<path d="m10.3 3.9-8.2 14A2 2 0 0 0 3.8 21h16.4a2 2 0 0 0 1.7-3.1l-8.2-14a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  pencil: '<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  dollar: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+};
+const icon = (name) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.chip}</svg>`;
+// "*word*" → italic serif accent (the two-tone headline/caption signature of both refs).
+const accentText = (s) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
 export const components = {
   // Mono kicker + big title revealed through a mask.
   titleChip(row) {
@@ -98,9 +126,11 @@ export const components = {
 
   // One hero number that counts up; suffix in lime.
   stat(row) {
-    return `<div class="pd-stat" id="${row.id}" ${at(row.at)} data-anim="pop">
+    return `<div class="pd-stat${row.glow ? " glow" : ""}" id="${row.id}" ${at(row.at)} data-anim="pop">
       <div class="pd-stat-value"><span>${esc(row.prefix || "")}</span><span data-count-from="${row.from ?? 0}" data-count-to="${row.to}" data-count-at="${row.at}" data-count-dur="${row.duration ?? 1}" data-count-decimals="${row.decimals ?? 0}">${esc(row.from ?? 0)}</span><span class="pd-accent">${esc(row.suffix || "")}</span></div>
-      ${row.label ? `<div class="pd-stat-label">${esc(row.label)}</div>` : ""}</div>`;
+      ${row.label ? `<div class="pd-stat-label">${esc(row.label)}</div>` : ""}
+      ${row.source ? `<div class="pd-stat-source">${esc(row.source)}</div>` : ""}
+      ${row.sticker ? `<div class="pd-sticker-wrap" ${at(row.stickerAt ?? row.at + 1)} data-anim="pop"><div class="pd-sticker">${esc(row.sticker)}</div></div>` : ""}</div>`;
   },
 
   // Chain of nodes joined by links; `break` action turns one node red and dims the links.
@@ -132,6 +162,80 @@ export const components = {
       </div>
       ${row.sub ? `<div class="pd-cta-sub" ${at(row.subAt ?? done + 0.2)} data-anim="rise">${esc(row.sub)}</div>` : ""}
     </div>`;
+  },
+
+  // Two-tone headline (DeFA2xsFZck): optional italic-serif kicker + glowing icon tile, then 1–3 lines of heavy
+  // grotesk with *accent* words in italic serif. items: [{text, size: xl|l|m, at}]
+  headline(row) {
+    const lines = row.items
+      .map(
+        (it) =>
+          `<div class="pd-mask"><div class="pd-mask-in pd-hl-line s-${it.size || "l"}" id="${it.id}" ${at(it.at)} data-anim="mask">${accentText(it.text)}</div></div>`,
+      )
+      .join("");
+    return `<div class="pd-headline" id="${row.id}">
+      ${row.kicker ? `<div class="pd-hl-kicker" ${at(row.at)} data-anim="pop">${esc(row.kicker)}</div>` : ""}
+      ${row.icon ? `<div class="pd-hl-icon" ${at(row.at + 0.08)} data-anim="pop">${icon(row.icon)}</div>` : ""}
+      ${lines}
+      ${row.sub ? `<div class="pd-hl-sub" ${at(row.subAt ?? row.items.at(-1).at + 0.3)} data-anim="rise">${esc(row.sub)}</div>` : ""}
+    </div>`;
+  },
+
+  // Icon tiles (DeFA2xsFZck "UNUSED SKILLS / CLAUDE.MD / WASTED TOKENS"): list (default) or grid.
+  iconTiles(row) {
+    const items = row.items
+      .map(
+        (it) => `<div class="pd-tile" id="${it.id}" ${at(it.at)} data-anim="pop">
+          <div class="pd-tile-box">${icon(it.icon)}</div>
+          <div><div class="pd-tile-label">${esc(it.label)}</div>${it.sub ? `<div class="pd-tile-sub">${esc(it.sub)}</div>` : ""}</div>
+        </div>`,
+      )
+      .join("");
+    return `<div class="pd-tiles${row.grid ? " grid" : ""}" id="${row.id}">${items}</div>`;
+  },
+
+  // Dashboard metric card (Dd_RQL7FjxY): each row counts up and fills a bar. items: [{label, to, pct, tone, icon, at}]
+  metricBars(row) {
+    const items = row.items
+      .map((it) => {
+        const dec = it.decimals ?? 0;
+        return `<div class="pd-metric" id="${it.id}" ${at(it.at)} data-anim="rise">
+          <div class="pd-metric-ico">${icon(it.icon || "check")}</div>
+          <div class="pd-metric-top"><span class="pd-metric-value">${esc(it.prefix || "")}<span data-count-from="0" data-count-to="${it.to}" data-count-at="${it.at}" data-count-dur="${it.duration ?? 0.9}" data-count-decimals="${dec}">0</span>${esc(it.suffix || "")}</span><span class="pd-metric-label">${esc(it.label)}</span></div>
+          <div class="pd-metric-track"><span class="pd-metric-fill tone-${it.tone || "good"}" style="width:${Math.max(2, Math.min(100, it.pct ?? 100))}%" ${at(it.at + 0.12)} data-anim="grow"></span></div>
+        </div>`;
+      })
+      .join("");
+    return `<div class="pd-metrics" id="${row.id}">${row.title ? `<div class="pd-metrics-head"><span>${esc(row.title)}</span>${row.meta ? `<span>${esc(row.meta)}</span>` : ""}</div>` : ""}${items}</div>`;
+  },
+
+  // Price / subscription list (Dd_RQL7FjxY). items: [{name, sub, price, at, strikeAt?}]; total shows as a red tag.
+  priceList(row) {
+    const items = row.items
+      .map(
+        (it) => `<div class="pd-price" id="${it.id}" ${at(it.at)} data-anim="rise"${it.strikeAt !== undefined ? ` data-strike-at="${it.strikeAt}"` : ""}>
+          <div><div class="pd-price-name"><i></i>${esc(it.name)}</div>${it.sub ? `<div class="pd-price-sub">${esc(it.sub)}</div>` : ""}</div>
+          <div class="pd-price-amt">${esc(it.price || "")}</div><i class="pd-strike"></i>
+        </div>`,
+      )
+      .join("");
+    return `<div class="pd-prices" id="${row.id}"><div class="pd-prices-head"><span>${esc(row.title || "")}</span>${
+      row.total ? `<span class="pd-prices-total" ${at(row.totalAt ?? row.items.at(-1).at + 0.2)} data-anim="pop">${esc(row.total)}</span>` : ""
+    }</div>${items}</div>`;
+  },
+
+  // Terminal window: each line types character by character. items: [{text, kind: cmd|out, at, speed?}]
+  terminal(row) {
+    const lines = row.items
+      .map((it) => {
+        const step = it.speed ?? (it.kind === "out" ? 0.02 : 0.045);
+        const chars = [...it.text].map((ch, k) => `<span class="pd-type" data-type-at="${(it.at + k * step).toFixed(3)}">${esc(ch)}</span>`).join("");
+        return `<div class="pd-term-line ${it.kind || "cmd"}" id="${it.id}">${chars}</div>`;
+      })
+      .join("");
+    return `<div class="pd-term" id="${row.id}" ${at(row.at ?? row.items[0].at - 0.3)} data-anim="rise">
+      <div class="pd-term-bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>${esc(row.title || "terminal")}</span></div>
+      <div class="pd-term-body">${lines}</div></div>`;
   },
 
   // Framed still (AI / stock / creator file) — resolved by pipeline/assets.mjs.

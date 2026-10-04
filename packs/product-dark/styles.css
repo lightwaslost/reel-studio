@@ -8,9 +8,16 @@
   color: var(--text);
   background-color: var(--bg);
 }
+/* Green theme: a soft radial glow from the top (DeFA2xsFZck). Transparent in lime/black. */
+.bg-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 95% 55% at 50% 18%, var(--glow) 0%, transparent 70%);
+}
 .bg-grid {
   position: absolute;
   inset: 0;
+  opacity: var(--gridOn);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 72px 72px;
   background-position: -1px -1px;
@@ -72,10 +79,10 @@
   border-radius: 16px;
   background: var(--capBg);
   font-weight: 700;
-  font-size: 58px;
+  font-size: var(--capSize, 58px);
   line-height: 1.12;
   letter-spacing: -0.01em;
-  color: var(--text);
+  color: var(--capInk2, var(--text));
   white-space: nowrap;
 }
 .cap em {
@@ -86,7 +93,7 @@
   letter-spacing: 0;
 }
 .cap b {
-  color: var(--accent);
+  color: var(--accentSerif, var(--accent));
   font-weight: 800;
 }
 
@@ -485,3 +492,83 @@
 .pd-image-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pd-image figcaption { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 22px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--textMuted); }
 .pd-insp:last-child:nth-child(odd) { grid-column: span 2; }
+
+/* ================= components from the Dd_RQL7FjxY / DeFA2xsFZck references ================= */
+
+/* Two-tone headline: heavy grotesk + italic serif accent words (*word* in the storyboard). */
+.pd-headline { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+.pd-hl-kicker {
+  font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 54px; letter-spacing: 0.02em;
+  text-transform: uppercase; color: var(--accentSerif, var(--accent)); line-height: 1;
+}
+.pd-hl-icon {
+  width: 190px; height: 190px; border-radius: 44px; display: flex; align-items: center; justify-content: center;
+  background: var(--card); border: 2px solid var(--cardLine);
+  box-shadow: 0 0 60px var(--glow), inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+.pd-hl-icon img { max-width: 64%; max-height: 64%; object-fit: contain; }
+.pd-hl-icon svg { width: 54%; height: 54%; stroke: var(--accent); }
+.pd-hl-line { font-weight: 800; color: var(--text); letter-spacing: -0.035em; line-height: 0.98; }
+.pd-hl-line.s-xl { font-size: 190px; }
+.pd-hl-line.s-l { font-size: 132px; }
+.pd-hl-line.s-m { font-size: 104px; letter-spacing: -0.02em; }
+.pd-hl-line em, .pd-acc {
+  font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400;
+  color: var(--accentSerif, var(--accent)); letter-spacing: -0.01em; font-size: 1.06em;
+}
+.pd-hl-sub { font-weight: 700; font-size: 44px; color: var(--textMuted); letter-spacing: 0.02em; }
+
+/* Icon tiles: glowing rounded squares with caps labels, stacked like a checklist. */
+.pd-tiles { display: flex; flex-direction: column; gap: 30px; padding-left: 40px; }
+.pd-tiles.grid { flex-direction: row; flex-wrap: wrap; justify-content: center; padding-left: 0; gap: 34px; }
+.pd-tile { display: flex; align-items: center; gap: 34px; }
+.pd-tiles.grid .pd-tile { flex-direction: column; gap: 18px; width: 380px; text-align: center; }
+.pd-tile-box {
+  width: 176px; height: 176px; flex: 0 0 auto; border-radius: 44px; display: flex; align-items: center; justify-content: center;
+  background: var(--card); border: 2px solid var(--cardLine); box-shadow: 0 0 46px var(--glow);
+}
+.pd-tile-box svg { width: 56%; height: 56%; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pd-tile-box img { max-width: 66%; max-height: 66%; object-fit: contain; }
+.pd-tile-label { font-weight: 800; font-size: 54px; letter-spacing: 0.01em; text-transform: uppercase; color: var(--text); }
+.pd-tile-sub { font-weight: 500; font-size: 34px; color: var(--textMuted); }
+
+/* Dashboard metric card: count-up values with progress bars (Dd_RQL7FjxY). */
+.pd-metrics { background: var(--card); border: 1px solid var(--cardLine); border-radius: 30px; padding: 30px 34px; display: flex; flex-direction: column; gap: 26px; }
+.pd-metrics-head { display: flex; justify-content: space-between; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 24px; color: var(--textMuted); letter-spacing: 0.04em; }
+.pd-metric { display: grid; grid-template-columns: 74px 1fr; gap: 6px 22px; align-items: center; }
+.pd-metric-ico { grid-row: span 2; width: 74px; height: 74px; border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid var(--cardLine); display: flex; align-items: center; justify-content: center; }
+.pd-metric-ico svg { width: 56%; height: 56%; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pd-metric-top { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.pd-metric-value { font-weight: 800; font-size: 68px; color: var(--text); letter-spacing: -0.02em; line-height: 1; }
+.pd-metric-label { font-weight: 600; font-size: 28px; color: var(--textMuted); }
+.pd-metric-track { height: 14px; border-radius: 7px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.pd-metric-fill { display: block; height: 100%; border-radius: 7px; background: var(--accent); transform-origin: left center; }
+.pd-metric-fill.tone-blue { background: #3B82F6; }
+.pd-metric-fill.tone-bad { background: var(--bad); }
+
+/* Price / subscription list with optional strike + red total (Dd_RQL7FjxY). */
+.pd-prices { background: var(--card); border: 1px solid var(--cardLine); border-radius: 30px; padding: 26px 32px; display: flex; flex-direction: column; gap: 16px; }
+.pd-prices-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 34px; color: var(--text); }
+.pd-prices-total { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 26px; padding: 6px 14px; border-radius: 10px; background: rgba(255,90,78,0.14); color: var(--bad); }
+.pd-price { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 22px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--cardLine); }
+.pd-price-name { font-weight: 800; font-size: 38px; color: var(--text); display: flex; align-items: center; gap: 14px; }
+.pd-price-name i { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); display: block; }
+.pd-price-sub { font-weight: 500; font-size: 24px; color: var(--textMuted); margin-top: 4px; }
+.pd-price-amt { font-weight: 800; font-size: 54px; color: var(--text); letter-spacing: -0.02em; }
+.pd-price .pd-strike { position: absolute; left: 18px; right: 18px; top: 50%; height: 5px; background: var(--bad); border-radius: 3px; transform-origin: left center; opacity: 0; display: block; }
+
+/* Terminal window: typed prompt + output (both refs). */
+.pd-term { background: #0B0F0C; border: 1px solid var(--cardLine); border-radius: 26px; overflow: hidden; box-shadow: 0 0 60px var(--glow); }
+.pd-term-bar { display: flex; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--cardLine); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 22px; color: var(--textMuted); }
+.pd-term-bar i { width: 16px; height: 16px; border-radius: 50%; display: block; }
+.pd-term-body { padding: 26px 30px 34px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 38px; line-height: 1.45; color: #E8F5EA; min-height: 220px; }
+.pd-term-line.cmd { color: var(--accent); }
+.pd-term-line.cmd::before { content: "> "; color: var(--textMuted); }
+.pd-term-line.out { color: rgba(232,245,234,0.72); }
+.pd-term .pd-type { display: none; }
+
+/* Stat upgrades: glow, source line, tilted sticker. */
+.pd-stat.glow .pd-stat-value { color: var(--accent); text-shadow: 0 0 40px var(--glow), 0 0 90px var(--glow); }
+.pd-stat-source { font-weight: 500; font-size: 24px; color: var(--textMuted); margin-top: 10px; }
+.pd-sticker-wrap { display: flex; justify-content: center; margin-top: 22px; }
+.pd-sticker { rotate: -4deg; background: var(--accent); color: var(--accentInk); font-weight: 800; font-size: 36px; text-transform: uppercase; letter-spacing: 0.02em; padding: 10px 22px; border-radius: 12px; }

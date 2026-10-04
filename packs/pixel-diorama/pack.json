@@ -1,0 +1,92 @@
+{
+  "name": "pixel-diorama",
+  "label": "Pixel diorama",
+  "reference": "Instagram faceless AI-tool explainer (DeFMo6Jscsb, 2026)",
+  "summary": "Faceless and fully animated: a lamp-lit clay/voxel room where a blocky orange creature sits at a laptop, a tiny white pet perches in the notch, and the laptop screen does the explaining with live UI — checklists ticking, diffs, dialogs, logos. A taped paper title names each scene; the voiceover lands as orange sticker words.",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "theme": {
+    "wall": "#1B2452",
+    "wallDeep": "#121A3D",
+    "ink": "#121733",
+    "paper": "#EEE5CF",
+    "paperInk": "#1A1F3A",
+    "tape": "rgba(232, 222, 196, 0.72)",
+    "creature": "#EE6A43",
+    "creatureTop": "#F5EFE6",
+    "pet": "#F7F5F2",
+    "screenBg": "#0C1230",
+    "screenPanel": "#141C42",
+    "screenLine": "#26306A",
+    "screenText": "#DCE3FF",
+    "screenMuted": "#8A95C8",
+    "ok": "#3DDC84",
+    "bad": "#FF5A5F",
+    "warn": "#FFC93C",
+    "accent": "#4F8CFF",
+    "tile": "#D2542A",
+    "tileInk": "#FFF3E2",
+    "stamp": "#2FB46C"
+  },
+  "fonts": {
+    "caption": { "family": "Zilla Slab", "files": { "700": "fonts/zilla-slab-700.woff2" } },
+    "title": { "family": "Archivo", "files": { "800": "fonts/archivo-800.woff2" } },
+    "mono": { "family": "JetBrains Mono", "files": { "500": "fonts/jetbrains-mono-500.woff2" } }
+  },
+  "layout": {
+    "title": { "y": 168, "w": 860 },
+    "captionBand": { "y": 1452, "h": 96 },
+    "screen": { "w": 1040, "h": 626 },
+    "panel": { "x": 70, "y": 330, "w": 600 },
+    "safe": { "bottom": 0.2, "right": 0.12, "top": 0.08 }
+  },
+  "sets": {
+    "desk": "creature in front of an open laptop on a desk; screen carries the UI; pet sits on the notch",
+    "sofa": "creature in a blue armchair with a lamp; a floating 2D panel carries the UI",
+    "wide": "the desk room from further back; a floating 2D panel above the creature carries the UI"
+  },
+  "cameras": ["medium", "close", "low", "wide"],
+  "pacing": {
+    "captionMaxWords": 3,
+    "captionMaxSeconds": 1.6,
+    "eventsPer10s": [3, 6],
+    "maxRowsPerChapter": 3,
+    "minChapterSeconds": 3,
+    "shotEverySeconds": [4.5, 7],
+    "hookFullFaceMax": 0
+  },
+  "jumpCuts": "none — faceless; the 3D camera hard-cuts between angles every 4–7 s instead",
+  "motion": {
+    "pop": { "duration": 0.26, "ease": "back.out(1.7)" },
+    "rise": { "duration": 0.32, "ease": "power3.out" },
+    "grow": { "duration": 0.6, "ease": "power2.out" },
+    "dim": { "opacity": 0.35, "duration": 0.3 },
+    "tick": { "duration": 0.22, "ease": "back.out(2.2)" }
+  },
+  "sound": {
+    "notes": "Playful lo-fi bed under the voice; a whoosh on each scene cut, soft clicks as checklist items tick, a ping on dialogs, a bass hit on stamps, typing under the comment CTA.",
+    "music": { "intent": "playful chill lo-fi beat, cute and light, no vocals", "gainDb": -20 },
+    "auto": {
+      "minGap": 0.35,
+      "chapter": { "key": "whoosh-short", "gainDb": -11 },
+      "checklist": { "key": "click", "gainDb": -9 },
+      "code": { "key": "key-press", "gainDb": -10 },
+      "dialog": { "key": "notification", "gainDb": -9 },
+      "logos": { "key": "pop", "gainDb": -10 },
+      "map": { "key": "ping", "gainDb": -11 },
+      "stamp": { "key": "impact-bass-1", "gainDb": -7 },
+      "chain": { "key": "click-soft", "gainDb": -9 },
+      "stat": { "key": "ping", "gainDb": -10 },
+      "comment": { "key": "typing", "gainDb": -10 },
+      "break": { "key": "error", "gainDb": -7 }
+    }
+  },
+  "components": ["checklist", "code", "dialog", "logos", "map", "stamp", "stat", "chain", "comment"],
+  "gallery": {
+    "tagline": "No face on camera: a cosy 3D voxel room acts out your script while the laptop screen explains it.",
+    "bestFor": ["AI tool & app explainers", "faceless channels", "playful tech news"],
+    "tags": ["faceless", "3D voxel scenes", "live screen UI", "sticker captions"],
+    "references": [
+      { "creator": "Faceless AI-tool explainer", "platform": "instagram", "url": "https://www.instagram.com/reel/DeFMo6Jscsb/", "title": "A tiny pet that watches Claude" }
+    ]
+  }
+}

@@ -8,8 +8,22 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 export async function compose(api) {
   const { sb, pack, words, D, out, warnings, chaptersHtml, sfxHtml, esc, norm, round, readPackFile } = api;
-  const T = pack.theme;
+  // Theme: pack default (lime) ← storyboard theme ← per-chapter theme switches (runtime tweens the tokens).
+  const themeOf = (name) => {
+    if (name && !pack.themes?.[name]) throw new Error(`unknown theme "${name}" (have: ${Object.keys(pack.themes || {}).join(", ")})`);
+    return { ...pack.theme, ...(pack.themes?.[sb.theme] || {}), ...(name ? pack.themes[name] : {}) };
+  };
+  const T = themeOf(null);
   const L = pack.layout;
+  const themeSwitches = [];
+  let curTheme = sb.theme || "lime";
+  for (const ch of sb.chapters) {
+    const want = ch.theme || sb.theme || "lime";
+    if (want !== curTheme) {
+      themeSwitches.push({ at: ch.start, vars: themeOf(want) });
+      curTheme = want;
+    }
+  }
 
   // ---------- fonts (pack-owned, copied into the build) ----------
   const faces = [];
@@ -46,6 +60,12 @@ export async function compose(api) {
   const maxSec = pack.pacing.captionMaxSeconds;
   const serif = new Set((sb.emphasis || []).map(norm));
   const lime = new Set((sb.accentWords || []).map(norm));
+  // Big captions (84 px) must fit one line of the 1000 px caption box: cap their length in characters.
+  const capStyleAt = (t) => {
+    const c = L.layouts[layoutAt(t)].cap;
+    return c.style || (c.pill ? "pill" : "plain");
+  };
+  const maxChars = (t) => ({ big: 19, white: 30 })[capStyleAt(t)] ?? 24;
   const chunks = [];
   let cur = [];
   for (let k = 0; k < words.length; k++) {
@@ -58,6 +78,7 @@ export async function compose(api) {
       /[.?!,;:]$/.test(w.text) ||
       nxt.start - w.end > 0.3 ||
       nxt.end - cur[0].start > maxSec ||
+      [...cur, nxt].map((x) => x.text).join(" ").length > maxChars(cur[0].start) ||
       layoutAt(nxt.start) !== layoutAt(cur[0].start);
     if (stop) {
       chunks.push(cur);
@@ -90,7 +111,11 @@ export async function compose(api) {
     colors: T,
     geometry: L.layouts,
     layouts,
+    themeSwitches,
+    capStyles: L.captionStyles,
+    facePos: sb.face?.objectPosition || null,
   };
+  const capStyle = L.captionStyles?.[first.cap.style || (first.cap.pill ? "pill" : "plain")] || { size: 58, bg: "rgba(0,0,0,0)", ink: "var(--capInk)" };
 
   return `<!doctype html>
 <html lang="en">
@@ -101,7 +126,9 @@ export async function compose(api) {
 <script src="assets/gsap.min.js"></script>
 <style>
 ${faces.join("\n")}
-:root{${tokens}--capBg:rgba(0,0,0,0);--faceObj:${sb.face?.objectPosition || L.faceObjectPosition};--zoomOrigin:${sb.face?.zoomOrigin || L.faceZoomOrigin};}
+:root{${tokens}--zoomOrigin:${sb.face?.zoomOrigin || L.faceZoomOrigin};}
+#face{--faceObj:${sb.face?.objectPosition || first.face.pos || L.faceObjectPosition};}
+#caps{--capBg:${capStyle.bg};--capInk2:${capStyle.ink};--capSize:${capStyle.size}px;}
 body{margin:0;background:${T.bg};}
 #caps{left:${L.captionBox.x}px;width:${L.captionBox.w}px;top:${first.cap.y}px;}
 ${readPackFile("styles.css")}
@@ -109,6 +136,7 @@ ${readPackFile("styles.css")}
 </head>
 <body>
 <div id="root" data-composition-id="reel" data-start="0" data-width="${pack.canvas.width}" data-height="${pack.canvas.height}" data-duration="${D}" data-fps="${pack.canvas.fps}">
+<div class="bg-glow"></div>
 <div class="bg-grid"></div>
 <div class="bg-vignette"></div>
 <div id="face" style="left:${first.face.x}px;top:${first.face.y}px;width:${first.face.w}px;height:${first.face.h}px">

@@ -51,6 +51,7 @@ for (const ch of sb.chapters)
       warnings.push(`image ${row.id || ""}: ${e.message}`);
     }
     if (!hit) warnings.push(`image ${row.id || row.prompt || row.query}: not resolved`);
+    else hit.path = trimLetterbox(hit.path);
     ledger.add({
       id,
       type: "image",
@@ -122,4 +123,24 @@ for (const w of warnings) console.warn(`⚠ ${w}`);
 // Every array-of-objects field on a row is a timed sub-list (items, chips, countries, cards, …).
 function subLists(row) {
   return Object.keys(row).filter((k) => Array.isArray(row[k]) && row[k].length && typeof row[k][0] === "object" && !Array.isArray(row[k][0]));
+}
+
+// Stock stills often arrive letterboxed (black bars baked in). Detect with ffmpeg cropdetect and write a
+// trimmed copy next to the project's media when the bars take more than 3% of either dimension.
+function trimLetterbox(file) {
+  try {
+    const log = run("bash", ["-c", `ffmpeg -v info -loop 1 -t 0.3 -i '${file}' -vf cropdetect=24:2:0 -f null - 2>&1 | grep -o 'crop=[0-9:]*' | tail -1`]).trim();
+    const m = log.match(/crop=(\d+):(\d+):(\d+):(\d+)/);
+    if (!m) return file;
+    const [w, h] = run("ffprobe", ["-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", file]).trim().split(",").map(Number);
+    const [cw, ch] = [Number(m[1]), Number(m[2])];
+    if (cw >= w * 0.97 && ch >= h * 0.97) return file;
+    const out = path.join(dir, "media", "images", `trim-${path.basename(file).replace(/\.\w+$/, "")}.jpg`);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    run("ffmpeg", ["-y", "-v", "error", "-i", file, "-vf", m[0], "-q:v", "2", out]);
+    console.log(`trimmed letterbox ${path.basename(file)} ${w}x${h} → ${cw}x${ch}`);
+    return out;
+  } catch {
+    return file;
+  }
 }

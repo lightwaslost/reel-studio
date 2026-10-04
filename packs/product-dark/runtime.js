@@ -14,15 +14,27 @@
   const G = R.geometry;
   const faceState = (f) => ({ left: f.x, top: f.y, width: f.w, height: f.h, borderRadius: f.r, opacity: f.o });
   const stageState = (s) => ({ left: s.x, top: s.y, width: s.w, height: s.h, opacity: s.o });
-  const capState = (c) => ({ top: c.y, "--capBg": c.pill ? R.colors.capPill : "rgba(0,0,0,0)" });
+  const root = document.getElementById("root");
+  const capState = (c) => {
+    const st = (R.capStyles || {})[c.style || (c.pill ? "pill" : "plain")] || { size: 58, bg: c.pill ? "var(--capPill)" : "rgba(0,0,0,0)", ink: "var(--capInk)" };
+    return { top: c.y, "--capBg": st.bg, "--capInk2": st.ink, "--capSize": st.size + "px" };
+  };
   R.layouts.forEach((L, k) => {
     const g = G[L.layout];
     const t = k === 0 ? 0 : L.at;
     tl.set(face, faceState(g.face), t);
+    if (!R.facePos && g.face.pos) tl.set(face, { "--faceObj": g.face.pos }, t);
     tl.set(zoom, { scale: g.face.scale }, t);
     tl.set(stage, stageState(g.stage), t);
     tl.set(caps, capState(g.cap), t);
   });
+
+  // ---------- theme switches per chapter (tokens are CSS variables on #root) ----------
+  for (const s of R.themeSwitches || []) {
+    const vars = {};
+    for (const [k, v] of Object.entries(s.vars)) if (typeof v === "string") vars["--" + k] = v;
+    tl.set(root, vars, s.at);
+  }
 
   // ---------- entrances ----------
   for (const el of q("[data-in]")) {

@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-04T19:55:58.636Z",
+  "generatedAt": "2026-10-04T21:01:33.211Z",
   "packs": [
     {
       "name": "cinematic-trend",
@@ -59,6 +59,88 @@
         "poster": "/samples/cinematic-trend.jpg",
         "duration": 101.3,
         "sizeMB": 6.7
+      }
+    },
+    {
+      "name": "editorial-broll",
+      "label": "Editorial B-roll",
+      "summary": "B-roll carries the story: full-bleed footage and clean product shots fill most of the screen while the speaker appears in short bursts. Captions are tiny mono pills low in frame. Serif headlines sit over the footage with red tag boxes stacking under them, and explanations move onto cream paper: condensed titles, browser-window cards and yellow highlighter that marks words as they are said.",
+      "tagline": "B-roll first: footage fills the screen, red tags and serif headlines land on the words, explanations move onto cream paper.",
+      "bestFor": [
+        "tech launches & product news",
+        "story-driven explainers",
+        "AI and tools breakdowns"
+      ],
+      "tags": [
+        "b-roll led",
+        "mono caption pills",
+        "red tags",
+        "paper cards & highlighter"
+      ],
+      "references": [
+        {
+          "creator": "Instagram explainer",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/Dd-KJ5gTchA/",
+          "title": "Pilot stabbed mid-flight / autoland"
+        },
+        {
+          "creator": "Instagram explainer",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DdFMIMFobPG/",
+          "title": "iPhone Duo"
+        },
+        {
+          "creator": "Instagram explainer",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/Ddpi80Ahicm/",
+          "title": "Meta VR glasses"
+        },
+        {
+          "creator": "Instagram explainer",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DeCczhMTU9A/",
+          "title": "ASD-STE100 prompting trick"
+        }
+      ],
+      "components": [
+        "image",
+        "tags",
+        "paperTitle",
+        "highlight",
+        "checklist",
+        "logos",
+        "map",
+        "chain",
+        "stamp",
+        "cta"
+      ],
+      "pacing": {
+        "hookFullFaceMax": 0,
+        "captionMaxWords": 3,
+        "captionMaxSeconds": 1.6,
+        "brollShareTarget": [
+          0.45,
+          0.7
+        ],
+        "chapterSeconds": [
+          2.5,
+          8
+        ],
+        "eventsPer10s": [
+          3,
+          7
+        ],
+        "maxRowsPerChapter": 5,
+        "minChapterSeconds": 2.2
+      },
+      "soundNotes": "Music bed under everything; quick whooshes on cuts to new footage, pops as red tags land, clicks on paper cards and checklists, a bass hit on the stamp.",
+      "jumpCuts": "Hidden by B-roll — the speaker is only on screen in short bursts, so cuts fall under footage or paper.",
+      "sample": {
+        "video": "/samples/editorial-broll.mp4",
+        "poster": "/samples/editorial-broll.jpg",
+        "duration": 101.3,
+        "sizeMB": 5.8
       }
     },
     {
@@ -132,10 +214,69 @@
       }
     },
     {
+      "name": "pixel-diorama",
+      "label": "Pixel diorama",
+      "summary": "Faceless and fully animated: a lamp-lit clay/voxel room where a blocky orange creature sits at a laptop, a tiny white pet perches in the notch, and the laptop screen does the explaining with live UI — checklists ticking, diffs, dialogs, logos. A taped paper title names each scene; the voiceover lands as orange sticker words.",
+      "tagline": "No face on camera: a cosy 3D voxel room acts out your script while the laptop screen explains it.",
+      "bestFor": [
+        "AI tool & app explainers",
+        "faceless channels",
+        "playful tech news"
+      ],
+      "tags": [
+        "faceless",
+        "3D voxel scenes",
+        "live screen UI",
+        "sticker captions"
+      ],
+      "references": [
+        {
+          "creator": "Faceless AI-tool explainer",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DeFMo6Jscsb/",
+          "title": "A tiny pet that watches Claude"
+        }
+      ],
+      "components": [
+        "checklist",
+        "code",
+        "dialog",
+        "logos",
+        "map",
+        "stamp",
+        "stat",
+        "chain",
+        "comment"
+      ],
+      "pacing": {
+        "captionMaxWords": 3,
+        "captionMaxSeconds": 1.6,
+        "eventsPer10s": [
+          3,
+          6
+        ],
+        "maxRowsPerChapter": 3,
+        "minChapterSeconds": 3,
+        "shotEverySeconds": [
+          4.5,
+          7
+        ],
+        "hookFullFaceMax": 0
+      },
+      "soundNotes": "Playful lo-fi bed under the voice; a whoosh on each scene cut, soft clicks as checklist items tick, a ping on dialogs, a bass hit on stamps, typing under the comment CTA.",
+      "jumpCuts": "none — faceless; the 3D camera hard-cuts between angles every 4–7 s instead",
+      "sample": {
+        "video": "/samples/pixel-diorama.mp4",
+        "poster": "/samples/pixel-diorama.jpg",
+        "duration": 101.3,
+        "sizeMB": 5.2
+      }
+    },
+    {
       "name": "product-dark",
       "label": "Product dark",
       "summary": "Dark grid stage, one lime accent. The layout flips every 2–4 s between a full-frame face punch-in, a split (graphic on top, face as a rounded card below) and graphic-only beats. Kinetic type with an italic-serif emphasis voice, inspector cards, leader-line callouts, a typed comment-box CTA.",
-      "tagline": "Dark, fast and product-y: the frame keeps switching between you, your graphics, and both.",
+      "tagline": "Dark, fast and product-y: two-tone headlines, icon tiles and UI cards around a face card — in lime, green, black or paper themes.",
       "bestFor": [
         "tool & product explainers",
         "tech news breakdowns",
@@ -144,8 +285,8 @@
       "tags": [
         "fast cuts",
         "kinetic type",
-        "inspector cards",
-        "busy sound"
+        "dashboard cards",
+        "theme switching"
       ],
       "references": [
         {
@@ -153,6 +294,18 @@
           "platform": "x",
           "url": "https://x.com/kelanoo/status/2105702338451345762",
           "title": "Claude-edited product reel"
+        },
+        {
+          "creator": "Instagram reference",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/Dd_RQL7FjxY/",
+          "title": "Claude Code lead finder — dark dashboard cards"
+        },
+        {
+          "creator": "Instagram reference",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DeFA2xsFZck/",
+          "title": "Claude Code /doctor — green kinetic type"
         }
       ],
       "components": [
@@ -166,7 +319,12 @@
         "stat",
         "chain",
         "commentCta",
-        "image"
+        "image",
+        "headline",
+        "iconTiles",
+        "metricBars",
+        "priceList",
+        "terminal"
       ],
       "pacing": {
         "layoutSwitchSeconds": [
@@ -188,7 +346,7 @@
         "video": "/samples/product-dark.mp4",
         "poster": "/samples/product-dark.jpg",
         "duration": 101.3,
-        "sizeMB": 5.7
+        "sizeMB": 6
       }
     },
     {

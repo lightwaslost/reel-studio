@@ -1,0 +1,260 @@
+{
+  "name": "editorial-broll",
+  "label": "Editorial B-roll",
+  "reference": "Tech & explainer reels on Instagram (aviation, iPhone Duo, VR glasses, ASD-STE100 prompting), 2026",
+  "summary": "B-roll carries the story: full-bleed footage and clean product shots fill most of the screen while the speaker appears in short bursts. Captions are tiny mono pills low in frame. Serif headlines sit over the footage with red tag boxes stacking under them, and explanations move onto cream paper: condensed titles, browser-window cards and yellow highlighter that marks words as they are said.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "paper": "#ECEAE2",
+    "paperDeep": "#E2DFD4",
+    "ink": "#141414",
+    "inkMuted": "#6B6860",
+    "rule": "#C9C5B9",
+    "card": "#FFFFFF",
+    "cardBar": "#141414",
+    "yellow": "#F5D51E",
+    "red": "#D8322A",
+    "pill": "rgba(38,38,38,0.86)",
+    "pillText": "#FFFFFF",
+    "night": "#0B0B0C",
+    "mapLand": "#D8D4C8",
+    "mapStroke": "#BDB8AB"
+  },
+  "fonts": {
+    "serif": {
+      "family": "Newsreader",
+      "files": {
+        "400": "fonts/newsreader-400.woff2",
+        "500": "fonts/newsreader-500.woff2"
+      }
+    },
+    "display": {
+      "family": "Archivo Black",
+      "files": {
+        "400": "fonts/archivo-black-400.woff2"
+      }
+    },
+    "condensed": {
+      "family": "Barlow Condensed",
+      "files": {
+        "600": "fonts/barlow-condensed-600.woff2",
+        "700": "fonts/barlow-condensed-700.woff2"
+      }
+    },
+    "sans": {
+      "family": "Inter",
+      "files": {
+        "400": "fonts/inter-400.woff2",
+        "600": "fonts/inter-600.woff2",
+        "800": "fonts/inter-800.woff2"
+      }
+    },
+    "mono": {
+      "family": "Space Mono",
+      "files": {
+        "700": "fonts/space-mono-700.woff2"
+      }
+    }
+  },
+  "layout": {
+    "layouts": {
+      "face": {
+        "videoY": 0,
+        "capY": 1372,
+        "note": "speaker full frame; pill on the chest, well below the chin (chin ≈ y1040, mic ≈ y1100)"
+      },
+      "split": {
+        "videoY": 440,
+        "panelH": 860,
+        "capY": 893,
+        "note": "B-roll/product panel on top, speaker framed low; pill in the gap between panel (ends 860) and head top (≈1015)"
+      },
+      "cover": {
+        "videoY": 0,
+        "capY": 1372,
+        "note": "full-bleed B-roll covers the frame; content stays out of y 1340–1460"
+      },
+      "paper": {
+        "videoY": 0,
+        "capY": 1372,
+        "note": "cream paper covers the frame; content lives in y 150–1320"
+      }
+    },
+    "paperBox": {
+      "x": 70,
+      "y": 150,
+      "w": 940,
+      "h": 1170
+    },
+    "brollFrame": {
+      "y": 960,
+      "note": "framed (landscape) B-roll is centred on this y; title/tags live above it"
+    },
+    "faceObjectPosition": "50% 50%",
+    "safe": {
+      "bottom": 0.2,
+      "right": 0.12,
+      "top": 0.05
+    }
+  },
+  "pacing": {
+    "hookFullFaceMax": 0,
+    "captionMaxWords": 3,
+    "captionMaxSeconds": 1.6,
+    "brollShareTarget": [
+      0.45,
+      0.7
+    ],
+    "chapterSeconds": [
+      2.5,
+      8
+    ],
+    "eventsPer10s": [
+      3,
+      7
+    ],
+    "maxRowsPerChapter": 5,
+    "minChapterSeconds": 2.2
+  },
+  "jumpCuts": "Hidden by B-roll — the speaker is only on screen in short bursts, so cuts fall under footage or paper.",
+  "motion": {
+    "pop": {
+      "duration": 0.24,
+      "ease": "back.out(1.6)"
+    },
+    "rise": {
+      "duration": 0.32,
+      "ease": "power3.out"
+    },
+    "grow": {
+      "duration": 0.45,
+      "ease": "power2.out"
+    },
+    "kenBurns": {
+      "scale": 0.09,
+      "pan": 60
+    },
+    "dim": {
+      "opacity": 0.32,
+      "duration": 0.3
+    }
+  },
+  "sound": {
+    "notes": "Music bed under everything; quick whooshes on cuts to new footage, pops as red tags land, clicks on paper cards and checklists, a bass hit on the stamp.",
+    "music": {
+      "intent": "modern documentary tech background, subtle pulse, curious, no vocals",
+      "gainDb": -21
+    },
+    "auto": {
+      "minGap": 0.3,
+      "row": {
+        "key": "click-soft",
+        "gainDb": -10
+      },
+      "chapter": {
+        "key": "whoosh-short",
+        "gainDb": -11
+      },
+      "tags": {
+        "key": "pop",
+        "gainDb": -9
+      },
+      "paperTitle": {
+        "key": "click",
+        "gainDb": -11
+      },
+      "highlight": {
+        "key": "key-press",
+        "gainDb": -10
+      },
+      "checklist": {
+        "key": "click",
+        "gainDb": -9
+      },
+      "logos": {
+        "key": "click-soft",
+        "gainDb": -9
+      },
+      "chain": {
+        "key": "ping",
+        "gainDb": -11
+      },
+      "stamp": {
+        "key": "impact-bass-1",
+        "gainDb": -6
+      },
+      "cta": {
+        "key": "typing",
+        "gainDb": -11
+      },
+      "break": {
+        "key": "error",
+        "gainDb": -7
+      },
+      "dim": {
+        "key": "click-soft",
+        "gainDb": -13
+      },
+      "image": {
+        "key": "whoosh",
+        "gainDb": -12
+      }
+    }
+  },
+  "components": [
+    "image",
+    "tags",
+    "paperTitle",
+    "highlight",
+    "checklist",
+    "logos",
+    "map",
+    "chain",
+    "stamp",
+    "cta"
+  ],
+  "gallery": {
+    "tagline": "B-roll first: footage fills the screen, red tags and serif headlines land on the words, explanations move onto cream paper.",
+    "bestFor": [
+      "tech launches & product news",
+      "story-driven explainers",
+      "AI and tools breakdowns"
+    ],
+    "tags": [
+      "b-roll led",
+      "mono caption pills",
+      "red tags",
+      "paper cards & highlighter"
+    ],
+    "references": [
+      {
+        "creator": "Instagram explainer",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/Dd-KJ5gTchA/",
+        "title": "Pilot stabbed mid-flight / autoland"
+      },
+      {
+        "creator": "Instagram explainer",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/DdFMIMFobPG/",
+        "title": "iPhone Duo"
+      },
+      {
+        "creator": "Instagram explainer",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/Ddpi80Ahicm/",
+        "title": "Meta VR glasses"
+      },
+      {
+        "creator": "Instagram explainer",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/DeCczhMTU9A/",
+        "title": "ASD-STE100 prompting trick"
+      }
+    ]
+  }
+}

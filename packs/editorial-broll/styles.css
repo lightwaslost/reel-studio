@@ -1,0 +1,261 @@
+/* editorial-broll — colours come from pack.json → theme as CSS variables (compose.mjs). */
+#root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--night);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* Speaker: untimed wrapper; runtime sets its y per layout (0 full frame, 440 framed low under a panel). */
+#face { position: absolute; inset: 0; overflow: hidden; }
+#faceShift { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#faceShift video { width: 100%; height: 100%; object-fit: cover; object-position: var(--faceObj); display: block; }
+
+#stage { position: absolute; inset: 0; }
+
+/* Chapters are full-frame layers; the layout class decides what they paint. */
+.chapter { box-sizing: border-box; }
+.chapter.ly-paper {
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 34px;
+  padding: 150px 70px 600px;
+}
+.chapter.ly-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1.2px);
+  background-size: 7px 7px;
+  pointer-events: none;
+}
+.chapter.ly-paper > * { position: relative; }
+
+/* ---------- B-roll ---------- */
+.eb-broll { position: absolute; inset: 0; background: var(--night); overflow: hidden; }
+.eb-pic { position: absolute; overflow: hidden; }
+.eb-pic img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 50%; }
+.eb-cover { inset: 0; }
+.eb-blurfill { position: absolute; inset: -80px; }
+.eb-blurfill img { width: 100%; height: 100%; object-fit: cover; filter: blur(46px) brightness(0.55) saturate(1.1); display: block; }
+.eb-frame {
+  position: absolute;
+  left: 0;
+  width: 1080px;
+  top: var(--frameY);
+  translate: 0 -50%;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+/* Stock stills sometimes carry an ID strip on an edge: the picture box overhangs the frame by 3% per side. */
+.eb-frame .eb-pic { inset: -3%; }
+.eb-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.38) 100%); }
+.eb-over {
+  position: absolute;
+  left: 70px;
+  right: 70px;
+  top: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.eb-headline {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  font-size: 96px;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.5);
+  max-width: 940px;
+}
+.eb-credit { position: absolute; right: 24px; bottom: 420px; font: 600 18px "Inter"; color: rgba(255, 255, 255, 0.55); }
+.eb-missing { inset: 0; background: linear-gradient(160deg, #2a2a2e, #101012); }
+
+/* Red tags */
+.eb-tags { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.eb-tag {
+  display: block;
+  background: var(--red);
+  color: #fff;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  font-size: 46px;
+  line-height: 1.12;
+  padding: 4px 18px 8px;
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.eb-tags-split { position: absolute; left: 60px; right: 60px; top: 300px; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.eb-tags-split .eb-tag { font-size: 40px; }
+.eb-tagrow { position: absolute; left: 60px; right: 60px; top: 170px; }
+
+/* ---------- split (hook / product) ---------- */
+.eb-split { position: absolute; left: 0; top: 0; width: 1080px; height: var(--panelH); overflow: hidden; background: var(--night); }
+.eb-split-pic { inset: 0; }
+.eb-split-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%); }
+.eb-caps { position: absolute; left: 40px; right: 40px; bottom: 44px; display: flex; flex-direction: column; align-items: center; }
+.eb-caps-line {
+  display: block;
+  font-family: "Archivo Black", "Inter", sans-serif;
+  font-size: 104px;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- captions: tiny mono pills ---------- */
+#caps { position: absolute; left: 60px; width: 960px; height: 0; }
+.cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  justify-content: center;
+}
+.cap span {
+  display: inline-block;
+  background: var(--pill);
+  color: var(--pillText);
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 12px 18px 13px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.cap em { font-style: normal; color: var(--yellow); }
+
+/* ---------- paper components ---------- */
+.eb-ptitle { text-align: center; }
+.eb-ptitle h2 {
+  margin: 0;
+  font-family: "Barlow Condensed", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 150px;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.eb-psub {
+  margin: 16px auto 0;
+  padding-top: 12px;
+  border-top: 3px solid var(--ink);
+  width: fit-content;
+  font: 600 30px "Inter";
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--inkMuted);
+}
+
+.eb-card { background: var(--card); border-radius: 14px; padding: 34px 40px; box-shadow: 0 18px 40px rgba(20, 20, 20, 0.1); }
+.eb-card-label { font: 700 26px "Space Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--inkMuted); margin-bottom: 14px; }
+.eb-quote p { margin: 0; font: 400 60px/1.3 "Inter"; color: var(--ink); letter-spacing: -0.01em; }
+/* Highlighter: a background on the phrase itself so it follows line wraps (each line fragment fills). */
+.eb-mark {
+  background-image: linear-gradient(var(--yellow), var(--yellow));
+  background-repeat: no-repeat;
+  background-position: 0 70%;
+  background-size: 0% 82%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 4px;
+  margin: 0 -4px;
+}
+
+.eb-window { background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: 0 22px 50px rgba(20, 20, 20, 0.14); }
+.eb-bar { display: flex; align-items: center; gap: 10px; background: var(--cardBar); height: 46px; padding: 0 18px; }
+.eb-bar i { width: 14px; height: 14px; border-radius: 50%; background: var(--yellow); display: block; }
+.eb-bar span { flex: 1; height: 14px; margin-left: 14px; border-radius: 7px; background: #3a3a3a; display: block; }
+.eb-win-body { padding: 30px 40px 36px; }
+.eb-win-body h3 { margin: 0 0 22px; font: 700 80px "Barlow Condensed"; color: var(--ink); }
+.eb-win-body ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.eb-check { display: flex; align-items: center; gap: 24px; font: 400 56px "Inter"; color: var(--ink); }
+.eb-box { flex: 0 0 auto; width: 64px; height: 64px; border: 3px solid var(--ink); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.eb-tick { display: block; font: 800 44px "Inter"; font-style: normal; color: var(--ink); }
+.eb-check.is-yes .eb-box { background: var(--yellow); }
+.eb-check.is-no .eb-tick { color: var(--red); }
+.eb-check-text { position: relative; }
+.eb-strike-line { position: absolute; left: -4px; right: -4px; top: 52%; height: 5px; background: var(--red); display: block; transform-origin: left center; }
+
+.eb-logos { display: grid; gap: 22px; }
+.eb-logos.cols1 { grid-template-columns: 1fr; }
+.eb-logos.cols2 { grid-template-columns: 1fr 1fr; }
+.eb-logos.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+.eb-logo { background: var(--card); border-radius: 18px; padding: 34px 18px 28px; text-align: center; box-shadow: 0 14px 34px rgba(20, 20, 20, 0.1); position: relative; }
+.eb-logo-mark { height: 130px; display: flex; align-items: center; justify-content: center; }
+.eb-logo-mark img { max-height: 130px; max-width: 84%; object-fit: contain; }
+.eb-mono { width: 96px; height: 96px; border-radius: 50%; background: var(--ink); color: var(--yellow); display: flex; align-items: center; justify-content: center; font: 800 34px "Inter"; }
+.eb-logo-name { margin-top: 16px; font: 700 46px "Barlow Condensed"; letter-spacing: 0.01em; color: var(--ink); }
+.eb-logo-cap { margin-top: 6px; font: 400 30px "Inter"; color: var(--inkMuted); line-height: 1.25; }
+
+.eb-map { display: flex; justify-content: center; }
+.eb-map .map-label span { background: var(--ink); color: var(--yellow); font: 700 26px "Space Mono", monospace; padding: 6px 14px; border-radius: 8px; text-transform: uppercase; }
+.map { position: relative; }
+.map svg { display: block; }
+.map-label { position: absolute; width: 0; height: 0; }
+.map-label span { position: absolute; left: 0; top: 0; translate: -50% -50%; white-space: nowrap; }
+
+.eb-chain { display: flex; align-items: flex-start; }
+.eb-node { flex: 0 0 auto; width: 140px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.eb-node-dot {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 36px "Space Mono", monospace;
+  color: var(--ink);
+  box-sizing: border-box;
+}
+.eb-node-label { font: 700 36px "Barlow Condensed"; color: var(--ink); text-align: center; line-height: 1.05; }
+.eb-link { flex: 1 1 auto; height: 6px; margin-top: 53px; background: var(--ink); display: block; transform-origin: left center; }
+
+.eb-stamp-wrap { align-self: center; display: block; }
+.eb-stamp {
+  rotate: -5deg;
+  border: 7px solid var(--red);
+  color: var(--red);
+  font: 400 76px "Archivo Black";
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 10px 30px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.eb-cta {
+  position: absolute;
+  left: 110px;
+  right: 110px;
+  background: var(--card);
+  border-radius: 22px;
+  padding: 26px 34px 30px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.eb-cta.pos-low { top: 1500px; }
+.eb-cta.pos-paper { position: relative; left: auto; right: auto; top: auto; }
+.eb-cta-top { display: flex; align-items: center; gap: 16px; font: 400 26px "Inter"; color: var(--inkMuted); }
+.eb-cta-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--yellow), var(--red)); display: block; }
+.eb-cta-line { margin-top: 14px; font: 800 64px "Inter"; color: var(--ink); letter-spacing: -0.02em; display: flex; align-items: center; gap: 16px; }
+.eb-cta-kw { background: var(--yellow); padding: 0 12px; border-radius: 6px; display: inline-block; overflow: hidden; white-space: nowrap; }
+.eb-caret { width: 6px; height: 62px; background: var(--ink); display: block; }
+.eb-cta-sub { margin-top: 10px; font: 400 28px "Inter"; color: var(--inkMuted); }
