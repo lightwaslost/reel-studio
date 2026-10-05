@@ -1,7 +1,7 @@
 ---
 name: reel-pack
 description: Turn reference reels into a reusable editing style ("pack") for /reel — download them (YouTube, Instagram, X, TikTok), measure how they are edited, build a pack under packs/, render the shared demo clip in that style, and publish it to the style gallery. Use this whenever the user shares links to other people's reels/shorts and wants that look ("copy this style", "make a pack from these", "edit like this creator", "add this to the style library"), sends a batch of reference videos, or asks to upgrade an existing style with new references — even if they don't say "pack".
-compatibility: Runs inside the reel-edit repo. Needs node ≥ 22, ffmpeg/ffprobe, whisper-cli (library/models/ggml-small.bin), yt-dlp, agent-browser (Instagram via fastdl.app), npx hyperframes@0.8.124, the heygen CLI signed in (music, stock stills), and the Vercel CLI logged in to publish the gallery.
+compatibility: Runs inside the reel-edit repo. Needs node ≥ 22, ffmpeg/ffprobe, whisper-cli (library/models/ggml-small.bin), yt-dlp, agent-browser (Instagram via sssinstagram.com, fastdl.app fallback), npx hyperframes@0.8.124, the heygen CLI signed in (music, stock stills), and the Vercel CLI logged in to publish the gallery.
 ---
 
 # /reel-pack — reference reels in, a new style pack out
@@ -14,7 +14,9 @@ batch so the user isn't surprised.
 
 1. **Fetch** — `node pipeline/fetch-refs.mjs <batch> <links…>` → `references/<batch>/*.mp4` + `refs.json`.
    Pasted links are often glued together; the script splits them. Instagram blocks anonymous downloads, so it
-   goes through fastdl.app in a headless browser; report any post that fails and carry on with the rest.
+   goes through free web downloaders (sssinstagram.com, then fastdl.app) in a headless browser — these sites
+   die without notice, so if all fail, add a working one to `igSites()` in fetch-refs.mjs. Report any post
+   that fails and carry on with the rest.
 
 2. **Triage the batch** (ANALYSIS.md §0) — one grid with three frames per reel, labelled by id. Batches mix
    styles more often than not (one batch of 7 held 3), and some match packs we already have. Decide per cluster:

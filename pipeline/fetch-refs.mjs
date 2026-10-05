@@ -55,15 +55,38 @@ if (list.some((u) => /instagram\.com/.test(u))) {
 }
 console.log(`${refs.length} references → ${path.relative(ROOT, dir)}/`);
 
+// Free web downloaders, tried in order (they come and go: fastdl.app started 404ing in Oct 2026).
+// Both return a signed media.<host>/get link; their ad scripts open popup tabs, so every tab is searched.
+function igSites() { return [
+  { home: "https://sssinstagram.com/en", host: "media.sssinstagram.com/get" },
+  { home: "https://fastdl.app/en", host: "media.fastdl.app/get" },
+]; }
+
 function viaFastdl(url, file) {
   const ab = (...a) => run("agent-browser", ["--session", "refs", ...a], { stdio: ["ignore", "pipe", "pipe"] });
-  ab("open", "https://fastdl.app/en");
-  ab("wait", "--load", "networkidle");
-  ab("fill", "input", url);
-  ab("find", "role", "button", "click", "--name", "Download");
-  ab("wait", "--fn", "Array.from(document.querySelectorAll('a[href]')).some(a=>a.href.includes('media.fastdl.app/get'))");
-  const out = ab("eval", "Array.from(document.querySelectorAll('a[href]')).map(a=>a.href).find(h=>h.includes('media.fastdl.app/get'))||''");
-  const link = (out.match(/https:\/\/media\.fastdl\.app[^\s"\\]*/) || [])[0];
-  if (!link) throw new Error("fastdl returned no video link (private post or carousel without video?)");
-  run("curl", ["-sL", "-A", "Mozilla/5.0", link, "-o", file]);
+  const errors = [];
+  for (const site of igSites()) {
+    try {
+      try { ab("close"); } catch {}
+      ab("open", site.home);
+      ab("wait", "--load", "networkidle");
+      ab("fill", "input", url);
+      ab("press", "Enter");
+      ab("wait", "10000");
+      const tabs = [...ab("tab", "list").matchAll(/\[(t\d+)\]/g)].map((m) => m[1]);
+      for (const t of tabs) {
+        ab("tab", t);
+        const out = ab("eval", `Array.from(document.querySelectorAll('a[href]')).map(a=>a.href).find(h=>h.includes('${site.host}'))||''`);
+        const link = (out.match(/https:\/\/media\.[a-z.]+\/get[^\s"\\]*/) || [])[0];
+        if (link) {
+          run("curl", ["-sL", "-A", "Mozilla/5.0", link, "-o", file]);
+          return;
+        }
+      }
+      errors.push(`${site.home}: no video link`);
+    } catch (e) {
+      errors.push(`${site.home}: ${e.message.split("\n")[0]}`);
+    }
+  }
+  throw new Error(`no downloader worked (private post or carousel without video?) — ${errors.join("; ")}`);
 }
