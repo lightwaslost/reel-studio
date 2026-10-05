@@ -1,0 +1,91 @@
+/* split-broll — colours from pack.json → theme tokens (injected on :root by compose.mjs).
+   Geometry at 1080×1920: panel 0–1110 (split/list) or 0–1600 (full); seam band 1110–1250 holds the caption
+   (1170, one line); face 1250–1920 in split; PIP 96,1150 420×440 in list. */
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Figtree", system-ui, sans-serif; }
+#face { position: absolute; overflow: hidden; background: #000; outline: 0 solid rgba(255,255,255,0.88); outline-offset: 0; }
+#face video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#seam { position: absolute; left: 0; top: 1250px; width: 1080px; height: 70px; background: linear-gradient(#000, rgba(0,0,0,0)); opacity: 0; pointer-events: none; }
+#shade { position: absolute; left: 0; top: 1050px; width: 1080px; height: 870px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.8)); opacity: 0; pointer-events: none; }
+#stage { position: absolute; inset: 0; }
+.chapter { overflow: hidden; }
+
+/* Captions: own band per layout (pack.json → layout.layouts.<name>.capTop), never on the face or a graphic.
+   split: one line, 40 px on the black seam band (3 words max). face: over the torso shade, well below the chin. */
+#caps { position: absolute; inset: 0; pointer-events: none; }
+.cap { position: absolute; left: 60px; right: 60px; text-align: center; font-weight: 500; font-size: 40px; line-height: 1.15; color: #fff; letter-spacing: -0.005em; }
+.cap.face { font-size: 54px; font-weight: 600; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+.cap.full, .cap.list { font-size: 44px; }
+.cap em { font-style: normal; color: var(--accent); }
+
+/* Pills (name tags, tags) */
+.c-pill { position: absolute; background: var(--pill); color: #fff; font-weight: 600; font-size: 30px; padding: 8px 20px; border-radius: 10px; white-space: nowrap; }
+
+/* B-roll image panel with a fade into the black seam */
+.c-img { position: absolute; left: 0; top: 0; width: 1080px; height: var(--panelH); overflow: hidden; background: var(--panel); }
+.c-img .kb { position: absolute; inset: 0; transform-origin: 50% 45%; }
+.c-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.c-img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 240px; background: linear-gradient(rgba(0,0,0,0), #000); }
+.L-full .c-img::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55)); }
+.c-img-pill { left: 50%; translate: -50% 0; top: calc(var(--panelH) - 330px); }
+
+/* Logos: white studio panel (or dark) with a hero tile or a grid of tiles */
+.c-logos { position: absolute; left: 0; top: 0; width: 1080px; height: var(--panelH); overflow: hidden; }
+.c-logos.light { background: radial-gradient(ellipse at 50% 40%, #FFFFFF, #E4E4E0 75%); color: var(--ink); }
+.c-logos.dark { background: radial-gradient(ellipse at 50% 40%, #1E1F22, #050505 75%); color: #fff; }
+.c-logos::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 240px; background: linear-gradient(rgba(0,0,0,0), #000); }
+.c-tags { position: absolute; top: 120px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
+.c-tags .c-pill { position: relative; }
+.c-hero { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--panelH) - 200px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+.c-lg { background: #fff; border-radius: 30px; box-shadow: 0 16px 40px rgba(0,0,0,.14); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--ink); }
+.c-lg.hero { width: 320px; height: 320px; border-radius: 64px; }
+.c-lg.hero .c-mark { width: 230px; height: 230px; }
+.c-hero-pill { position: relative; }
+.c-mark { width: 78%; height: 120px; display: flex; align-items: center; justify-content: center; }
+.c-mark img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.c-mono { width: 120px; height: 120px; border-radius: 50%; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 46px; }
+.c-lg b { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; text-align: center; padding: 0 10px; }
+.c-grid { position: absolute; left: 70px; right: 70px; top: 250px; height: calc(var(--panelH) - 500px); display: grid; gap: 26px; align-content: center; }
+.c-grid .c-lg { height: 250px; }
+.c-grid.g2 { grid-template-columns: 1fr 1fr; } .c-grid.g2 .c-lg { height: 340px; }
+.c-grid.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.c-grid.g4 { grid-template-columns: 1fr 1fr; }
+.c-grid.g5, .c-grid.g6 { grid-template-columns: 1fr 1fr 1fr; } .c-grid.g5 .c-lg, .c-grid.g6 .c-lg { height: 230px; }
+.c-grid.g5 .c-lg b, .c-grid.g6 .c-lg b { font-size: 26px; }
+
+/* Clipping: white article card on a deep green backdrop; marks sweep a black highlight */
+.c-clip-bg { position: absolute; left: 0; top: 0; width: 1080px; height: var(--panelH); background: radial-gradient(ellipse at 50% 35%, #3E7A63, #1C4434 80%); }
+.c-clip-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 240px; background: linear-gradient(rgba(0,0,0,0), #000); }
+.c-clip { position: absolute; left: 70px; right: 70px; top: 150px; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+.c-clip-head { background: #D7282F; color: #fff; padding: 18px 34px; font-weight: 800; font-size: 34px; letter-spacing: 0.02em; text-transform: uppercase; }
+.c-clip p { margin: 0; padding: 30px 38px 38px; color: #141414; font-size: 48px; line-height: 1.38; font-weight: 500; }
+.c-clip .mk { background-image: linear-gradient(#111, #111); background-repeat: no-repeat; background-size: 0% 100%; padding: 2px 4px; }
+
+/* Stat: giant white word/number over full-frame footage */
+.c-stat { position: absolute; left: 40px; right: 40px; top: 0; height: var(--panelH); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; z-index: 2; }
+.c-stat::before { content: ""; position: absolute; left: -40px; right: -40px; top: 0; bottom: 0; z-index: -1; background: radial-gradient(ellipse 70% 38% at 50% 50%, rgba(0,0,0,0.62), rgba(0,0,0,0) 100%); }
+.c-stat .v { font-weight: 900; font-size: 300px; line-height: .9; letter-spacing: -0.04em; color: #fff; text-shadow: 0 10px 50px rgba(0,0,0,.45); }
+.c-stat .v.long { font-size: 170px; letter-spacing: -0.03em; }
+.c-stat .s { font-family: "Newsreader", serif; font-style: italic; font-weight: 500; font-size: 80px; line-height: 1.05; text-shadow: 0 2px 6px rgba(0,0,0,.7), 0 4px 30px rgba(0,0,0,.7); max-width: 900px; }
+.acc { color: var(--accent); font-weight: inherit; }
+
+/* List item: #NN (# white, digits lime) + description, right of the face PIP */
+.c-item { position: absolute; left: 556px; top: 1146px; width: 470px; }
+.c-item .no { font-weight: 900; font-size: 168px; line-height: .86; letter-spacing: -0.04em; color: var(--accent); transform-origin: 0 50%; }
+.c-item .no span { color: #fff; }
+.c-item p { margin: 18px 0 0; font-size: 40px; line-height: 1.24; font-weight: 600; color: #fff; }
+
+/* Fan: country cards around the centre of the panel */
+.c-fan { position: absolute; left: 0; top: 0; width: 1080px; height: calc(var(--panelH) - 200px); }
+.c-fan.solo::before { content: ""; position: absolute; left: 0; top: 0; width: 1080px; height: var(--panelH); background: radial-gradient(ellipse at 50% 40%, #1E1F22, #050505 75%); }
+.c-fcard { position: absolute; width: 220px; height: 270px; background: #141416; border: 2px solid rgba(255,255,255,.14); border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.c-fcard b { font-size: 28px; font-weight: 700; color: #fff; }
+.c-fcard .map { transform: scale(1); }
+.c-fan-center { position: absolute; left: 50%; top: 50%; translate: -50% -50%; text-align: center; font-family: "Newsreader", serif; font-style: italic; font-weight: 500; font-size: 78px; line-height: 1; width: 380px; color: #fff; }
+.map { position: relative; } .map svg { display: block; }
+
+/* say / end: two-tier line on the full face, below the chin */
+.c-say { position: absolute; left: 50px; right: 50px; top: 1340px; text-align: center; }
+.c-say .lead { font-size: 54px; font-weight: 500; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+.c-say .big { font-family: "Newsreader", serif; font-style: italic; font-weight: 500; font-size: 104px; line-height: 1.02; letter-spacing: -0.01em; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.55); margin-top: 4px; }
+.c-end .big { font-size: 128px; }
+.c-end .sub { margin-top: 18px; font-size: 40px; font-weight: 500; color: var(--textMuted); }

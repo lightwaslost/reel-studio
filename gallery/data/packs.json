@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-04T21:01:33.211Z",
+  "generatedAt": "2026-10-05T14:47:34.406Z",
   "packs": [
     {
       "name": "cinematic-trend",
@@ -432,6 +432,79 @@
         "poster": "/samples/sketch-split.jpg",
         "duration": 101.3,
         "sizeMB": 7.2
+      }
+    },
+    {
+      "name": "split-broll",
+      "label": "Split B-roll",
+      "summary": "B-roll, logos and article clippings fill the top 58 % of the frame; the presenter sits underneath, joined by a black seam that carries a tiny 1–3-word caption. Every few seconds it breaks out: full-face with a two-tier sans + italic-serif line, full-frame footage with a giant stat, or a numbered list card (#02 in lime beside a face picture-in-picture).",
+      "tagline": "Footage and logos on top, you underneath — with full-face punch-ins, giant stats and numbered list cards.",
+      "bestFor": [
+        "news and tech explainers",
+        "listicles (5 things…)",
+        "company and product breakdowns"
+      ],
+      "tags": [
+        "fast",
+        "b-roll",
+        "split screen",
+        "listicle",
+        "serif emphasis"
+      ],
+      "references": [
+        {
+          "creator": "Unknown (Indian AI/tech explainer)",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/p/DcjD61cg9HO/",
+          "title": "OpenAI will call it AGI by the end of 2026"
+        },
+        {
+          "creator": "Unknown (Indian AI/tech explainer)",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/p/DcqlaAIA8NN/",
+          "title": "A farm with no soil, no sun and no farmers"
+        },
+        {
+          "creator": "Unknown (Indian AI/tech explainer)",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/p/DdJxWKigpj5/",
+          "title": "5 crazy things people are building with GPT-6 Astra"
+        },
+        {
+          "creator": "Unknown (Indian AI/tech explainer)",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/p/DdNutj0g2QM/",
+          "title": "JioPC: a computer that lives in a data center"
+        }
+      ],
+      "components": [
+        "image",
+        "logos",
+        "clipping",
+        "stat",
+        "item",
+        "fan",
+        "say",
+        "end"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          4,
+          8
+        ],
+        "captionMaxWords": 3,
+        "captionMaxSeconds": 1.6,
+        "minChapterSeconds": 1.4,
+        "maxRowsPerChapter": 4,
+        "hookFullFaceMax": 0
+      },
+      "soundNotes": "Reference: continuous music bed ~15–20 dB under the voice (pause floor −28…−34 dBFS vs voice p95 −11), short whooshes on B-roll swaps, soft clicks/pops on text. Cues set to peak 4–12 dB under voice.",
+      "jumpCuts": "Jump cuts hide under layout switches every 2–5 s (split ↔ face ↔ full ↔ list) and under B-roll swaps; the face is never on screen full-size for more than ~4 s.",
+      "sample": {
+        "video": "/samples/split-broll.mp4",
+        "poster": "/samples/split-broll.jpg",
+        "duration": 101.3,
+        "sizeMB": 6.3
       }
     }
   ]
