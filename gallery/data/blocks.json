@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T12:50:56.877Z",
+  "generatedAt": "2026-10-14T12:55:05.697Z",
   "blocks": [
     {
       "id": "logos",
@@ -920,6 +920,88 @@
           "at": 97.7,
           "poster": "/blocks/cyber-hud/cta.jpg",
           "video": "/blocks/cyber-hud/cta.mp4"
+        }
+      }
+    },
+    "paper-collage": {
+      "label": "Paper Collage",
+      "blocks": {
+        "map": {
+          "type": "map",
+          "what": "Japan, USA, Netherlands, Taiwan, Korea, China",
+          "at": 7.06,
+          "poster": "/blocks/paper-collage/map.jpg",
+          "video": "/blocks/paper-collage/map.mp4"
+        },
+        "number": {
+          "type": "stat",
+          "what": "90 SEC",
+          "at": 11.3,
+          "poster": "/blocks/paper-collage/number.jpg",
+          "video": "/blocks/paper-collage/number.mp4"
+        },
+        "list": {
+          "type": "checklist",
+          "what": "Before the chip",
+          "at": 16.3,
+          "poster": "/blocks/paper-collage/list.jpg",
+          "video": "/blocks/paper-collage/list.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "The machines",
+          "at": 37.9,
+          "poster": "/blocks/paper-collage/logos.jpg",
+          "video": "/blocks/paper-collage/logos.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "Choke point",
+          "at": 22.3,
+          "poster": "/blocks/paper-collage/stamp.jpg",
+          "video": "/blocks/paper-collage/stamp.mp4"
+        },
+        "compare": {
+          "type": "boxes",
+          "what": "Nvidia, TSMC",
+          "at": 64.7,
+          "poster": "/blocks/paper-collage/compare.jpg",
+          "video": "/blocks/paper-collage/compare.mp4"
+        },
+        "photo": {
+          "type": "image",
+          "what": "image",
+          "at": 39.2,
+          "poster": "/blocks/paper-collage/photo.jpg",
+          "video": "/blocks/paper-collage/photo.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "The real risk",
+          "at": 92.6,
+          "poster": "/blocks/paper-collage/chain.jpg",
+          "video": "/blocks/paper-collage/chain.mp4"
+        },
+        "quote": {
+          "type": "clipping",
+          "what": "Think of them as the companies that make the software that N",
+          "at": 72,
+          "poster": "/blocks/paper-collage/quote.jpg",
+          "video": "/blocks/paper-collage/quote.mp4"
+        },
+        "headline": {
+          "type": "title",
+          "what": "Connected + stacked",
+          "at": 79.8,
+          "poster": "/blocks/paper-collage/headline.jpg",
+          "video": "/blocks/paper-collage/headline.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 97.7,
+          "poster": "/blocks/paper-collage/cta.jpg",
+          "video": "/blocks/paper-collage/cta.mp4"
         }
       }
     }

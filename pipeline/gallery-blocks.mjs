@@ -43,7 +43,7 @@ for (const name of fs.readdirSync(PACKS)) {
       const times = [row.at, ...subTimes(row)].filter(Number.isFinite);
       const first = times.length ? Math.min(...times) : ch.start;
       const last = times.length ? Math.max(...times) : ch.start;
-      const shot = Math.max(first, Math.min(last + 0.6, ch.end - 0.1));
+      const shot = Math.max(first, Math.min(last + 0.6, ch.end - 0.5)); // clear of a block's exit animation
       const what = (row.countries || []).map((c) => c.label || c.name).join(", ") || row.text || row.name || row.title || row.value || row.lead || (row.items || []).map((i) => i.name || i.text || i.label || i.value).filter(Boolean).slice(0, 3).join(", ") || row.type;
       if (!cands.has(b)) cands.set(b, []);
       cands.get(b).push({ type: row.type, shot, first, what: String(what).slice(0, 60) });
