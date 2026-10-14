@@ -2,7 +2,7 @@
   "name": "cel-boil",
   "label": "Cel Boil",
   "reference": "mg-styles-15 / Frame-by-Frame Line Boil (HAND MADE)",
-  "summary": "Hand-made frame-by-frame cel animation on warm paper around a clean talking head: ink lines boil every drawing, motion runs on 2s, words pop with smear frames, stats explode out of yellow-red starbursts with sparks and speed lines, and every layout cut is covered by a puff of cartoon smoke.",
+  "summary": "Hand-made frame-by-frame cel animation for what you say: name a company and its real logo pops onto a hand-inked card, name countries and a map traced in boiling ink gets them hand-coloured, photos sit under a boiling ink frame, numbers explode out of starbursts \u2014 all on warm paper, on 2s, with the face clean in a boiling frame.",
   "canvas": {
     "width": 1080,
     "height": 1920,
@@ -113,48 +113,90 @@
         "key": "swish",
         "gainDb": -12
       },
-      "doodle": {
+      "logos": {
         "key": "pop",
         "gainDb": -9
+      },
+      "map": {
+        "key": "scribble",
+        "gainDb": -10
+      },
+      "image": {
+        "key": "fwoosh",
+        "gainDb": -10
+      },
+      "stat": {
+        "key": "strike",
+        "gainDb": -8
+      },
+      "checklist": {
+        "key": "scribble",
+        "gainDb": -10
+      },
+      "chain": {
+        "key": "pop",
+        "gainDb": -10
       },
       "title": {
         "key": "fwoosh",
         "gainDb": -10
       },
-      "burst": {
+      "clipping": {
+        "key": "scribble",
+        "gainDb": -11
+      },
+      "stamp": {
         "key": "strike",
         "gainDb": -8
       },
-      "poof": {
-        "key": "poof",
+      "boxes": {
+        "key": "boing",
         "gainDb": -10
+      },
+      "icons": {
+        "key": "pop",
+        "gainDb": -9
+      },
+      "comment": {
+        "key": "sparkle",
+        "gainDb": -8
       }
     }
   },
   "components": [
-    "doodle",
+    "logos",
+    "map",
+    "image",
+    "stat",
+    "checklist",
+    "chain",
     "title",
-    "burst",
-    "poof"
+    "clipping",
+    "stamp",
+    "boxes",
+    "icons",
+    "comment"
   ],
   "gallery": {
-    "tagline": "One line a creator would understand.",
+    "tagline": "Hand-drawn cel animation for what you say: real logos on boiling ink cards, a hand-traced map that colours in the countries you name, photos under wobbling ink frames.",
     "bestFor": [
-      "content type 1",
-      "content type 2"
+      "playful explainers",
+      "storytelling and history",
+      "brands that want a hand-made feel"
     ],
     "tags": [
-      "pace",
-      "look",
-      "graphics",
-      "sound"
+      "hand-drawn",
+      "line boil",
+      "cartoon",
+      "paper",
+      "split screen"
     ],
     "references": [
       {
-        "creator": "mg-styles-15 \u00b7 05-cel-boil",
-        "platform": "instagram",
-        "url": "https://\u2026",
-        "title": "\u2026"
+        "creator": "mg-styles-15 \u00b7 Frame-by-Frame / Line Boil (Claude Opus 5.5)",
+        "platform": "x",
+        "url": "https://vincentwei1021.github.io/mg-styles-15/#05-cel-boil",
+        "title": "HAND MADE \u2014 10 s cel-boil film"
       }
     ]
   },
