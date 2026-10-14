@@ -93,3 +93,37 @@ Packs converted from `references/mg-styles-15` (see `references/mg-convert.md` o
   per-reel mgaudio bed; music-gen opens the bus filter/level on high-energy layouts (recipes alone stay flat).
   Sound names per style: `vendor/mgaudio/mgaudio/recipes/__init__.py` → STYLES; functions in `sfx.py`, `chip.py`.
 - Render cost: the probe (two simple scenes, 101 s, 540p preview) took 217 s; pixel-quest numbers in its REFERENCE.md.
+
+### 7.1 The move library, carries and the camera (`pipeline/lib/motion.js` → `window.MOV`)
+Every engine page loads `motion.js` after the shim and before the pack's engine files. All moves are pure functions
+of absolute time (seconds) that return numbers — use them instead of hand-rolled easing, so packs share one feel and
+everything stays seek-safe. Tests: `pipeline/test/motion.test.mjs`.
+- curves: `ease.{sineInOut, cubicOut, cubicInOut, expoOut, expoIn, expoInOut, backOut}`, `spring(tau, {zeta, omega})`
+  (ζ < 1 overshoots), `steps(t, fps)` for stop-motion packs, `hash` / `rng(seed)` (never `Math.random`).
+  Snaps (`expoOut`) and springs land; one soft S-curve everywhere makes every move the same.
+- enter: `wordRise`, `popIn`, `liftOut`, `maskRise`. contact: `impact` (squash + ring-out), `shake(t, tHit)`.
+- **carry** (the next beat grows out of this one): `morphRect` (one rect becomes another), `iris` (a disc opens
+  from a point until it covers the frame), `zoomThrough` (log-space push until a target fills the frame),
+  `hop` (an arc between two points — land it with `impact`), `gather` (many fold into one).
+- **camera**: `camera(t, keys)` (zoom interpolated in log space), `view(cam, depth)` → a 2D matrix for a layer at
+  `depth` (0 = focus plane; +farther moves/zooms less; −nearer more), `dof(depth, focus)` → blur px,
+  `operator(t, {rests})` → a slow hand-held float that is exactly zero inside declared rests, `project(M, x, y)`.
+
+**Carry, don't replace.** A reel where every chapter is a fresh slide reads as a slideshow even with good rhythm.
+At chapter boundaries that matter, something on screen should survive and move into the next beat. Storyboard:
+a chapter's `carry: {from: "<row id of the chapter before>", move: "hop" | "iris", until?, dur?}` (boundary =
+this chapter's start). Proving ground: `packs/grid-collage/engine/30-carry.js` — the source row holds still at
+its chapter's end (no exit flip) and a whole-reel carry canvas takes it from exactly its rest rect (the same pure
+`restGeom` the object scene uses, so the hand-off is pixel-continuous): `hop` collects the beat's examples as
+small labelled stickers in the top corners until `until`; `iris` opens a yellow disc from the object onto the
+boundary and drains it from the centre into the next beat. Carry layers must sit above the chapters AND the face
+(z-index), or the move happens behind the content. Bare cuts stay right for bursts of hits and the end card.
+
+**Rests are still.** Give the frame at least one near-still stretch; a camera that never stops (or a push in every
+hold) reads as restless. Keep `operator` amplitudes to a few px, zero in rests.
+
+**Parallax (the "Vox documentary" move).** One coherent scene split into depth layers (generate each layer
+separately — far plate, mid, near framing objects on white → cut out), one camera through `view(cam, depth)`,
+`dof` by distance from the speaker's plane, foreground only at frame edges (never over the face or hands), the
+speaker graded to the scene's light, text the viewer must read capped at ~1 px blur. Worked example:
+scratchpad parallax test (study / fab variants) — `~/Downloads/mg-packs/5-cutout-test/parallax-v2.mp4`.

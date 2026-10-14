@@ -74,3 +74,14 @@ Bed: dusty lo-fi boom-bap (piano, vinyl) generated per reel.
 1. Captions never cover the face or any element; object beats are clipped to their zone in split layouts.
 2. The face stays clean video.
 3. Only facts the speaker said; only objects the speaker named or clearly implied.
+
+## Carries across chapter boundaries (`engine/30-carry.js`)
+A chapter may name the object row of the chapter right before it that should survive the cut:
+`"carry": {"from": "<row id>", "move": "hop" | "iris", "until": <reel s>?, "dur": <s>?}`.
+- `hop` — the object hops into a top-corner slot as a small labelled sticker and stays until `until` (default
+  +2.5 s). Use it when the next beats are *examples of the same idea*: "choke points" → crate, then noodles, then
+  toilets collect along the top while each new one lands. Consecutive hops fill the next slots.
+- `iris` — a yellow disc opens from the object onto the boundary and drains from the page centre into the next
+  beat. Use it when the next beat *is about* this object (the GPU → "Nvidia designs, TSMC makes").
+Only object rows (`type: "object"`) can be carried. The source row holds still at its chapter's end instead of
+flipping away. Don't carry every boundary: 2–4 per reel, where the meaning continues.

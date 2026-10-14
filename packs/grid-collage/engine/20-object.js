@@ -81,6 +81,22 @@
     const r = [4, -1.5, 0][Math.min(k, 2)]; return { dx: 0, dy: 0, sx: 1, sy: 1, rot: -dir * r * DEG, moving: k < 2, dir };
   }
 
+  // ---------------------------------------------------------------- rest geometry (shared with the carry layer)
+  // Where an object row rests: centre, drawn size and scale for its zone. Pure, so a carry on the other side of a
+  // chapter boundary computes exactly the same rect and the hand-off is pixel-continuous.
+  function restGeom(row, o, z, full, id) {
+    const stage = row.stage || (id % 2 ? 'ring' : 'table');
+    const boxW = z.w * (row.s ?? (full ? 0.72 : 0.6)), boxH = z.h * (full ? 0.42 : 0.56), sc = Math.min(boxW / o.width, boxH / o.height);
+    const ow = o.width * sc, oh = o.height * sc, cx = z.x + z.w / 2;
+    const gy = stage === 'table' ? z.y + z.h * (full ? 0.66 : 0.8) : 0;
+    const cy = stage === 'table' ? gy + 26 - oh / 2 : z.y + z.h * (full ? 0.46 : 0.5);
+    return { cx, cy, ow, oh, sc, gy, stage };
+  }
+  // A carry leaving this row at its chapter's end (window.REEL.carries, compose.mjs): the object holds instead of
+  // flipping away, so the carry layer can take it from exactly where it rests.
+  const carriedOut = (row) => (R().carries || []).some((c) => c.from === row.id);
+  window.GCO = { restGeom, measureHand, drawHand, seedOf, zoneAt, layoutAt };
+
   // ---------------------------------------------------------------- scene
   MG.scene('gcObject', {
     async preload() { await P.base(); return {}; },
@@ -102,10 +118,8 @@
       const enter = row.enter || ({ drop: 'drop', pinch: 'slide', hold: 'pop', punch: 'pop' }[verb]) || ['flip', 'pop', 'slam'][id % 3];
 
       // object size: fit a box (fraction of the zone), keep aspect
-      const o = st.obj, boxW = z.w * (row.s ?? (full ? 0.72 : 0.6)), boxH = z.h * (full ? 0.42 : 0.56), sc = Math.min(boxW / o.width, boxH / o.height);
-      const ow = o.width * sc, oh = o.height * sc, cx = z.x + z.w / 2;
-      const gy = stage === 'table' ? z.y + z.h * (full ? 0.66 : 0.8) : 0;
-      const cy = stage === 'table' ? gy + 26 - oh / 2 : z.y + z.h * (full ? 0.46 : 0.5);
+      const o = st.obj, { cx, cy, ow, oh, sc, gy } = restGeom(row, o, z, full, id);
+      const held = carriedOut(row);
 
       // everything stays inside the beat's band: in split layouts nothing may reach the caption strip or the face
       c.save(); if (!full) { c.beginPath(); c.rect(0, 0, W, z.y + z.h + 12); c.clip(); }
@@ -134,7 +148,7 @@
       // exit: card flip away, or flicked off by the hand
       let fl = null;
       if (verb === 'flick') { const kf = ks(t, outAt); if (kf >= 0) { if (kf > 4) return void c.restore(); fl = { dx: -1, k: kf }; e.dx -= [60, 260, 600, 1000, 1500][kf]; e.dy -= [20, 90, 160, 200, 220][kf]; e.rot -= kf * 22 * DEG; e.moving = true; } }
-      else { const f = P.cardFlip(ks(t, box.end - 4 / 12), true); if (!f) return void c.restore(); if (f.moving) { e.sx *= f.sx; e.rot += f.rot; e.moving = true; } }
+      else if (!held) { const f = P.cardFlip(ks(t, box.end - 4 / 12), true); if (!f) return void c.restore(); if (f.moving) { e.sx *= f.sx; e.rot += f.rot; e.moving = true; } }
 
       // punch impact: starburst behind the contact point, sparks
       const fromR = row.from !== 'left', contactX = cx + (fromR ? ow * 0.42 : -ow * 0.42), contactY = cy - oh * 0.05;
@@ -171,7 +185,7 @@
       // ---- label strip under the object (2 drawings after it lands)
       if (row.label && kIn >= 2) {
         const ly = (stage === 'table' ? Math.min(gy + 46 + 62, z.y + z.h - 44) : Math.min(cy + oh / 2 + 70, z.y + z.h - 44)), [lx, lyj, lr] = P.jit(id + 5, t, 1.2, 12);
-        const ef = P.cardFlip(ks(t, box.end - 4 / 12), true); if (!ef) return void c.restore();
+        const ef = held ? { sx: 1 } : P.cardFlip(ks(t, box.end - 4 / 12), true); if (!ef) return void c.restore();
         c.save(); c.translate(cx + lx, ly + lyj); c.rotate(-2.5 * DEG + lr); c.scale(ef.sx, 1);
         c.font = '400 60px "Bebas Neue"'; c.letterSpacing = '3px'; const txt = String(row.label).toUpperCase(), tw = c.measureText(txt).width;
         P.shadow(c, 0.1); P.tornStrip(c, tw + 60, 80, id + 6, 7); const yel = dark || stage === 'table'; c.fillStyle = yel ? P.YEL : '#141414'; c.fill(); P.noShadow(c);

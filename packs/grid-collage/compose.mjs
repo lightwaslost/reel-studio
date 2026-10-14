@@ -31,11 +31,14 @@ ${capCss}`;
   // (chapter `sheet`), from the library scans pack.json "library.background" names (kraft first, newsprint second)
   const [kraft, news] = (sb.libAsset?.background || []).map((id) => api.ctx.asset(id));
   const sheets = sb.chapters.filter((c) => c.sheet).map((c) => ({ start: c.start, end: c.end, kind: c.sheet, id: c.id }));
+  // carries (engine/30-carry.js): a chapter's `carry` {from: <row id of the chapter before>, move: hop|iris, until?,
+  // dur?} — what survives the boundary at the chapter's start
+  const carries = sb.chapters.filter((c) => c.carry?.from).map((c) => ({ at: c.start, ...c.carry }));
 
   return page(api, {
     css,
-    body: `${whole("gcpage", "gcPage", { textures })}\n${whole("gcsheets", "gcSheets", { sheets, kraft, news })}\n<div id="stage">\n${api.chaptersHtml}\n</div>\n${whole("gcover", "gcOverlay")}\n<div id="caps">\n${caps}\n</div>`,
+    body: `${whole("gcpage", "gcPage", { textures })}\n${whole("gcsheets", "gcSheets", { sheets, kraft, news })}\n<div id="stage">\n${api.chaptersHtml}\n</div>\n${carries.length ? whole("gccarry", "gcCarry") + "\n" : ""}${whole("gcover", "gcOverlay")}\n<div id="caps">\n${caps}\n</div>`,
     // chapter transitions for the overlay (05-moves.js: tear | flip | slam), on the chapter's start; inverts for the page
-    reel: { layouts, geometry: L.layouts, inverts, faceZones: sb.face?.zones || [], facePosition: sb.face?.objectPosition || L.faceObjectPosition, transitions: sb.chapters.filter((c) => c.transition).map((c) => ({ at: c.start, kind: c.transition })) },
+    reel: { layouts, geometry: L.layouts, inverts, carries, faceZones: sb.face?.zones || [], facePosition: sb.face?.objectPosition || L.faceObjectPosition, transitions: sb.chapters.filter((c) => c.transition).map((c) => ({ at: c.start, kind: c.transition })) },
   });
 }

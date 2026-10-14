@@ -99,11 +99,13 @@ export function mgEngine(api) {
   const dest = path.join(api.out, "assets", "mg");
   fs.mkdirSync(dest, { recursive: true });
   fs.copyFileSync(new URL("./mg-engine.js", import.meta.url), path.join(dest, "mg-engine.js"));
+  // The shared move library (window.MOV: springs, carries, camera/parallax) loads before every pack engine.
+  fs.copyFileSync(new URL("./motion.js", import.meta.url), path.join(dest, "motion.js"));
   const eng = path.join(api.packDir, "engine");
   const files = fs.existsSync(eng) ? fs.readdirSync(eng).filter((f) => f.endsWith(".js")).sort() : [];
   for (const f of files) fs.copyFileSync(path.join(eng, f), path.join(dest, f));
   if (fs.existsSync(path.join(eng, "assets"))) fs.cpSync(path.join(eng, "assets"), dest, { recursive: true });
-  return ["mg-engine.js", ...files].map((f) => `<script src="assets/mg/${f}"></script>`).join("\n");
+  return ["mg-engine.js", "motion.js", ...files].map((f) => `<script src="assets/mg/${f}"></script>`).join("\n");
 }
 
 // The HyperFrames page: root sized from pack.canvas, the cut footage (muted video inside an untimed

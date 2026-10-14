@@ -8,6 +8,7 @@
   outline: 3px solid var(--ink); box-shadow: 8px 10px 0 rgba(20,20,20,.22); transform-origin: 50% 50%; }
 #face video { width: 100%; height: 100%; object-fit: cover; display: block; }
 #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; }
+#gccarry { z-index: 3; pointer-events: none; }   /* carries (30-carry.js): above the chapters and the face print, under the transition overlay */
 #gcover { z-index: 3; pointer-events: none; }
 /* captions: black label strips, white bold sans caps */
 #caps { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
