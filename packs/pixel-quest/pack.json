@@ -2,7 +2,7 @@
   "name": "pixel-quest",
   "label": "Pixel Quest",
   "reference": "mg-styles-15 / Pixel Art (PIXEL QUEST)",
-  "summary": "A retro 8-bit side-scroller around a clean talking head: a 180-pixel world with parallax hills, a hooded hero, coins and a treasure chest, drawn on a strict pixel grid in a 32-colour palette and run through a CRT pass. Lists become a quest log, numbers LEVEL UP, products are ITEM GET! from a chest, and the captions type out in an RPG dialog box.",
+  "summary": "8-bit pixel art for what you say: name a company and its real logo pops onto a pixel card, name countries and a pixel world map lights them up, photos become dithered Game Boy-style stills, numbers drop in with LEVEL UP, all on a strict 180-pixel grid in a 32-colour palette with a CRT finish and RPG dialog-box captions.",
   "canvas": {
     "width": 1080,
     "height": 1920,
@@ -112,29 +112,69 @@
         "key": "select",
         "gainDb": -12
       },
-      "quest": {
+      "logos": {
+        "key": "coin",
+        "gainDb": -10
+      },
+      "map": {
         "key": "powerup",
         "gainDb": -11
       },
-      "levelup": {
+      "image": {
+        "key": "blip",
+        "gainDb": -11
+      },
+      "stat": {
         "key": "levelup",
         "gainDb": -8
       },
-      "item": {
-        "key": "chest",
-        "gainDb": -9
+      "bars": {
+        "key": "powerup",
+        "gainDb": -11
       },
-      "scene": {
+      "checklist": {
+        "key": "coin",
+        "gainDb": -11
+      },
+      "chain": {
+        "key": "blip",
+        "gainDb": -10
+      },
+      "title": {
         "key": "powerup",
         "gainDb": -10
+      },
+      "clipping": {
+        "key": "blip",
+        "gainDb": -11
+      },
+      "stamp": {
+        "key": "chest",
+        "gainDb": -8
+      },
+      "boxes": {
+        "key": "select",
+        "gainDb": -10
+      },
+      "comment": {
+        "key": "levelup",
+        "gainDb": -8
       }
     }
   },
   "components": [
-    "scene",
-    "quest",
-    "levelup",
-    "item"
+    "logos",
+    "map",
+    "image",
+    "stat",
+    "bars",
+    "checklist",
+    "chain",
+    "title",
+    "clipping",
+    "stamp",
+    "boxes",
+    "comment"
   ],
   "gallery": {
     "tagline": "One line a creator would understand.",

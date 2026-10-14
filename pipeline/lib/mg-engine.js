@@ -2,7 +2,8 @@
 // Classic script → window.MG. Scenes are lifted mg-styles drawing code; every frame is a pure function of time,
 // redrawn on HyperFrames' hf-seek event.
 //   MG.scene(name, { ctx: "2d" | "webgl2" | "svg", internal?: [w, h], preload?: async (MG) => state,
-//                    draw(target, t, row, box, state) })   t = seconds since the window start; box = {w, h, start, end}
+//                    prepare?: async (el, row, MG) => elState,      per element (load its logo / photo / map)
+//                    draw(target, t, row, box, state, elState) })   t = seconds since the window start; box = {w, h, start, end}
 //   <canvas class="mg" data-mg-scene="name" [data-mg-start="12.4" data-mg-end="16.1"] data-mg-row='{…}'>
 //   (start/end default to the enclosing chapter clip's window)
 // data-mg-* (not data-start): HyperFrames treats every [data-start] as a timed clip.
@@ -87,7 +88,7 @@
       el.style.visibility = on ? "" : "hidden";
       if (!on) continue;
       try {
-        s.draw(m.target, time - m.start, m.row, m.box, s.state);
+        s.draw(m.target, time - m.start, m.row, m.box, s.state, m.state);
       } catch (e) {
         fail(el, e);
       }
@@ -102,9 +103,16 @@
         () => {
           els = [...document.querySelectorAll(".mg[data-mg-scene]")];
           els.forEach(setup);
-          ready = true;
-          drawAll(window.__mgTime || 0);
-          resolve(true);
+          // per-element assets (logos, photos, maps) before the first frame
+          return Promise.all(els.map((el) => {
+            const s = scenes[el.dataset.mgScene];
+            if (!s || !s.prepare || !el._mg) return null;
+            return Promise.resolve(s.prepare(el, el._mg.row, MG)).then((v) => (el._mg.state = v), (e) => fail(el, e));
+          })).then(() => {
+            ready = true;
+            drawAll(window.__mgTime || 0);
+            resolve(true);
+          });
         },
         (e) => {
           console.error(`MG_ERROR preload: ${(e && e.message) || e}`);

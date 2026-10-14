@@ -204,6 +204,14 @@
     return cx - x;
   }
   const textW = (str, { fam = 'Press Start 2P', size = 8, spacing = 0, scale = 1 } = {}) => { let w = 0; for (const ch of str) w += glyph(ch, fam, size).adv + spacing; return (w - spacing) * scale; };
+  // Fit a label into maxW on the pixel grid: Press Start 2P, else the same font 1 px tighter, else tight + truncated.
+  function fitFont(str, maxW) {
+    str = String(str);
+    if (textW(str) <= maxW) return { str, spacing: 0 };
+    let s2 = str;
+    while (s2.length > 1 && textW(s2, { spacing: -1 }) > maxW) s2 = s2.slice(0, -1);
+    return { str: s2, spacing: -1 };
+  }
   function wrap(str, maxW, opts = {}) {
     const lines = []; let cur = '';
     for (const word of String(str).split(/\s+/).filter(Boolean)) {
@@ -354,8 +362,8 @@
     rect(x0, y0, w, h, M(0)); rect(x0 + 1, y0 + 1, w - 2, h - 2, M(8)); rect(x0 + 2, y0 + 2, w - 4, h - 4, M(3)); rect(x0 + 3, y0 + 3, w - 6, h - 6, M(2));
     for (let y = y0 + 3; y < y0 + Math.min(h - 3, 9); y++) for (let x = x0 + 3; x < x0 + w - 3; x++) if (bay(x, y) < 0.5 - (y - y0 - 3) * 0.08) px(x, y, M(3));
   }
-  function tag(str, x, y) {                                // red name tag
-    const w = textW(str) + 8; rect(x, y, w, 13, M(0)); rect(x + 1, y + 1, w - 2, 11, M(26)); rect(x + 1, y + 1, w - 2, 1, M(27));
+  function tag(str, x, y, fill = M(26)) {                  // red name tag
+    const w = textW(str) + 8; rect(x, y, w, 13, M(0)); rect(x + 1, y + 1, w - 2, 11, fill); rect(x + 1, y + 1, w - 2, 1, fill === M(26) ? M(27) : M(8));
     text(str, x + 4, y + 10, M(14), { sh: M(0) }); return w;
   }
   // Red ribbon that unrolls over 3 frames (k = frames since start). Text wider than the frame wraps onto
@@ -398,6 +406,49 @@
     }
   }
 
+
+  // ------------------------------------------------------------------ real content → pixels
+  // Load an image (logo / photo) at `src`. Resolves to null on failure (the caller draws a monogram).
+  function loadImage(src) {
+    return new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  }
+  // Fit `img` into w×h pixels and snap every pixel to the 32-colour palette → sprite {w, h, d} of M() slots
+  // (0 = transparent). `dither` > 0 adds Bayer noise of that many RGB units before snapping (photos); logos use 0
+  // so flat brand colours stay flat. `cover` crops to fill instead of letterboxing. `bg` fills transparency.
+  function quantize(img, w, h, { dither = 0, cover = false, bg = null, alphaCut = 110 } = {}) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+    if (bg) { x.fillStyle = bg; x.fillRect(0, 0, w, h); }
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    const k = cover ? Math.max(w / iw, h / ih) : Math.min(w / iw, h / ih), dw = iw * k, dh = ih * k;
+    x.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    const id = x.getImageData(0, 0, w, h).data, d = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const o = (y * w + i) * 4; if (id[o + 3] < alphaCut) continue;
+      const n = dither ? (bay(i, y) - 0.5) * dither : 0; d[y * w + i] = M(nearest(id[o] + n, id[o + 1] + n, id[o + 2] + n)); }
+    return { w, h, d };
+  }
+  // Content backdrop: dithered sky (time-of-day stage) + clouds + distant hills + a grass/brick strip whose grass
+  // top sits at screen row `groundTop`. Keeps the middle clear for the logo / map / chart.
+  function backdrop(f, stage, groundTop, { hills = true, cx = 0 } = {}) {
+    const oy = groundTop - 147;
+    drawSky(f, stage, oy, cx);
+    if (hills) blitLayer(HILLS, Math.floor(cx * 0.55), 118, 150, oy);
+    drawGround(cx, oy);
+  }
+  // A card: dark outline, fill, 1-px light top edge, 2-px drop shadow.
+  function card(x, y, w, h, fill = M(8)) {
+    rect(x + 2, y + 2, w, h, M(0)); rect(x, y, w, h, M(0)); rect(x + 1, y + 1, w - 2, h - 2, fill);
+  }
+  // Rasterise SVG path strings (projected in output px) into a per-path mask at internal resolution (`k` = 1/6).
+  function pathMask(dList, w, h, k, dy = 0) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+    x.setTransform(k, 0, 0, k, 0, dy * k); x.fillStyle = '#fff';
+    for (const d of dList) x.fill(new Path2D(d));
+    const id = x.getImageData(0, 0, w, h).data, m = new Uint8Array(w * h);
+    for (let i = 0; i < m.length; i++) m[i] = id[i * 4 + 3] > 100 ? 1 : 0;
+    return m;
+  }
+
   // ------------------------------------------------------------------ WebGL2 CRT (one program per GL context)
   const VS = `#version 300 es
 in vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
@@ -434,9 +485,14 @@ void main(){
   vec3 ph = vec3(0.10, 0.12, 0.17)*uWhite*exp(-abs(dy)*6.0)*mix(exp(-abs(dx0)*9.0), 1.0, min(uOnX, 1.0));
   o = vec4((col*on + ph*(1.0 - on))*bez, 1.0);
 }`;
-  const glState = new WeakMap();
-  function glFor(gl) {
-    if (glState.has(gl)) return glState.get(gl);
+  // One WebGL2 renderer per output size, shared by every panel: browsers keep only ~16 live WebGL contexts and a
+  // reel has more panels than that. Each panel is a plain 2D canvas that receives a copy of the CRT pass.
+  const shared = new Map();
+  function glFor(w, h) {
+    const k = w + 'x' + h;
+    if (shared.has(k)) return shared.get(k);
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const gl = cv.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false, premultipliedAlpha: true });
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
     const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
     gl.useProgram(prog);
@@ -446,13 +502,14 @@ void main(){
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     const U = {}; for (const n of ['uTex', 'uSrc', 'uOut', 'uShake', 'uOn', 'uOnX', 'uCrt', 'uWhite', 'uGain']) U[n] = gl.getUniformLocation(prog, n);
-    const st = { prog, tex, U, rgba: null }; glState.set(gl, st); return st;
+    const st = { cv, gl, prog, tex, U, rgba: null }; shared.set(k, st); return st;
   }
   // CRT power-on curve (frames since the scene opened), from the film: dot → line → open.
   const PWR = { on: [0.012, 0.007, 0.006, 0.034, 0.334, 1.0], onx: [0.018, 1, 1, 1, 1, 1], wh: [1, 1, 0.85, 0.6, 0.35, 0.16, 0.05], gain: [1, 1.45, 1.2, 1.1, 1.05, 1.02] };
   // Palette-map the framebuffer through `lut` and draw it with the CRT pass. opts: {crt, shake, powerF}.
-  function present(gl, fb, lut, { crt = true, shake = 0, powerF = null } = {}) {
-    const st = glFor(gl), n = fb.w * fb.h;
+  // `out` is the panel's 2D context; the frame is rendered on the shared GL canvas and copied in.
+  function present(out, fb, lut, { crt = true, shake = 0, powerF = null } = {}) {
+    const st = glFor(out.canvas.width, out.canvas.height), gl = st.gl, n = fb.w * fb.h;
     if (!st.rgba || st.rgba.length !== n * 4) st.rgba = new Uint8Array(n * 4);
     const rgba = st.rgba;
     for (let i = 0; i < n; i++) { const m = MP[lut[fb.d[i]]], o = i * 4; rgba[o] = m[0]; rgba[o + 1] = m[1]; rgba[o + 2] = m[2]; rgba[o + 3] = 255; }
@@ -464,9 +521,11 @@ void main(){
     gl.uniform1f(U.uCrt, crt ? 1 : 0); gl.uniform1f(U.uOn, pw('on', 1)); gl.uniform1f(U.uOnX, pw('onx', 1));
     gl.uniform1f(U.uWhite, pw('wh', 0)); gl.uniform1f(U.uGain, pw('gain', 1)); gl.uniform2f(U.uShake, 0, shake);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    out.setTransform(1, 0, 0, 1, 0, 0); out.drawImage(st.cv, 0, 0);
   }
 
   window.PXQ = { WH, GROUND, M, E, STAGES, makeLUT, fbNew, use, px, rect, bay, hash, rng, clamp, line, blit, drawHero, heroSpr,
     COIN, SLIME_A, SLIME_B, SLIME_F, CHEST, CHEST_CRACK, CHEST_HALF, CHEST_OPEN, GEM, SPARK, PUFF, BUBBLE, TICK,
-    text, textW, wrap, world, drawFG, box, tag, ribbon, fountain, rays, present };
+    text, textW, wrap, world, drawFG, box, tag, ribbon, fountain, rays, present,
+    loadImage, quantize, backdrop, card, pathMask, nearest, MP, fitFont };
 })();
