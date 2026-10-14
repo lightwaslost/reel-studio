@@ -34,5 +34,18 @@ class Plan(unittest.TestCase):
         self.assertNotIn('recipe', k)
 
 
+class Shape(unittest.TestCase):
+    def test_cutoff_tracks_energy(self):
+        self.assertEqual(mg.lpf_hz(0.4), 1400)
+        self.assertEqual(mg.lpf_hz(0.8), 18000)
+        self.assertLess(mg.lpf_hz(0.5), mg.lpf_hz(0.6))
+
+    def test_steps_get_a_ramp_before_each_change(self):
+        lpf, gain = mg.shape([(0, 0.4), (10, 0.8), (14, 0.4)])
+        self.assertEqual(lpf, [(0, 1400), (9.75, 1400), (10, 18000), (13.75, 18000), (14, 1400)])
+        self.assertEqual(gain[0], (0, -3.2))
+        self.assertEqual(gain[2], (10, 0.0))
+
+
 if __name__ == '__main__':
     unittest.main()

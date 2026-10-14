@@ -34,6 +34,28 @@ def plan(c):
     return {'recipe': g['recipe'], 'kwargs': kw}
 
 
+def lpf_hz(e):
+    """Energy 0..1 -> music-bus low-pass cutoff: muffled under talk (0.4 ~ 1.4 kHz), open on MG peaks (0.8 = 18 kHz)."""
+    import math
+    e = min(1.0, max(0.0, e))
+    lo, hi = math.log(1400.0), math.log(18000.0)
+    u = min(1.0, max(0.0, (e - 0.4) / 0.4))
+    return round(math.exp(lo + (hi - lo) * u))
+
+
+def shape(energy, ramp=0.25):
+    """Step energy curve -> (lpf points, gain points) for the music bus. The recipes alone stay flat after
+    the drop (measured: +/-0.3 dB over 80 s), so every layout change becomes an audible filter/level move."""
+    lpf, gain = [], []
+    prev = None
+    for t, e in energy:
+        if prev is not None and e != prev and t > 0:
+            lpf.append((max(0.0, t - ramp), lpf_hz(prev))); gain.append((max(0.0, t - ramp), round((prev - 0.8) * 8, 2)))
+        lpf.append((t, lpf_hz(e))); gain.append((t, round((e - 0.8) * 8, 2)))
+        prev = e
+    return lpf, gain
+
+
 def tree_hash(path):
     h = hashlib.sha256()
     for d, _, files in sorted(os.walk(path)):
@@ -47,7 +69,7 @@ def main(slug):
     proj = os.environ.get('REEL_PROJECTS_DIR') or os.path.join(ROOT, 'projects')
     mdir = os.path.join(proj, slug, 'music')
     cues = json.load(open(os.path.join(mdir, 'cues.json')))
-    key = hashlib.sha256((json.dumps(cues, sort_keys=True) + tree_hash(os.path.join(VENDOR, 'mgaudio'))).encode()).hexdigest()[:16]
+    key = hashlib.sha256((json.dumps(cues, sort_keys=True) + tree_hash(os.path.join(VENDOR, 'mgaudio')) + open(__file__).read()).encode()).hexdigest()[:16]  # code changes re-render
     out, meta_f = os.path.join(mdir, 'bed.wav'), os.path.join(mdir, 'bed.json')
     if os.path.exists(out) and os.path.exists(meta_f):
         meta = json.load(open(meta_f))
@@ -58,6 +80,10 @@ def main(slug):
     from mgaudio import recipes
     p = plan(cues)
     m = recipes.recipe(p['recipe'], **p['kwargs'])
+    lpf, gain = shape(p['kwargs']['energy'])
+    bus = m.group('music')
+    bus.automate('lpf', lpf)
+    bus.automate('gain', gain)
     m.export(out, lufs=-14, tp=-1, spectrogram=os.path.join(mdir, 'bed.png'))
     f = m.form
     meta = {'key': key, 'path': out, 'recipe': p['recipe'], 'bpm': round(f.bpm, 2), 'drop': round(f.drop, 3),
