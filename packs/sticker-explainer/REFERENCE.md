@@ -39,3 +39,9 @@ the canonical content blocks (`pipeline/lib/blocks.mjs`); spec `docs/specs/2026-
 - Photo cut-outs with background removal — the demo photo is a product shot on white, so a rounded print reads
   better; `prepare.mjs` with `hyperframes remove-background` is the route when a cut-out is wanted.
 - Charts (`bars`) — the demo's speaker gives no figures to chart; a chart block would invent data.
+
+## Jury and render
+Scores v1 → v2 (self-review, separate pass): meaning 8, style 7, wow 6, motion 7, design 6→7, finish 7, sound 6,
+technical 8. Render: 401–514 s for the 101 s demo while 3 other renders shared the machine (≈ 4–5 s per reel-second).
+The mgaudio explainer bed took 9 min under the same contention and hit assets.mjs's 300 s timeout once (fallback
+worked); generated directly, then cached.
