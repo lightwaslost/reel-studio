@@ -46,3 +46,10 @@ and space content.
 - The film's WebGL post pass: replaced by a 2D equivalent so a reel can hold 20+ panels.
 - Full-frame HUD scenes: supported (`full: true`) but unused in the demo — they leave the lower half empty and hide
   the face; split panels read better.
+
+## Demo render and jury
+`projects/chips-supply-chain-cyber-hud/out/final.mp4` — render 649 s (v1, machine shared with 3 other renders) / 169 s
+(v2, machine mostly free) for 101.3 s at 1080×1920. Jury (rubric.md, self-judged in a separate pass): v1 meaning 8,
+style 7, wow 6, motion 6, design 7, finish 7, sound 6, technical 7 → v2 wow 7, technical 8 after tightening chapter
+openings (no empty panels), adding the "The real risk" headline beat, and fixing the first-panel font fallback.
+Remaining gaps: holds are static apart from the scanline/post; LRA 1.8 LU; East-Asia map tags crowd at phone size.
