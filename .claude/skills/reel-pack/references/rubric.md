@@ -8,11 +8,11 @@ of fixes. Scores are recorded in the pack's `REFERENCE.md`.
 
 ```bash
 S=projects/<slug>; F=$S/out/final.mp4; J=$S/review/jury; mkdir -p $J
-ffmpeg -v error -y -i $F -vf "fps=2,scale=270:-1,tile=8x0" $J/contact.jpg          # every 0.5 s
+ffmpeg -v error -y -i $F -vf "fps=2,scale=270:-1,tile=8x<ceil(2*duration/8)>" -frames:v 1 $J/contact.jpg   # every 0.5 s
 for t in <6–8 key times: hook, each layout, hero, end>; do
   ffmpeg -v error -y -ss $t -i $F -frames:v 1 $J/still-$t.png; done                   # full-res stills
 for t in <starts of the 3 fastest moves>; do
-  ffmpeg -v error -y -ss $t -i $F -frames:v 12 -vf "scale=360:-1,tile=6x2" $J/strip-$t.jpg; done   # 12-frame strips
+  ffmpeg -v error -y -ss $t -i $F -vf "scale=360:-1,tile=6x2" -frames:v 1 $J/strip-$t.jpg; done   # 12-frame strips
 ffprobe -v error -show_entries stream=width,height,r_frame_rate:format=duration -of json $F > $J/probe.json
 ffmpeg -i $F -af ebur128=peak=true -f null - 2> $J/loudness.txt
 ```
