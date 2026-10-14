@@ -2,8 +2,9 @@
 // Classic script → window.MG. Scenes are lifted mg-styles drawing code; every frame is a pure function of time,
 // redrawn on HyperFrames' hf-seek event.
 //   MG.scene(name, { ctx: "2d" | "webgl2" | "svg", internal?: [w, h], preload?: async (MG) => state,
-//                    draw(target, t, row, box, state) })            t = seconds since the element's mg-start
-//   <canvas class="mg" data-mg-scene="name" data-mg-start="12.4" data-mg-end="16.1" data-mg-row='{…}'>
+//                    draw(target, t, row, box, state) })   t = seconds since the window start; box = {w, h, start, end}
+//   <canvas class="mg" data-mg-scene="name" [data-mg-start="12.4" data-mg-end="16.1"] data-mg-row='{…}'>
+//   (start/end default to the enclosing chapter clip's window)
 // data-mg-* (not data-start): HyperFrames treats every [data-start] as a timed clip.
 // A throwing scene paints magenta and logs "MG_ERROR …"; hyperframes check fails on console errors, so
 // render.mjs refuses to render a broken scene.
@@ -66,7 +67,14 @@
       if (low) el.style.imageRendering = "pixelated";
     }
     const target = kind === "svg" ? el : el.getContext(kind, kind === "webgl2" ? { preserveDrawingBuffer: true, antialias: false, premultipliedAlpha: true } : undefined);
-    el._mg = { kind, target, box, row: JSON.parse(el.dataset.mgRow || "{}"), start: +el.dataset.mgStart, end: +el.dataset.mgEnd };
+    // No data-mg-start/end → the enclosing timed chapter's window (so a scene can open before its row's `at`).
+    const ch = el.closest("[data-start][data-duration]");
+    const cs = ch ? +ch.dataset.start : 0, ce = ch ? cs + +ch.dataset.duration : Infinity;
+    const start = el.dataset.mgStart !== undefined ? +el.dataset.mgStart : cs;
+    const end = el.dataset.mgEnd !== undefined ? +el.dataset.mgEnd : ce;
+    box.start = start;
+    box.end = end;
+    el._mg = { kind, target, box, row: JSON.parse(el.dataset.mgRow || "{}"), start, end };
     if (!s) fail(el, new Error("unknown scene"));
   }
 

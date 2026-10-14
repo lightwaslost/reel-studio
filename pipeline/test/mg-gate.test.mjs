@@ -8,6 +8,11 @@ test("mgWindows reads every .mg element's window", () => {
   assert.deepEqual(mgWindows(html), [{ scene: "probe2d", start: 1, end: 6 }, { scene: "morph", start: 7, end: 9 }]);
 });
 
+test("mgWindows falls back to the enclosing chapter's window", () => {
+  const html = `<div class="chapter clip" id="c1" data-start="4" data-duration="3" data-track-index="2"><canvas class="mg" data-mg-scene="quest" data-mg-row='{}'></canvas></div>`;
+  assert.deepEqual(mgWindows(html), [{ scene: "quest", start: 4, end: 7 }]);
+});
+
 test("gateTimes samples just inside and the middle of each window", () => {
   assert.deepEqual(gateTimes([{ start: 1, end: 6 }, { start: 7, end: 7.2 }]), [1.1, 3.5, 7.05, 7.1]);
 });

@@ -9,11 +9,20 @@ import { run } from "./util.mjs";
 const HF = "hyperframes@0.8.124";
 
 // [{scene, start, end}] from the built page (data-mg-* attributes, any order).
+// Elements without data-mg-start/end use their chapter clip's window (the last opened data-start/data-duration div).
 export function mgWindows(html) {
   const out = [];
-  for (const m of html.matchAll(/<(?:canvas|svg)\b[^>]*\bclass="[^"]*\bmg\b[^"]*"[^>]*>/g)) {
-    const a = (k) => m[0].match(new RegExp(`data-mg-${k}="([^"]*)"`))?.[1];
-    if (a("scene") && a("start") !== undefined) out.push({ scene: a("scene"), start: +a("start"), end: +a("end") });
+  let ch = null;
+  for (const m of html.matchAll(/<div\b[^>]*\bclass="chapter clip"[^>]*>|<(?:canvas|svg)\b[^>]*\bclass="[^"]*\bmg\b[^"]*"[^>]*>/g)) {
+    const a = (k) => m[0].match(new RegExp(`data-${k}="([^"]*)"`))?.[1];
+    if (m[0].startsWith("<div")) {
+      ch = { start: +a("start"), end: +a("start") + +a("duration") };
+      continue;
+    }
+    if (!a("mg-scene")) continue;
+    const start = a("mg-start") !== undefined ? +a("mg-start") : ch?.start;
+    const end = a("mg-end") !== undefined ? +a("mg-end") : ch?.end;
+    if (start !== undefined) out.push({ scene: a("mg-scene"), start, end });
   }
   return out;
 }
