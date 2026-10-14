@@ -76,6 +76,9 @@ Run each reel in a fresh session where possible — a long conversation is re-se
   watching the artifact ("Approved G1 … for <slug>. Please continue the edit."). When one arrives, read that gate's
   `gates/<g>` doc, run `apply-review.mjs`, reply in the thread with what happens next, and continue. With no session
   watching, the approval still saves; the creator says "continue <slug>" and the same steps run.
+- **Scripts written for TTS** — a generated reel's spoken text has no fragments, spelled-out numbers and
+  punctuation-shaped pauses; punch goes on screen. Full rules: `references/scripts-and-voice.md` (from ElevenLabs'
+  prompting guide and the openai-spy voice, whose fragments read with odd pauses).
 - **Direction before work (G0)** — the user wants to see what the reel could look like, cheaply, before any
   rendering: real engine stills of their own footage in 3 styles, then they pick. Nothing paid runs before the pick.
 - **Audible SFX (packs set −6…−14 dB)** — the user couldn't hear cues at −24 dB.

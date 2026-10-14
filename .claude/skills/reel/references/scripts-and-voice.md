@@ -1,0 +1,38 @@
+# Writing scripts for generated voice + avatar reels
+
+Used when the reel starts from a topic instead of footage: research → script → voice (ElevenLabs or HeyGen TTS)
+→ avatar (HeyGen) → the normal edit. The script is written for two readers at once: the TTS engine (spoken text)
+and the storyboard (what each line shows). Keep them separate — punch goes on screen, flow goes in the voice.
+
+## Hooks and structure (skills: hook-writing, copywriting-hooks, ugc-content-creator)
+- Write 3 script options with DIFFERENT hook levers: one intellectual (break a prediction / open a gap), one sensory
+  (drop into a scene / concrete detail), one reader-direct (promise / stakes). Each hook pulls two levers.
+- Every hook is written three ways: SPOKEN line, first-frame VISUAL, TEXT OVERLAY.
+- Structure: hook 0–3 s → setup → story (one idea per ~10 s) → payoff + honest catch → CTA. 40–48 s, ~140 words.
+- CTA: comment-keyword → DM a real deliverable (the source document, the link, the tool). Name the keyword once.
+- Run every line through copywriting-hooks' anti-patterns (no "imagine", "what if I told you", "here's the kicker",
+  "let's dive in", "it's not just X it's Y", vague stats, em dashes) and don't reuse a competitor's exact pivots.
+- News: every claim sourced (primary first: court filing, company post, DOJ); "allegedly / according to" for
+  anyone charged but not convicted; no names, faces or nationality of private people unless the story needs them.
+
+## Spoken text for TTS (ElevenLabs prompting guide + what broke on openai-spy)
+1. **No sentence fragments in the spoken text.** "Wrapped in toilet paper. The data, encrypted." became two
+   pitch-reset micro-sentences with odd pauses. Fold them into clauses: "…plugged into the back of the TV, wrapped
+   in toilet paper, with every recording encrypted." Fragments belong in the on-screen text.
+2. **Pauses from punctuation:** commas for breaths, an ellipsis (…) for a suspense beat, a dash for an interruption.
+   `<break time="0.4s"/>` only where the engine supports it (ElevenLabs Multilingual v2 / Flash, HeyGen starfish;
+   NOT Eleven v3/v4), at most 1–2 per script — many breaks cause artefacts.
+3. **Normalise everything:** spell numbers, dates, money, units and abbreviations the way they should be said
+   ("September thirtieth", "twenty-three dollars", "F-B-I" if it is mispronounced).
+4. **Emphasis:** capitalise ONE word on models that honour it (Eleven v4); never fake emphasis with fragments.
+5. **Pace with the speed setting** (ElevenLabs 0.7–1.2; HeyGen 0.5–2.0), never by cramming words. Target 3.3–3.5
+   words/s; measure the take's real duration.
+6. **Prompts over ~250 characters** — generate the whole script in one call, not line by line.
+7. **Generate 3 takes and pick** — outputs vary; the cheapest quality lever.
+8. **Engine:** prefer the creator's ElevenLabs Professional Voice Clone on Eleven v4 (recommended for PVCs) with
+   sparing audio tags ([curious], [lowers voice]) on 1–2 reveal lines; HeyGen TTS is the fallback.
+
+## Visual plan written with the script
+Each spoken line gets: the on-screen punch (the fragment that was cut from the voice), the beat's visual, and
+whether it CARRIES from the previous beat (see pack-authoring §7.1). Plan the story's set pieces first (an
+evidence board, a chat window, a timeline…) and hang the beats on them; don't storyboard 12 unrelated cards.

@@ -127,3 +127,17 @@ separately — far plate, mid, near framing objects on white → cut out), one c
 `dof` by distance from the speaker's plane, foreground only at frame edges (never over the face or hands), the
 speaker graded to the scene's light, text the viewer must read capped at ~1 px blur. Worked example:
 scratchpad parallax test (study / fab variants) — `~/Downloads/mg-packs/5-cutout-test/parallax-v2.mp4`.
+
+### 7.2 Story set pieces — build what the story needs, don't force reuse
+A pack's canonical blocks (logos, map, stat, list…) cover recurring beats, but a reel built only from them reads
+as "the same cards again" (openai-spy: 12 separate cards, carry 0.14 — the user: "a lot of components look
+reused"). Before storyboarding, name the story's 1–2 SET PIECES — a persistent structure the beats hang on:
+an evidence board that grows (investigations, news), a chat window (anything about prompts/AI), a CCTV monitor
+(surveillance, security), a timeline strip (dated events), a receipt / price tag (money), a phone or desktop
+UI (apps). Beats then *add to* the set piece (pin, type, scrub, stamp) instead of replacing each other, which
+carries every boundary for free.
+- Build a set piece as a pack block when the pack lacks it, in the pack's own material language, and add it to
+  the canonical list (`pipeline/lib/blocks.mjs`) and the gallery's Blocks page so other packs can follow.
+- A new block is not "reuse debt": prefer a purpose-built piece over bending a generic card to fit.
+- Vary layouts inside the set piece: face-only rests, full-frame reveals, the speaker as a cut-out on the piece.
+
