@@ -287,6 +287,9 @@ export async function addAsset({ kind, pin = null, file = null, tags = [], query
   };
   // rembg on a busy photo either keeps everything or almost nothing: hide those from find().
   if (proc.method === "rembg" && (proc.cover > 0.93 || proc.cover < 0.04)) Object.assign(rec, { rejected: true, why: `cut-out cover ${proc.cover}` });
+  // Trademarked characters never enter the library; figures are photo cut-outs (no silhouettes, icons, cartoons).
+  if (/spider|marvel|disney|mickey|pokemon|batman|superman|mario|minion/i.test(`${rec.tags.join(" ")} ${pin?.title || ""}`)) Object.assign(rec, { rejected: true, why: "trademarked character" });
+  else if ((kind === "figure" || kind === "hand") && proc.look === "drawing" && !rec.tags.includes("halftone")) Object.assign(rec, { rejected: true, why: `${kind}: silhouette / icon / cartoon` });
   saveRecord(rec);
   return { rec };
 }
