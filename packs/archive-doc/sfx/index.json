@@ -1,0 +1,58 @@
+[
+ {
+  "key": "type",
+  "file": "archive-doc-type.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "typewriter key strike (mgaudio)"
+ },
+ {
+  "key": "typing",
+  "file": "archive-doc-typing.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "typewriter burst (mgaudio)"
+ },
+ {
+  "key": "stamp",
+  "file": "archive-doc-stamp.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "rubber stamp (mgaudio)"
+ },
+ {
+  "key": "shutter",
+  "file": "archive-doc-shutter.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "film camera shutter (mgaudio)"
+ },
+ {
+  "key": "paper",
+  "file": "archive-doc-paper.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "paper slide (mgaudio)"
+ },
+ {
+  "key": "pen",
+  "file": "archive-doc-pen.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "pen stroke (mgaudio)"
+ },
+ {
+  "key": "whoosh",
+  "file": "archive-doc-whoosh.wav",
+  "sync": 0.372,
+  "gainOffsetDb": 0,
+  "description": "soft air whoosh (mgaudio)"
+ },
+ {
+  "key": "hit",
+  "file": "archive-doc-hit.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "soft cinematic hit (mgaudio)"
+ }
+]

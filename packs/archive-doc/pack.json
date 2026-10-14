@@ -1,0 +1,185 @@
+{
+  "name": "archive-doc",
+  "label": "Archive Documentary",
+  "reference": "Pinterest reference (Hedy Lamarr doc edit)",
+  "summary": "A documentary on film paper: the real photos become archival prints with slow pushes, crash zooms, colour isolation and handwritten arrows; logos are ink impressions on specimen cards; lists are typed over faint patent drawings; THEN-vs-NOW cuts jump between the paper archive and a dark modern panel. Everything ticks on 3s (10 fps) with grain and flicker; one accent red.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#ebe7de",
+    "ink": "#1b1814",
+    "accent": "#c8281f",
+    "mat": "#f6f3ec",
+    "text": "#1b1814"
+  },
+  "fonts": {
+    "serif": {
+      "family": "Instrument Serif",
+      "style": "normal",
+      "files": {
+        "400": "fonts/InstrumentSerif-400.woff2"
+      }
+    },
+    "serifi": {
+      "family": "Instrument Serif",
+      "style": "italic",
+      "files": {
+        "400": "fonts/InstrumentSerif-400i.woff2"
+      }
+    },
+    "type": {
+      "family": "Special Elite",
+      "style": "normal",
+      "files": {
+        "400": "fonts/SpecialElite-400.woff2"
+      }
+    },
+    "hand": {
+      "family": "Caveat",
+      "style": "normal",
+      "files": {
+        "600": "fonts/Caveat-600.woff2"
+      }
+    }
+  },
+  "layout": {
+    "faceObjectPosition": "50% 42%",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920
+    },
+    "layouts": {
+      "split": {
+        "face": {
+          "x": 170,
+          "y": 1210,
+          "w": 740,
+          "h": 540
+        },
+        "stage": 1,
+        "capTop": 1035,
+        "capLines": 2,
+        "faceScale": 1.3,
+        "faceOrigin": "50% 38%"
+      },
+      "face": {
+        "face": {
+          "x": 110,
+          "y": 170,
+          "w": 860,
+          "h": 1300
+        },
+        "stage": 0,
+        "capTop": 1540,
+        "capLines": 2
+      },
+      "full": {
+        "face": {
+          "x": 170,
+          "y": 1210,
+          "w": 740,
+          "h": 540,
+          "hide": true
+        },
+        "stage": 1,
+        "capTop": 1560,
+        "capLines": 2
+      }
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "captionMaxWords": 6,
+    "captionMaxSeconds": 2.6,
+    "minChapterSeconds": 2,
+    "maxRowsPerChapter": 4,
+    "hookFullFaceMax": 2.5
+  },
+  "jumpCuts": "Hard cuts on the beat between the paper page, the dark NOW panel and the mounted face print.",
+  "motion": {
+    "layout": {
+      "duration": 0,
+      "ease": "none"
+    }
+  },
+  "sound": {
+    "notes": "Documentary piano bed (mgaudio ambient/piano) under the voice; typewriter, stamp, shutter, pen foley at \u22128\u2026\u221212 dB.",
+    "music": {
+      "intent": "quiet documentary piano, no vocals",
+      "gainDb": -20,
+      "generate": {
+        "recipe": "ambient",
+        "flavor": "piano",
+        "energy": {
+          "full": 0.7,
+          "split": 0.5,
+          "face": 0.4
+        },
+        "default": 0.4
+      }
+    },
+    "auto": {
+      "minGap": 0.3,
+      "chapter": {
+        "key": "shutter",
+        "gainDb": -12
+      },
+      "logos": {
+        "key": "stamp",
+        "gainDb": -10
+      },
+      "stamp": {
+        "key": "stamp",
+        "gainDb": -7
+      },
+      "image": {
+        "key": "shutter",
+        "gainDb": -11
+      },
+      "boxes": {
+        "key": "hit",
+        "gainDb": -10
+      }
+    }
+  },
+  "components": [
+    "logos",
+    "boxes",
+    "stamp",
+    "image"
+  ],
+  "gallery": {
+    "tagline": "One line a creator would understand.",
+    "bestFor": [
+      "content type 1",
+      "content type 2"
+    ],
+    "tags": [
+      "pace",
+      "look",
+      "graphics",
+      "sound"
+    ],
+    "references": [
+      {
+        "creator": "Pinterest reference (Hedy Lamarr doc edit)",
+        "platform": "instagram",
+        "url": "https://\u2026",
+        "title": "\u2026"
+      }
+    ]
+  },
+  "engine": true,
+  "layoutDefaults": {
+    "inChapter": "split",
+    "between": "face"
+  }
+}
