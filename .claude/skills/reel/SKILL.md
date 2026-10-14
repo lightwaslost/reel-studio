@@ -45,6 +45,8 @@ Run each reel in a fresh session where possible — a long conversation is re-se
 10. **Preview + G3** — `node pipeline/render.mjs <slug> --preview` (540p); `review.mjs --gate g3`; collect
     `gates/g3` + `comments` → `apply-review.mjs g3`; fix each note and mark it `resolved`; repeat until approved.
 11. **Final** — `node pipeline/render.mjs <slug>` → `out/final.mp4` (1080×1920, −14 LUFS) + `captions.srt`.
+    Then `node pipeline/verify.mjs <slug>` (rhythm, rest, variety, carry, audio, speed, scenes): fix any FAIL,
+    mention WARNs in the report.
     Report in the format from examples.md and offer to copy it to `~/Downloads`.
 
 ## Why the rules exist

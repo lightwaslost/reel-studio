@@ -17,6 +17,29 @@ ffprobe -v error -show_entries stream=width,height,r_frame_rate:format=duration 
 ffmpeg -i $F -af ebur128=peak=true -f null - 2> $J/loudness.txt
 ```
 
+## Measured legs (run before the judge)
+
+```bash
+node pipeline/verify.mjs <slug>                      # → projects/<slug>/review/verify.json, one line per leg
+node pipeline/analyze-ref.mjs <reference.mp4>         # read a reference in numbers before designing from it
+node pipeline/analyze-ref.mjs $F --crop 960:830:60:150 # our render's graphics zone only (split layout zone)
+```
+
+`verify.mjs` legs: **rhythm** (beat-length CV ≥ 0.25, fail < 0.2; ≥ 4 equal beats in a row = metronome),
+**rest** (face-only ≥ 10 % with a ≥ 1.5 s stretch, graphics zone measurably still ≥ 5 % of graphics time),
+**variety** (same `enter` move on consecutive beats), **carry** (chapter boundaries carried / anchored by a
+layout change / bare; warn < 0.5 — declare `carry` on the chapter it carries into, or `carryOut` on the one before),
+**audio** (−14 ±1 LUFS, true peak ≤ −1 dBTP, SFX vs bed in each SFX window), **speed** (approximate block-matched
+travel; ≥ 3 frames over 80 px/frame warn — check the named frames; a stepped exit can be real), **scenes** (no
+magenta). Hand the judge `verify.json` with the evidence; a FAIL leg is fixed before the jury runs.
+
+`analyze-ref.mjs` gives the energy map (one char per 1/12 s), stillness, cuts, bursts, longest rest, **cadence**
+(changes per second while moving: ~12 = stop-motion on twos, ≥ 20 = smooth) and the palette — write the pack's
+numbers against the reference's, not impressions.
+
+Motion blur: `node pipeline/shutter.mjs <build> --out raw.mp4` renders at 4× fps and averages a 180° shutter in
+linear light (~3× render time). For smooth packs with fast moves; never for stepped stop-motion packs.
+
 ## Prompt for the judge
 
 ```text
