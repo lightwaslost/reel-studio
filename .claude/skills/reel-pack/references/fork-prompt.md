@@ -34,3 +34,48 @@ fully visible eyes-to-chin with headroom; only facts the speaker said; SFX audib
 Final report, concise: the style in 3–4 sentences, creator if identified, what the pack contains, final video
 path + render time, fidelity to the references (honest — what you could not reproduce and why), known issues,
 pipeline changes wanted.
+
+---
+
+# Variant: pack from an mg-styles-15 style (no reference reels)
+
+You are the fork building the **{{pack-name}}** style pack from mg-styles-15 style **{{demo}}** and rendering the
+demo clip in it. Execute directly; do not spawn agents.
+
+Source (read-only, MIT, commit 49052d80): `references/mg-styles-15/prompts/{{demo}}.md` — its "Signature features"
+section is the fidelity checklist the jury scores — and the film's code in `references/mg-styles-15/demos/{{demo}}/`.
+Brief (from the spec's pack table): {{engine source · signature layout + face treatment · components · captions · sound}}.
+Extra notes: {{fork-specific notes}}.
+
+Read first, in order:
+1. `docs/specs/2026-10-14-mg-style-packs-design.md` (decisions: one full pack per style, the face is ALWAYS clean
+   video, the look lives in panels/frames/captions/transitions/full-screen MG chapters).
+2. `.claude/skills/reel-pack/references/pack-authoring.md` — especially §7 Engine packs.
+3. `packs/pixel-quest/` end to end — the finished example of this conversion (engine/00-pxcore.js lifted core,
+   engine/10-scenes.js scenes, components/compose/runtime/styles, sfx/kit.py, STORYBOARD.md, REFERENCE.md).
+
+Build:
+- `node .claude/skills/reel-pack/scripts/new-pack.mjs {{pack-name}} --label "{{Label}}" --creator "mg-styles-15 · {{demo}}"`;
+  fonts via `scripts/fetch-font.mjs` (OFL only); `"engine": true`, `layoutDefaults`, layouts, sound in pack.json.
+- Lift the film's drawing code into `engine/*.js` (header comment: source file + commit + MIT). Keep its craft —
+  the point of the pack is the film's look, not an imitation.
+- Provenance: copy no asset whose licence the source doesn't state. Assets the repo's own scripts generated may be
+  regenerated with those scripts (log it); otherwise draw procedurally. Log every asset in REFERENCE.md.
+- `sfx/kit.py` with the venv (`vendor/mgaudio/.venv/bin/python`), levelled like pixel-quest's.
+- `node .claude/skills/reel-pack/scripts/demo-project.mjs {{pack-name}}` → storyboard.json (beats on the words that
+  name them; `hero`) → `node pipeline/assets.mjs <slug>` → `node pipeline/build.mjs <slug>` →
+  `npx --yes hyperframes@0.8.124 check` in build/ → snapshots inside every MG window → fix (≤ 3 rounds) →
+  `node pipeline/render.mjs <slug>`.
+- Jury: prepare the evidence and run `.claude/skills/reel-pack/references/rubric.md` as written (you may judge it
+  yourself in a clearly separate pass if you cannot get a fresh agent — say so), apply the hard fails and top
+  fixes once, re-render. Record scores before/after + render time in REFERENCE.md.
+
+Scope: only `packs/{{pack-name}}/` and `projects/chips-supply-chain-{{pack-name}}/`. Other forks work in parallel.
+No edits to `pipeline/*`, other packs, `.claude/`, `gallery/`, `vendor/`, root `package.json`; no npm/pip install.
+If the shared pipeline needs a change, work around it inside the pack and list the change you want.
+
+User rules (they rejected violations before): captions never on the face or any other element; cropped faces fully
+visible eyes-to-chin with headroom; only facts the speaker said; SFX audible.
+
+Final report, concise: what the pack contains; final video path + render time; jury scores before/after; fidelity to
+the film's Signature features (honest — what you could not reproduce and why); known issues; pipeline changes wanted.
