@@ -303,7 +303,8 @@
   // Sky gradient over the whole framebuffer; the world's horizon sits at screen row oy + ~120.
   function drawSky(f, stage, oy, cx) {
     const sk = [E.s0, E.s1, E.s2, E.s3, E.s4];
-    for (let y = 0; y < H; y++) { const v = clamp((y - oy - 4) / 116 * 4, 0, 4), b = Math.floor(v), fr = v - b, fr2 = clamp((fr - 0.5) * 2.2 + 0.5, 0, 1);
+    const span = oy + 116;                                // gradient runs from the top of the frame to the horizon
+    for (let y = 0; y < H; y++) { const v = clamp((y - 4) / span * 4, 0, 4), b = Math.floor(v), fr = v - b, fr2 = clamp((fr - 0.5) * 2.2 + 0.5, 0, 1);
       for (let x = 0; x < W; x++) IB[y * W + x] = sk[Math.min(4, b + (fr2 > bay(x, y) ? 1 : 0))]; }
     if (stage >= 4) for (const s of STARS) { if (s.y > oy + 110) continue; px(s.x, s.y, STS[s.k]);
       if (s.big) { px(s.x - 1, s.y, M(3)); px(s.x + 1, s.y, M(3)); px(s.x, s.y - 1, M(3)); px(s.x, s.y + 1, M(3)); } }

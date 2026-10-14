@@ -23,7 +23,7 @@
  {
   "key": "powerup",
   "file": "pixel-quest-powerup.wav",
-  "sync": 0.0,
+  "sync": 0.8,
   "gainOffsetDb": 0,
   "description": "8-bit power-up arpeggio (mgaudio)"
  },

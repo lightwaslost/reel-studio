@@ -41,6 +41,8 @@ for key, (desc, make) in KIT.items():
     s = make()
     f = f'pixel-quest-{key}.wav'
     write(os.path.join(HERE, f), level(s.data))
-    index.append({'key': key, 'file': f, 'sync': round(float(s.sync), 4), 'gainOffsetDb': 0, 'description': f'{desc} (mgaudio)'})
+    # risers end on the hit: the power-up arpeggio's sync point is its end, so it finishes as the title lands
+    sync = len(s.data[-1]) / 48000 if key == 'powerup' else float(s.sync)
+    index.append({'key': key, 'file': f, 'sync': round(sync, 4), 'gainOffsetDb': 0, 'description': f'{desc} (mgaudio)'})
 json.dump(index, open(os.path.join(HERE, 'index.json'), 'w'), indent=1)
 print(f'{len(index)} sounds:', ', '.join(f"{i['key']} (sync {i['sync']}s)" for i in index))

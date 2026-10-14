@@ -8,12 +8,14 @@ const mg = (scene, row, h) =>
   `<canvas class="mg px" id="${row.id}" data-mg-scene="${scene}" data-mg-row="${esc(JSON.stringify(row))}" style="height:${h}px"></canvas>`;
 
 export const components = {
-  // full layout: the hero runs through the world, the title drops in on `at`. {text, sub?, time?, at?, powerOn?}
+  // full layout: the hero runs through the world, the title lands on `at`. {text, sub?, time?, at?, powerOn?,
+  //   chain?[{text, at}], breakAt?, breakIndex?, breakText?}  (chain: tiles linked by a cable; breakAt knocks one out)
   scene: (row) => mg("pxScene", row, 1920),
   // split: quest log; each item types in on its `at` and gets ticked. {title?, items[{text, at}], time?}
   quest: (row) => mg("pxQuest", row, PANEL),
-  // split: a number the speaker said drops in with LEVEL UP. {value, label?, at, time?}
-  levelup: (row) => mg("pxLevelup", row, PANEL),
+  // split (or full with `full: true`, e.g. the CTA): a number/word the speaker said drops in with LEVEL UP.
+  // {value, label?, at, time?, full?, powerOff?}
+  levelup: (row) => mg("pxLevelup", row, row.full ? 1920 : PANEL),
   // split: chest opens on `at`, ITEM GET! + the name. {name, label?, at, time?}
   item: (row) => mg("pxItem", row, PANEL),
 };

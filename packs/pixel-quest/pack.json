@@ -34,7 +34,7 @@
     }
   },
   "layout": {
-    "faceObjectPosition": "50% 30%",
+    "faceObjectPosition": "50% 42%",
     "stage": {
       "x": 0,
       "y": 0,
@@ -51,7 +51,9 @@
         },
         "stage": 1,
         "capTop": 1074,
-        "capLines": 2
+        "capLines": 2,
+        "faceScale": 1.35,
+        "faceOrigin": "50% 38%"
       },
       "face": {
         "face": {
@@ -93,7 +95,7 @@
     "notes": "Chiptune bed generated per reel (mgaudio chiptune), ducked under the voice. 8-bit kit cues at \u22127\u2026\u221212 dB.",
     "music": {
       "intent": "upbeat 8-bit chiptune, no vocals",
-      "gainDb": -20,
+      "gainDb": -18,
       "generate": {
         "recipe": "chiptune",
         "energy": {
@@ -123,7 +125,7 @@
         "gainDb": -9
       },
       "scene": {
-        "key": "jump",
+        "key": "powerup",
         "gainDb": -10
       }
     }

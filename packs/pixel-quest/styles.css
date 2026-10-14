@@ -12,6 +12,5 @@
 /* Captions = RPG dialog box: dark navy fill, white rim, dark outer rim, notched corners, typed text. */
 #caps { position: absolute; inset: 0; pointer-events: none; }
 .cap { position: absolute; left: 30px; right: 30px; box-sizing: border-box; min-height: 120px; padding: 18px 26px; background: var(--box);
-  border: 6px solid var(--rim); box-shadow: 0 0 0 6px var(--bg); color: var(--text); font-size: 30px; line-height: 1.5; text-align: left;
-  clip-path: polygon(0 12px, 12px 12px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 12px), 0 calc(100% - 12px)); }
+  border: 6px solid var(--rim); outline: 6px solid var(--bg); color: var(--text); font-size: 30px; line-height: 1.5; text-align: left; }
 .cap em { font-style: normal; color: var(--accent); }

@@ -9,9 +9,12 @@
   const stage = document.getElementById("stage");
   const box = (g) => ({ left: g.face.x, top: g.face.y, width: g.face.w, height: g.face.h });
 
+  const video = document.getElementById("aroll");
   R.layouts.forEach((l) => {
     const g = R.geometry[l.layout];
     if (face) tl.set(face, box(g), l.at);
+    // punch the footage in per layout (split crops tighter so the face reads at 1044 × 672)
+    if (video) tl.set(video, { scale: g.faceScale || 1, transformOrigin: g.faceOrigin || "50% 30%" }, l.at);
     tl.set(stage, { opacity: g.stage }, l.at);
   });
 
@@ -21,7 +24,8 @@
     const t0 = Number(el.dataset.start);
     const o = { n: 0 };
     tl.set(el, { textContent: "" }, 0);
-    tl.fromTo(o, { n: 0 }, { n: text.length, duration: Math.max(0.2, text.length / 40), ease: "none", onUpdate: () => (el.textContent = text.slice(0, Math.round(o.n))) }, t0);
+    // starts with one character typed, so an empty box never shows
+    tl.fromTo(o, { n: 1 }, { n: text.length, duration: Math.max(0.2, text.length / 40), ease: "none", onUpdate: () => (el.textContent = text.slice(0, Math.round(o.n))) }, t0);
   }
 
   window.__timelines["reel"] = tl;
