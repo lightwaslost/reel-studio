@@ -140,4 +140,11 @@ carries every boundary for free.
   the canonical list (`pipeline/lib/blocks.mjs`) and the gallery's Blocks page so other packs can follow.
 - A new block is not "reuse debt": prefer a purpose-built piece over bending a generic card to fit.
 - Vary layouts inside the set piece: face-only rests, full-frame reveals, the speaker as a cut-out on the piece.
+- Proof (openai-spy v2, grid-collage `board` + `chat` + `cctv` + `pricetag` + `timeline`, engine/40-setpieces.js):
+  the same 43 s story went from carry 0.14 (12 cards) to 0.60 with one growing evidence board, and the user
+  called it "nice". Watch for: a tight follow-camera crops board text at the edges (keep ~8% margin around the
+  framed item); a set piece's last beat needs ≥ 1 s on screen before its chapter flips away.
+- Gallery: new blocks go to `pipeline/lib/blocks.mjs` (canonical list) and get demo clips via
+  `node pipeline/gallery-blocks.mjs --demo <slug> --pack <pack>`; entries remember their demo reel, so a later run
+  for another demo keeps them. Deploy: build `gallery/`, `npx vercel deploy --prod`.
 

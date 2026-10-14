@@ -67,6 +67,11 @@ First run: `projects/openai-spy` (2026-10-15) — every number below was measure
 - Plan the story's **set pieces** before beats (pack-authoring §7.2); 12 unrelated cards scored carry 0.14 and read
   as "reused components".
 
+- Quick snapshots (`stills.mjs` / `hyperframes snapshot`) don't draw reel-wide layers (carries, the evidence
+  board): review those beats on frames from the 540p preview render instead.
+- One HeyGen avatar re-render per script fix is the expensive part (~$1.50–1.75): fix the spoken text BEFORE the
+  render (TTS rules), and keep visual fixes to the edit, which is free.
+
 ## 5 · Checklist per generated reel
 1. Topic from Twitter ranking → primary-source facts (+ asset images from the top tweets).
 2. 3 scripts (scripts-and-voice.md) → creator picks script + hook + style.
