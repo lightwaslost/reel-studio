@@ -1,0 +1,15 @@
+/* cel-boil — colours from pack.json → theme tokens. Paper, ink, tomato, sunny yellow. */
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Patrick Hand", "Caveat", cursive; }
+.mg.sheet { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+#face { position: absolute; overflow: hidden; background: #000; z-index: 1; }
+#face video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 3; }
+.mg.cel { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; display: block; }
+.chapter[data-layout="full"] .mg.cel { height: 1920px; }
+
+/* Captions: a hand-cut cream label with an ink rim, centred, boiling (runtime.js). */
+#caps { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.cap { position: absolute; left: 50%; max-width: 940px; width: max-content; box-sizing: border-box; padding: 8px 26px 10px; background: var(--hi);
+  border: 4px solid var(--ink); border-radius: 14px 22px 16px 20px / 20px 14px 22px 16px; box-shadow: 6px 7px 0 var(--red);
+  color: var(--ink); font-size: 50px; line-height: 1.12; text-align: center; transform: translateX(-50%) rotate(-0.8deg); }
+.cap em { font-style: normal; color: var(--red); }

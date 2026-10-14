@@ -1,0 +1,65 @@
+[
+ {
+  "key": "pop",
+  "file": "cel-boil-pop.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "mouth pop (mgaudio)"
+ },
+ {
+  "key": "bubble",
+  "file": "cel-boil-bubble.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "rising bubble pop (mgaudio)"
+ },
+ {
+  "key": "boing",
+  "file": "cel-boil-boing.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "cartoon boing (mgaudio)"
+ },
+ {
+  "key": "fwoosh",
+  "file": "cel-boil-fwoosh.wav",
+  "sync": 0.279,
+  "gainOffsetDb": 0,
+  "description": "cloth fwoosh (mgaudio)"
+ },
+ {
+  "key": "swish",
+  "file": "cel-boil-swish.wav",
+  "sync": 0.1375,
+  "gainOffsetDb": 0,
+  "description": "quick swish (mgaudio)"
+ },
+ {
+  "key": "poof",
+  "file": "cel-boil-poof.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "paper flip poof (mgaudio)"
+ },
+ {
+  "key": "strike",
+  "file": "cel-boil-strike.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "cork pop strike (mgaudio)"
+ },
+ {
+  "key": "sparkle",
+  "file": "cel-boil-sparkle.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "sparkle twinkle (mgaudio)"
+ },
+ {
+  "key": "scribble",
+  "file": "cel-boil-scribble.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "pencil scribble (mgaudio)"
+ }
+]

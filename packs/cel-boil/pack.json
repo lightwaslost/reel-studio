@@ -1,0 +1,172 @@
+{
+  "name": "cel-boil",
+  "label": "Cel Boil",
+  "reference": "mg-styles-15 / Frame-by-Frame Line Boil (HAND MADE)",
+  "summary": "Hand-made frame-by-frame cel animation on warm paper around a clean talking head: ink lines boil every drawing, motion runs on 2s, words pop with smear frames, stats explode out of yellow-red starbursts with sparks and speed lines, and every layout cut is covered by a puff of cartoon smoke.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#f4e9d0",
+    "ink": "#1c1613",
+    "red": "#e5402b",
+    "yel": "#ffc425",
+    "hi": "#fff6e2",
+    "text": "#1c1613",
+    "accent": "#e5402b"
+  },
+  "fonts": {
+    "hand": {
+      "family": "Caveat",
+      "style": "normal",
+      "files": {
+        "700": "fonts/Caveat-700.woff2"
+      }
+    },
+    "caption": {
+      "family": "Patrick Hand",
+      "style": "normal",
+      "files": {
+        "400": "fonts/PatrickHand-400.woff2"
+      }
+    }
+  },
+  "layout": {
+    "faceObjectPosition": "50% 30%",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920
+    },
+    "layouts": {
+      "split": {
+        "face": {
+          "x": 60,
+          "y": 1252,
+          "w": 960,
+          "h": 600
+        },
+        "stage": 1,
+        "capTop": 1094,
+        "capLines": 2
+      },
+      "face": {
+        "face": {
+          "x": 50,
+          "y": 60,
+          "w": 980,
+          "h": 1790
+        },
+        "stage": 0,
+        "capTop": 1500,
+        "capLines": 2
+      },
+      "full": {
+        "face": {
+          "x": 60,
+          "y": 1252,
+          "w": 960,
+          "h": 600
+        },
+        "stage": 1,
+        "capTop": 1560,
+        "capLines": 2,
+        "frame": false,
+        "faceVisible": false
+      }
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "captionMaxWords": 5,
+    "captionMaxSeconds": 2.4,
+    "minChapterSeconds": 2.5,
+    "maxRowsPerChapter": 4,
+    "hookFullFaceMax": 2.5
+  },
+  "jumpCuts": "Hard layout cuts covered by a 0.5 s puff of cartoon smoke around the face frame; full-frame cel drawings cover the rest.",
+  "sound": {
+    "notes": "Bouncy variety-show bed generated per reel (mgaudio variety/bouncy), ducked under the voice. Cartoon kit cues at \u22127\u2026\u221212 dB.",
+    "music": {
+      "intent": "playful cartoon pizzicato and xylophone, no vocals",
+      "gainDb": -20,
+      "generate": {
+        "recipe": "variety",
+        "flavor": "bouncy",
+        "energy": {
+          "full": 0.8,
+          "split": 0.5,
+          "face": 0.4
+        },
+        "default": 0.4
+      }
+    },
+    "auto": {
+      "minGap": 0.3,
+      "chapter": {
+        "key": "swish",
+        "gainDb": -12
+      },
+      "doodle": {
+        "key": "pop",
+        "gainDb": -9
+      },
+      "title": {
+        "key": "fwoosh",
+        "gainDb": -10
+      },
+      "burst": {
+        "key": "strike",
+        "gainDb": -8
+      },
+      "poof": {
+        "key": "poof",
+        "gainDb": -10
+      }
+    }
+  },
+  "components": [
+    "doodle",
+    "title",
+    "burst",
+    "poof"
+  ],
+  "gallery": {
+    "tagline": "One line a creator would understand.",
+    "bestFor": [
+      "content type 1",
+      "content type 2"
+    ],
+    "tags": [
+      "pace",
+      "look",
+      "graphics",
+      "sound"
+    ],
+    "references": [
+      {
+        "creator": "mg-styles-15 \u00b7 05-cel-boil",
+        "platform": "instagram",
+        "url": "https://\u2026",
+        "title": "\u2026"
+      }
+    ]
+  },
+  "engine": true,
+  "layoutDefaults": {
+    "inChapter": "split",
+    "between": "face"
+  },
+  "motion": {
+    "layout": {
+      "duration": 0,
+      "ease": "none"
+    }
+  }
+}
