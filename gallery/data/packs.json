@@ -1,7 +1,66 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T13:24:33.922Z",
+  "generatedAt": "2026-10-14T15:02:26.224Z",
   "packs": [
+    {
+      "name": "archive-doc",
+      "label": "Archive Documentary",
+      "summary": "A premium documentary on film paper: what you say becomes archive material — real logos inked onto specimen cards, an old atlas that tints the countries you name red, photos as archival prints (one subject kept in colour, crash zooms, handwritten arrows), typewritten lists over patent drawings, ink line-art that draws itself, a gilded frame for the hero beat — everything ticking on 3s with grain and flicker; your face stays a clean mounted print.",
+      "tagline": "A premium documentary on film paper: real logos inked on specimen cards, an old atlas that lights up the countries you name, archival photos with handwritten arrows and a gilded hero frame.",
+      "bestFor": [
+        "\"the story behind…\" explainers",
+        "history and biographies",
+        "industry and supply-chain breakdowns"
+      ],
+      "tags": [
+        "documentary",
+        "archival",
+        "film grain",
+        "serif",
+        "stop-motion 10 fps"
+      ],
+      "references": [
+        {
+          "creator": "Derived from a Pinterest-found documentary motion piece (Hedy Lamarr)",
+          "platform": "x",
+          "url": "#",
+          "title": "Reference analysed for moves and timing; no footage used"
+        }
+      ],
+      "components": [
+        "logos",
+        "map",
+        "image",
+        "stat",
+        "checklist",
+        "chain",
+        "title",
+        "clipping",
+        "stamp",
+        "boxes",
+        "comment"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          3,
+          6
+        ],
+        "captionMaxWords": 6,
+        "captionMaxSeconds": 2.6,
+        "minChapterSeconds": 2,
+        "maxRowsPerChapter": 4,
+        "hookFullFaceMax": 2.5
+      },
+      "soundNotes": "Documentary piano bed (mgaudio ambient/piano) under the voice; typewriter, stamp, shutter, pen foley at −8…−12 dB.",
+      "jumpCuts": "Hard cuts on the beat between the paper page, the dark NOW panel and the mounted face print.",
+      "sample": {
+        "video": "/samples/archive-doc.mp4",
+        "teaser": "/samples/archive-doc.teaser.mp4",
+        "poster": "/samples/archive-doc.webp",
+        "duration": 101.3,
+        "sizeMB": 5.5
+      }
+    },
     {
       "name": "cel-boil",
       "label": "Cel Boil",
@@ -393,7 +452,7 @@
         "teaser": "/samples/paper-collage.teaser.mp4",
         "poster": "/samples/paper-collage.webp",
         "duration": 101.3,
-        "sizeMB": 8.2
+        "sizeMB": 8.4
       }
     },
     {

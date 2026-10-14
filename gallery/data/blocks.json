@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T13:25:24.871Z",
+  "generatedAt": "2026-10-14T15:03:02.331Z",
   "blocks": [
     {
       "id": "logos",
@@ -1002,6 +1002,81 @@
           "at": 97.7,
           "poster": "/blocks/paper-collage/cta.webp",
           "video": "/blocks/paper-collage/cta.mp4"
+        }
+      }
+    },
+    "archive-doc": {
+      "label": "Archive Documentary",
+      "blocks": {
+        "map": {
+          "type": "map",
+          "what": "Japan, USA, Netherlands, Taiwan, Korea, China",
+          "at": 7.06,
+          "poster": "/blocks/archive-doc/map.webp",
+          "video": "/blocks/archive-doc/map.mp4"
+        },
+        "number": {
+          "type": "stat",
+          "what": "90",
+          "at": 11.3,
+          "poster": "/blocks/archive-doc/number.webp",
+          "video": "/blocks/archive-doc/number.mp4"
+        },
+        "compare": {
+          "type": "boxes",
+          "what": "Before the chip",
+          "at": 16.3,
+          "poster": "/blocks/archive-doc/compare.webp",
+          "video": "/blocks/archive-doc/compare.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "ASML, Applied Materials, Lam Research",
+          "at": 37.9,
+          "poster": "/blocks/archive-doc/logos.webp",
+          "video": "/blocks/archive-doc/logos.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "Choke point",
+          "at": 22.3,
+          "poster": "/blocks/archive-doc/stamp.webp",
+          "video": "/blocks/archive-doc/stamp.mp4"
+        },
+        "photo": {
+          "type": "image",
+          "what": "image",
+          "at": 24.6,
+          "poster": "/blocks/archive-doc/photo.webp",
+          "video": "/blocks/archive-doc/photo.mp4"
+        },
+        "headline": {
+          "type": "title",
+          "what": "title",
+          "at": 31.9,
+          "poster": "/blocks/archive-doc/headline.webp",
+          "video": "/blocks/archive-doc/headline.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "Japan, USA, Netherlands",
+          "at": 92.6,
+          "poster": "/blocks/archive-doc/chain.webp",
+          "video": "/blocks/archive-doc/chain.mp4"
+        },
+        "quote": {
+          "type": "clipping",
+          "what": "Think of them as the companies that make the software that N",
+          "at": 72,
+          "poster": "/blocks/archive-doc/quote.webp",
+          "video": "/blocks/archive-doc/quote.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 97.7,
+          "poster": "/blocks/archive-doc/cta.webp",
+          "video": "/blocks/archive-doc/cta.mp4"
         }
       }
     }
