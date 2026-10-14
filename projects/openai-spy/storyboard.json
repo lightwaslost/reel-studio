@@ -1,0 +1,433 @@
+{
+  "title": "The bug and the bot",
+  "pack": "grid-collage",
+  "hero": 38.04,
+  "face": {
+    "objectPosition": "50% 16%",
+    "zones": [
+      {
+        "until": 44,
+        "scale": 1,
+        "position": "50% 16%"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "case",
+      "start": 0.05,
+      "end": 12.95,
+      "layout": "split",
+      "rows": [
+        {
+          "id": "evidence",
+          "type": "board",
+          "until": 34.1,
+          "lib": {
+            "hand": "pose-pinch"
+          },
+          "items": [
+            {
+              "id": "chat1",
+              "kind": "chat",
+              "x": 0.27,
+              "y": 0.135,
+              "w": 0.48,
+              "at": 1.4,
+              "title": "NEW CHAT",
+              "prompts": [
+                {
+                  "text": "How do I build a continuous audio recorder?",
+                  "at": 1.62
+                }
+              ]
+            },
+            {
+              "id": "caught",
+              "kind": "stamp",
+              "target": "chat1",
+              "text": "Caught by AI",
+              "at": 4.93,
+              "size": 54,
+              "camera": false,
+              "x": 0.36,
+              "y": 0.235,
+              "rot": -8
+            },
+            {
+              "id": "device",
+              "kind": "photo",
+              "file": "/Users/tanishqmehta/orca/workspaces/reel-edit/dev/projects/openai-spy/evidence/fig1-left.jpg",
+              "x": 0.76,
+              "y": 0.22,
+              "w": 0.32,
+              "at": 7.66,
+              "label": "Sept 30 \u00b7 behind the TV",
+              "link": "chat1"
+            },
+            {
+              "id": "tp",
+              "kind": "object",
+              "lib": {
+                "object": "pick-toiletpaper"
+              },
+              "x": 0.82,
+              "y": 0.52,
+              "w": 0.2,
+              "at": 11.14,
+              "label": "toilet paper",
+              "link": "device",
+              "enter": "drop",
+              "libAsset": {
+                "object": "lib:object:pick-toiletpaper:1"
+              }
+            },
+            {
+              "id": "chat2",
+              "kind": "chat",
+              "x": 0.3,
+              "y": 0.49,
+              "w": 0.52,
+              "at": 15.53,
+              "title": "HIS SPOUSE'S ACCOUNT",
+              "reply": false,
+              "link": "chat1",
+              "prompts": [
+                {
+                  "text": "build a nonstop audio recorder",
+                  "at": 18.2
+                },
+                {
+                  "text": "improve live listening",
+                  "at": 19.8
+                },
+                {
+                  "text": "encrypt the memory card",
+                  "at": 21.22
+                }
+              ]
+            },
+            {
+              "id": "cam",
+              "kind": "cctv",
+              "file": "/Users/tanishqmehta/orca/workspaces/reel-edit/dev/projects/openai-spy/evidence/fig3.jpg",
+              "x": 0.55,
+              "y": 0.8,
+              "w": 0.4,
+              "at": 23.23,
+              "stamp": "OCT 05 13:20:47",
+              "cam": "CAM 04",
+              "zoom": {
+                "u": 0.66,
+                "v": 0.5,
+                "r": 0.2,
+                "at": 24.34
+              },
+              "link": "device",
+              "enter": "flip"
+            },
+            {
+              "id": "bag",
+              "kind": "object",
+              "lib": {
+                "object": "pick-backpack"
+              },
+              "x": 0.89,
+              "y": 0.79,
+              "w": 0.18,
+              "at": 26.84,
+              "label": "2nd recorder",
+              "link": "cam",
+              "enter": "slap",
+              "libAsset": {
+                "object": "lib:object:pick-backpack:2"
+              }
+            },
+            {
+              "id": "post",
+              "kind": "photo",
+              "file": "/Users/tanishqmehta/orca/workspaces/reel-edit/dev/projects/openai-spy/evidence/openai-post-top.jpg",
+              "x": 0.15,
+              "y": 0.84,
+              "w": 0.26,
+              "at": 28.69,
+              "label": "\"our models\"",
+              "link": "device",
+              "enter": "place"
+            }
+          ],
+          "timeline": {
+            "items": [
+              {
+                "date": "Sep 30",
+                "text": "found",
+                "at": 6.3
+              },
+              {
+                "date": "Oct 5",
+                "text": "on camera",
+                "at": 23.3
+              },
+              {
+                "date": "Oct 9",
+                "text": "arrested",
+                "at": 31.42
+              }
+            ],
+            "stamp": {
+              "index": 2,
+              "text": "Arrested",
+              "at": 31.6
+            }
+          },
+          "views": [
+            {
+              "at": 31.05,
+              "focus": "all"
+            }
+          ],
+          "libAsset": {
+            "hand": "lib:hand:pose-pinch:0"
+          },
+          "h": 1300
+        }
+      ]
+    },
+    {
+      "id": "spouse",
+      "start": 14.9,
+      "end": 31,
+      "layout": "split",
+      "rows": [],
+      "carry": {
+        "from": "evidence",
+        "move": "board"
+      }
+    },
+    {
+      "id": "reveal",
+      "start": 31,
+      "end": 34.1,
+      "layout": "full",
+      "rows": [],
+      "carry": {
+        "from": "evidence",
+        "move": "board"
+      }
+    },
+    {
+      "id": "price",
+      "start": 34.1,
+      "end": 39.25,
+      "layout": "full",
+      "bg": "black",
+      "rows": [
+        {
+          "id": "price",
+          "type": "pricetag",
+          "file": "/Users/tanishqmehta/orca/workspaces/reel-edit/dev/projects/openai-spy/evidence/fig2-right.jpg",
+          "value": "$23",
+          "sub": "the 'sophisticated' device",
+          "photoAt": 36.06,
+          "at": 38.04,
+          "asset": "image:price",
+          "size": 400
+        }
+      ]
+    },
+    {
+      "id": "taken",
+      "start": 39.25,
+      "end": 41.35,
+      "rows": [
+        {
+          "id": "taken",
+          "type": "clipping",
+          "label": "OpenAI",
+          "text": "no indications of this individual inappropriately accessing or exfiltrating model weights, source code, or customer data",
+          "at": 39.3,
+          "marks": [
+            {
+              "phrase": "model weights",
+              "at": 39.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "start": 41.35,
+      "end": 43.58,
+      "layout": "full",
+      "rows": [
+        {
+          "id": "cta",
+          "type": "comment",
+          "keyword": "SPY",
+          "at": 41.69
+        }
+      ]
+    }
+  ],
+  "libAsset": {
+    "texture": [
+      "lib:texture:paper grain overlay:1000",
+      "lib:texture:crumpled paper texture:1001",
+      "lib:texture:dust scratches overlay texture:1002"
+    ],
+    "background": [
+      "lib:background:pick-kraft:1000",
+      "lib:background:pick-news:1001"
+    ]
+  },
+  "audio": {
+    "sfx": [
+      {
+        "at": 0.05,
+        "key": "rustle",
+        "gainDb": -10
+      },
+      {
+        "at": 1.1,
+        "key": "swish",
+        "gainDb": -12
+      },
+      {
+        "at": 1.4,
+        "key": "slap",
+        "gainDb": -5
+      },
+      {
+        "at": 1.5,
+        "key": "pop",
+        "gainDb": -11
+      },
+      {
+        "at": 1.62,
+        "key": "click",
+        "gainDb": -1
+      },
+      {
+        "at": 4.93,
+        "key": "stamp",
+        "gainDb": -5
+      },
+      {
+        "at": 6.3,
+        "key": "pop",
+        "gainDb": -11
+      },
+      {
+        "at": 7.66,
+        "key": "slap",
+        "gainDb": -5
+      },
+      {
+        "at": 7.76,
+        "key": "pop",
+        "gainDb": -11
+      },
+      {
+        "at": 11.14,
+        "key": "slap",
+        "gainDb": -5
+      },
+      {
+        "at": 11.24,
+        "key": "tape",
+        "gainDb": -6
+      },
+      {
+        "at": 15.53,
+        "key": "slap",
+        "gainDb": -5
+      },
+      {
+        "at": 15.63,
+        "key": "pop",
+        "gainDb": -11
+      },
+      {
+        "at": 18.2,
+        "key": "click",
+        "gainDb": -1
+      },
+      {
+        "at": 19.8,
+        "key": "click",
+        "gainDb": -1
+      },
+      {
+        "at": 21.22,
+        "key": "click",
+        "gainDb": -1
+      },
+      {
+        "at": 22.98,
+        "key": "flip",
+        "gainDb": -6
+      },
+      {
+        "at": 23.3,
+        "key": "pop",
+        "gainDb": -11
+      },
+      {
+        "at": 23.33,
+        "key": "pop",
+        "gainDb": -11
+      },
+      {
+        "at": 26.84,
+        "key": "slap",
+        "gainDb": -5
+      },
+      {
+        "at": 26.94,
+        "key": "tape",
+        "gainDb": -6
+      },
+      {
+        "at": 28.39,
+        "key": "swish",
+        "gainDb": -12
+      },
+      {
+        "at": 28.69,
+        "key": "slap",
+        "gainDb": -5
+      },
+      {
+        "at": 28.79,
+        "key": "pop",
+        "gainDb": -11
+      },
+      {
+        "at": 31.42,
+        "key": "pop",
+        "gainDb": -11
+      },
+      {
+        "at": 31.6,
+        "key": "stamp",
+        "gainDb": -5
+      },
+      {
+        "at": 36.06,
+        "key": "flip",
+        "gainDb": -6
+      },
+      {
+        "at": 38.04,
+        "key": "slap",
+        "gainDb": -5
+      },
+      {
+        "at": 38.1,
+        "key": "sparkle",
+        "gainDb": -30
+      }
+    ]
+  }
+}

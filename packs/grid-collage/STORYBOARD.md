@@ -85,3 +85,43 @@ A chapter may name the object row of the chapter right before it that should sur
   beat. Use it when the next beat *is about* this object (the GPU → "Nvidia designs, TSMC makes").
 Only object rows (`type: "object"`) can be carried. The source row holds still at its chapter's end instead of
 flipping away. Don't carry every boundary: 2–4 per reel, where the meaning continues.
+
+## Set pieces (`engine/40-setpieces.js`) — build the story's structure, then hang the beats on it
+A reel made only of one-card-per-beat blocks reads as "the same cards again" (pack-authoring §7.2). Name the story's
+set piece first; beats then ADD to it, which carries every boundary for free. Use the blocks below where the story
+has that thing; a generic block is fine where it fits — don't force either.
+
+### `board` — the evidence board that grows (investigations, leaks, cases, "how X happened")
+One row in the board's FIRST chapter; it is drawn as a reel-wide layer (compose.mjs) and stays until `until`, over
+any later chapters (leave their `rows: []`). Hidden on `face` layouts (rest beats), clipped to the zone on `split`,
+big on `full` (use a `full` chapter for the reveal). build.mjs warns "at=… outside chapter" for its items — expected.
+```json
+{ "type": "board", "until": 34.1, "h": 1300, "lib": { "hand": "pose-pinch" },
+  "items": [ { "id": "chat1", "kind": "chat", "x": 0.27, "y": 0.13, "w": 0.48, "at": 1.4, "prompts": [{ "text": "…", "at": 1.6 }] },
+             { "id": "device", "kind": "photo", "file": "evidence/fig1.jpg", "x": 0.76, "y": 0.22, "w": 0.32, "at": 7.66, "label": "Sept 30", "link": "chat1" },
+             { "id": "tp", "kind": "object", "lib": { "object": "pick-toiletpaper" }, "x": 0.82, "y": 0.52, "w": 0.2, "at": 11.1, "label": "toilet paper", "enter": "drop" },
+             { "id": "cam", "kind": "cctv", "file": "evidence/fig3.jpg", "stamp": "OCT 05 13:20:47", "zoom": { "u": 0.66, "v": 0.5, "r": 0.2, "at": 24.3 }, "x": 0.55, "y": 0.8, "w": 0.4, "at": 23.2 },
+             { "id": "caught", "kind": "stamp", "target": "chat1", "text": "Caught", "at": 4.9, "x": 0.36, "y": 0.235, "size": 54, "camera": false },
+             { "id": "tag", "kind": "price", "target": "device", "value": "$23", "at": 38 } ],
+  "timeline": { "items": [{ "date": "Sep 30", "text": "found", "at": 6.3 }, …], "stamp": { "index": 2, "text": "Arrested", "at": 31.6 } },
+  "views": [ { "at": 31.05, "focus": "all" } ] }
+```
+- World: 1000 wide × `h` (default 1000) tall; `x`, `y` = item centre as fractions, `w` = width fraction. Leave ~40
+  units between items so the full-board reveal reads (overlaps are fine only for stamps/tags on their target).
+- Item kinds: `photo` (print with a white border, Caveat label in the margin, pushpin), `object` (library cut-out,
+  tape, yellow label strip), `chat`, `cctv`, `note` (index card, handwriting), `price` (tag on a string to its
+  `target`), `stamp` (rubber stamp on its `target`). `file` paths are copied into the build; `lib` items use the library.
+- Entrances (`enter`): `place` (a B&W hand carries it in and pinches its corner) · `flip` · `drop` · `slap`; default
+  rotates through them. `link` draws red string from that item's pin. `camera: false` = don't reframe for this item.
+- Camera: frames each new item ~0.55 s before its word (eased over 6 drawings); `views` add pull-backs (`"all"` or
+  a list of ids). Declare the board's chapters as carried so verify counts it: `"carry": {"from": "<board id>", "move": "board"}`.
+- Sound: add `audio.sfx` per item (place → swish + slap, flip → flip, drop/slap → slap, pin → pop, tape → tape,
+  each prompt → click, stamp → stamp).
+
+### Standalone set pieces (a chapter each)
+| type | looks like | props |
+|---|---|---|
+| `chat` | a chat window (no brand UI); user bubbles type on their words, caret, an assistant "…" bubble | `prompts[{text, at}]`, `title?`, `reply?` (false = none), `at?` |
+| `cctv` | the photo on a CCTV monitor: REC dot, running timestamp, scanlines, noise, zoom box steps in | `file`, `stamp?` "OCT 05 13:20:47", `cam?`, `at`, `zoom?{u, v, r, at}`, `label?` |
+| `pricetag` | the photo with a paper price tag slapped on (starburst) | `file?`, `value`, `sub?`, `at`, `photoAt?`, `size?` |
+| `timeline` | dated label strips slapped on a line, a marker hops along, an optional stamp | `items[{date, text?, at}]`, `stamp?{index, text, at}` |

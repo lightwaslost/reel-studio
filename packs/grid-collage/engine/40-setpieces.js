@@ -376,6 +376,7 @@
           P.shadow(c, 0.1, 0.3); c.fillStyle = PAPER; c.fillRect(-bw / 2, -bh / 2, bw, bh); P.noShadow(c); c.drawImage(im, -bw / 2 + 18, -bh / 2 + 18, w, h); c.restore();
           tx = cx + bw * 0.36; ty = cy - bh * 0.34; } }
         const k = ks(t, at); if (k < 0) return;
+        const half = (row.size ?? 330) * 0.56; tx = Math.min(tx, z.x + z.w - half); ty = Math.max(ty, z.y + half * 0.6);   // keep the whole tag in frame
         if (k < 6) P.starburst(c, tx, ty, 190, k, id + 9, { n: 14, hold: 5 });
         c.save(); c.translate(tx, ty); c.rotate((row.rot ?? -12) * DEG); c.scale(f.sx, 1); drawTag(c, row.value || '$', row.sub, k, id, row.size ?? 330); c.restore();
       });
