@@ -29,9 +29,10 @@
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
     },
+    // Preloads run once the document has loaded (in go() below), not at registration: engine scripts sit in
+    // <head> before the page's @font-face styles, so a font load started here would resolve to a fallback.
     scene(name, def) {
       scenes[name] = { ...def, state: null };
-      if (def.preload) preloads.push(Promise.resolve(def.preload(MG)).then((s) => (scenes[name].state = s)));
     },
   };
   window.MG = MG;
@@ -98,8 +99,9 @@
   window.__hf = window.__hf || {};
   window.__hf.buildReady = window.__hf.buildReady || {};
   const readyP = (window.__hf.buildReady.mg = new Promise((resolve) => {
-    const go = () =>
-      Promise.all([...preloads, document.fonts.ready]).then(
+    const go = () => {
+      for (const [name, sc] of Object.entries(scenes)) if (sc.preload) preloads.push(Promise.resolve(sc.preload(MG)).then((v) => (sc.state = v)));
+      return Promise.all([...preloads, document.fonts.ready]).then(
         () => {
           els = [...document.querySelectorAll(".mg[data-mg-scene]")];
           els.forEach(setup);
@@ -119,6 +121,7 @@
           resolve(true);
         },
       );
+    };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
     else go();
   }));

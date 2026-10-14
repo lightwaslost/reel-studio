@@ -78,7 +78,7 @@ const VENV_PY = path.join(ROOT, "vendor", "mgaudio", ".venv", "bin", "python");
 export function generateMusic(slug) {
   if (!fs.existsSync(VENV_PY)) return { error: "mgaudio venv missing — run npm run setup:audio" };
   try {
-    const out = run(VENV_PY, [path.join(ROOT, "pipeline", "music-gen.py"), slug], { stdio: ["ignore", "pipe", "pipe"], timeout: 300000 });
+    const out = run(VENV_PY, [path.join(ROOT, "pipeline", "music-gen.py"), slug], { stdio: ["ignore", "pipe", "pipe"], timeout: 900000 }); // 15 min: beds take minutes when renders share the CPU
     return JSON.parse(out.trim().split("\n").filter((l) => l.startsWith("{")).pop());
   } catch (e) {
     return { error: String(e.message || e).trim().split("\n").pop() }; // last stderr line = the Python error
