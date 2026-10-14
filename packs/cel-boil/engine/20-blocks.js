@@ -244,7 +244,8 @@
       clear(c); C.paper(c, c.canvas.width, c.canvas.height, v); scaleTo(c, box);
       const G = geo(box), bi = row.breakIndex ?? Math.floor(n / 2), broke = kb !== null && ex.tq >= kb;
       if (row.title) title(c, G, row.title, v);
-      const perRow = n > 6 ? Math.ceil(n / 2) : n, gap = n > 4 ? 34 : 60, bw = Math.min(260, (1000 - (perRow - 1) * gap) / perRow), bh = Math.max(110, bw * 0.7);
+      // full frames have the height: more than 3 items go on two rows so each card is big enough to read
+      const perRow = n > 6 || (G.full && n > 3) ? Math.ceil(n / 2) : n, gap = perRow > 4 ? 34 : 60, bw = Math.min(260, (1000 - (perRow - 1) * gap) / perRow), bh = Math.max(110, bw * 0.7);
       const rowsN = Math.ceil(n / perRow), y00 = (G.top + G.bottom) / 2 - (rowsN * (bh + 110)) / 2 + 40;
       const pos = items.map((_, i) => { const r = Math.floor(i / perRow), inRow = Math.min(perRow, n - r * perRow), x0 = (1080 - (inRow * bw + (inRow - 1) * gap)) / 2; return { x: x0 + (i % perRow) * (bw + gap), y: y00 + r * (bh + 110) }; });
       let shake = 0;

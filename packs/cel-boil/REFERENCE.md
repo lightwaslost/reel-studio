@@ -18,12 +18,30 @@ overlay) whose lines boil: every drawing redraws the lines with slight variation
 - Off-register hand colouring: fills offset (−5, +4) px under the ink (REG from the film).
 - Variable-width brush ink with tapered ends, pressure noise and a heavier shadow side (the film's `inkW`).
 
+## Content blocks (the grammar the user requires)
+Every beat illustrates what is said: the blocks of `pipeline/lib/blocks.mjs` drawn in this style
+(`engine/20-blocks.js`, `components.mjs`).
+| block | how cel-boil draws it |
+|---|---|
+| logos | the real logo (build-resolved) multiplied onto a hand-inked cream card whose outline boils; each card lands with a cel puff, overshoot pop and a twinkle; name hand-lettered below |
+| map | the pipeline's projected map: every coastline traced as a boiling ink loop over a cream land fill (4 drawings cached), pencil-blue sea lines; named countries flash yellow then get tomato/yellow off-register hand colouring + heavier ink; hand-lettered tags on inked cards with pencil leaders, placed to avoid each other |
+| photo | the real photo, posterised to 4 tones/channel and multiplied onto the paper (tooth shows through), boiling ink frame, two strips of yellow tape, smear drawing on entry, label on a yellow inked tag |
+| number | the film's burst: ember anticipation → one impact drawing of ink rays → starburst + sparks → boiling numerals |
+| list | hand-written lines with inked boxes; a red tick drawn on over 3 drawings after each item lands |
+| chain | inked cards linked by drawn arrows; the break gets a starburst, speed lines, a grey cracked card, red arrows and "Chain stops!" |
+| headline | the film's hand lettering, word by word with smear frames and a red underline swoosh |
+| quote | a hand-drawn speech bubble that grows a line at a time as the words are said; marked phrases underlined in red |
+| stamp | a red double-rim rubber stamp that slams (smear) with puffs and speed lines |
+| compare | inked cards side by side with a hand-lettered "vs" |
+| CTA | the keyword lands out of a starburst with an outline, "Comment" lettered above with a drawn arrow, twinkles |
+| icons | a doodle icon drawn on stroke by stroke (16 icons) |
+
 ## How the pack maps the film
 | film element | pack |
 |---|---|
 | brush renderer, boil, ink strokes/loops, fills, hatch (`engine.js`) | `engine/00-celcore.js`, lifted whole |
 | twinkle, spark, puff/cloud, starburst, speed lines (`scene.js`) | same file, lifted |
-| matchstick → flame spirit → burst → title written by sparks | `burst` (ember → impact → starburst + sparks), `title` (word pops + smear + underline), `doodle` (icon draws on, twinkles) |
+| matchstick → flame spirit → burst → title written by sparks | `stat` (ember → impact → starburst + sparks), `title` (word pops + smear + underline), `icons` (icon draws on, twinkles) |
 | hand-lettered caps (custom skeletons) + opentype tagline | Caveat webfont rendered once per string, displaced by noise per drawing (the prompt's "Turbulent Displace" boil), 4 drawings cached |
 | paper_base.jpg / paper_tooth.png from Paper001 | tooth plate re-derived from Paper001 with ffmpeg (high-pass), cream composed in the browser |
 | — | boiling ink frame around the face + red pencil field guide; smoke puffs on every layout cut (`celFrame`) |
