@@ -94,5 +94,7 @@ export function interview(state, brand) {
     hook: "fullface",
     music: "none",
   };
-  return { quick, deep, defaults };
+  // G0 already chose the style: don't ask again.
+  const picked = state.direction?.pick;
+  return { quick: picked ? quick.filter((q) => q.id !== "pack") : quick, deep, defaults };
 }

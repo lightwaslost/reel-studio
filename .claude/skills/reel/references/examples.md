@@ -80,3 +80,31 @@ Script notes: <n> — <the most important one in one line>
 Final: <path> (1080×1920, <duration>, −14 LUFS) + captions.srt
 Music: <track/intent or none> · SFX: <n> cues · Known gaps: <list or none>
 ```
+
+
+## direction/plan.json (G0)
+
+```json
+{
+  "title": "Six thinking hats",
+  "beats": [
+    { "id": "hats", "start": 5.2, "end": 22.0, "line": "White hat - facts… Blue hat - processes and controls." },
+    { "id": "who", "start": 23.6, "end": 28.4, "line": "Who orders the most, students, families or office workers?" },
+    { "id": "chef", "start": 35.4, "end": 41.4, "line": "What if an AI chef recommended meals based on your mood…" }
+  ],
+  "moments": [
+    { "id": "cutout", "label": "You as a cut-out", "desc": "hook and ending: you cut out into the style's world" },
+    { "id": "behind", "label": "Title behind your head", "desc": "one or two big words land behind you" },
+    { "id": "parallax", "label": "Parallax photos", "desc": "photo beats move in 3D depth layers" },
+    { "id": "apex", "label": "Apex typography", "desc": "the punchline gets one big type moment" }
+  ],
+  "directions": [
+    { "pack": "archive-doc", "role": "safe", "why": "Calm, credible…", "moments": ["parallax", "apex"],
+      "chapters": [ { "id": "hats", "start": 5.2, "end": 22.0, "layout": "split", "rows": [ { "id": "hats", "type": "checklist", "items": [ { "text": "White · facts", "at": 5.8 } ] } ] } ] },
+    { "pack": "grid-collage", "role": "bold", "why": "…", "moments": ["cutout"], "chapters": [ "…" ] },
+    { "pack": "pixel-quest", "role": "wild", "why": "…", "moments": ["apex"], "chapters": [ "…" ] }
+  ]
+}
+```
+Rows use each pack's own row types; a row's `shot` pins its still's capture time. Output: `review/direction.json`
+(stills, the pack's gallery teaser as its motion loop, build warnings) → the G0 tab of the review page.

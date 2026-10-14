@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>__TITLE__</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +57,7 @@ header.top { display: grid; gap: 14px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--sheet); border: 1px solid var(--line); font-size: 13px; }
 .notice { padding: 10px 14px; border-radius: 10px; background: var(--warn-soft); color: var(--ink); font-size: 14px; }
 
-ol.gates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+ol.gates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
 ol.gates a { display: grid; gap: 2px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--sheet); color: inherit; text-decoration: none; min-width: 0; }
 ol.gates a .g { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
 ol.gates a .n { font-weight: 600; }
@@ -147,6 +148,24 @@ textarea { min-height: 64px; resize: vertical; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .status { font-size: 14px; color: var(--ink-2); }
 .status.ok { color: var(--ok); font-weight: 600; }
+.dirs { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.dir { display: grid; gap: 10px; align-content: start; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--ground); min-width: 0; }
+.dir.picked { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.dir .role { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+.dir .role.safe { color: var(--ok); } .dir .role.bold { color: var(--accent); } .dir .role.wild { color: var(--warn); }
+.dir .why { margin: 0; font-size: 14px; color: var(--ink-2); }
+.dir .top { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: start; }
+.dir video { width: 74px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 8px; background: #000; display: block; }
+.stills { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 6px; }
+.stills figure { margin: 0; display: grid; gap: 3px; min-width: 0; }
+.stills img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); display: block; background: var(--line); }
+.stills figcaption { font-size: 11.5px; color: var(--ink-2); font-family: var(--mono); overflow-wrap: anywhere; }
+.flags { margin: 0; padding-left: 18px; font-size: 13px; color: var(--warn); }
+.moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.moments label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); cursor: pointer; }
+.moments label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.moments input { accent-color: var(--accent); margin: 3px 0 0; }
+.moments small { grid-column: 2; color: var(--ink-2); font-size: 13px; }
 .empty { padding: 18px; border: 1px dashed var(--line); border-radius: 12px; color: var(--ink-2); }
 @media (prefers-reduced-motion: no-preference) { .btn, .w, .opts label { transition: background-color .12s, border-color .12s; } }
 </style>
@@ -183,7 +202,7 @@ textarea { min-height: 64px; resize: vertical; }
 
   // ---------- shared state (db) ----------
   let db = null, canWrite = false, uid = null;
-  const docs = { g1: {}, g2: {}, g3: {} };
+  const docs = { g0: {}, g1: {}, g2: {}, g3: {} };
   let comments = [];
   const pending = {};
 
@@ -224,6 +243,7 @@ textarea { min-height: 64px; resize: vertical; }
   );
 
   const GATES = [
+    ...(D.direction ? [{ id: "g0", name: "Direction", ready: true }] : []),
     { id: "g1", name: "Brief & rough cut", ready: true },
     { id: "g2", name: "Storyboard", ready: !!D.beats },
     { id: "g3", name: "Preview", ready: !!D.preview },
@@ -240,7 +260,7 @@ textarea { min-height: 64px; resize: vertical; }
       ol.append(h("li", {}, h("a", {
         href: g.ready ? "#" + g.id : null, class: [done ? "done" : "", g.ready ? "" : "locked"].join(" "),
         "aria-current": view === g.id ? "step" : null, "aria-disabled": g.ready ? null : "true",
-      }, h("span", { class: "g" }, `G${k + 1}`), h("span", { class: "n" }, g.name), h("span", { class: "s" }, s))));
+      }, h("span", { class: "g" }, g.id.toUpperCase()), h("span", { class: "n" }, g.name), h("span", { class: "s" }, s))));
     });
   }
 
@@ -335,6 +355,43 @@ textarea { min-height: 64px; resize: vertical; }
     return h("fieldset", { class: "q" }, h("legend", {}, q.label), q.help ? h("p", { class: "help" }, q.help) : null, control);
   }
 
+  // ---------- G0 · direction ----------
+  function renderG0() {
+    const X = D.direction;
+    const g = docs.g0;
+    const pick = g.pick || null;
+    const chosen = X.directions.find((d) => d.pack === pick);
+    const moments = g.moments || chosen?.moments || [];
+    const card = (d) => h("article", { class: "dir" + (d.pack === pick ? " picked" : "") },
+      h("span", { class: "role " + (d.role || "") }, { safe: "Safe", bold: "Bold", wild: "Wildcard" }[d.role] || d.role || "Option"),
+      h("div", { class: "top" },
+        d.loop ? h("video", { src: d.loop, muted: true, loop: true, autoplay: true, playsinline: true, "aria-label": `${d.label}: how this style moves` }) : h("div", {}),
+        h("div", { class: "block" }, h("h3", {}, d.label), h("p", { class: "why" }, d.why || ""))),
+      h("div", { class: "stills" }, d.stills.map((s) => h("figure", {},
+        h("img", { src: s.file, alt: `${d.label}, ${s.beat} at ${tc(s.t)}`, loading: "lazy" }),
+        h("figcaption", {}, `${tc(s.t)} ${s.beat}`)))),
+      d.warnings.length ? h("ul", { class: "flags" }, d.warnings.slice(0, 3).map((w) => h("li", {}, w))) : null,
+      h("button", { class: "btn" + (d.pack === pick ? " primary" : ""), disabled: !canWrite, onclick: () => saveSoon("g0", { pick: d.pack }, "pick") }, d.pack === pick ? "Picked" : "Pick this"));
+    return h("section", { class: "gate", id: "g0" },
+      h("div", { class: "gate-head" }, h("h2", {}, "Pick a direction"),
+        h("span", { class: "muted" }, `${X.directions.length} directions · your footage, drawn by each style's real engine`)),
+      h("div", { class: "block" },
+        h("p", { class: "muted" }, "Each card shows the same moments of your video in that style. The small moving phone shows how the style animates."),
+        h("div", { class: "beats-key" }, X.beats.map((b) => h("p", { class: "muted", style: "margin:0;font-size:14px" }, h("span", { class: "tc" }, tc(b.start) + " "), h("b", {}, b.id + " "), "“" + b.line + "”")))),
+      h("div", { class: "dirs" }, X.directions.map(card)),
+      X.moments.length ? h("div", { class: "block" },
+        h("h2", {}, "Special moments"),
+        h("p", { class: "muted" }, "Tick the extras you want. Claude places them where they fit."),
+        h("div", { class: "moments" }, X.moments.map((m) => h("label", {},
+          h("input", { type: "checkbox", id: "m-" + m.id, checked: moments.includes(m.id), disabled: !canWrite,
+            onchange: (e) => { const set = new Set(moments); e.target.checked ? set.add(m.id) : set.delete(m.id); saveSoon("g0", { moments: [...set] }, "moments"); } }),
+          h("span", {}, m.label), h("small", {}, m.desc))))) : null,
+      h("div", { class: "block" },
+        h("h3", {}, "Anything else?"),
+        h("textarea", { id: "g0-note", placeholder: "e.g. mix the collage hands into the documentary look, keep it calmer, no pixel art", disabled: !canWrite, oninput: (e) => saveSoon("g0", { note: e.target.value }, "note") }, g.note || "")),
+      approveBar("g0", chosen ? `Go with ${chosen.label}` : "Pick a direction first", chosen ? "Claude builds the full edit in this direction." : "Pick one card, tick any moments, then approve."));
+  }
+
   // ---------- G2 ----------
   function renderG2() {
     if (!D.beats) return h("section", { class: "gate" }, h("div", { class: "empty" }, "The storyboard appears here once the brief and rough cut are approved."));
@@ -417,7 +474,7 @@ textarea { min-height: 64px; resize: vertical; }
     renderGates();
     const root = $("#gate-root");
     const active = document.activeElement?.id;
-    root.replaceChildren(view === "g1" ? renderG1() : view === "g2" ? renderG2() : renderG3());
+    root.replaceChildren(view === "g0" ? renderG0() : view === "g1" ? renderG1() : view === "g2" ? renderG2() : renderG3());
     if (active && document.getElementById(active)) document.getElementById(active).focus();
     void full;
   }
@@ -432,7 +489,7 @@ textarea { min-height: 64px; resize: vertical; }
     const may = user ? await user.can("data.write") : null;
     canWrite = may !== false;
     $("#ro-note").hidden = canWrite;
-    for (const g of ["g1", "g2", "g3"]) db.doc("gates/" + g).onSnapshot((s) => {
+    for (const g of ["g0", "g1", "g2", "g3"]) db.doc("gates/" + g).onSnapshot((s) => {
       if (s.metadata.hasPendingWrites) return;
       docs[g] = s.exists ? structuredClone(s.data()) : {};
       if (!document.activeElement || !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) render();

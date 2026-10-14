@@ -20,7 +20,7 @@ const out = path.join(dir, "review");
 fs.mkdirSync(out, { recursive: true });
 
 const gate = args.gate || state.review?.gate || "g1";
-const rounds = { g1: 1, g2: 1, g3: 1, ...(state.review?.rounds || {}) };
+const rounds = { g0: 1, g1: 1, g2: 1, g3: 1, ...(state.review?.rounds || {}) };
 if (args.round) rounds[gate] = Number(args.round);
 
 const words = readJson(path.join(dir, "transcript", "words.json"));
@@ -49,7 +49,8 @@ const data = {
   slug,
   title: brief.title || state.title || slug,
   creator: brand.name,
-  packLabel: pack.label,
+  // Until G0 is decided the style is still open.
+  packLabel: fs.existsSync(path.join(dir, "review", "direction.json")) && !state.direction?.pick ? "not picked yet" : pack.label,
   gate,
   round: rounds,
   duration: cuts.cutDuration,
@@ -63,9 +64,20 @@ const data = {
   beats: null,
   preview: null,
   assets: null,
+  direction: null,
 };
 
 const files = {};
+// G0 · direction board (pipeline/direction.mjs). Stays on the page after it is approved, as the record of the pick.
+const board = read("review/direction.json", null);
+if (board) {
+  data.direction = board;
+  for (const d of board.directions) {
+    for (const s of d.stills) files[s.file] = path.join(out, s.file);
+    if (d.loop) files[d.loop] = path.join(out, d.loop);
+  }
+}
+if (gate === "g0" && !board) throw new Error("No direction board yet — write direction/plan.json and run node pipeline/direction.mjs first");
 if (gate === "g2" || gate === "g3") {
   const stills = read("review/stills.json", null);
   if (!stills) throw new Error("No stills yet — run node pipeline/stills.mjs first");

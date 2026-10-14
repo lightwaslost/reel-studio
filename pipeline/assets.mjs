@@ -20,6 +20,8 @@ const dir = projectDir(slug);
 const sb = readJson(path.join(dir, "storyboard.json"));
 const pack = loadPack(sb.pack || state.pack);
 const ledger = new AssetLedger(dir);
+// Direction previews (G0) are free: library and logos only, no image generation before the creator picks.
+const noGenerate = !!sb.direction || process.env.REEL_NO_GENERATE === "1";
 const warnings = [];
 const rel = (p) => path.relative(dir, p);
 
@@ -49,6 +51,7 @@ for (const ch of sb.chapters)
     let hit = null;
     try {
       if (row.file) hit = { path: path.resolve(dir, row.file), provider: "creator" };
+      else if (row.prompt && noGenerate) warnings.push(`image ${row.id || ""}: generation skipped in a direction preview`);
       else if (row.prompt) hit = await generateImage(row.prompt, { aspect: row.aspect || "16:9", project: slug });
       else if (row.query) hit = mediaUse(dir, "image", row.query);
     } catch (e) {
@@ -83,7 +86,7 @@ for (const ch of sb.chapters)
   const take = async (kind, query, seed) => {
     const id = `lib:${kind}:${query}:${seed}`.slice(0, 160);
     try {
-      const rec = await resolveAsset(kind, query, { used, seed, licensed: !!sb.licensedOnly, generate: generateImage, project: slug });
+      const rec = await resolveAsset(kind, query, { used, seed, licensed: !!sb.licensedOnly, generate: noGenerate ? null : generateImage, project: slug });
       if (!rec) { warnings.push(`library ${kind} "${query}": nothing found`); return null; }
       fs.mkdirSync(libDir, { recursive: true });
       const dest = path.join(libDir, path.basename(rec.file));

@@ -16,6 +16,15 @@ const round = state.review?.rounds?.[gate] ?? 1;
 const approved = doc.approvedRound === round;
 const todo = [];
 
+if (gate === "g0") {
+  // The creator's pick sets the pack for the rest of the edit; moments and the note steer the storyboard.
+  if (doc.pick) saveState(slug, { pack: doc.pick, direction: { pick: doc.pick, moments: doc.moments || [], note: doc.note || "" } });
+  else todo.push("no direction picked yet");
+  if (doc.pick) todo.push(`write the storyboard in ${doc.pick}; reuse direction/plan.json's chapters for its hero beats`);
+  for (const m of doc.moments || []) todo.push(`moment: ${m}`);
+  if (doc.note) todo.push(`creator note: ${doc.note}`);
+}
+
 if (gate === "g1") {
   const a = doc.answers || {};
   const patch = {};

@@ -29,7 +29,8 @@ sb.chapters.forEach((ch, c) => {
     const last = times.length ? Math.max(...times) : ch.start;
     // Capture just after the row's last element has landed, before the row (or its chapter) leaves.
     const leaves = Math.min(ch.end, row.out ?? Infinity);
-    const shot = Math.max(first, Math.min(last + 0.6, leaves - 0.05));
+    // row.shot pins the capture time (e.g. after a list finishes typing); otherwise just after the last element lands.
+    const shot = Number.isFinite(row.shot) ? row.shot : Math.max(first, Math.min(last + 0.6, leaves - 0.05));
     beats.push({
       id,
       chapter: chId,
