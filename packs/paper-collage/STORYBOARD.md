@@ -25,6 +25,26 @@ red paper onto a newspaper atlas, the photo as a halftone cut-out, numbers and h
 - `at` = onset of the word that names the thing (words_cut.json). Only facts the speaker said.
 - Top-level `hero` = the peak beat (music drop).
 
+## Moves: variety inside the style (engine/05-moves.js)
+Every beat picks HOW it arrives and how it is stressed, all on the 12 fps stop-motion step (eased spacing, hand jitter).
+| field | where | values | notes |
+|---|---|---|---|
+| `enter` | row or item | `slap` (default) · `drop` · `slide` · `crumple` · `build` | `slide` takes `from: "left"\|"right"`; `build` types label strips letter by letter (lists default to it); logos rotate drop/slap/slide when unset |
+| `emphasis` | row | `circle` · `arrow` · `isolate` · `push` · `burst` (photos accept a list, e.g. `["isolate","arrow"]`) | `emphasisAt` = the word that carries the point; `emphasisItem` = which logo / card / country; `emphasisText` = the arrow's handwritten note |
+| `transition` | chapter | `tear` · `flip` · `slam` | drawn over the chapter's start; switches into/out of `full` get `tear` unless set |
+| `energy` | row or item | `calm` · `normal` · `hero` | distance, duration and overshoot |
+| `hand` | row or item | `push` · `point` (`pinch`, `flick`, `hold-remote` need images: engine/assets/hands/README.md) | attaches a hand to a `slide`; until real hands exist `push`/`point` use the engraved ☞ |
+
+Rules (the user asked for variety within one style — consecutive logo beats looked alike):
+- **Never the same entrance on consecutive beats.** Alternate slap / drop / slide across chapters; mix within a row.
+- **Hero moves — `crumple`, `push`, `isolate`, `burst` — on 1–3 beats per reel**, for the twist, the key claim and the
+  ending. The chain cut stays the reel's main hero.
+- **Emphasis lands on the word that carries the point** ("far superior" → circle TSMC; "one of a kind" → isolate +
+  arrow), never on a neutral word. At most one emphasis per chapter.
+- Add a sound per move in `audio.sfx`: `crumple` at `at − 0.25`, `rustle` at a slide's `at − 0.3`, `flip` / `slap` at a
+  flip / slam chapter start.
+- A crumple needs ~0.7 s to unfold plus a beat to read: end its chapter ≥ 1 s after the last crumpled item's `at`.
+
 ## Components (canonical blocks)
 | type | block | looks like | props |
 |---|---|---|---|
