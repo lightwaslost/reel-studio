@@ -1,0 +1,203 @@
+{
+  "name": "paper-collage",
+  "label": "Paper Collage",
+  "reference": "mg-styles-15 / Collage \u00b7 Cut-out (NOGGIN Quarterly)",
+  "summary": "A cut-and-paste magazine collage around a clean talking head: the speaker is a photo print taped to a kraft page, and what they name gets slapped onto the page as halftone cut-outs with paper-white scissor rims, ransom-note headlines on a red bar, newsprint clippings with highlighted phrases and an engraved pointing hand. Everything moves on a 12 fps step with hand-placed jitter; captions are typed label strips.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#C4A077",
+    "paper": "#F4EFE4",
+    "ink": "#16130F",
+    "red": "#D2261C",
+    "accent": "#F2C430",
+    "text": "#16130F",
+    "surface": "#EFE8DA"
+  },
+  "fonts": {
+    "display": {
+      "family": "Anton",
+      "style": "normal",
+      "files": {
+        "400": "fonts/Anton-400.woff2"
+      }
+    },
+    "alt": {
+      "family": "Bebas Neue",
+      "style": "normal",
+      "files": {
+        "400": "fonts/BebasNeue-400.woff2"
+      }
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "style": "normal",
+      "files": {
+        "500": "fonts/IBMPlexMono-500.woff2",
+        "600": "fonts/IBMPlexMono-600.woff2"
+      }
+    },
+    "serif": {
+      "family": "Playfair Display",
+      "style": "normal",
+      "files": {
+        "900": "fonts/PlayfairDisplay-900.woff2"
+      }
+    }
+  },
+  "layout": {
+    "faceObjectPosition": "50% 30%",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920
+    },
+    "layouts": {
+      "split": {
+        "face": {
+          "x": 170,
+          "y": 1150,
+          "w": 740,
+          "h": 560,
+          "rot": -2
+        },
+        "zone": {
+          "x": 60,
+          "y": 150,
+          "w": 960,
+          "h": 830
+        },
+        "stage": 1,
+        "capTop": 1010,
+        "capLines": 2
+      },
+      "face": {
+        "face": {
+          "x": 90,
+          "y": 160,
+          "w": 900,
+          "h": 1400,
+          "rot": 1.5
+        },
+        "stage": 0,
+        "capTop": 1640,
+        "capLines": 2
+      },
+      "full": {
+        "face": {
+          "x": 170,
+          "y": 1150,
+          "w": 740,
+          "h": 560,
+          "rot": -2,
+          "hide": true
+        },
+        "zone": {
+          "x": 60,
+          "y": 170,
+          "w": 960,
+          "h": 1380
+        },
+        "stage": 1,
+        "capTop": 1630,
+        "capLines": 2
+      }
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "captionMaxWords": 5,
+    "captionMaxSeconds": 2.4,
+    "minChapterSeconds": 2.5,
+    "maxRowsPerChapter": 4,
+    "hookFullFaceMax": 2.5
+  },
+  "jumpCuts": "Hard layout cuts on the 12 fps grid; a torn newsprint sheet sweeps over every switch into or out of a full-page collage.",
+  "motion": {
+    "layout": {
+      "duration": 0,
+      "ease": "none"
+    }
+  },
+  "sound": {
+    "notes": "Dusty boom-bap bed (mgaudio lofi, piano, vinyl) ducked under the voice; paper foley one-shots levelled to -16 LUFS short-term.",
+    "music": {
+      "intent": "dusty lo-fi boom-bap with piano and vinyl crackle, no vocals",
+      "gainDb": -20,
+      "generate": {
+        "recipe": "lofi",
+        "flavor": "boombap",
+        "keys": "piano",
+        "vinyl": true,
+        "energy": {
+          "full": 0.8,
+          "split": 0.5,
+          "face": 0.4
+        },
+        "default": 0.4
+      }
+    },
+    "auto": {
+      "minGap": 0.3,
+      "chapter": {
+        "key": "rustle",
+        "gainDb": -12
+      },
+      "cutout": {
+        "key": "slap",
+        "gainDb": -8
+      },
+      "headline": {
+        "key": "slap",
+        "gainDb": -8
+      },
+      "clipping": {
+        "key": "tape",
+        "gainDb": -10
+      },
+      "hand": {
+        "key": "flip",
+        "gainDb": -13
+      }
+    }
+  },
+  "components": [
+    "cutout",
+    "headline",
+    "clipping",
+    "hand"
+  ],
+  "gallery": {
+    "tagline": "One line a creator would understand.",
+    "bestFor": [
+      "content type 1",
+      "content type 2"
+    ],
+    "tags": [
+      "pace",
+      "look",
+      "graphics",
+      "sound"
+    ],
+    "references": [
+      {
+        "creator": "mg-styles-15 \u00b7 06-collage",
+        "platform": "instagram",
+        "url": "https://\u2026",
+        "title": "\u2026"
+      }
+    ]
+  },
+  "engine": true,
+  "layoutDefaults": {
+    "inChapter": "split",
+    "between": "face"
+  }
+}

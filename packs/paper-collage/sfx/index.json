@@ -1,0 +1,44 @@
+[
+ {
+  "key": "slap",
+  "file": "paper-collage-slap.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "paper piece slapped onto the page (mgaudio)"
+ },
+ {
+  "key": "scissors",
+  "file": "paper-collage-scissors.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "scissor snip (mgaudio)"
+ },
+ {
+  "key": "tape",
+  "file": "paper-collage-tape.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "tape pulled and torn (mgaudio)"
+ },
+ {
+  "key": "rustle",
+  "file": "paper-collage-rustle.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "paper rustle (mgaudio)"
+ },
+ {
+  "key": "flip",
+  "file": "paper-collage-flip.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "page flip (mgaudio)"
+ },
+ {
+  "key": "crumple",
+  "file": "paper-collage-crumple.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "paper crumple (mgaudio)"
+ }
+]

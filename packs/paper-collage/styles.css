@@ -1,0 +1,15 @@
+/* paper-collage — kraft page, taped photo, label-strip captions. Colours from pack.json → theme. */
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "IBM Plex Mono", monospace; }
+.mg.pc { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+#pcpage { z-index: 0; }
+/* the face: clean video as a photo print with a paper-white border and a contact shadow */
+#face { position: absolute; z-index: 1; overflow: hidden; background: #000; box-sizing: border-box; border: 18px solid var(--paper);
+  box-shadow: 4px 8px 0 rgba(34,20,8,.18), 10px 22px 34px rgba(34,20,8,.38); transform-origin: 50% 50%; }
+#face video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; }
+#pcover { z-index: 3; pointer-events: none; }
+/* captions: typed label strips (black tape, cream mono caps), one per line */
+#caps { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.cap { position: absolute; left: 70px; right: 70px; text-align: center; line-height: 1.62; transform-origin: 50% 50%; }
+.cap span { background: var(--ink); color: var(--paper); font: 600 38px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: 1px;
+  padding: 6px 16px; -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 3px 5px 8px rgba(34,20,8,.35); }
