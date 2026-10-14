@@ -1,0 +1,14 @@
+Copyright (c) 2026 Tanishq Mehta
+
+All rights reserved.
+
+This software is not currently licensed for public use, redistribution or
+modification. Terms may change if and when this repository is made public.
+
+Third-party material carries its own terms and is not covered by this notice:
+dependencies listed in package.json and studio/package.json, fonts under
+library/fonts/ and packs/*/fonts/ (SIL Open Font License), brand marks under
+library/logos/ (property of their respective owners, included under nominative
+fair use), audio samples under vendor/mgaudio/ (CC0, with mgaudio itself under
+MIT), and any asset recorded in a project's assets.json with its own source and
+licence.
