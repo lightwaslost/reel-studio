@@ -3,6 +3,8 @@
 // usage: node pipeline/gallery-blocks.mjs [--demo chips-supply-chain] [--pack <name>]
 // Reads projects/<demo>-<pack>/{storyboard.json, out/final.mp4}. Writes gallery/public/blocks/<pack>/<block>.{jpg,mp4}
 // and gallery/data/blocks.json. Re-cuts only when the render is newer than the existing cut.
+// A style can show blocks from several demo reels: entries carry `demo`, and a run for one demo keeps the
+// entries other demos contributed (e.g. grid-collage's board/chat/cctv/price/timeline come from openai-spy).
 import fs from "node:fs";
 import path from "node:path";
 import { BLOCKS, blockOf } from "./lib/blocks.mjs";
@@ -51,7 +53,8 @@ for (const name of fs.readdirSync(PACKS)) {
 
   const dir = path.join(outRoot, name);
   fs.mkdirSync(dir, { recursive: true });
-  const entries = {};
+  // Keep blocks that other demo reels contributed; this demo's cuts replace only its own.
+  const entries = Object.fromEntries(Object.entries(prev.packs?.[name]?.blocks || {}).filter(([b, e]) => e.demo && e.demo !== demo && !cands.has(b)));
   for (const [b, list] of cands) {
     // the beat with the most elements landed tends to read best; ties → the earliest
     const c = list.sort((x, y) => y.shot - y.first - (x.shot - x.first) || x.shot - y.shot)[0];
@@ -64,7 +67,7 @@ for (const name of fs.readdirSync(PACKS)) {
       run("ffmpeg", ["-y", "-v", "error", "-ss", String(t0), "-i", src, "-t", "2.5", "-an", "-vf", "scale=360:640", "-c:v", "libx264", "-preset", "slow", "-crf", "31", "-movflags", "+faststart", mp4]);
       fs.rmSync(path.join(dir, `${b}.jpg`), { force: true });
     }
-    entries[b] = { type: c.type, what: c.what, at: round(c.shot, 2), poster: `/blocks/${name}/${b}.webp`, video: `/blocks/${name}/${b}.mp4` };
+    entries[b] = { type: c.type, what: c.what, at: round(c.shot, 2), demo, poster: `/blocks/${name}/${b}.webp`, video: `/blocks/${name}/${b}.mp4` };
   }
   packs[name] = { label: readJson(path.join(PACKS, name, "pack.json")).label, blocks: entries };
   console.log(`${name}: ${Object.keys(entries).length} blocks (${Object.keys(entries).join(", ")})`);
