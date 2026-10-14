@@ -1,6 +1,6 @@
 ---
 name: reel
-description: Edit a raw talking-head video into a finished 9:16 reel/short — rough cut (retakes, fillers, pauses), word-synced captions, motion graphics (logos, maps, charts, callouts), music and SFX — in a creator's brand and a chosen style pack, with creator review on a Claude Artifact page. Use this whenever the user hands over a raw or messy recording and wants a reel, short, TikTok or Instagram edit ("edit this", "make this a reel", "cut this down and add graphics", "do it in the Warikoo / sketch style"), wants to resume or revise a project under projects/, or asks to re-render an existing reel — even if they don't say "/reel". For plain subtitles only, embedded-captions is lighter; for copying a new style from reference links, use reel-pack.
+description: Edit a raw talking-head video into a finished 9:16 reel/short — rough cut (retakes, fillers, pauses), word-synced captions, motion graphics (logos, maps, charts, callouts), music and SFX — in a creator's brand and a chosen style pack, with creator review on a Claude Artifact page. Use this whenever the user hands over a raw or messy recording and wants a reel, short, TikTok or Instagram edit ("edit this", "make this a reel", "cut this down and add graphics", "do it in the Warikoo / sketch style"), wants to resume or revise a project under projects/, asks to re-render an existing reel, or gives a TOPIC and wants a reel made with their AI avatar and cloned voice (research → script → voice → HeyGen avatar → edit) — even if they don't say "/reel". For plain subtitles only, embedded-captions is lighter; for copying a new style from reference links, use reel-pack.
 compatibility: Runs inside the reel-edit repo. Needs node ≥ 22, ffmpeg/ffprobe, whisper-cli (library/models/ggml-small.bin) or ELEVENLABS_API_KEY, npx hyperframes@0.8.124, the heygen CLI signed in for music/stock (optional), OPENROUTER_API_KEY for AI images (optional, capped), and the Artifact + ArtifactData tools for review pages.
 ---
 
@@ -15,6 +15,17 @@ Arguments: `<video | slug> [--creator <handle>] [--pack <name>] [--asr whisper|e
 Defaults: creator `default`, pack from `brand.json → defaultPack`. `--express` skips the storyboard gate;
 `--chat` runs the gates in this conversation instead of a review page (quick solo edits).
 Run each reel in a fresh session where possible — a long conversation is re-sent on every step and costs more.
+
+## Two ways in
+- **Footage first** (the creator filmed): the Stages below, from 1.
+- **Topic first** (no footage; the creator's HeyGen avatar + cloned voice present it) — `references/generated-presenter.md`:
+  a. **Topics** — rank what's trending now on Twitter (labs, influencers, builders, by likes); offer ~5 with a hook
+     angle each; pull asset images from the top tweets. b. **Facts** — verify against the primary source.
+  c. **Scripts** — 3 options with different hook levers, written for TTS (`references/scripts-and-voice.md`);
+     the creator picks script + hook + style (this replaces G0). d. **Voice** — the creator's ElevenLabs clone
+     (preferred) or HeyGen TTS; measure duration / words per second / longest gap. e. **Avatar** — check the API
+     wallet, render audio-driven 9:16 with their look; report spend. f. Then Stages 1–2 on the avatar video, skip
+     G0/G1, and continue from 7 (storyboard around the story's set pieces).
 
 ## Stages
 
