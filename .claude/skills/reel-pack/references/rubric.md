@@ -39,11 +39,16 @@ panels, frames, captions, transitions and full-screen motion-graphics beats.
    - a cropped face missing eyes-to-chin, or with no headroom;
    - a fallback font or tofu;
    - a magenta panel (an engine error) or a blank panel where a graphic should be;
-   - an on-screen claim that looks invented rather than said.
+   - an on-screen claim that looks invented rather than said;
+   - a graphic beat that does not illustrate what is being said at that moment (decoration — a character or effect
+     animating while the speaker names a company, place or number that is not shown). Check every beat: what word is
+     it illustrating, and would a viewer with the sound off get it?
 3. Score 1–10 (5 = competent student work, 6 = decent template, 7 = solid professional, 8 = high-end agency,
    9 = award shortlist, 10 = best in the world). Most first renders deserve 5–7. Do not inflate.
    - style_fidelity: an expert names the style in one second; every signature feature present and correct
    - concept_wow: a hook in the first 0.5 s, an unmistakable hero beat, a satisfying end frame
+   - meaning: every beat shows what is being said (logo when a company is named, map for places, the number said);
+     score 3 or less if decoration replaces content anywhere
    - motion_craft: easing, spacing, overlap, anticipation, follow-through, stepped timing where the style wants it
    - design_typography: composition, hierarchy, grid, type, palette, negative space; face and graphics balanced
    - finish_texture: texture, grain, glow, detail right for the style; no banding, aliasing or artefacts
