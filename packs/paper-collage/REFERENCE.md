@@ -23,6 +23,12 @@ photo cut-outs with white scissor rims, halftone dots, newsprint, out-of-scale a
 - Constructivist type: Anton ransom words on red / ink / newsprint / cream chips stepping down a −8° red bar.
 - Transitions: a torn newsprint sheet sweeps over every switch into or out of a full-page collage.
 
+## Content blocks (2026-10-14)
+The pack draws the canonical content blocks (`pipeline/lib/blocks.mjs`) as collage: the real logo of every
+company named (sticker), the pipeline's projected map as a newspaper atlas with the named countries in red paper,
+the real photo as a halftone cut-out, numbers/headlines as ransom chips, lists as label strips, the speaker's own
+sentence as a newsprint clipping. Decoration never replaces the thing being said.
+
 ## How the pack maps the film
 | film element | pack |
 |---|---|
@@ -55,5 +61,22 @@ photo cut-outs with white scissor rims, halftone dots, newsprint, out-of-scale a
 - Polygonal scissor facets (`approxPolyDP`): the rim is a smooth alpha dilation; facets would need contour tracing.
 - Chinese ransom glyphs: the reels are English.
 
-## Results
-Filled in after the demo render: render time, jury scores before/after.
+## Results (demo: chips-supply-chain, 101.3 s)
+- Spec: 1080×1920, 30 fps, −14.0 LUFS, −1.2 dBTP. Render: 32 min for v1 while three other renders shared the machine
+  (≈ 19 s per reel-second under load). Delivery file ≈ 770 MB: per-frame grain/dust/jitter defeats inter-frame
+  compression — the gallery's 720p transcode is ~10 MB; consider a lighter grain or a CRF bump for delivery.
+- Jury (rubric.md, judged by the building agent in a separate pass — no fresh agent was available to a fork):
+
+| dimension | v1 | notes |
+|---|---|---|
+| meaning | 8 | every beat shows what is named: real logos, atlas + red-paper countries, machine photo, the speaker's sentence |
+| style_fidelity | 7 | scissor rims, halftone, newsprint, 12 fps step, slaps, tape all present; no puppet head (face stays clean by design) |
+| concept_wow | 6 | strongest: red-paper Taiwan/India, scissors cutting the chain; weakest: logo stickers are similar beat to beat |
+| motion_craft | 6 | stepped slaps land on the word; lift-off slides read as a little mechanical |
+| design_typography | 7 | Anton ransom chips / Bebas strips / Playfair clipping hold together |
+| finish_texture | 7 | grain, dust, vignette; halftone land lighter on zoomed maps after the fix |
+| sound_sync | 6 | boom-bap bed + paper kit on each piece (levels by construction; not listened to by a human) |
+| technical | 6 | spec passes; file size high |
+
+- Hard fails: none. Fixed after v1: chapters opened up to 2.8 s before their first piece (empty page) — now ≤ 0.5 s;
+  face punched in 1.35× inside the print; 5-logo grid geometry; chain centred; lighter map halftone.
