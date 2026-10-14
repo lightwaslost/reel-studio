@@ -65,7 +65,10 @@ export function find(kind, query, { n = 1, licensed = false, exclude = [], seed 
       for (const w of q) if (tags.has(w)) s += 2; else if ([...tags].some((t) => t.startsWith(w) || w.startsWith(t))) s += 1;
       // A stable tie-break so different seeds pick different, equally good assets.
       const h = parseInt(crypto.createHash("md5").update(`${seed}:${r.id}`).digest("hex").slice(0, 6), 16) / 0xffffff;
-      return { r, s: s + (r.rating || 0) * 0.5 + h * 0.01 };
+      // Photo cut-outs suit the collage worlds; drawings (icons, cartoons, line art) only when asked for.
+      const wantsDrawing = q.some((w) => ["drawing", "icon", "doodle", "cartoon", "line", "sketch", "illustration"].includes(w));
+      const lookAdj = r.look === "drawing" && !wantsDrawing && (kind === "object" || kind === "hand") ? -3 : 0;
+      return { r, s: s + lookAdj + (r.rating || 0) * 0.5 + h * 0.01 };
     })
     .filter((x) => !q.length || x.s >= 1)
     .sort((a, b) => b.s - a.s);

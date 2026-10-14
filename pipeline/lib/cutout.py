@@ -28,6 +28,24 @@ def stats(rgb, alpha=None):
     return {"bw": colour < 0.04, "colour": round(colour, 3)}
 
 
+def look(rgba):
+    """'drawing' for flat-colour art (icons, line art, cartoons), 'photo' for photographic cut-outs: drawings put
+    most visible pixels into a handful of colours and have almost no fine tonal variation."""
+    a = np.asarray(rgba.convert("RGBA").resize((160, round(160 * rgba.height / max(1, rgba.width))) or 1), dtype=np.int16)
+    vis = a[..., 3] > 200
+    if vis.sum() < 50:
+        return "drawing"
+    q = (a[..., :3][vis] // 24).astype(np.int32)
+    keys = q[:, 0] * 10000 + q[:, 1] * 100 + q[:, 2]
+    _, counts = np.unique(keys, return_counts=True)
+    top = np.sort(counts)[::-1][:6].sum() / counts.sum()
+    g = a[..., :3].mean(-1)
+    dx = np.abs(np.diff(g, axis=1))[vis[:, 1:] & vis[:, :-1]]
+    fine = float(((dx > 2) & (dx < 25)).mean()) if dx.size else 0
+    sparse = vis.mean() < 0.15  # outline art: thin strokes over mostly empty space
+    return "drawing" if sparse or (top > 0.72 and fine < 0.35) else "photo"
+
+
 def green_share(rgb):
     a = np.asarray(rgb.convert("RGB"), dtype=np.int16)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
@@ -87,7 +105,11 @@ def cmd_cut(src, out, mode="auto"):
         rgba.thumbnail((1600, 1600), Image.LANCZOS)
     rgba.save(out, optimize=True)
     cover = float((np.asarray(rgba.getchannel("A")) > 128).mean())
-    print(json.dumps({"w": rgba.width, "h": rgba.height, "alpha": True, "method": method, "cover": round(cover, 3), **stats(rgba, rgba.getchannel("A"))}))
+    print(json.dumps({"w": rgba.width, "h": rgba.height, "alpha": True, "method": method, "cover": round(cover, 3), "look": look(rgba), **stats(rgba, rgba.getchannel("A"))}))
+
+
+def cmd_look(src):
+    print(json.dumps({"look": look(Image.open(src))}))
 
 
 def cmd_flat(src, out, width):
@@ -167,7 +189,7 @@ def serve():
 COMMANDS = {}
 
 if __name__ == "__main__":
-    COMMANDS.update({"sheet": cmd_sheet, "cut": cmd_cut, "flat": cmd_flat, "frame-stats": cmd_frame_stats})
+    COMMANDS.update({"sheet": cmd_sheet, "cut": cmd_cut, "flat": cmd_flat, "frame-stats": cmd_frame_stats, "look": cmd_look})
     cmd, *args = sys.argv[1:]
     if cmd == "serve":
         serve()
