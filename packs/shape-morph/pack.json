@@ -1,0 +1,161 @@
+{
+  "name": "shape-morph",
+  "label": "Shape Morph",
+  "reference": "mg-styles-15 / Shape Morph (morphe.)",
+  "summary": "Apple-keynote-grade shape morphing around a clean talking head: one hero shape runs through the whole reel, becoming each noun the speaker names (A \u2192 circle \u2192 B, squash on contact) while flat colour fields flood out from it. Big claims get full-frame colour-field title cards; numbers bud out of the hero circle as glyphs.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#16151B",
+    "text": "#F4EEE3",
+    "accent": "#FFB627",
+    "surface": "#F4EEE3",
+    "ink": "#16151B"
+  },
+  "fonts": {
+    "sans": {
+      "family": "Outfit",
+      "style": "normal",
+      "files": {
+        "500": "fonts/Outfit-500.woff2",
+        "600": "fonts/Outfit-600.woff2",
+        "700": "fonts/Outfit-700.woff2"
+      }
+    }
+  },
+  "layout": {
+    "faceObjectPosition": "50% 30%",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920
+    },
+    "layouts": {
+      "chain": {
+        "face": {
+          "x": 60,
+          "y": 1262,
+          "w": 960,
+          "h": 610,
+          "radius": 40
+        },
+        "stage": 1,
+        "capTop": 1118,
+        "capLines": 2
+      },
+      "face": {
+        "face": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1920,
+          "radius": 0
+        },
+        "stage": 0,
+        "capTop": 1420,
+        "capLines": 2
+      },
+      "full": {
+        "face": {
+          "x": 60,
+          "y": 1262,
+          "w": 960,
+          "h": 610,
+          "radius": 40
+        },
+        "stage": 1,
+        "capTop": 1330,
+        "capLines": 2
+      }
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "captionMaxWords": 6,
+    "captionMaxSeconds": 2.6,
+    "minChapterSeconds": 2.5,
+    "maxRowsPerChapter": 4,
+    "hookFullFaceMax": 2.5
+  },
+  "jumpCuts": "Hard layout cuts (chain \u2194 face \u2194 full) every 2\u20138 s; the colour fields and the hero carry the motion.",
+  "motion": {
+    "layout": {
+      "duration": 0,
+      "ease": "none"
+    }
+  },
+  "sound": {
+    "notes": "future_bass bed generated per reel (mgaudio), ducked under the voice, opening on full cards. One pitched morph whoosh per beat (add per item in audio.sfx), pops on landings.",
+    "music": {
+      "intent": "future bass, plucky arpeggio, bright, no vocals",
+      "gainDb": -20,
+      "generate": {
+        "recipe": "future_bass",
+        "bpm": 140,
+        "energy": {
+          "full": 0.8,
+          "chain": 0.5,
+          "face": 0.4
+        },
+        "default": 0.4
+      }
+    },
+    "auto": {
+      "minGap": 0.3,
+      "chapter": {
+        "key": "swish",
+        "gainDb": -12
+      },
+      "wipe": {
+        "key": "whoosh",
+        "gainDb": -9
+      },
+      "stat": {
+        "key": "stretch",
+        "gainDb": -9
+      },
+      "morph": {
+        "key": "morph",
+        "gainDb": -10
+      }
+    }
+  },
+  "components": [
+    "morph",
+    "wipe",
+    "stat"
+  ],
+  "gallery": {
+    "tagline": "One line a creator would understand.",
+    "bestFor": [
+      "content type 1",
+      "content type 2"
+    ],
+    "tags": [
+      "pace",
+      "look",
+      "graphics",
+      "sound"
+    ],
+    "references": [
+      {
+        "creator": "mg-styles-15 \u00b7 08-morph",
+        "platform": "instagram",
+        "url": "https://\u2026",
+        "title": "\u2026"
+      }
+    ]
+  },
+  "engine": true,
+  "layoutDefaults": {
+    "inChapter": "chain",
+    "between": "face"
+  }
+}

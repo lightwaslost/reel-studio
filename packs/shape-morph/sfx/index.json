@@ -1,0 +1,79 @@
+[
+ {
+  "key": "morph-1",
+  "file": "shape-morph-morph-1.wav",
+  "sync": 0.51,
+  "gainOffsetDb": 0,
+  "description": "tonal morph sweep, A3 (mgaudio)"
+ },
+ {
+  "key": "morph-2",
+  "file": "shape-morph-morph-2.wav",
+  "sync": 0.51,
+  "gainOffsetDb": 0,
+  "description": "tonal morph sweep, C4 (mgaudio)"
+ },
+ {
+  "key": "morph-3",
+  "file": "shape-morph-morph-3.wav",
+  "sync": 0.51,
+  "gainOffsetDb": 0,
+  "description": "tonal morph sweep, E4 (mgaudio)"
+ },
+ {
+  "key": "morph-4",
+  "file": "shape-morph-morph-4.wav",
+  "sync": 0.51,
+  "gainOffsetDb": 0,
+  "description": "tonal morph sweep, G4 (mgaudio)"
+ },
+ {
+  "key": "morph",
+  "file": "shape-morph-morph.wav",
+  "sync": 0.51,
+  "gainOffsetDb": 0,
+  "description": "sci whoosh, peak on the landing (mgaudio)"
+ },
+ {
+  "key": "land",
+  "file": "shape-morph-land.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "soft landing pop (mgaudio)"
+ },
+ {
+  "key": "pop",
+  "file": "shape-morph-pop.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "bubble pop (mgaudio)"
+ },
+ {
+  "key": "blip",
+  "file": "shape-morph-blip.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "sine blip (mgaudio)"
+ },
+ {
+  "key": "stretch",
+  "file": "shape-morph-stretch.wav",
+  "sync": 0.36,
+  "gainOffsetDb": 0,
+  "description": "rubbery stretch (mgaudio)"
+ },
+ {
+  "key": "whoosh",
+  "file": "shape-morph-whoosh.wav",
+  "sync": 0.48,
+  "gainOffsetDb": 0,
+  "description": "air whoosh (colour field) (mgaudio)"
+ },
+ {
+  "key": "swish",
+  "file": "shape-morph-swish.wav",
+  "sync": 0.154,
+  "gainOffsetDb": 0,
+  "description": "short swish (layout change) (mgaudio)"
+ }
+]

@@ -1,0 +1,11 @@
+/* shape-morph — flat colour fields, one geometric sans (Outfit), the face clean in a soft rounded frame. */
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Outfit", system-ui, sans-serif; }
+#face { position: absolute; overflow: hidden; background: #000; }
+#face video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.mg.sm { position: absolute; left: 0; top: 0; width: 1080px; display: block; }
+#caps { position: absolute; inset: 0; pointer-events: none; }
+/* Captions: Outfit 600 on an ink pill (it disappears into the ink band in chain; it carries legibility on the face). */
+.cap { position: absolute; left: 50%; translate: -50% 0; max-width: 940px; width: max-content; box-sizing: border-box; padding: 12px 30px 14px;
+  background: var(--bg); border-radius: 34px; color: var(--text); font-weight: 600; font-size: 46px; line-height: 1.16; text-align: center; letter-spacing: -0.5px; }
+.cap em { font-style: normal; color: var(--accent); }
