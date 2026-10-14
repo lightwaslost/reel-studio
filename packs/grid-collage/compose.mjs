@@ -5,6 +5,7 @@
 // Z order: graph paper (engine, boils every drawing; black on `bg: "black"` chapters) < face print < pieces (engine)
 //   < transitions, grain/dust (engine) < captions.
 import { captionsHtml, chunkCaptions, layoutTimeline, packFontFaces, page } from "../../pipeline/lib/compose-kit.mjs";
+import { resolveBoard } from "./components.mjs";
 
 export async function compose(api) {
   const { sb, pack, words, fontFaces, D } = api;
@@ -34,10 +35,13 @@ ${capCss}`;
   // carries (engine/30-carry.js): a chapter's `carry` {from: <row id of the chapter before>, move: hop|iris, until?,
   // dur?} — what survives the boundary at the chapter's start
   const carries = sb.chapters.filter((c) => c.carry?.from).map((c) => ({ at: c.start, ...c.carry }));
+  // evidence boards (engine/40-setpieces.js): a board row lives in its first chapter but spans to `until`
+  const boards = sb.chapters.flatMap((ch) => ch.rows.filter((r) => r.type === "board").map((r, i) => ({ ...resolveBoard(r, api.ctx, api.out), start: r.start ?? ch.start, until: r.until ?? ch.end, id: r.id || `${ch.id}-board${i}` })));
+  const boardHtml = boards.map((b) => whole(`gcboard-${b.id}`, "gcBoard", b)).join("\n");
 
   return page(api, {
     css,
-    body: `${whole("gcpage", "gcPage", { textures })}\n${whole("gcsheets", "gcSheets", { sheets, kraft, news })}\n<div id="stage">\n${api.chaptersHtml}\n</div>\n${carries.length ? whole("gccarry", "gcCarry") + "\n" : ""}${whole("gcover", "gcOverlay")}\n<div id="caps">\n${caps}\n</div>`,
+    body: `${whole("gcpage", "gcPage", { textures })}\n${whole("gcsheets", "gcSheets", { sheets, kraft, news })}\n<div id="stage">\n${api.chaptersHtml}\n</div>\n${boardHtml ? boardHtml + "\n" : ""}${carries.length ? whole("gccarry", "gcCarry") + "\n" : ""}${whole("gcover", "gcOverlay")}\n<div id="caps">\n${caps}\n</div>`,
     // chapter transitions for the overlay (05-moves.js: tear | flip | slam), on the chapter's start; inverts for the page
     reel: { layouts, geometry: L.layouts, inverts, carries, faceZones: sb.face?.zones || [], facePosition: sb.face?.objectPosition || L.faceObjectPosition, transitions: sb.chapters.filter((c) => c.transition).map((c) => ({ at: c.start, kind: c.transition })) },
   });

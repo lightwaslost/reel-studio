@@ -2,7 +2,7 @@
   "name": "grid-collage",
   "label": "Grid Collage",
   "reference": "Rafizal Fasha (@_rfzl) \"Animation // Motion Study\" collage stop-motion series (Pinterest pins, REFERENCE.md)",
-  "summary": "A minimal collage stop-motion on boiling graph paper: what you name appears as ONE real photo cut-out in colour, centred on a table or in a yellow ring, and a black-and-white hand does what you say to it — points, presses, punches (yellow starburst), drops it in, holds it up, flicks it away; logos, maps, numbers and quotes are cut-out cards in the same language, everything on a 12 fps step with a hard black-grid invert on the big beats.",
+  "summary": "A minimal collage stop-motion on boiling graph paper: what you name appears as ONE real photo cut-out in colour, centred on a table or in a yellow ring, and a black-and-white hand does what you say to it \u2014 points, presses, punches (yellow starburst), drops it in, holds it up, flicks it away; logos, maps, numbers and quotes are cut-out cards in the same language, everything on a 12 fps step with a hard black-grid invert on the big beats.",
   "canvas": {
     "width": 1080,
     "height": 1920,
@@ -298,10 +298,15 @@
     "clipping",
     "stamp",
     "boxes",
-    "comment"
+    "comment",
+    "board",
+    "chat",
+    "cctv",
+    "pricetag",
+    "timeline"
   ],
   "gallery": {
-    "tagline": "Minimal collage stop-motion on boiling graph paper: one real object per idea, a black-and-white hand does the verb — point, press, punch, drop — with yellow starbursts.",
+    "tagline": "Minimal collage stop-motion on boiling graph paper: one real object per idea, a black-and-white hand does the verb \u2014 point, press, punch, drop \u2014 with yellow starbursts.",
     "teaserAt": 20,
     "bestFor": [
       "explainers built on everyday metaphors",

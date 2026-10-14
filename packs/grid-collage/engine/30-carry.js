@@ -27,6 +27,7 @@
     async prepare() {
       const st = { items: [] };
       for (const cy of R().carries || []) {
+        if (cy.move === 'board') continue;                       // the evidence board carries itself (40-setpieces.js)
         const row = rowOf(cy.from);
         if (!row?.src) { console.warn('gcCarry: no source row', cy.from); continue; }
         try {

@@ -1,0 +1,220 @@
+{
+  "name": "vlog-series",
+  "label": "Vlog series",
+  "reference": "@ye.shu21 \u2014 daily fitness vlog series (Instagram)",
+  "summary": "A daily-vlog episode: hard cuts every 2\u20133 s between the speaker, punch-ins and wide handheld B-roll, opened by a stacked serif series card (name, day counter, mascot inset). Sparse overlays only \u2014 tracker-style stat cards with a hand-drawn route, small yellow name tags, and a mascot reaction insert for the gag beats.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#000000",
+    "text": "#FFFFFF",
+    "textMuted": "rgba(255,255,255,0.78)",
+    "accent": "#FFEE00",
+    "route": "#FC5A1E",
+    "shadow": "rgba(0,0,0,0.55)"
+  },
+  "fonts": {
+    "serif": {
+      "family": "Merriweather",
+      "style": "normal",
+      "files": {
+        "900": "fonts/Merriweather-900.woff2"
+      }
+    },
+    "sans": {
+      "family": "Outfit",
+      "style": "normal",
+      "files": {
+        "500": "fonts/Outfit-500.woff2",
+        "700": "fonts/Outfit-700.woff2"
+      }
+    }
+  },
+  "layout": {
+    "faceObjectPosition": "50% 50%",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920
+    },
+    "layouts": {
+      "face": {
+        "face": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1920,
+          "opacity": 1
+        },
+        "capTop": 1560,
+        "capLines": 2
+      },
+      "punch": {
+        "face": {
+          "x": -162,
+          "y": -240,
+          "w": 1404,
+          "h": 2496,
+          "opacity": 1
+        },
+        "capTop": 1580,
+        "capLines": 2
+      },
+      "broll": {
+        "face": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1920,
+          "opacity": 0
+        },
+        "capTop": 1600,
+        "capLines": 2
+      },
+      "meme": {
+        "face": {
+          "x": -324,
+          "y": -456,
+          "w": 1728,
+          "h": 3072,
+          "opacity": 1
+        },
+        "capTop": 1620,
+        "capLines": 2
+      }
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "captionMaxWords": 3,
+    "captionMaxSeconds": 1.5,
+    "minChapterSeconds": 1.2,
+    "maxRowsPerChapter": 3,
+    "hookFullFaceMax": 1.0
+  },
+  "jumpCuts": "Every jump cut becomes a hard cut to a different shot: face \u2194 punch-in (1.2\u00d7) \u2194 full-frame B-roll \u2194 mascot close-up (1.6\u00d7). No transitions \u2014 shots change every 2\u20133 s like the references (\u224820 hard cuts/min).",
+  "motion": {
+    "pop": {
+      "duration": 0.16,
+      "ease": "back.out(1.4)"
+    },
+    "rise": {
+      "duration": 0.22,
+      "ease": "power2.out"
+    },
+    "layout": {
+      "duration": 0,
+      "ease": "none"
+    },
+    "route": {
+      "duration": 0.7,
+      "ease": "power1.inOut"
+    }
+  },
+  "sound": {
+    "notes": "References: casual voiceover over a continuous music bed ~15\u201318 dB under voice peaks (pause floor \u2248 \u221228 dB RMS vs voice p95 \u2248 \u221210); cuts are dry. Cues kept sparse and set to peak 4\u201312 dB under the voice.",
+    "music": {
+      "intent": "upbeat lo-fi hip hop vlog beat, bouncy, no vocals",
+      "gainDb": -18
+    },
+    "auto": {
+      "minGap": 0.4,
+      "series": {
+        "key": "impact-bass-1",
+        "gainDb": -8
+      },
+      "stat": {
+        "key": "notification",
+        "gainDb": -9
+      },
+      "tag": {
+        "key": "click-soft",
+        "gainDb": -5
+      },
+      "meme": {
+        "key": "glitch-1",
+        "gainDb": -9
+      },
+      "image": {
+        "key": "whoosh-short",
+        "gainDb": -12
+      }
+    }
+  },
+  "components": [
+    "series",
+    "image",
+    "stat",
+    "tag",
+    "meme"
+  ],
+  "gallery": {
+    "tagline": "Your video as a daily vlog episode \u2014 series card, hard cuts, stat cards and a mascot reaction gag.",
+    "bestFor": [
+      "day-in-the-life and challenge series",
+      "fitness, food and travel vlogs",
+      "casual voiceover over your own footage"
+    ],
+    "tags": [
+      "vlog",
+      "hard cuts",
+      "series card",
+      "stat overlay",
+      "no captions"
+    ],
+    "references": [
+      {
+        "creator": "@ye.shu21",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/DeRdWH9NfGZ/",
+        "title": "Mucchi with Tucchi \u2014 day 04"
+      },
+      {
+        "creator": "@ye.shu21",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/DeO4ohTt5iz/",
+        "title": "Mucchi with Tucchi \u2014 day 03 (mobility day)"
+      },
+      {
+        "creator": "@ye.shu21",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/DeMT2tyNmPe/",
+        "title": "Mucchi with Tucchi \u2014 day 02"
+      },
+      {
+        "creator": "@ye.shu21",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/DeJtGtCpgXd/",
+        "title": "Mucchi with Tucchi \u2014 cafe and route"
+      },
+      {
+        "creator": "@ye.shu21",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/DeW6SF-yuKn/",
+        "title": "Mucchi with Tucchi \u2014 run club"
+      },
+      {
+        "creator": "@ye.shu21",
+        "platform": "instagram",
+        "url": "https://www.instagram.com/reel/DeUCLiiNdA-/",
+        "title": "Mucchi with Tucchi \u2014 gym and court"
+      }
+    ]
+  },
+  "series": {
+    "lines": [
+      "THE",
+      "DAILY",
+      "LOG"
+    ],
+    "accentLine": 1,
+    "day": "day - 01"
+  }
+}

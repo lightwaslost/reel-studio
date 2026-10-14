@@ -37,6 +37,9 @@ illustration; pixel-perfect type and alignment mean HTML-reproducible.
 - Note where captions sit **relative to the face**. The user's rule: captions never on the face or on any
   other element; cropped faces fully visible with headroom. If the reference breaks this, the pack does
   not copy that part — say so in REFERENCE.md.
+- **No captions in the references?** Decide explicitly and write it down. *Lesson: the vlog-series refs
+  (footage-driven vlogs) had none; the demo is a talking-head explainer, so the pack added small low
+  captions with a `captions: false` switch.*
 
 ## 4. Sound — measure it, don't guess
 - Music: present? genre, level under voice (dB), ducking.
@@ -48,6 +51,8 @@ illustration; pixel-perfect type and alignment mean HTML-reproducible.
 ## 5. Language and transcript
 - Whisper `small` handled English but produced garbage on Hindi (Warikoo). Detect the language first;
   for Hindi/Hinglish use burned-in captions/OCR as the transcript or a stronger ASR, and say which.
+- Hinglish that is mostly English gets auto-detected as Hindi and transcribed as garbage. Re-run whisper
+  with `-l en` when the speech is mostly English (vlog-series refs).
 
 ## 6. Write it down with numbers
 `packs/<name>/REFERENCE.md`: per-reel notes with timestamps, then the consolidated spec with measured values

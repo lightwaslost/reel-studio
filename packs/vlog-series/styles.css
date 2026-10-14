@@ -1,0 +1,54 @@
+/* vlog-series — all colours from pack.json → theme tokens (injected on :root by compose.mjs).
+   Canvas zones at 1080 × 1920: top band 120–520 for the series card and face-layout tags (the speaker's
+   head starts ≈ 540 in face/punch); captions low (capTop per layout, two lines ≈ 120 px). */
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Outfit", system-ui, sans-serif; }
+#face { position: absolute; overflow: hidden; background: #000; }
+#face video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#stage { position: absolute; inset: 0; }
+.chapter { box-sizing: border-box; }
+
+/* Captions (optional; references have none): small, low, plain white with a soft shadow. */
+#caps { position: absolute; inset: 0; pointer-events: none; }
+.cap { position: absolute; left: 90px; right: 90px; text-align: center; font-weight: 700; font-size: 50px; line-height: 1.15; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.6), 0 4px 18px rgba(0,0,0,.55); }
+.cap em { font-style: normal; color: var(--accent); }
+
+/* Series card — stacked heavy serif, right-aligned, one line yellow; inset + day counter to the right. */
+.c-series { position: absolute; left: 60px; top: 150px; display: flex; gap: 22px; align-items: flex-start; }
+.c-series .name { display: flex; flex-direction: column; align-items: flex-end; font-family: "Merriweather", serif; font-weight: 900; font-size: 92px; line-height: 1.02; letter-spacing: -0.5px; color: #fff; text-shadow: 0 3px 10px var(--shadow); }
+.c-series .name .acc { color: var(--accent); }
+.c-series .side { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 14px; }
+.c-series .inset { width: 400px; height: 218px; overflow: hidden; background: #777; }
+.c-series .inset img, .c-series .inset svg { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.08); }
+.c-series .day { font-family: "Merriweather", serif; font-weight: 900; font-size: 58px; color: var(--accent); text-shadow: 0 3px 10px var(--shadow); }
+
+/* Full-frame B-roll: warm action-cam grade + vignette. */
+.c-img { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.c-img .kb { position: absolute; inset: 0; }
+.c-img img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.08) saturate(1.12) sepia(0.08); }
+.c-img.contain .fill { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; filter: blur(40px) brightness(.55) saturate(1.2); }
+.c-img.contain .main { position: absolute; top: 50%; translate: 0 -50%; height: auto; object-fit: contain; }
+.c-img .grade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 70% at 50% 45%, transparent 55%, rgba(0,0,0,.45) 100%); }
+
+/* Tracker stat overlay. */
+.c-stat { position: absolute; z-index: 1; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 34px; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.c-stat::before { content: ""; position: absolute; left: 50%; top: 50%; width: 1100px; height: 1250px; translate: -50% -50%; background: radial-gradient(ellipse at center, rgba(0,0,0,.62) 0%, rgba(0,0,0,.42) 45%, transparent 72%); z-index: 0; }
+.c-stat > * { position: relative; z-index: 1; }
+.c-stat .st { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.c-stat .st span { font-weight: 500; font-size: 46px; }
+.c-stat .st b { font-weight: 700; font-size: 140px; line-height: 1; letter-spacing: -1px; }
+.c-stat .route { position: relative; width: 560px; margin-top: 10px; }
+.c-stat .route svg { width: 560px; height: 220px; overflow: visible; display: block; }
+.c-stat .route path { fill: none; stroke: var(--route); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+.c-stat .rl { text-align: center; font-family: "Merriweather", serif; font-weight: 900; font-size: 42px; margin-top: 4px; }
+.c-stat .foot { font-weight: 700; font-size: 44px; letter-spacing: 2px; text-transform: uppercase; }
+
+/* Name tags: small yellow serif with a shadow, stacked. */
+.c-tag { position: absolute; left: 70px; right: 70px; display: flex; flex-direction: column; gap: 8px; }
+.c-tag.pos-top { top: 150px; } .c-tag.pos-mid { top: 760px; } .c-tag.pos-low { top: 1240px; }
+.c-tag.al-left { align-items: flex-start; } .c-tag.al-center { align-items: center; } .c-tag.al-right { align-items: flex-end; }
+.c-tag .tg { font-family: "Merriweather", serif; font-weight: 900; font-size: 58px; line-height: 1.15; color: var(--accent); -webkit-text-stroke: 7px rgba(0,0,0,.6); paint-order: stroke fill; text-shadow: 0 3px 10px var(--shadow); }
+.c-tag.big .tg { font-size: 96px; }
+
+/* Mascot reaction box (meme layout). */
+.c-meme .box { position: absolute; left: 220px; top: 70px; width: 640px; height: 350px; overflow: hidden; background: #777; }
+.c-meme .box img, .c-meme .box svg { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1); }

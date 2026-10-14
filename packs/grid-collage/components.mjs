@@ -99,4 +99,35 @@ export const components = {
 
   // Hand: {x, y, from?, at} — the engraved ☞ taps a point (a pointer to add to another block's chapter).
   hand: (row) => mg("gcHand", row),
+
+  // ---- story set pieces (engine/40-setpieces.js, pack-authoring §7.2)
+  // Chat window: {prompts[{text, at}], title?, reply? (false = no "…" bubble), at?} — user bubbles type on their words.
+  chat: (row) => mg("gcChat", row),
+  // CCTV monitor: {file|query|prompt, stamp? "OCT 05 13:20:47", cam?, at, zoom?{u, v, r, at}, label?}
+  cctv: (row, ctx) => mg("gcCctv", { ...row, src: row.asset ? ctx.asset(row.asset) : null }),
+  // Price tag slapped on a photo: {file?, value, sub?, at, photoAt?}
+  pricetag: (row, ctx) => mg("gcPriceTag", { ...row, src: row.asset ? ctx.asset(row.asset) : null }),
+  // Timeline strip: {items[{date, text?, at}], stamp?{index, text, at}}
+  timeline: (row) => mg("gcTimeline", row),
+  // Evidence board: drawn by compose.mjs as one reel-wide layer (it outlives its chapter), so nothing in the chapter.
+  board: () => "",
 };
+
+// Board items → build paths: `file` items are copied into the build, `lib` items use the ledger (assets.mjs
+// resolves row.items[].lib), the placing hand comes from the board row's lib.hand. Called by compose.mjs.
+export function resolveBoard(row, ctx, out) {
+  const copy = (f) => {
+    if (!f) return null;
+    const abs = path.isAbsolute(f) ? f : path.join(projectDir(process.argv[2]), f);
+    if (!fs.existsSync(abs)) return null;
+    const name = `board-${path.basename(abs)}`;
+    fs.copyFileSync(abs, path.join(out, "assets", "media", name));
+    return `assets/media/${name}`;
+  };
+  const h = libPart(row, "hand", ctx);
+  return {
+    ...row,
+    hand: row.hand?.src ? row.hand : h?.src ? { src: h.src, tip: h.rec?.tip, angle: h.rec?.angle } : null,
+    items: (row.items || []).map((it) => ({ ...it, src: it.src || copy(it.file) || libPart(it, "object", ctx)?.src || null })),
+  };
+}

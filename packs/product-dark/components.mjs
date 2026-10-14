@@ -36,9 +36,24 @@ const ICONS = {
   dollar: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
   mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  hat: '<path d="M2.5 16.5c3.5 2.2 15.5 2.2 19 0"/><path d="M5.8 16 7.4 7.6c.3-1.5 1.9-2 3-1.1L12 7.6l1.6-1.1c1.1-.9 2.7-.4 3 1.1L18.2 16"/><path d="M6.5 12.6c3.6 1.1 7.4 1.1 11 0"/>',
+  heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
+  bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
+  sliders: '<path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M7 16v-5M12 16V7M17 16v-3"/>',
+  utensils: '<path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/>',
 };
 const icon = (name) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.chip}</svg>`;
+// Optional per-item colour (e.g. a colour-coded system): `color: "#D8322A"` → --hue + a readable --hueInk.
+const hue = (c) => {
+  if (!c) return { cls: "", style: "" };
+  const n = parseInt(String(c).replace("#", "").padEnd(6, "0").slice(0, 6), 16);
+  const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return { cls: " hue", style: ` style="--hue:${esc(c)};--hueInk:${lum > 0.6 ? "#141414" : "#FFFFFF"}"` };
+};
 // "*word*" → italic serif accent (the two-tone headline/caption signature of both refs).
 const accentText = (s) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
 
@@ -84,7 +99,7 @@ export const components = {
   // Small status chips (✓ / ✗ style), optional label.
   chips(row) {
     const items = row.items
-      .map((it) => `<div class="pd-tag tone-${it.tone || "plain"}" id="${it.id}" ${at(it.at)} data-anim="pop">${esc(it.text)}</div>`)
+      .map((it) => `<div class="pd-tag tone-${it.tone || "plain"}${hue(it.color).cls}"${hue(it.color).style} id="${it.id}" ${at(it.at)} data-anim="pop">${esc(it.text)}</div>`)
       .join("");
     return `<div class="pd-chips" id="${row.id}">${row.label ? `<span class="pd-label">${esc(row.label)}</span>` : ""}<div class="pd-chip-row">${items}</div></div>`;
   },
@@ -173,7 +188,7 @@ export const components = {
           `<div class="pd-mask"><div class="pd-mask-in pd-hl-line s-${it.size || "l"}" id="${it.id}" ${at(it.at)} data-anim="mask">${accentText(it.text)}</div></div>`,
       )
       .join("");
-    return `<div class="pd-headline" id="${row.id}">
+    return `<div class="pd-headline${hue(row.color).cls}"${hue(row.color).style} id="${row.id}">
       ${row.kicker ? `<div class="pd-hl-kicker" ${at(row.at)} data-anim="pop">${esc(row.kicker)}</div>` : ""}
       ${row.icon ? `<div class="pd-hl-icon" ${at(row.at + 0.08)} data-anim="pop">${icon(row.icon)}</div>` : ""}
       ${lines}
@@ -182,16 +197,21 @@ export const components = {
   },
 
   // Icon tiles (DeFA2xsFZck "UNUSED SKILLS / CLAUDE.MD / WASTED TOKENS"): list (default) or grid.
+  // Optional: item.color (solid colour tile), item.subAt (sub line lands later), row.cols 3 | 6 (smaller grid tiles),
+  // row.ghost (dashed placeholders visible from the chapter start, so a grid that fills slowly never leaves a gap).
   iconTiles(row) {
     const items = row.items
       .map(
-        (it) => `<div class="pd-tile" id="${it.id}" ${at(it.at)} data-anim="pop">
+        (it) => `<div class="pd-tile${hue(it.color).cls}"${hue(it.color).style} id="${it.id}" ${at(it.at)} data-anim="pop">
           <div class="pd-tile-box">${icon(it.icon)}</div>
-          <div><div class="pd-tile-label">${esc(it.label)}</div>${it.sub ? `<div class="pd-tile-sub">${esc(it.sub)}</div>` : ""}</div>
+          ${it.label || it.sub ? `<div>${it.label ? `<div class="pd-tile-label">${esc(it.label)}</div>` : ""}${
+            it.sub ? `<div class="pd-tile-sub"${it.subAt !== undefined ? ` ${at(it.subAt)} data-anim="rise"` : ""}>${esc(it.sub)}</div>` : ""
+          }</div>` : ""}
         </div>`,
       )
+      .map((html, k) => (row.ghost ? `<div class="pd-slot"${hue(row.items[k].color).style}><div class="pd-ghost"></div>${html}</div>` : html))
       .join("");
-    return `<div class="pd-tiles${row.grid ? " grid" : ""}" id="${row.id}">${items}</div>`;
+    return `<div class="pd-tiles${row.grid ? " grid" : ""}${row.cols ? ` cols${row.cols}` : ""}" id="${row.id}">${items}</div>`;
   },
 
   // Dashboard metric card (Dd_RQL7FjxY): each row counts up and fills a bar. items: [{label, to, pct, tone, icon, at}]

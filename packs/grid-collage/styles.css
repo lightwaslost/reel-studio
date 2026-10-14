@@ -10,6 +10,7 @@
 #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; }
 #gccarry { z-index: 3; pointer-events: none; }   /* carries (30-carry.js): above the chapters and the face print, under the transition overlay */
 #gcover { z-index: 3; pointer-events: none; }
+canvas[id^="gcboard-"] { z-index: 2; pointer-events: none; }   /* evidence boards (40-setpieces.js): with the chapters, above the face print */
 /* captions: black label strips, white bold sans caps */
 #caps { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .cap { position: absolute; left: 70px; right: 70px; text-align: center; line-height: 1.6; transform-origin: 50% 50%; }

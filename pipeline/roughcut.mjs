@@ -48,6 +48,9 @@ for (let k = 0; k < segs.length; k++) {
   s.in = Math.max(0, s.words[0].start - PRE);
   s.out = Math.min(total, s.words[s.words.length - 1].end + POST);
 }
+// Optional extra lead-in on the very first segment (edits.leadIn, s) — for openings where the first
+// consonant sits under the silence threshold and the snapped start clips it.
+if (segs.length && edits.leadIn) segs[0].in = Math.max(0, segs[0].in - Number(edits.leadIn));
 // Resolve overlaps from padding.
 for (let k = 1; k < segs.length; k++) {
   if (segs[k].in < segs[k - 1].out) {

@@ -15,6 +15,11 @@ export const BLOCKS = [
   { id: "compare", label: "Compare", when: "two to four peers or overlaps", types: ["boxes", "venn"] },
   { id: "icons", label: "Icons", when: "abstract nouns with no logo or photo", types: ["icons", "iconTiles"] },
   { id: "ui", label: "UI / terminal", when: "software, code, an app screen", types: ["code", "terminal", "inspector", "dialog"] },
+  { id: "board", label: "Evidence board", when: "a story whose clues build up: an investigation, a leak, a case", types: ["board"] },
+  { id: "chat", label: "Chat window", when: "someone asked an AI or sent a message — the exact prompt", types: ["chat"] },
+  { id: "cctv", label: "CCTV / surveillance", when: "camera footage, security, someone was watched", types: ["cctv"] },
+  { id: "price", label: "Price tag", when: "what something costs, said as a price", types: ["pricetag"] },
+  { id: "timeline", label: "Timeline", when: "dated events in order", types: ["timeline"] },
   { id: "cta", label: "Call to action", when: "comment / follow / DM ending", types: ["comment", "commentCta", "end", "cta", "report"] },
 ];
 

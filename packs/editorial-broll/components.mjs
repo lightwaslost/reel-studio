@@ -33,9 +33,13 @@ export const components = {
     const src = ctx.asset(row.asset);
     const fit = row.fit || "frame";
     const kb = row.kb || "in";
-    const title = row.title
-      ? `<h2 class="eb-headline" id="${row.id}-title" ${at(row.titleAt ?? row.at)} data-anim="rise">${esc(row.title)}</h2>`
+    // Optional `hat` (a colour): a flat badge above the headline, for colour-coded series like "red hat".
+    const hat = row.hat
+      ? `<span class="eb-hat" id="${row.id}-hat" style="--hat:${esc(row.hat)}" ${at(row.titleAt ?? row.at)} data-anim="pop"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M18 50 C18 18 38 6 60 6 C86 6 102 22 102 50 Z"/><path d="M4 52 C30 44 90 44 116 52 C116 58 4 58 4 52 Z"/></svg></span>`
       : "";
+    const title = row.title
+      ? `${hat}<h2 class="eb-headline" id="${row.id}-title" ${at(row.titleAt ?? row.at)} data-anim="rise">${esc(row.title)}</h2>`
+      : hat;
     const body =
       fit === "cover"
         ? picture(src, kb, "eb-cover")

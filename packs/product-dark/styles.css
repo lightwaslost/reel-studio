@@ -572,3 +572,27 @@
 .pd-stat-source { font-weight: 500; font-size: 24px; color: var(--textMuted); margin-top: 10px; }
 .pd-sticker-wrap { display: flex; justify-content: center; margin-top: 22px; }
 .pd-sticker { rotate: -4deg; background: var(--accent); color: var(--accentInk); font-weight: 800; font-size: 36px; text-transform: uppercase; letter-spacing: 0.02em; padding: 10px 22px; border-radius: 12px; }
+
+/* Colour-coded items (item.color → --hue / --hueInk): solid tiles, tags and headline accents. */
+.pd-tile.hue .pd-tile-box { background: var(--hue); border-color: rgba(255,255,255,0.26); box-shadow: 0 0 46px color-mix(in srgb, var(--hue) 38%, transparent); }
+.pd-tile.hue .pd-tile-box svg { stroke: var(--hueInk); }
+.pd-tag.hue { background: var(--hue); color: var(--hueInk); border-color: rgba(255,255,255,0.26); }
+.pd-headline.hue .pd-hl-kicker, .pd-headline.hue .pd-hl-line em { color: var(--hue); }
+.pd-headline.hue .pd-hl-icon { background: var(--hue); border-color: rgba(255,255,255,0.26); box-shadow: 0 0 60px color-mix(in srgb, var(--hue) 38%, transparent); }
+.pd-headline.hue .pd-hl-icon svg { stroke: var(--hueInk); }
+/* Denser grids: 3 across (label + two-line sub) or 6 across (icons only). */
+.pd-tiles.grid.cols3 { gap: 40px 22px; }
+.pd-tiles.grid.cols3 .pd-tile { width: 262px; gap: 14px; }
+.pd-tiles.grid.cols3 .pd-tile-box { width: 168px; height: 168px; border-radius: 42px; }
+.pd-tiles.grid.cols3 .pd-tile-label { font-size: 46px; }
+.pd-tiles.grid.cols3 .pd-tile-sub { font-size: 33px; line-height: 1.2; margin-top: 4px; }
+.pd-tiles.grid.cols6 { gap: 18px; flex-wrap: nowrap; }
+.pd-tiles.grid.cols6 .pd-tile { width: 124px; }
+.pd-tiles.grid.cols6 .pd-tile-box { width: 124px; height: 124px; border-radius: 32px; }
+.pd-slot { position: relative; }
+.pd-ghost {
+  position: absolute; left: 50%; top: 0; translate: -50% 0; width: 176px; height: 176px; border-radius: 44px; box-sizing: border-box;
+  border: 3px dashed color-mix(in srgb, var(--hue, var(--text)) 60%, rgba(255,255,255,0.45));
+}
+.pd-tiles.grid.cols3 .pd-ghost { width: 168px; height: 168px; border-radius: 42px; }
+.pd-tiles.grid.cols6 .pd-ghost { width: 124px; height: 124px; border-radius: 32px; }

@@ -12,3 +12,21 @@ vendor/mgaudio/samples/
 library/.venv-cutout/
 library/assets/*
 !library/assets/index.json
+
+# python bytecode / numba caches
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+
+# third-party skills installed by `npx skills add` (not ours to redistribute)
+/.agents/
+/skills/
+/skills-lock.json
+.claude/skills/huashu-art-motion
+
+# generated gallery media (rebuilt by pipeline/gallery-library.mjs)
+gallery/public/library/
+
+# local spend log
+library/images/usage.jsonl
