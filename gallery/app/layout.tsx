@@ -24,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <nav className="flex items-center gap-5 text-sm">
             <Link href="/" className="text-ink-2 hover:text-ink">Styles</Link>
             <Link href="/blocks" className="text-ink-2 hover:text-ink">Blocks</Link>
+            <Link href="/library" className="text-ink-2 hover:text-ink">Library</Link>
             <span className="hidden font-mono text-xs text-ink-2 sm:inline">9:16 · 1080×1920 · 30 fps</span>
           </nav>
         </header>

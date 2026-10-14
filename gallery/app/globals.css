@@ -43,3 +43,10 @@ body {
 h1, h2, h3 { text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--tally); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Transparency checkerboard behind cut-outs (library). */
+.checker {
+  background-color: var(--sheet);
+  background-image: conic-gradient(var(--line) 25%, transparent 0 50%, var(--line) 0 75%, transparent 0);
+  background-size: 16px 16px;
+}
