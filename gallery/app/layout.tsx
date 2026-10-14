@@ -21,7 +21,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-tally" />
             Reel Styles
           </Link>
-          <span className="font-mono text-xs text-ink-2">9:16 · 1080×1920 · 30 fps</span>
+          <nav className="flex items-center gap-5 text-sm">
+            <Link href="/" className="text-ink-2 hover:text-ink">Styles</Link>
+            <Link href="/blocks" className="text-ink-2 hover:text-ink">Blocks</Link>
+            <span className="hidden font-mono text-xs text-ink-2 sm:inline">9:16 · 1080×1920 · 30 fps</span>
+          </nav>
         </header>
         {children}
         <footer className="mx-auto max-w-6xl px-4 pb-10 pt-16 text-sm text-ink-2 sm:px-6">

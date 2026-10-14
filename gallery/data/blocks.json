@@ -1,0 +1,517 @@
+{
+  "demo": "chips-supply-chain",
+  "generatedAt": "2026-10-14T10:52:22.565Z",
+  "blocks": [
+    {
+      "id": "logos",
+      "label": "Logos",
+      "when": "a company, product or tool is named"
+    },
+    {
+      "id": "map",
+      "label": "Map",
+      "when": "countries or places are named"
+    },
+    {
+      "id": "photo",
+      "label": "Photo / B-roll",
+      "when": "a thing you can picture: a machine, a place, a product"
+    },
+    {
+      "id": "number",
+      "label": "Big number",
+      "when": "the speaker says a figure"
+    },
+    {
+      "id": "chart",
+      "label": "Chart",
+      "when": "figures compared side by side"
+    },
+    {
+      "id": "list",
+      "label": "List",
+      "when": "the speaker walks through items"
+    },
+    {
+      "id": "chain",
+      "label": "Chain / process",
+      "when": "steps or linked parts"
+    },
+    {
+      "id": "headline",
+      "label": "Headline",
+      "when": "the chapter's claim in a few words"
+    },
+    {
+      "id": "quote",
+      "label": "Quote / clipping",
+      "when": "the speaker's own sentence, highlighted"
+    },
+    {
+      "id": "stamp",
+      "label": "Stamp / callout",
+      "when": "a short verdict or label"
+    },
+    {
+      "id": "compare",
+      "label": "Compare",
+      "when": "two to four peers or overlaps"
+    },
+    {
+      "id": "icons",
+      "label": "Icons",
+      "when": "abstract nouns with no logo or photo"
+    },
+    {
+      "id": "ui",
+      "label": "UI / terminal",
+      "when": "software, code, an app screen"
+    },
+    {
+      "id": "cta",
+      "label": "Call to action",
+      "when": "comment / follow / DM ending"
+    }
+  ],
+  "packs": {
+    "cinematic-trend": {
+      "label": "Cinematic trend",
+      "blocks": {
+        "headline": {
+          "type": "serif",
+          "what": "both are {choke points}",
+          "at": 22.3,
+          "poster": "/blocks/cinematic-trend/headline.jpg",
+          "video": "/blocks/cinematic-trend/headline.mp4"
+        },
+        "map": {
+          "type": "map",
+          "what": "Japan, America, Netherlands, Taiwan, Korea, China",
+          "at": 7.06,
+          "poster": "/blocks/cinematic-trend/map.jpg",
+          "video": "/blocks/cinematic-trend/map.mp4"
+        },
+        "icons": {
+          "type": "icons",
+          "what": "Designs, Doesn't build",
+          "at": 62.17,
+          "poster": "/blocks/cinematic-trend/icons.jpg",
+          "video": "/blocks/cinematic-trend/icons.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "TSMC, Samsung, Intel",
+          "at": 53.03,
+          "poster": "/blocks/cinematic-trend/logos.jpg",
+          "video": "/blocks/cinematic-trend/logos.mp4"
+        },
+        "stamp": {
+          "type": "chips",
+          "what": "Connected, Stacked",
+          "at": 80.27,
+          "poster": "/blocks/cinematic-trend/stamp.jpg",
+          "video": "/blocks/cinematic-trend/stamp.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 97.35,
+          "poster": "/blocks/cinematic-trend/cta.jpg",
+          "video": "/blocks/cinematic-trend/cta.mp4"
+        }
+      }
+    },
+    "editorial-broll": {
+      "label": "Editorial B-roll",
+      "blocks": {
+        "photo": {
+          "type": "image",
+          "what": "image",
+          "at": 7.64,
+          "poster": "/blocks/editorial-broll/photo.jpg",
+          "video": "/blocks/editorial-broll/photo.mp4"
+        },
+        "headline": {
+          "type": "paperTitle",
+          "what": "Japan",
+          "at": 18.26,
+          "poster": "/blocks/editorial-broll/headline.jpg",
+          "video": "/blocks/editorial-broll/headline.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "Nvidia, Qualcomm, Broadcom",
+          "at": 74.43,
+          "poster": "/blocks/editorial-broll/logos.jpg",
+          "video": "/blocks/editorial-broll/logos.mp4"
+        },
+        "quote": {
+          "type": "highlight",
+          "what": "The companies that make the software Nvidia, Qualcomm and Br",
+          "at": 75.35,
+          "poster": "/blocks/editorial-broll/quote.jpg",
+          "video": "/blocks/editorial-broll/quote.mp4"
+        },
+        "list": {
+          "type": "checklist",
+          "what": "Nvidia",
+          "at": 62.17,
+          "poster": "/blocks/editorial-broll/list.jpg",
+          "video": "/blocks/editorial-broll/list.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "One of a kind",
+          "at": 69.53,
+          "poster": "/blocks/editorial-broll/stamp.jpg",
+          "video": "/blocks/editorial-broll/stamp.mp4"
+        },
+        "map": {
+          "type": "map",
+          "what": "India \u00b7 expanding",
+          "at": 85.04,
+          "poster": "/blocks/editorial-broll/map.jpg",
+          "video": "/blocks/editorial-broll/map.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "Japan, USA, Nether\u00adlands",
+          "at": 92.57,
+          "poster": "/blocks/editorial-broll/chain.jpg",
+          "video": "/blocks/editorial-broll/chain.mp4"
+        },
+        "cta": {
+          "type": "cta",
+          "what": "cta",
+          "at": 97.35,
+          "poster": "/blocks/editorial-broll/cta.jpg",
+          "video": "/blocks/editorial-broll/cta.mp4"
+        }
+      }
+    },
+    "infographic-build": {
+      "label": "Infographic build",
+      "blocks": {
+        "headline": {
+          "type": "title",
+          "what": "2 \u00b7 The machines",
+          "at": 31.9,
+          "poster": "/blocks/infographic-build/headline.jpg",
+          "video": "/blocks/infographic-build/headline.mp4"
+        },
+        "map": {
+          "type": "map",
+          "what": "Japan, America, Netherlands, Taiwan, Korea, China",
+          "at": 7.06,
+          "poster": "/blocks/infographic-build/map.jpg",
+          "video": "/blocks/infographic-build/map.mp4"
+        },
+        "stamp": {
+          "type": "callout",
+          "what": "Both are semiconductor choke points",
+          "at": 22.3,
+          "poster": "/blocks/infographic-build/stamp.jpg",
+          "video": "/blocks/infographic-build/stamp.mp4"
+        },
+        "list": {
+          "type": "ledger",
+          "what": "ledger",
+          "at": 16.72,
+          "poster": "/blocks/infographic-build/list.jpg",
+          "video": "/blocks/infographic-build/list.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "TSMC, Samsung, Intel",
+          "at": 53.03,
+          "poster": "/blocks/infographic-build/logos.jpg",
+          "video": "/blocks/infographic-build/logos.mp4"
+        },
+        "chain": {
+          "type": "steps",
+          "what": "Japan, USA, Nether\u00adlands",
+          "at": 92.57,
+          "poster": "/blocks/infographic-build/chain.jpg",
+          "video": "/blocks/infographic-build/chain.mp4"
+        }
+      }
+    },
+    "pixel-diorama": {
+      "label": "Pixel diorama",
+      "blocks": {
+        "map": {
+          "type": "map",
+          "what": "Japan, America, Netherlands, Taiwan, Korea, China",
+          "at": 7.06,
+          "poster": "/blocks/pixel-diorama/map.jpg",
+          "video": "/blocks/pixel-diorama/map.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "Choke points",
+          "at": 22.29,
+          "poster": "/blocks/pixel-diorama/stamp.jpg",
+          "video": "/blocks/pixel-diorama/stamp.mp4"
+        },
+        "list": {
+          "type": "checklist",
+          "what": "Inputs",
+          "at": 16.72,
+          "poster": "/blocks/pixel-diorama/list.jpg",
+          "video": "/blocks/pixel-diorama/list.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "ASML, Applied Materials, Lam Research",
+          "at": 38.59,
+          "poster": "/blocks/pixel-diorama/logos.jpg",
+          "video": "/blocks/pixel-diorama/logos.mp4"
+        },
+        "ui": {
+          "type": "code",
+          "what": "code",
+          "at": 54.14,
+          "poster": "/blocks/pixel-diorama/ui.jpg",
+          "video": "/blocks/pixel-diorama/ui.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "One supply chain",
+          "at": 92.57,
+          "poster": "/blocks/pixel-diorama/chain.jpg",
+          "video": "/blocks/pixel-diorama/chain.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 97,
+          "poster": "/blocks/pixel-diorama/cta.jpg",
+          "video": "/blocks/pixel-diorama/cta.mp4"
+        }
+      }
+    },
+    "product-dark": {
+      "label": "Product dark",
+      "blocks": {
+        "headline": {
+          "type": "kineticType",
+          "what": "Choke points:, a noodle seasoning company, and a toilet make",
+          "at": 26.47,
+          "poster": "/blocks/product-dark/headline.jpg",
+          "video": "/blocks/product-dark/headline.mp4"
+        },
+        "map": {
+          "type": "map",
+          "what": "Japan, America, Netherlands, Taiwan, Korea, China",
+          "at": 7.06,
+          "poster": "/blocks/product-dark/map.jpg",
+          "video": "/blocks/product-dark/map.mp4"
+        },
+        "number": {
+          "type": "stat",
+          "what": "stat",
+          "at": 9.9,
+          "poster": "/blocks/product-dark/number.jpg",
+          "video": "/blocks/product-dark/number.mp4"
+        },
+        "icons": {
+          "type": "iconTiles",
+          "what": "Silicon, Chemicals, Ceramics",
+          "at": 16.35,
+          "poster": "/blocks/product-dark/icons.jpg",
+          "video": "/blocks/product-dark/icons.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "TSMC, Samsung, Intel",
+          "at": 53.03,
+          "poster": "/blocks/product-dark/logos.jpg",
+          "video": "/blocks/product-dark/logos.mp4"
+        },
+        "ui": {
+          "type": "inspector",
+          "what": "Country, Status, Machine",
+          "at": 44.11,
+          "poster": "/blocks/product-dark/ui.jpg",
+          "video": "/blocks/product-dark/ui.mp4"
+        },
+        "stamp": {
+          "type": "chips",
+          "what": "Designs \u2713, Manufactures \u2717",
+          "at": 62.17,
+          "poster": "/blocks/product-dark/stamp.jpg",
+          "video": "/blocks/product-dark/stamp.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "Japan, USA, Nether\u00adlands",
+          "at": 92.57,
+          "poster": "/blocks/product-dark/chain.jpg",
+          "video": "/blocks/product-dark/chain.mp4"
+        },
+        "cta": {
+          "type": "commentCta",
+          "what": "commentCta",
+          "at": 97.35,
+          "poster": "/blocks/product-dark/cta.jpg",
+          "video": "/blocks/product-dark/cta.mp4"
+        }
+      }
+    },
+    "sketch-split": {
+      "label": "Sketch split",
+      "blocks": {
+        "headline": {
+          "type": "title",
+          "what": "Japan's choke points",
+          "at": 19.9,
+          "poster": "/blocks/sketch-split/headline.jpg",
+          "video": "/blocks/sketch-split/headline.mp4"
+        },
+        "map": {
+          "type": "map",
+          "what": "Japan, USA, Netherlands, Taiwan, Korea, China",
+          "at": 7.06,
+          "poster": "/blocks/sketch-split/map.jpg",
+          "video": "/blocks/sketch-split/map.mp4"
+        },
+        "list": {
+          "type": "stack",
+          "what": "Ultra-pure silicon, Specialty chemicals, Ceramics",
+          "at": 13.2,
+          "poster": "/blocks/sketch-split/list.jpg",
+          "video": "/blocks/sketch-split/list.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "Ajinomoto, TOTO, Shin-Etsu",
+          "at": 30.54,
+          "poster": "/blocks/sketch-split/logos.jpg",
+          "video": "/blocks/sketch-split/logos.mp4"
+        },
+        "number": {
+          "type": "stat",
+          "what": "One of a kind",
+          "at": 43.23,
+          "poster": "/blocks/sketch-split/number.jpg",
+          "video": "/blocks/sketch-split/number.mp4"
+        },
+        "compare": {
+          "type": "boxes",
+          "what": "Nvidia, TSMC",
+          "at": 64.99,
+          "poster": "/blocks/sketch-split/compare.jpg",
+          "video": "/blocks/sketch-split/compare.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "Japan, USA, Nether-lands",
+          "at": 92.57,
+          "poster": "/blocks/sketch-split/chain.jpg",
+          "video": "/blocks/sketch-split/chain.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "lose one",
+          "at": 93.19,
+          "poster": "/blocks/sketch-split/stamp.jpg",
+          "video": "/blocks/sketch-split/stamp.mp4"
+        },
+        "cta": {
+          "type": "report",
+          "what": "What about India?",
+          "at": 97.35,
+          "poster": "/blocks/sketch-split/cta.jpg",
+          "video": "/blocks/sketch-split/cta.mp4"
+        }
+      }
+    },
+    "split-broll": {
+      "label": "Split B-roll",
+      "blocks": {
+        "logos": {
+          "type": "logos",
+          "what": "ASML, Applied Materials, Lam Research",
+          "at": 38.29,
+          "poster": "/blocks/split-broll/logos.jpg",
+          "video": "/blocks/split-broll/logos.mp4"
+        },
+        "chain": {
+          "type": "fan",
+          "what": "Japan, United States of America, Netherlands",
+          "at": 92.49,
+          "poster": "/blocks/split-broll/chain.jpg",
+          "video": "/blocks/split-broll/chain.mp4"
+        },
+        "headline": {
+          "type": "say",
+          "what": "The foundries",
+          "at": 63.59,
+          "poster": "/blocks/split-broll/headline.jpg",
+          "video": "/blocks/split-broll/headline.mp4"
+        },
+        "photo": {
+          "type": "image",
+          "what": "image",
+          "at": 31.87,
+          "poster": "/blocks/split-broll/photo.jpg",
+          "video": "/blocks/split-broll/photo.mp4"
+        },
+        "quote": {
+          "type": "clipping",
+          "what": "One of the choke points of the semiconductor industry is a n",
+          "at": 26.47,
+          "poster": "/blocks/split-broll/quote.jpg",
+          "video": "/blocks/split-broll/quote.mp4"
+        },
+        "number": {
+          "type": "stat",
+          "what": "1",
+          "at": 43.23,
+          "poster": "/blocks/split-broll/number.jpg",
+          "video": "/blocks/split-broll/number.mp4"
+        },
+        "cta": {
+          "type": "end",
+          "what": "Comment",
+          "at": 97.35,
+          "poster": "/blocks/split-broll/cta.jpg",
+          "video": "/blocks/split-broll/cta.mp4"
+        }
+      }
+    },
+    "vlog-series": {
+      "label": "Vlog series",
+      "blocks": {
+        "headline": {
+          "type": "series",
+          "what": "series",
+          "at": 0.7,
+          "poster": "/blocks/vlog-series/headline.jpg",
+          "video": "/blocks/vlog-series/headline.mp4"
+        },
+        "photo": {
+          "type": "image",
+          "what": "image",
+          "at": 19.85,
+          "poster": "/blocks/vlog-series/photo.jpg",
+          "video": "/blocks/vlog-series/photo.mp4"
+        },
+        "stamp": {
+          "type": "tag",
+          "what": "ASML, Applied Materials, Lam Research",
+          "at": 38.29,
+          "poster": "/blocks/vlog-series/stamp.jpg",
+          "video": "/blocks/vlog-series/stamp.mp4"
+        },
+        "number": {
+          "type": "stat",
+          "what": "Supply chain, Countries",
+          "at": 92.49,
+          "poster": "/blocks/vlog-series/number.jpg",
+          "video": "/blocks/vlog-series/number.mp4"
+        }
+      }
+    }
+  }
+}

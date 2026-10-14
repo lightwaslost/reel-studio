@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SamplePlayer } from "@/components/VideoLoop";
+import { SamplePlayer, VideoLoop } from "@/components/VideoLoop";
 import { COMPONENT_NAMES, getPack, packs, referenceUrl } from "@/lib/packs";
+import { blocksOf } from "@/lib/blocks";
 
 export function generateStaticParams() {
   return packs.map((p) => ({ name: p.name }));
@@ -26,6 +27,7 @@ export default async function StylePage({ params }: PageProps<"/styles/[name]">)
     p.soundNotes && { k: "Sound", v: p.soundNotes },
     { k: "Captions", v: "In their own band: never over the face or any graphic" },
   ].filter(Boolean) as { k: string; v: string }[];
+  const blocks = blocksOf(p.name);
   const youtube = p.references.filter((r) => r.platform === "youtube" && r.id);
   const others = p.references.filter((r) => !(r.platform === "youtube" && r.id));
 
@@ -75,6 +77,28 @@ export default async function StylePage({ params }: PageProps<"/styles/[name]">)
           </div>
         </div>
       </section>
+
+      {blocks.length > 0 && (
+        <section className="grid gap-5">
+          <div className="grid gap-1">
+            <h2 className="font-display text-2xl font-bold tracking-tight">Blocks in this style</h2>
+            <p className="text-ink-2">Each kind of on-screen block as this style draws it, cut from the sample. <Link href="/blocks" className="underline underline-offset-4 hover:text-ink">Compare every style →</Link></p>
+          </div>
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
+            {blocks.map((b) => (
+              <li key={b.id} className="grid gap-2">
+                <Link href={`/blocks#${b.id}`} className="overflow-hidden rounded-[18px] border-[4px] border-frame bg-frame">
+                  <div className="aspect-[9/16]"><VideoLoop src={b.video} poster={b.poster} label={`${p.label} — ${b.label}`} /></div>
+                </Link>
+                <div className="grid gap-0.5">
+                  <span className="text-sm font-semibold">{b.label}</span>
+                  <span className="truncate font-mono text-xs text-ink-2" title={b.what}>{b.what}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {p.references.length > 0 && (
         <section className="grid gap-5">

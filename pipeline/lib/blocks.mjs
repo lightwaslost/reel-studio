@@ -1,0 +1,22 @@
+// Canonical content blocks: WHAT a beat shows, independent of the style pack that draws it. Every pack's
+// component types map onto these, so storyboards can be written once per reel and the gallery can compare
+// styles block by block. A style is a skin over these blocks, never a replacement for them.
+export const BLOCKS = [
+  { id: "logos", label: "Logos", when: "a company, product or tool is named", types: ["logos", "item"] },
+  { id: "map", label: "Map", when: "countries or places are named", types: ["map"] },
+  { id: "photo", label: "Photo / B-roll", when: "a thing you can picture: a machine, a place, a product", types: ["image", "meme"] },
+  { id: "number", label: "Big number", when: "the speaker says a figure", types: ["stat", "countUp", "pills", "levelup"] },
+  { id: "chart", label: "Chart", when: "figures compared side by side", types: ["bars", "metricBars"] },
+  { id: "list", label: "List", when: "the speaker walks through items", types: ["checklist", "ledger", "priceList", "stack", "quest"] },
+  { id: "chain", label: "Chain / process", when: "steps or linked parts", types: ["chain", "steps", "fan"] },
+  { id: "headline", label: "Headline", when: "the chapter's claim in a few words", types: ["title", "heading", "headline", "paperTitle", "titleChip", "kineticType", "serif", "say", "embed", "series", "scene"] },
+  { id: "quote", label: "Quote / clipping", when: "the speaker's own sentence, highlighted", types: ["clipping", "highlight"] },
+  { id: "stamp", label: "Stamp / callout", when: "a short verdict or label", types: ["stamp", "callout", "tag", "chips"] },
+  { id: "compare", label: "Compare", when: "two to four peers or overlaps", types: ["boxes", "venn"] },
+  { id: "icons", label: "Icons", when: "abstract nouns with no logo or photo", types: ["icons", "iconTiles"] },
+  { id: "ui", label: "UI / terminal", when: "software, code, an app screen", types: ["code", "terminal", "inspector", "dialog"] },
+  { id: "cta", label: "Call to action", when: "comment / follow / DM ending", types: ["comment", "commentCta", "end", "cta", "report"] },
+];
+
+const BY_TYPE = new Map(BLOCKS.flatMap((b) => b.types.map((t) => [t, b.id])));
+export const blockOf = (type) => BY_TYPE.get(type) || null;
