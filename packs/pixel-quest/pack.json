@@ -1,0 +1,169 @@
+{
+  "name": "pixel-quest",
+  "label": "Pixel Quest",
+  "reference": "mg-styles-15 / Pixel Art (PIXEL QUEST)",
+  "summary": "A retro 8-bit side-scroller around a clean talking head: a 180-pixel world with parallax hills, a hooded hero, coins and a treasure chest, drawn on a strict pixel grid in a 32-colour palette and run through a CRT pass. Lists become a quest log, numbers LEVEL UP, products are ITEM GET! from a chest, and the captions type out in an RPG dialog box.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#0d0b1a",
+    "box": "#1b1a33",
+    "rim": "#ffffff",
+    "text": "#ffffff",
+    "accent": "#ffd166",
+    "surface": "#2a2f5a",
+    "ink": "#0d0b1a"
+  },
+  "fonts": {
+    "pixel": {
+      "family": "Press Start 2P",
+      "style": "normal",
+      "files": {
+        "400": "fonts/PressStart2P-400.woff2"
+      }
+    },
+    "ui": {
+      "family": "Silkscreen",
+      "style": "normal",
+      "files": {
+        "400": "fonts/Silkscreen-400.woff2"
+      }
+    }
+  },
+  "layout": {
+    "faceObjectPosition": "50% 30%",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920
+    },
+    "layouts": {
+      "split": {
+        "face": {
+          "x": 18,
+          "y": 1230,
+          "w": 1044,
+          "h": 672
+        },
+        "stage": 1,
+        "capTop": 1074,
+        "capLines": 2
+      },
+      "face": {
+        "face": {
+          "x": 18,
+          "y": 18,
+          "w": 1044,
+          "h": 1884
+        },
+        "stage": 0,
+        "capTop": 1440,
+        "capLines": 2
+      },
+      "full": {
+        "face": {
+          "x": 18,
+          "y": 1230,
+          "w": 1044,
+          "h": 672
+        },
+        "stage": 1,
+        "capTop": 880,
+        "capLines": 2
+      }
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "captionMaxWords": 7,
+    "captionMaxSeconds": 2.8,
+    "minChapterSeconds": 2.5,
+    "maxRowsPerChapter": 4,
+    "hookFullFaceMax": 2.5
+  },
+  "jumpCuts": "Hard layout cuts (split \u2194 face \u2194 full) every 2\u20136 s; full-frame scenes cover the seam.",
+  "sound": {
+    "notes": "Chiptune bed generated per reel (mgaudio chiptune), ducked under the voice. 8-bit kit cues at \u22127\u2026\u221212 dB.",
+    "music": {
+      "intent": "upbeat 8-bit chiptune, no vocals",
+      "gainDb": -20,
+      "generate": {
+        "recipe": "chiptune",
+        "energy": {
+          "full": 0.8,
+          "split": 0.5,
+          "face": 0.4
+        },
+        "default": 0.4
+      }
+    },
+    "auto": {
+      "minGap": 0.3,
+      "chapter": {
+        "key": "select",
+        "gainDb": -12
+      },
+      "quest": {
+        "key": "powerup",
+        "gainDb": -11
+      },
+      "levelup": {
+        "key": "levelup",
+        "gainDb": -8
+      },
+      "item": {
+        "key": "chest",
+        "gainDb": -9
+      },
+      "scene": {
+        "key": "jump",
+        "gainDb": -10
+      }
+    }
+  },
+  "components": [
+    "scene",
+    "quest",
+    "levelup",
+    "item"
+  ],
+  "gallery": {
+    "tagline": "One line a creator would understand.",
+    "bestFor": [
+      "content type 1",
+      "content type 2"
+    ],
+    "tags": [
+      "pace",
+      "look",
+      "graphics",
+      "sound"
+    ],
+    "references": [
+      {
+        "creator": "mg-styles-15 \u00b7 20-pixel",
+        "platform": "instagram",
+        "url": "https://\u2026",
+        "title": "\u2026"
+      }
+    ]
+  },
+  "engine": true,
+  "layoutDefaults": {
+    "inChapter": "split",
+    "between": "face"
+  },
+  "motion": {
+    "layout": {
+      "duration": 0,
+      "ease": "none"
+    }
+  }
+}

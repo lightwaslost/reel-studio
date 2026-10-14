@@ -1,0 +1,51 @@
+[
+ {
+  "key": "blip",
+  "file": "pixel-quest-blip.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "menu blip (mgaudio)"
+ },
+ {
+  "key": "coin",
+  "file": "pixel-quest-coin.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "8-bit coin (mgaudio)"
+ },
+ {
+  "key": "jump",
+  "file": "pixel-quest-jump.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "8-bit jump (mgaudio)"
+ },
+ {
+  "key": "powerup",
+  "file": "pixel-quest-powerup.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "8-bit power-up arpeggio (mgaudio)"
+ },
+ {
+  "key": "levelup",
+  "file": "pixel-quest-levelup.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "8-bit 1-up fanfare (mgaudio)"
+ },
+ {
+  "key": "chest",
+  "file": "pixel-quest-chest.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "8-bit burst (chest opens) (mgaudio)"
+ },
+ {
+  "key": "select",
+  "file": "pixel-quest-select.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "menu select (mgaudio)"
+ }
+]

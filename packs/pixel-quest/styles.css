@@ -1,0 +1,17 @@
+/* pixel-quest — colours from pack.json → theme tokens. Everything on a 6 px grid where it can be. */
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Press Start 2P", monospace; }
+
+/* The face: clean video in an 8-bit window (white rim + dark outer rim), square corners. */
+#face { position: absolute; overflow: hidden; background: #000; box-sizing: border-box; border: 6px solid var(--rim); box-shadow: 0 0 0 6px var(--bg); }
+#face video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* MG panels (engine canvases). The stage spans the frame; split canvases cover the top 1062 px only. */
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.mg.px { position: absolute; left: 0; top: 0; width: 1080px; display: block; }
+
+/* Captions = RPG dialog box: dark navy fill, white rim, dark outer rim, notched corners, typed text. */
+#caps { position: absolute; inset: 0; pointer-events: none; }
+.cap { position: absolute; left: 30px; right: 30px; box-sizing: border-box; min-height: 120px; padding: 18px 26px; background: var(--box);
+  border: 6px solid var(--rim); box-shadow: 0 0 0 6px var(--bg); color: var(--text); font-size: 30px; line-height: 1.5; text-align: left;
+  clip-path: polygon(0 12px, 12px 12px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 12px), 0 calc(100% - 12px)); }
+.cap em { font-style: normal; color: var(--accent); }
