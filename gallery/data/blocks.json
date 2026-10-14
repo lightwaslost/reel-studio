@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T11:15:24.419Z",
+  "generatedAt": "2026-10-14T12:48:03.400Z",
   "blocks": [
     {
       "id": "logos",
@@ -592,6 +592,252 @@
           "at": 97.7,
           "poster": "/blocks/pixel-quest/cta.jpg",
           "video": "/blocks/pixel-quest/cta.mp4"
+        }
+      }
+    },
+    "sticker-explainer": {
+      "label": "Sticker Explainer",
+      "blocks": {
+        "map": {
+          "type": "map",
+          "what": "Japan, USA, Netherlands, Taiwan, Korea, China",
+          "at": 7.06,
+          "poster": "/blocks/sticker-explainer/map.jpg",
+          "video": "/blocks/sticker-explainer/map.mp4"
+        },
+        "number": {
+          "type": "stat",
+          "what": "90s",
+          "at": 11.3,
+          "poster": "/blocks/sticker-explainer/number.jpg",
+          "video": "/blocks/sticker-explainer/number.mp4"
+        },
+        "list": {
+          "type": "checklist",
+          "what": "Before the chip",
+          "at": 16.7,
+          "poster": "/blocks/sticker-explainer/list.jpg",
+          "video": "/blocks/sticker-explainer/list.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "The machines",
+          "at": 38.3,
+          "poster": "/blocks/sticker-explainer/logos.jpg",
+          "video": "/blocks/sticker-explainer/logos.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "Choke point",
+          "at": 22.3,
+          "poster": "/blocks/sticker-explainer/stamp.jpg",
+          "video": "/blocks/sticker-explainer/stamp.mp4"
+        },
+        "compare": {
+          "type": "boxes",
+          "what": "Nvidia, TSMC",
+          "at": 65,
+          "poster": "/blocks/sticker-explainer/compare.jpg",
+          "video": "/blocks/sticker-explainer/compare.mp4"
+        },
+        "photo": {
+          "type": "image",
+          "what": "image",
+          "at": 39.2,
+          "poster": "/blocks/sticker-explainer/photo.jpg",
+          "video": "/blocks/sticker-explainer/photo.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "Who makes chips",
+          "at": 49.7,
+          "poster": "/blocks/sticker-explainer/chain.jpg",
+          "video": "/blocks/sticker-explainer/chain.mp4"
+        },
+        "quote": {
+          "type": "clipping",
+          "what": "Think of them as the companies that make the software that N",
+          "at": 72.4,
+          "poster": "/blocks/sticker-explainer/quote.jpg",
+          "video": "/blocks/sticker-explainer/quote.mp4"
+        },
+        "headline": {
+          "type": "title",
+          "what": "Connected + stacked",
+          "at": 79.8,
+          "poster": "/blocks/sticker-explainer/headline.jpg",
+          "video": "/blocks/sticker-explainer/headline.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 97.7,
+          "poster": "/blocks/sticker-explainer/cta.jpg",
+          "video": "/blocks/sticker-explainer/cta.mp4"
+        }
+      }
+    },
+    "shape-morph": {
+      "label": "Shape Morph",
+      "blocks": {
+        "map": {
+          "type": "map",
+          "what": "Japan, America, Netherlands, Taiwan, Korea, China",
+          "at": 7.06,
+          "poster": "/blocks/shape-morph/map.jpg",
+          "video": "/blocks/shape-morph/map.mp4"
+        },
+        "number": {
+          "type": "stat",
+          "what": "90 sec",
+          "at": 11.3,
+          "poster": "/blocks/shape-morph/number.jpg",
+          "video": "/blocks/shape-morph/number.mp4"
+        },
+        "list": {
+          "type": "checklist",
+          "what": "Before the chip",
+          "at": 16.7,
+          "poster": "/blocks/shape-morph/list.jpg",
+          "video": "/blocks/shape-morph/list.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "The machines",
+          "at": 38.3,
+          "poster": "/blocks/shape-morph/logos.jpg",
+          "video": "/blocks/shape-morph/logos.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "Choke point",
+          "at": 22.3,
+          "poster": "/blocks/shape-morph/stamp.jpg",
+          "video": "/blocks/shape-morph/stamp.mp4"
+        },
+        "compare": {
+          "type": "boxes",
+          "what": "Nvidia, TSMC",
+          "at": 65,
+          "poster": "/blocks/shape-morph/compare.jpg",
+          "video": "/blocks/shape-morph/compare.mp4"
+        },
+        "photo": {
+          "type": "image",
+          "what": "image",
+          "at": 39.2,
+          "poster": "/blocks/shape-morph/photo.jpg",
+          "video": "/blocks/shape-morph/photo.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "Who makes chips",
+          "at": 49.7,
+          "poster": "/blocks/shape-morph/chain.jpg",
+          "video": "/blocks/shape-morph/chain.mp4"
+        },
+        "quote": {
+          "type": "clipping",
+          "what": "Think of them as the companies that make the software that N",
+          "at": 72.4,
+          "poster": "/blocks/shape-morph/quote.jpg",
+          "video": "/blocks/shape-morph/quote.mp4"
+        },
+        "headline": {
+          "type": "title",
+          "what": "Connected + stacked",
+          "at": 79.8,
+          "poster": "/blocks/shape-morph/headline.jpg",
+          "video": "/blocks/shape-morph/headline.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 97.7,
+          "poster": "/blocks/shape-morph/cta.jpg",
+          "video": "/blocks/shape-morph/cta.mp4"
+        }
+      }
+    },
+    "cel-boil": {
+      "label": "Cel Boil",
+      "blocks": {
+        "map": {
+          "type": "map",
+          "what": "Japan, USA, NL, Taiwan, Korea, China",
+          "at": 7.06,
+          "poster": "/blocks/cel-boil/map.jpg",
+          "video": "/blocks/cel-boil/map.mp4"
+        },
+        "number": {
+          "type": "stat",
+          "what": "90s",
+          "at": 11.3,
+          "poster": "/blocks/cel-boil/number.jpg",
+          "video": "/blocks/cel-boil/number.mp4"
+        },
+        "list": {
+          "type": "checklist",
+          "what": "Before the chip",
+          "at": 16.7,
+          "poster": "/blocks/cel-boil/list.jpg",
+          "video": "/blocks/cel-boil/list.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "The machines",
+          "at": 38.3,
+          "poster": "/blocks/cel-boil/logos.jpg",
+          "video": "/blocks/cel-boil/logos.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "Choke point",
+          "at": 22.3,
+          "poster": "/blocks/cel-boil/stamp.jpg",
+          "video": "/blocks/cel-boil/stamp.mp4"
+        },
+        "compare": {
+          "type": "boxes",
+          "what": "Nvidia, TSMC",
+          "at": 65,
+          "poster": "/blocks/cel-boil/compare.jpg",
+          "video": "/blocks/cel-boil/compare.mp4"
+        },
+        "photo": {
+          "type": "image",
+          "what": "image",
+          "at": 39.2,
+          "poster": "/blocks/cel-boil/photo.jpg",
+          "video": "/blocks/cel-boil/photo.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "Who makes chips",
+          "at": 49.7,
+          "poster": "/blocks/cel-boil/chain.jpg",
+          "video": "/blocks/cel-boil/chain.mp4"
+        },
+        "quote": {
+          "type": "clipping",
+          "what": "Think of them as the companies that make the software that N",
+          "at": 72.4,
+          "poster": "/blocks/cel-boil/quote.jpg",
+          "video": "/blocks/cel-boil/quote.mp4"
+        },
+        "headline": {
+          "type": "title",
+          "what": "Connected + stacked",
+          "at": 79.8,
+          "poster": "/blocks/cel-boil/headline.jpg",
+          "video": "/blocks/cel-boil/headline.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 97.7,
+          "poster": "/blocks/cel-boil/cta.jpg",
+          "video": "/blocks/cel-boil/cta.mp4"
         }
       }
     }

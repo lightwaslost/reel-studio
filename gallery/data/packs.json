@@ -1,7 +1,66 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T11:15:32.035Z",
+  "generatedAt": "2026-10-14T12:48:03.157Z",
   "packs": [
+    {
+      "name": "cel-boil",
+      "label": "Cel Boil",
+      "summary": "Hand-made frame-by-frame cel animation for what you say: name a company and its real logo pops onto a hand-inked card, name countries and a map traced in boiling ink gets them hand-coloured, photos sit under a boiling ink frame, numbers explode out of starbursts \u2014 all on warm paper, on 2s, with the face clean in a boiling frame.",
+      "tagline": "Hand-drawn cel animation for what you say: real logos on boiling ink cards, a hand-traced map that colours in the countries you name, photos under wobbling ink frames.",
+      "bestFor": [
+        "playful explainers",
+        "storytelling and history",
+        "brands that want a hand-made feel"
+      ],
+      "tags": [
+        "hand-drawn",
+        "line boil",
+        "cartoon",
+        "paper",
+        "split screen"
+      ],
+      "references": [
+        {
+          "creator": "mg-styles-15 \u00b7 Frame-by-Frame / Line Boil (Claude Opus 5.5)",
+          "platform": "x",
+          "url": "https://vincentwei1021.github.io/mg-styles-15/#05-cel-boil",
+          "title": "HAND MADE \u2014 10 s cel-boil film"
+        }
+      ],
+      "components": [
+        "logos",
+        "map",
+        "image",
+        "stat",
+        "checklist",
+        "chain",
+        "title",
+        "clipping",
+        "stamp",
+        "boxes",
+        "icons",
+        "comment"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          3,
+          6
+        ],
+        "captionMaxWords": 5,
+        "captionMaxSeconds": 2.4,
+        "minChapterSeconds": 2.5,
+        "maxRowsPerChapter": 4,
+        "hookFullFaceMax": 2.5
+      },
+      "soundNotes": "Bouncy variety-show bed generated per reel (mgaudio variety/bouncy), ducked under the voice. Cartoon kit cues at \u22127\u2026\u221212 dB.",
+      "jumpCuts": "Hard layout cuts covered by a 0.5 s puff of cartoon smoke around the face frame; full-frame cel drawings cover the rest.",
+      "sample": {
+        "video": "/samples/cel-boil.mp4",
+        "poster": "/samples/cel-boil.jpg",
+        "duration": 101.3,
+        "sizeMB": 10.8
+      }
+    },
     {
       "name": "cinematic-trend",
       "label": "Cinematic trend",
@@ -53,7 +112,7 @@
         "maxEmbedsPerChapter": 1
       },
       "soundNotes": "Trend-edit energy: a whoosh on every layout flip, a bass hit under each behind-head title, pops on cards, a riser into the payoff.",
-      "jumpCuts": "covered by layout flips (full ↔ insert) and blur-in titles; no punch-ins on the face",
+      "jumpCuts": "covered by layout flips (full \u2194 insert) and blur-in titles; no punch-ins on the face",
       "sample": {
         "video": "/samples/cinematic-trend.mp4",
         "poster": "/samples/cinematic-trend.jpg",
@@ -135,7 +194,7 @@
         "minChapterSeconds": 2.2
       },
       "soundNotes": "Music bed under everything; quick whooshes on cuts to new footage, pops as red tags land, clicks on paper cards and checklists, a bass hit on the stamp.",
-      "jumpCuts": "Hidden by B-roll — the speaker is only on screen in short bursts, so cuts fall under footage or paper.",
+      "jumpCuts": "Hidden by B-roll \u2014 the speaker is only on screen in short bursts, so cuts fall under footage or paper.",
       "sample": {
         "video": "/samples/editorial-broll.mp4",
         "poster": "/samples/editorial-broll.jpg",
@@ -146,7 +205,7 @@
     {
       "name": "infographic-build",
       "label": "Infographic build",
-      "summary": "Face in a framed box at the top over a brand gradient; below it an infographic grows piece by piece, each piece landing on the word that names it. No jump-cut energy — the build is the energy.",
+      "summary": "Face in a framed box at the top over a brand gradient; below it an infographic grows piece by piece, each piece landing on the word that names it. No jump-cut energy \u2014 the build is the energy.",
       "tagline": "Your face up top. Below it, an infographic builds itself word by word.",
       "bestFor": [
         "finance & money explainers",
@@ -164,7 +223,7 @@
           "creator": "Ankur Warikoo",
           "platform": "youtube",
           "id": "l5mS0IV8V3o",
-          "title": "Will ₹1 Crore Be Enough?"
+          "title": "Will \u20b91 Crore Be Enough?"
         },
         {
           "creator": "Ankur Warikoo",
@@ -205,7 +264,7 @@
         ]
       },
       "soundNotes": "Voice first, but every graphic is heard: a soft click as each one lands, a pop on punchlines, a short whoosh between sections, all sitting just under the voice. Quiet ambient music bed.",
-      "jumpCuts": "hidden — the face box is small and the graphics carry attention; never punch in",
+      "jumpCuts": "hidden \u2014 the face box is small and the graphics carry attention; never punch in",
       "sample": {
         "video": "/samples/infographic-build.mp4",
         "poster": "/samples/infographic-build.jpg",
@@ -216,7 +275,7 @@
     {
       "name": "pixel-diorama",
       "label": "Pixel diorama",
-      "summary": "Faceless and fully animated: a lamp-lit clay/voxel room where a blocky orange creature sits at a laptop, a tiny white pet perches in the notch, and the laptop screen does the explaining with live UI — checklists ticking, diffs, dialogs, logos. A taped paper title names each scene; the voiceover lands as orange sticker words.",
+      "summary": "Faceless and fully animated: a lamp-lit clay/voxel room where a blocky orange creature sits at a laptop, a tiny white pet perches in the notch, and the laptop screen does the explaining with live UI \u2014 checklists ticking, diffs, dialogs, logos. A taped paper title names each scene; the voiceover lands as orange sticker words.",
       "tagline": "No face on camera: a cosy 3D voxel room acts out your script while the laptop screen explains it.",
       "bestFor": [
         "AI tool & app explainers",
@@ -264,7 +323,7 @@
         "hookFullFaceMax": 0
       },
       "soundNotes": "Playful lo-fi bed under the voice; a whoosh on each scene cut, soft clicks as checklist items tick, a ping on dialogs, a bass hit on stamps, typing under the comment CTA.",
-      "jumpCuts": "none — faceless; the 3D camera hard-cuts between angles every 4–7 s instead",
+      "jumpCuts": "none \u2014 faceless; the 3D camera hard-cuts between angles every 4\u20137 s instead",
       "sample": {
         "video": "/samples/pixel-diorama.mp4",
         "poster": "/samples/pixel-diorama.jpg",
@@ -291,10 +350,10 @@
       ],
       "references": [
         {
-          "creator": "mg-styles-15 · Pixel Art (Claude Opus 5.5)",
+          "creator": "mg-styles-15 \u00b7 Pixel Art (Claude Opus 5.5)",
           "platform": "x",
           "url": "https://vincentwei1021.github.io/mg-styles-15/#20-pixel",
-          "title": "PIXEL QUEST — 10 s pixel-art film"
+          "title": "PIXEL QUEST \u2014 10 s pixel-art film"
         }
       ],
       "components": [
@@ -322,8 +381,8 @@
         "maxRowsPerChapter": 4,
         "hookFullFaceMax": 2.5
       },
-      "soundNotes": "Chiptune bed generated per reel (mgaudio chiptune), ducked under the voice. 8-bit kit cues at −7…−12 dB.",
-      "jumpCuts": "Hard layout cuts (split ↔ face ↔ full) every 2–6 s; full-frame scenes cover the seam.",
+      "soundNotes": "Chiptune bed generated per reel (mgaudio chiptune), ducked under the voice. 8-bit kit cues at \u22127\u2026\u221212 dB.",
+      "jumpCuts": "Hard layout cuts (split \u2194 face \u2194 full) every 2\u20136 s; full-frame scenes cover the seam.",
       "sample": {
         "video": "/samples/pixel-quest.mp4",
         "poster": "/samples/pixel-quest.jpg",
@@ -334,8 +393,8 @@
     {
       "name": "product-dark",
       "label": "Product dark",
-      "summary": "Dark grid stage, one lime accent. The layout flips every 2–4 s between a full-frame face punch-in, a split (graphic on top, face as a rounded card below) and graphic-only beats. Kinetic type with an italic-serif emphasis voice, inspector cards, leader-line callouts, a typed comment-box CTA.",
-      "tagline": "Dark, fast and product-y: two-tone headlines, icon tiles and UI cards around a face card — in lime, green, black or paper themes.",
+      "summary": "Dark grid stage, one lime accent. The layout flips every 2\u20134 s between a full-frame face punch-in, a split (graphic on top, face as a rounded card below) and graphic-only beats. Kinetic type with an italic-serif emphasis voice, inspector cards, leader-line callouts, a typed comment-box CTA.",
+      "tagline": "Dark, fast and product-y: two-tone headlines, icon tiles and UI cards around a face card \u2014 in lime, green, black or paper themes.",
       "bestFor": [
         "tool & product explainers",
         "tech news breakdowns",
@@ -358,13 +417,13 @@
           "creator": "Instagram reference",
           "platform": "instagram",
           "url": "https://www.instagram.com/reel/Dd_RQL7FjxY/",
-          "title": "Claude Code lead finder — dark dashboard cards"
+          "title": "Claude Code lead finder \u2014 dark dashboard cards"
         },
         {
           "creator": "Instagram reference",
           "platform": "instagram",
           "url": "https://www.instagram.com/reel/DeFA2xsFZck/",
-          "title": "Claude Code /doctor — green kinetic type"
+          "title": "Claude Code /doctor \u2014 green kinetic type"
         }
       ],
       "components": [
@@ -400,12 +459,70 @@
         "captionMaxSeconds": 1.3
       },
       "soundNotes": "Product-demo crisp: a click on every element, pops on cards, a short whoosh on each layout scene, typing under typed text.",
-      "jumpCuts": "hidden by layout flips — every rough-cut joint should land on a layout change or inside a graphicOnly beat",
+      "jumpCuts": "hidden by layout flips \u2014 every rough-cut joint should land on a layout change or inside a graphicOnly beat",
       "sample": {
         "video": "/samples/product-dark.mp4",
         "poster": "/samples/product-dark.jpg",
         "duration": 101.3,
         "sizeMB": 6
+      }
+    },
+    {
+      "name": "shape-morph",
+      "label": "Shape Morph",
+      "summary": "One hero shape runs through the whole reel and becomes what the speaker names: the outline of each country, a card the company's real logo settles onto, a window onto the real photo, the glyphs of the number said \u2014 Apple-keynote morphing (A \u2192 circle \u2192 B, squash on contact) with flat colour fields blooming from it, the face clean below.",
+      "tagline": "One shape becomes everything you name: the country, the company card with its real logo, the photo, the number \u2014 keynote-smooth morphs over flat colour.",
+      "bestFor": [
+        "clean product and business explainers",
+        "country and company breakdowns",
+        "minimal, premium brands"
+      ],
+      "tags": [
+        "morphing",
+        "minimal",
+        "colour fields",
+        "keynote",
+        "split screen"
+      ],
+      "references": [
+        {
+          "creator": "mg-styles-15 \u00b7 Shape Morph (Claude Opus 5.5)",
+          "platform": "x",
+          "url": "https://vincentwei1021.github.io/mg-styles-15/#08-morph",
+          "title": "morphe. \u2014 One Shape, Every Story"
+        }
+      ],
+      "components": [
+        "map",
+        "logos",
+        "image",
+        "stat",
+        "checklist",
+        "chain",
+        "title",
+        "clipping",
+        "stamp",
+        "boxes",
+        "comment"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          3,
+          6
+        ],
+        "captionMaxWords": 6,
+        "captionMaxSeconds": 2.6,
+        "minChapterSeconds": 2.5,
+        "maxRowsPerChapter": 4,
+        "hookFullFaceMax": 2.5
+      },
+      "soundNotes": "future_bass bed generated per reel (mgaudio), ducked under the voice, opening on full cards. One pitched morph whoosh per beat (add per item in audio.sfx), pops on landings.",
+      "jumpCuts": "Hard layout cuts (chain \u2194 face \u2194 full) every 2\u20138 s; the colour fields and the hero carry the motion.",
+      "sample": {
+        "video": "/samples/shape-morph.mp4",
+        "poster": "/samples/shape-morph.jpg",
+        "duration": 101.3,
+        "sizeMB": 6.1
       }
     },
     {
@@ -485,7 +602,7 @@
         "captionMaxSeconds": 0.9
       },
       "soundNotes": "Continuous soft music bed under the whole video, no silences. A short whoosh on every panel change and a click on anything that pops in, all sitting just under the voice.",
-      "jumpCuts": "rare — one continuous take; panels change on hard cuts while the speaker keeps talking",
+      "jumpCuts": "rare \u2014 one continuous take; panels change on hard cuts while the speaker keeps talking",
       "sample": {
         "video": "/samples/sketch-split.mp4",
         "poster": "/samples/sketch-split.jpg",
@@ -496,11 +613,11 @@
     {
       "name": "split-broll",
       "label": "Split B-roll",
-      "summary": "B-roll, logos and article clippings fill the top 58 % of the frame; the presenter sits underneath, joined by a black seam that carries a tiny 1–3-word caption. Every few seconds it breaks out: full-face with a two-tier sans + italic-serif line, full-frame footage with a giant stat, or a numbered list card (#02 in lime beside a face picture-in-picture).",
-      "tagline": "Footage and logos on top, you underneath — with full-face punch-ins, giant stats and numbered list cards.",
+      "summary": "B-roll, logos and article clippings fill the top 58 % of the frame; the presenter sits underneath, joined by a black seam that carries a tiny 1\u20133-word caption. Every few seconds it breaks out: full-face with a two-tier sans + italic-serif line, full-frame footage with a giant stat, or a numbered list card (#02 in lime beside a face picture-in-picture).",
+      "tagline": "Footage and logos on top, you underneath \u2014 with full-face punch-ins, giant stats and numbered list cards.",
       "bestFor": [
         "news and tech explainers",
-        "listicles (5 things…)",
+        "listicles (5 things\u2026)",
         "company and product breakdowns"
       ],
       "tags": [
@@ -557,8 +674,8 @@
         "maxRowsPerChapter": 4,
         "hookFullFaceMax": 0
       },
-      "soundNotes": "Reference: continuous music bed ~15–20 dB under the voice (pause floor −28…−34 dBFS vs voice p95 −11), short whooshes on B-roll swaps, soft clicks/pops on text. Cues set to peak 4–12 dB under voice.",
-      "jumpCuts": "Jump cuts hide under layout switches every 2–5 s (split ↔ face ↔ full ↔ list) and under B-roll swaps; the face is never on screen full-size for more than ~4 s.",
+      "soundNotes": "Reference: continuous music bed ~15\u201320 dB under the voice (pause floor \u221228\u2026\u221234 dBFS vs voice p95 \u221211), short whooshes on B-roll swaps, soft clicks/pops on text. Cues set to peak 4\u201312 dB under voice.",
+      "jumpCuts": "Jump cuts hide under layout switches every 2\u20135 s (split \u2194 face \u2194 full \u2194 list) and under B-roll swaps; the face is never on screen full-size for more than ~4 s.",
       "sample": {
         "video": "/samples/split-broll.mp4",
         "poster": "/samples/split-broll.jpg",
@@ -567,10 +684,68 @@
       }
     },
     {
+      "name": "sticker-explainer",
+      "label": "Sticker Explainer",
+      "summary": "A PaperClip-style explainer board: whatever the speaker names lands on a cool dotted board as a die-cut sticker \u2014 the company's real logo, the photo of the thing, pins on a flat map of the countries named, the number counting up \u2014 linked by dashed arrows and highlighter swipes, with the face as a white-bordered photo below.",
+      "tagline": "An explainer board: what you name lands as a die-cut sticker \u2014 real logos, photos, map pins, counting numbers \u2014 linked by dashed arrows.",
+      "bestFor": [
+        "science and finance explainers",
+        "supply-chain and company breakdowns",
+        "calm, information-dense videos"
+      ],
+      "tags": [
+        "explainer",
+        "stickers",
+        "clean",
+        "maps",
+        "data"
+      ],
+      "references": [
+        {
+          "creator": "mg-styles-15 \u00b7 Sticker Explainer (Claude Opus 5.5)",
+          "platform": "x",
+          "url": "https://vincentwei1021.github.io/mg-styles-15/#19-paperclip",
+          "title": "How Many Elements Hide in a Phone? \u2014 10 s sticker-explainer film"
+        }
+      ],
+      "components": [
+        "logos",
+        "map",
+        "image",
+        "stat",
+        "checklist",
+        "chain",
+        "title",
+        "clipping",
+        "stamp",
+        "boxes",
+        "comment"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          3,
+          6
+        ],
+        "captionMaxWords": 5,
+        "captionMaxSeconds": 2.4,
+        "minChapterSeconds": 2.5,
+        "maxRowsPerChapter": 4,
+        "hookFullFaceMax": 2.5
+      },
+      "soundNotes": "Clean tech-explainer bed (mgaudio explainer: marimba) under the voice; sticker slaps, clicks, ticks during count-ups, soft swishes.",
+      "jumpCuts": "Layout switches ease the face sticker between boxes; a fresh sticker lands every 1\u20133 s.",
+      "sample": {
+        "video": "/samples/sticker-explainer.mp4",
+        "poster": "/samples/sticker-explainer.jpg",
+        "duration": 101.3,
+        "sizeMB": 6.6
+      }
+    },
+    {
       "name": "vlog-series",
       "label": "Vlog series",
-      "summary": "A daily-vlog episode: hard cuts every 2–3 s between the speaker, punch-ins and wide handheld B-roll, opened by a stacked serif series card (name, day counter, mascot inset). Sparse overlays only — tracker-style stat cards with a hand-drawn route, small yellow name tags, and a mascot reaction insert for the gag beats.",
-      "tagline": "Your video as a daily vlog episode — series card, hard cuts, stat cards and a mascot reaction gag.",
+      "summary": "A daily-vlog episode: hard cuts every 2\u20133 s between the speaker, punch-ins and wide handheld B-roll, opened by a stacked serif series card (name, day counter, mascot inset). Sparse overlays only \u2014 tracker-style stat cards with a hand-drawn route, small yellow name tags, and a mascot reaction insert for the gag beats.",
+      "tagline": "Your video as a daily vlog episode \u2014 series card, hard cuts, stat cards and a mascot reaction gag.",
       "bestFor": [
         "day-in-the-life and challenge series",
         "fitness, food and travel vlogs",
@@ -588,37 +763,37 @@
           "creator": "@ye.shu21",
           "platform": "instagram",
           "url": "https://www.instagram.com/reel/DeRdWH9NfGZ/",
-          "title": "Mucchi with Tucchi — day 04"
+          "title": "Mucchi with Tucchi \u2014 day 04"
         },
         {
           "creator": "@ye.shu21",
           "platform": "instagram",
           "url": "https://www.instagram.com/reel/DeO4ohTt5iz/",
-          "title": "Mucchi with Tucchi — day 03 (mobility day)"
+          "title": "Mucchi with Tucchi \u2014 day 03 (mobility day)"
         },
         {
           "creator": "@ye.shu21",
           "platform": "instagram",
           "url": "https://www.instagram.com/reel/DeMT2tyNmPe/",
-          "title": "Mucchi with Tucchi — day 02"
+          "title": "Mucchi with Tucchi \u2014 day 02"
         },
         {
           "creator": "@ye.shu21",
           "platform": "instagram",
           "url": "https://www.instagram.com/reel/DeJtGtCpgXd/",
-          "title": "Mucchi with Tucchi — cafe and route"
+          "title": "Mucchi with Tucchi \u2014 cafe and route"
         },
         {
           "creator": "@ye.shu21",
           "platform": "instagram",
           "url": "https://www.instagram.com/reel/DeW6SF-yuKn/",
-          "title": "Mucchi with Tucchi — run club"
+          "title": "Mucchi with Tucchi \u2014 run club"
         },
         {
           "creator": "@ye.shu21",
           "platform": "instagram",
           "url": "https://www.instagram.com/reel/DeUCLiiNdA-/",
-          "title": "Mucchi with Tucchi — gym and court"
+          "title": "Mucchi with Tucchi \u2014 gym and court"
         }
       ],
       "components": [
@@ -639,8 +814,8 @@
         "maxRowsPerChapter": 3,
         "hookFullFaceMax": 1
       },
-      "soundNotes": "References: casual voiceover over a continuous music bed ~15–18 dB under voice peaks (pause floor ≈ −28 dB RMS vs voice p95 ≈ −10); cuts are dry. Cues kept sparse and set to peak 4–12 dB under the voice.",
-      "jumpCuts": "Every jump cut becomes a hard cut to a different shot: face ↔ punch-in (1.2×) ↔ full-frame B-roll ↔ mascot close-up (1.6×). No transitions — shots change every 2–3 s like the references (≈20 hard cuts/min).",
+      "soundNotes": "References: casual voiceover over a continuous music bed ~15\u201318 dB under voice peaks (pause floor \u2248 \u221228 dB RMS vs voice p95 \u2248 \u221210); cuts are dry. Cues kept sparse and set to peak 4\u201312 dB under the voice.",
+      "jumpCuts": "Every jump cut becomes a hard cut to a different shot: face \u2194 punch-in (1.2\u00d7) \u2194 full-frame B-roll \u2194 mascot close-up (1.6\u00d7). No transitions \u2014 shots change every 2\u20133 s like the references (\u224820 hard cuts/min).",
       "sample": {
         "video": "/samples/vlog-series.mp4",
         "poster": "/samples/vlog-series.jpg",
