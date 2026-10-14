@@ -1,0 +1,502 @@
+{
+  "title": "Stuck for ideas? Try the six thinking hats",
+  "pack": "grid-collage",
+  "hero": 49.3,
+  "chapters": [
+    {
+      "id": "stuck",
+      "start": 0.2,
+      "end": 2.75,
+      "rows": [
+        {
+          "id": "stuck",
+          "type": "object",
+          "lib": {
+            "object": "gen-bulb",
+            "hand": "pose-tap"
+          },
+          "verb": "tap",
+          "at": 0.35,
+          "handAt": 1.5,
+          "enter": "pop",
+          "stage": "ring",
+          "label": "Out of ideas",
+          "libAsset": {
+            "object": null,
+            "hand": "lib:hand:pose-tap:1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "client",
+      "start": 3.85,
+      "end": 5.45,
+      "rows": [
+        {
+          "id": "client",
+          "type": "object",
+          "lib": {
+            "object": "gen-delivery",
+            "hand": "pose-drop"
+          },
+          "verb": "drop",
+          "at": 4.6,
+          "stage": "table",
+          "label": "Food delivery client",
+          "libAsset": {
+            "object": null,
+            "hand": "lib:hand:pose-drop:3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hats",
+      "start": 6.3,
+      "end": 8.1,
+      "rows": [
+        {
+          "id": "hats",
+          "type": "title",
+          "text": "Six thinking hats",
+          "at": 6.49
+        }
+      ]
+    },
+    {
+      "id": "angles",
+      "start": 14.5,
+      "end": 19.25,
+      "rows": [
+        {
+          "id": "angles",
+          "type": "object",
+          "lib": {
+            "object": "pick-magnifier",
+            "hand": "pose-hold"
+          },
+          "verb": "hold",
+          "at": 15.86,
+          "enter": "slide",
+          "stage": "none",
+          "label": "Same problem, new angles",
+          "from": "right",
+          "libAsset": {
+            "object": null,
+            "hand": "lib:hand:pose-hold:5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "white",
+      "start": 19.3,
+      "end": 22.5,
+      "rows": [
+        {
+          "id": "white",
+          "type": "object",
+          "lib": {
+            "object": "sixhats-white",
+            "hand": "pose-drop"
+          },
+          "verb": "drop",
+          "at": 20.1,
+          "stage": "table",
+          "label": "White · facts",
+          "libAsset": {
+            "object": null,
+            "hand": "lib:hand:pose-drop:7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "start": 22.5,
+      "end": 25,
+      "rows": [
+        {
+          "id": "red",
+          "type": "object",
+          "lib": {
+            "object": "sixhats-red",
+            "hand": "pose-point"
+          },
+          "verb": "point",
+          "at": 22.57,
+          "handAt": 23.31,
+          "enter": "flip",
+          "stage": "ring",
+          "label": "Red · emotions",
+          "from": "left",
+          "libAsset": {
+            "object": null,
+            "hand": "lib:hand:pose-point:9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "black",
+      "start": 25,
+      "end": 28.35,
+      "rows": [
+        {
+          "id": "black",
+          "type": "object",
+          "lib": {
+            "object": "sixhats-black",
+            "hand": "pose-punch"
+          },
+          "verb": "punch",
+          "at": 25.1,
+          "handAt": 27.08,
+          "stage": "table",
+          "label": "Black · risks",
+          "libAsset": {
+            "object": null,
+            "hand": "lib:hand:pose-punch:11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yellow",
+      "start": 28.35,
+      "end": 30.65,
+      "rows": [
+        {
+          "id": "yellow",
+          "type": "object",
+          "lib": {
+            "object": "sixhats-yellow",
+            "hand": "pose-hold"
+          },
+          "verb": "hold",
+          "at": 28.45,
+          "stage": "ring",
+          "label": "Yellow · benefits",
+          "libAsset": {
+            "object": null,
+            "hand": "lib:hand:pose-hold:13"
+          }
+        }
+      ],
+      "bg": "black"
+    },
+    {
+      "id": "green",
+      "start": 30.65,
+      "end": 33.08,
+      "rows": [
+        {
+          "id": "green",
+          "type": "object",
+          "lib": {
+            "object": "sixhats-green",
+            "hand": "pose-point"
+          },
+          "verb": "tap",
+          "at": 30.75,
+          "handAt": 31.59,
+          "enter": "slam",
+          "stage": "ring",
+          "label": "Green · creativity",
+          "libAsset": {
+            "object": "lib:object:sixhats-green:14",
+            "hand": "lib:hand:pose-point:15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blue",
+      "start": 33.08,
+      "end": 34.85,
+      "rows": [
+        {
+          "id": "blue",
+          "type": "object",
+          "lib": {
+            "object": "sixhats-blue",
+            "hand": "pose-press"
+          },
+          "verb": "press",
+          "at": 33.16,
+          "handAt": 33.55,
+          "enter": "pop",
+          "stage": "table",
+          "label": "Blue · process",
+          "libAsset": {
+            "object": "lib:object:sixhats-blue:16",
+            "hand": "lib:hand:pose-press:17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "start": 36.1,
+      "end": 40.7,
+      "rows": [
+        {
+          "id": "who",
+          "type": "boxes",
+          "title": "White hat: who orders?",
+          "vs": false,
+          "items": [
+            {
+              "label": "Students",
+              "at": 37.27
+            },
+            {
+              "label": "Families",
+              "at": 37.89
+            },
+            {
+              "label": "Office workers",
+              "at": 38.52
+            }
+          ]
+        }
+      ],
+      "sheet": "kraft"
+    },
+    {
+      "id": "feel",
+      "start": 40.8,
+      "end": 44.35,
+      "rows": [
+        {
+          "id": "feel",
+          "type": "clipping",
+          "label": "Red hat",
+          "text": "What do customers feel while waiting? Anxiety, maybe while the food is late",
+          "at": 41,
+          "marks": [
+            {
+              "phrase": "Anxiety",
+              "at": 43.39
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guilt",
+      "start": 44.35,
+      "end": 47.55,
+      "rows": [
+        {
+          "id": "guilt",
+          "type": "object",
+          "lib": {
+            "object": "gen-burger",
+            "hand": "pose-point"
+          },
+          "verb": "point",
+          "at": 44.6,
+          "handAt": 45.75,
+          "enter": "flip",
+          "stage": "table",
+          "label": "Guilt",
+          "libAsset": {
+            "object": "lib:object:gen-burger:18",
+            "hand": "lib:hand:pose-point:19"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chef",
+      "start": 47.6,
+      "end": 52.4,
+      "rows": [
+        {
+          "id": "chef",
+          "type": "object",
+          "lib": {
+            "object": "gen-robochef",
+            "hand": "pose-pinch"
+          },
+          "verb": "pinch",
+          "at": 49.3,
+          "stage": "ring",
+          "label": "AI chef",
+          "burst": true,
+          "libAsset": {
+            "object": "lib:object:gen-robochef:20",
+            "hand": "lib:hand:pose-pinch:21"
+          }
+        }
+      ],
+      "bg": "black",
+      "layout": "full"
+    },
+    {
+      "id": "same",
+      "start": 52.4,
+      "end": 54.4,
+      "rows": [
+        {
+          "id": "same",
+          "type": "stamp",
+          "text": "Same product",
+          "at": 52.5
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "start": 54.4,
+      "end": 59.9,
+      "rows": [
+        {
+          "id": "questions",
+          "type": "clipping",
+          "label": "Six thinking hats",
+          "text": "It gives your team better questions to generate better ideas.",
+          "at": 56.5,
+          "marks": [
+            {
+              "phrase": "better questions",
+              "at": 57.44
+            }
+          ]
+        }
+      ],
+      "sheet": "news"
+    }
+  ],
+  "audio": {
+    "sfx": [
+      {
+        "at": 1.35,
+        "key": "swish",
+        "gainDb": -12
+      },
+      {
+        "at": 1.5,
+        "key": "tap",
+        "gainDb": -9
+      },
+      {
+        "at": 4.6,
+        "key": "slap",
+        "gainDb": -8
+      },
+      {
+        "at": 15.61,
+        "key": "swish",
+        "gainDb": -11
+      },
+      {
+        "at": 20.1,
+        "key": "slap",
+        "gainDb": -8
+      },
+      {
+        "at": 23.16,
+        "key": "swish",
+        "gainDb": -12
+      },
+      {
+        "at": 23.31,
+        "key": "tap",
+        "gainDb": -9
+      },
+      {
+        "at": 26.93,
+        "key": "swish",
+        "gainDb": -12
+      },
+      {
+        "at": 27.08,
+        "key": "punch",
+        "gainDb": -6
+      },
+      {
+        "at": 27.159999999999997,
+        "key": "sparkle",
+        "gainDb": -14
+      },
+      {
+        "at": 28.2,
+        "key": "swish",
+        "gainDb": -11
+      },
+      {
+        "at": 31.44,
+        "key": "swish",
+        "gainDb": -12
+      },
+      {
+        "at": 31.59,
+        "key": "tap",
+        "gainDb": -9
+      },
+      {
+        "at": 33.55,
+        "key": "click",
+        "gainDb": -9
+      },
+      {
+        "at": 37.27,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 37.89,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 38.52,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 45.6,
+        "key": "swish",
+        "gainDb": -12
+      },
+      {
+        "at": 45.75,
+        "key": "tap",
+        "gainDb": -9
+      },
+      {
+        "at": 49.3,
+        "key": "slap",
+        "gainDb": -8
+      },
+      {
+        "at": 49.3,
+        "key": "sparkle",
+        "gainDb": -12
+      }
+    ]
+  },
+  "face": {
+    "zones": [
+      {
+        "until": 14.45,
+        "scale": 1,
+        "position": "50% 45%"
+      }
+    ]
+  },
+  "libAsset": {
+    "texture": [
+      "lib:texture:paper grain overlay:1000",
+      "lib:texture:crumpled paper texture:1001",
+      "lib:texture:dust scratches overlay texture:1002"
+    ],
+    "background": [
+      "lib:background:pick-kraft:1000",
+      "lib:background:pick-news:1001"
+    ]
+  }
+}

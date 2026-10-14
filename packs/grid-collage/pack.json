@@ -1,0 +1,286 @@
+{
+  "name": "grid-collage",
+  "label": "Grid Collage",
+  "reference": "Rafizal Fasha (@_rfzl) \"Animation // Motion Study\" collage stop-motion series (Pinterest pins, REFERENCE.md)",
+  "summary": "A minimal collage stop-motion on boiling graph paper: what you name appears as ONE real photo cut-out in colour, centred on a table or in a yellow ring, and a black-and-white hand does what you say to it \u2014 points, presses, punches (yellow starburst), drops it in, holds it up, flicks it away; logos, maps, numbers and quotes are cut-out cards in the same language, everything on a 12 fps step with a hard black-grid invert on the big beats.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#F5F5F2",
+    "paper": "#FAFAF7",
+    "ink": "#141414",
+    "red": "#F2B705",
+    "accent": "#F2B705",
+    "text": "#141414",
+    "surface": "#EDEDEA"
+  },
+  "fonts": {
+    "display": {
+      "family": "Anton",
+      "style": "normal",
+      "files": {
+        "400": "fonts/Anton-400.woff2"
+      }
+    },
+    "alt": {
+      "family": "Bebas Neue",
+      "style": "normal",
+      "files": {
+        "400": "fonts/BebasNeue-400.woff2"
+      }
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "style": "normal",
+      "files": {
+        "500": "fonts/IBMPlexMono-500.woff2",
+        "600": "fonts/IBMPlexMono-600.woff2"
+      }
+    },
+    "serif": {
+      "family": "Playfair Display",
+      "style": "normal",
+      "files": {
+        "900": "fonts/PlayfairDisplay-900.woff2"
+      }
+    },
+    "hand": {
+      "family": "Caveat",
+      "style": "normal",
+      "files": {
+        "700": "fonts/Caveat-700.woff2"
+      }
+    }
+  },
+  "layout": {
+    "faceObjectPosition": "50% 42%",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920
+    },
+    "layouts": {
+      "split": {
+        "face": {
+          "x": 150,
+          "y": 1160,
+          "w": 780,
+          "h": 580,
+          "rot": -1
+        },
+        "zone": {
+          "x": 60,
+          "y": 150,
+          "w": 960,
+          "h": 830
+        },
+        "stage": 1,
+        "capTop": 1010,
+        "capLines": 2,
+        "faceScale": 1.35,
+        "faceOrigin": "50% 40%"
+      },
+      "face": {
+        "face": {
+          "x": 110,
+          "y": 170,
+          "w": 860,
+          "h": 1380,
+          "rot": 0.8
+        },
+        "stage": 0,
+        "capTop": 1640,
+        "capLines": 2
+      },
+      "full": {
+        "face": {
+          "x": 150,
+          "y": 1160,
+          "w": 780,
+          "h": 580,
+          "rot": -1,
+          "hide": true
+        },
+        "zone": {
+          "x": 60,
+          "y": 170,
+          "w": 960,
+          "h": 1380
+        },
+        "stage": 1,
+        "capTop": 1630,
+        "capLines": 2,
+        "faceScale": 1.35,
+        "faceOrigin": "50% 40%"
+      }
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "captionMaxWords": 5,
+    "captionMaxSeconds": 2.4,
+    "minChapterSeconds": 2.5,
+    "maxRowsPerChapter": 4,
+    "hookFullFaceMax": 2.5
+  },
+  "jumpCuts": "Hard layout cuts on the 12 fps grid; a graph-paper sheet sweeps over switches into or out of a full-page beat; big beats hard-cut the page to a black grid (chapter bg: \"black\").",
+  "motion": {
+    "layout": {
+      "duration": 0,
+      "ease": "none"
+    }
+  },
+  "sound": {
+    "notes": "Dusty lo-fi boom-bap bed (mgaudio lofi, piano, vinyl) ducked under the voice; paper + hand foley one-shots (slap, flip, punch, click, swish, sparkle) levelled to -16 LUFS short-term.",
+    "music": {
+      "intent": "dusty lo-fi boom-bap with piano and vinyl crackle, no vocals",
+      "gainDb": -20,
+      "generate": {
+        "recipe": "lofi",
+        "flavor": "boombap",
+        "keys": "piano",
+        "vinyl": true,
+        "energy": {
+          "full": 0.8,
+          "split": 0.5,
+          "face": 0.4
+        },
+        "default": 0.4
+      }
+    },
+    "auto": {
+      "minGap": 0.3,
+      "chapter": {
+        "key": "rustle",
+        "gainDb": -12
+      },
+      "logos": {
+        "key": "slap",
+        "gainDb": -8
+      },
+      "map": {
+        "key": "flip",
+        "gainDb": -10
+      },
+      "image": {
+        "key": "flip",
+        "gainDb": -10
+      },
+      "stat": {
+        "key": "slap",
+        "gainDb": -8
+      },
+      "checklist": {
+        "key": "tap",
+        "gainDb": -10
+      },
+      "chain": {
+        "key": "slap",
+        "gainDb": -8
+      },
+      "title": {
+        "key": "slap",
+        "gainDb": -8
+      },
+      "clipping": {
+        "key": "rustle",
+        "gainDb": -10
+      },
+      "stamp": {
+        "key": "stamp",
+        "gainDb": -6
+      },
+      "boxes": {
+        "key": "slap",
+        "gainDb": -8
+      },
+      "comment": {
+        "key": "slap",
+        "gainDb": -8
+      },
+      "object": {
+        "key": "flip",
+        "gainDb": -10
+      }
+    }
+  },
+  "components": [
+    "object",
+    "logos",
+    "map",
+    "image",
+    "stat",
+    "checklist",
+    "chain",
+    "title",
+    "clipping",
+    "stamp",
+    "boxes",
+    "comment"
+  ],
+  "gallery": {
+    "tagline": "Minimal collage stop-motion on boiling graph paper: one real object per idea, a black-and-white hand does the verb \u2014 point, press, punch, drop \u2014 with yellow starbursts.",
+    "teaserAt": 20,
+    "bestFor": [
+      "explainers built on everyday metaphors",
+      "money, business and \"how it works\" topics",
+      "punchy one-idea-per-shot reels"
+    ],
+    "tags": [
+      "collage",
+      "stop-motion",
+      "graph paper",
+      "cut-out hands",
+      "12 fps"
+    ],
+    "references": [
+      {
+        "creator": "Rafizal Fasha (@_rfzl)",
+        "platform": "pinterest",
+        "url": "https://in.pinterest.com/pin/701506079484616383/",
+        "title": ".ANIMATION//MOTION STUDY 04"
+      },
+      {
+        "creator": "Rafizal Fasha (@_rfzl)",
+        "platform": "pinterest",
+        "url": "https://in.pinterest.com/pin/701506079484616353/",
+        "title": ".ANIMATION//MOTION STUDY 03"
+      },
+      {
+        "creator": "Rafizal Fasha (@_rfzl)",
+        "platform": "pinterest",
+        "url": "https://in.pinterest.com/pin/701506079485041854/",
+        "title": ".ANIMATION//MOTION STUDY 09"
+      },
+      {
+        "creator": "Rafizal Fasha (@_rfzl)",
+        "platform": "pinterest",
+        "url": "https://in.pinterest.com/pin/701506079484616412/",
+        "title": ".ANIMATION//MOTION STUDY 05"
+      }
+    ]
+  },
+  "engine": true,
+  "layoutDefaults": {
+    "inChapter": "split",
+    "between": "face"
+  },
+  "library": {
+    "texture": [
+      "paper grain overlay",
+      "crumpled paper texture",
+      "dust scratches overlay texture"
+    ],
+    "background": [
+      "pick-kraft",
+      "pick-news"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+# Storyboarding for `grid-collage`
+
+You turn `transcript/words_cut.json` (cut-timeline times) into `storyboard.json` for this pack.
+The look in one line: a minimal collage stop-motion on boiling graph paper — what the speaker names appears as ONE
+real photo cut-out in colour, and a black-and-white hand does what they say to it.
+
+**The rule that matters most:** every beat illustrates the words being said. **The noun → the object, the verb →
+the hand.** "We're out of ideas" → a light bulb, a finger taps it. "Food delivery client" → a paper delivery bag
+dropped onto the table. "Black hat: risks" → a black cap, a fist punches it. Companies → `logos`, countries → `map`,
+figures → `stat` … as in every pack. Never a hand or object that isn't in the sentence.
+
+## Layouts (hard cuts on the 12 fps grid)
+| layout | what shows | zone for the beat | caption strip |
+|---|---|---|---|
+| `split` | the beat on graph paper above, the face as a white-bordered print below (780 × 580 at y 1160, punched in 1.35×) | x 60–1020, y 150–980 | 1010 |
+| `face` | the print fills the page | — | 1640 |
+| `full` | one full-page beat, the print put away | x 60–1020, y 170–1550 | 1630 |
+
+`layoutDefaults`: chapters `split`, gaps `face`. Use `full` for the 1–3 biggest moments (the hero).
+Chapter `bg: "black"` hard-cuts the page to a black grid for that chapter — use it on 2–3 big beats, never on two
+chapters in a row. A black object on black paper disappears: keep dark objects on white chapters.
+
+Wide or two-person footage: `"face": {"zones": [{"until": 14.4, "scale": 1, "position": "50% 45%"}]}` turns the
+punch-in off for that stretch so nobody is cropped out of the print.
+
+## The object beat (`type: "object"`)
+```json
+{ "type": "object", "lib": { "object": "alarm clock", "hand": "pose-press" }, "verb": "press",
+  "at": 10.6, "handAt": 11.0, "enter": "pop", "stage": "table", "label": "90 seconds" }
+```
+| field | values | notes |
+|---|---|---|
+| `lib.object` | library query (the noun) | `pipeline/library.mjs find object "<q>"` to check; curated picks carry unique tags (`gen-…`, `pick-…`, `sixhats-…`) — use those for an exact asset. Nothing found → generated + added to the library |
+| `lib.hand` | `pose-point` · `pose-tap` · `pose-press` · `pose-punch` · `pose-pinch` · `pose-drop` · `pose-hold` · `pose-flick` · `pose-grab` | curated library hands; consecutive beats get different hands |
+| `verb` | `point` · `tap` · `press` · `punch` · `drop` · `pinch` · `hold` · `flick` · `none` | what the hand does (see below) |
+| `at` | the word that names the object | the object lands on it (drop / pinch / hold: the hand brings it in by then) |
+| `handAt` | the word that carries the verb | point/tap/press/punch hit on it (default `at + 0.5`) |
+| `enter` | `flip` · `pop` · `slam` · `drop` · `slide` | default by verb, else rotates; never the same on consecutive object beats |
+| `stage` | `table` · `ring` · `none` | table = dark tabletop across the frame; ring = yellow ring + sparks |
+| `from` | `left` · `right` (default) | side the hand comes from |
+| `label` | short text | a label strip under the object (yellow on the table / on black pages) |
+| `burst` | true | yellow starburst behind the object (hero beats; `punch` makes its own on impact) |
+
+Verbs: **point** — the finger arrives beside the object and holds; **tap** — the same, tapping twice on `handAt`;
+**press** — a finger from above presses it down (the object squashes); **punch** — a fist from the side hits it on
+`handAt` (object jumps, starburst + sparks); **drop** — a hand carries it in from the top and lets go, it falls onto
+`at`; **pinch** — a hand pinch-drags it down into place by `at`; **hold** — it slides in on an open palm; **flick** —
+the finger flicks it away at `outAt`. Every object leaves with a card flip over the last 4 drawings of its chapter.
+
+## Other blocks (canonical, re-skinned paper-collage blocks)
+| type | looks like | props |
+|---|---|---|
+| `logos` | real logos on white cut-paper cards, label strips | `title?`, `items[{name, label?, at, enter?}]` |
+| `map` | newsprint atlas, named countries cut from yellow paper | `title?`, `countries[{name, at, label?}]`, `full?` |
+| `image` | the photo cut out, in colour, white rim | `query`\|`prompt`\|`file`, `label?`, `at` |
+| `stat` | ransom chips | `value`, `label?`, `at` |
+| `checklist` | typed label strips, black ticks | `title?`, `items[{text, at}]` |
+| `chain` | cards on a string; `breakAt` cuts it, a black stamp lands | `items[{text, sub?, at}]`, `breakAt?`, `breakIndex?`, `breakText?` |
+| `title` | ransom words on a yellow bar | `text`, `at` |
+| `clipping` | newsprint scrap with yellow highlighter on the phrases | `text` (verbatim), `label?`, `marks[{phrase, at}]`, `at` |
+| `stamp` | black rubber stamp | `text`, `at` |
+| `boxes` | two–four pasted cards | `title?`, `items[{label, sub?, at}]`, `vs?` |
+| `comment` | keyword in ransom chips, COMMENT strip | `keyword`, `at` |
+
+Mix them: object beats for things you can hold, blocks for names, numbers, lists and sentences.
+
+## Sound
+Kit (`sfx/`, mgaudio): slap, flip, rustle, pop, punch, click, swish, sparkle, tap, stamp — levelled to −16 LUFS
+short-term. Add per object beat in `audio.sfx`: punch → `swish` at `handAt − 0.15`, `punch` at `handAt`, `sparkle`
+just after; press → `click`; point / tap → `swish` + `tap`; drop / pinch → `slap` at `at`; hold → `swish` at `at − 0.25`.
+Bed: dusty lo-fi boom-bap (piano, vinyl) generated per reel.
+
+## Layout rules (hard)
+1. Captions never cover the face or any element; object beats are clipped to their zone in split layouts.
+2. The face stays clean video.
+3. Only facts the speaker said; only objects the speaker named or clearly implied.

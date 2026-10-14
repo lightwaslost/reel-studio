@@ -1,0 +1,945 @@
+{
+  "title": "One Nvidia chip, six countries",
+  "pack": "grid-collage",
+  "hero": 92.9,
+  "chapters": [
+    {
+      "id": "hook",
+      "layout": "split",
+      "start": 2.3,
+      "end": 9.3,
+      "rows": [
+        {
+          "type": "map",
+          "title": "1 Nvidia chip",
+          "countries": [
+            {
+              "name": "Japan",
+              "at": 2.66,
+              "label": "Japan"
+            },
+            {
+              "name": "America",
+              "at": 3.62,
+              "label": "USA"
+            },
+            {
+              "name": "Netherlands",
+              "at": 4.57,
+              "label": "Netherlands"
+            },
+            {
+              "name": "Taiwan",
+              "at": 5.4,
+              "label": "Taiwan"
+            },
+            {
+              "name": "Korea",
+              "at": 5.91,
+              "label": "Korea"
+            },
+            {
+              "name": "China",
+              "at": 6.46,
+              "label": "China"
+            }
+          ],
+          "id": "hook"
+        }
+      ]
+    },
+    {
+      "id": "ninety",
+      "start": 10.3,
+      "end": 12.7,
+      "rows": [
+        {
+          "id": "ninety",
+          "type": "object",
+          "lib": {
+            "object": "alarm clock",
+            "hand": "pose-press"
+          },
+          "verb": "press",
+          "at": 10.6,
+          "handAt": 11,
+          "enter": "pop",
+          "stage": "table",
+          "label": "90 seconds",
+          "libAsset": {
+            "object": "lib:object:alarm clock:0",
+            "hand": "lib:hand:pose-press:1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "layout": "split",
+      "start": 13.6,
+      "end": 16.8,
+      "rows": [
+        {
+          "type": "checklist",
+          "title": "Before the chip",
+          "items": [
+            {
+              "text": "Ultra-pure silicon",
+              "at": 14.1
+            },
+            {
+              "text": "Specialty chemicals",
+              "at": 15
+            },
+            {
+              "text": "Ceramics",
+              "at": 16.1
+            }
+          ],
+          "id": "materials"
+        }
+      ],
+      "sheet": "kraft"
+    },
+    {
+      "id": "japan",
+      "layout": "split",
+      "start": 19.11,
+      "end": 21.5,
+      "rows": [
+        {
+          "type": "logos",
+          "title": "Japan",
+          "items": [
+            {
+              "name": "Ajinomoto",
+              "at": 19.61,
+              "wikidata": "Ajinomoto",
+              "enter": "drop"
+            },
+            {
+              "name": "TOTO",
+              "at": 20.38,
+              "wikidata": "Toto Ltd.",
+              "enter": "drop"
+            }
+          ],
+          "id": "japan",
+          "energy": "hero",
+          "paper": "news"
+        }
+      ]
+    },
+    {
+      "id": "choke",
+      "start": 21.5,
+      "end": 24,
+      "rows": [
+        {
+          "id": "choke",
+          "type": "object",
+          "lib": {
+            "object": "wooden crate",
+            "hand": "pose-punch"
+          },
+          "verb": "punch",
+          "at": 21.6,
+          "handAt": 21.9,
+          "enter": "flip",
+          "stage": "none",
+          "label": "Choke point",
+          "libAsset": {
+            "object": "lib:object:wooden crate:2",
+            "hand": "lib:hand:pose-punch:3"
+          }
+        }
+      ],
+      "bg": "black"
+    },
+    {
+      "id": "noodle",
+      "start": 24,
+      "end": 25.8,
+      "rows": [
+        {
+          "id": "noodle",
+          "type": "object",
+          "lib": {
+            "object": "gen-noodles",
+            "hand": "pose-drop"
+          },
+          "verb": "drop",
+          "at": 24.4,
+          "stage": "table",
+          "label": "Noodle seasoning",
+          "libAsset": {
+            "object": "lib:object:gen-noodles:4",
+            "hand": "lib:hand:pose-drop:5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toilet",
+      "start": 25.8,
+      "end": 28.2,
+      "rows": [
+        {
+          "id": "toilet",
+          "type": "object",
+          "lib": {
+            "object": "gen-toilet",
+            "hand": "pose-point"
+          },
+          "verb": "point",
+          "at": 25.95,
+          "handAt": 26.6,
+          "enter": "slam",
+          "stage": "ring",
+          "label": "Toilets",
+          "libAsset": {
+            "object": "lib:object:gen-toilet:6",
+            "hand": "lib:hand:pose-point:7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wafers",
+      "layout": "split",
+      "start": 28.6,
+      "end": 31.3,
+      "rows": [
+        {
+          "type": "logos",
+          "title": "Wafers",
+          "items": [
+            {
+              "name": "Shin-Etsu",
+              "at": 29.14,
+              "wikidata": "Shin-Etsu Chemical",
+              "domain": "shinetsu.co.jp",
+              "enter": "drop"
+            },
+            {
+              "name": "SUMCO",
+              "at": 29.94,
+              "wikidata": "Sumco",
+              "enter": "drop"
+            }
+          ],
+          "id": "wafers"
+        }
+      ],
+      "sheet": "kraft"
+    },
+    {
+      "id": "machines",
+      "layout": "split",
+      "start": 33.4,
+      "end": 38.4,
+      "rows": [
+        {
+          "type": "logos",
+          "title": "The machines",
+          "items": [
+            {
+              "name": "ASML",
+              "at": 33.95,
+              "wikidata": "ASML Holding",
+              "enter": "slide",
+              "from": "left"
+            },
+            {
+              "name": "Applied Materials",
+              "at": 34.4,
+              "wikidata": "Applied Materials",
+              "label": "Applied",
+              "enter": "drop"
+            },
+            {
+              "name": "Lam Research",
+              "at": 35.78,
+              "wikidata": "Lam Research",
+              "label": "Lam",
+              "enter": "slide",
+              "from": "right"
+            },
+            {
+              "name": "Tokyo Electron",
+              "at": 36.8,
+              "wikidata": "Tokyo Electron",
+              "label": "TEL",
+              "enter": "drop"
+            },
+            {
+              "name": "KLA",
+              "at": 38,
+              "wikidata": "KLA Corporation",
+              "enter": "slide",
+              "from": "left"
+            }
+          ],
+          "id": "machines"
+        }
+      ],
+      "sheet": "news"
+    },
+    {
+      "id": "litho",
+      "start": 38.4,
+      "end": 45.1,
+      "rows": [
+        {
+          "id": "litho",
+          "type": "object",
+          "lib": {
+            "object": "gen-litho",
+            "hand": "pose-point"
+          },
+          "verb": "tap",
+          "at": 38.6,
+          "handAt": 42.6,
+          "enter": "flip",
+          "stage": "ring",
+          "burst": false,
+          "label": "ASML lithography",
+          "from": "left",
+          "libAsset": {
+            "object": "lib:object:gen-litho:8",
+            "hand": "lib:hand:pose-point:9"
+          }
+        }
+      ],
+      "bg": "black"
+    },
+    {
+      "id": "sell",
+      "layout": "split",
+      "start": 45.6,
+      "end": 49.8,
+      "rows": [
+        {
+          "type": "chain",
+          "title": "Who makes chips",
+          "items": [
+            {
+              "text": "Tools",
+              "sub": "machines",
+              "at": 46.1
+            },
+            {
+              "text": "TSMC",
+              "sub": "fab",
+              "at": 47.4
+            },
+            {
+              "text": "Chips",
+              "sub": "out",
+              "at": 49.2
+            }
+          ],
+          "id": "sell"
+        }
+      ],
+      "sheet": "kraft"
+    },
+    {
+      "id": "foundries",
+      "layout": "split",
+      "start": 50.81,
+      "end": 54.7,
+      "rows": [
+        {
+          "type": "logos",
+          "title": "Foundries",
+          "items": [
+            {
+              "name": "TSMC",
+              "at": 51.31,
+              "wikidata": "TSMC",
+              "domain": "tsmc.com"
+            },
+            {
+              "name": "Samsung",
+              "at": 51.87
+            },
+            {
+              "name": "Intel",
+              "at": 52.43
+            }
+          ],
+          "id": "foundries",
+          "paper": "news"
+        }
+      ]
+    },
+    {
+      "id": "taiwan",
+      "layout": "full",
+      "start": 54.7,
+      "end": 57.3,
+      "rows": [
+        {
+          "type": "map",
+          "full": true,
+          "title": "Major choke point",
+          "countries": [
+            {
+              "name": "Taiwan",
+              "at": 55.4,
+              "label": "Taiwan"
+            }
+          ],
+          "id": "taiwan"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "start": 59.3,
+      "end": 62.9,
+      "rows": [
+        {
+          "id": "design",
+          "type": "object",
+          "lib": {
+            "object": "gen-gpu",
+            "hand": "pose-hold"
+          },
+          "verb": "hold",
+          "at": 59.8,
+          "stage": "none",
+          "label": "Nvidia designs GPUs",
+          "libAsset": {
+            "object": "lib:object:gen-gpu:10",
+            "hand": "lib:hand:pose-hold:11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "makes",
+      "start": 62.9,
+      "end": 65.2,
+      "rows": [
+        {
+          "id": "makes",
+          "type": "boxes",
+          "vs": false,
+          "items": [
+            {
+              "label": "Nvidia",
+              "sub": "Designs",
+              "at": 63
+            },
+            {
+              "label": "TSMC",
+              "sub": "Makes them",
+              "at": 64.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eda",
+      "layout": "split",
+      "start": 66.22,
+      "end": 69.9,
+      "rows": [
+        {
+          "type": "logos",
+          "title": "Design software",
+          "items": [
+            {
+              "name": "Cadence",
+              "at": 66.72,
+              "wikidata": "Cadence Design Systems",
+              "enter": "slide"
+            },
+            {
+              "name": "Synopsys",
+              "at": 67.39,
+              "wikidata": "Synopsys",
+              "enter": "slide",
+              "from": "right"
+            }
+          ],
+          "id": "eda"
+        }
+      ],
+      "sheet": "kraft"
+    },
+    {
+      "id": "software",
+      "layout": "split",
+      "start": 69.9,
+      "end": 72.5,
+      "rows": [
+        {
+          "type": "clipping",
+          "id": "software",
+          "label": "Design software",
+          "at": 69.95,
+          "text": "Think of them as the companies that make the software that Nvidia, Qualcomm and Broadcom use to design chips.",
+          "marks": [
+            {
+              "phrase": "make the software",
+              "at": 71.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "users",
+      "layout": "split",
+      "start": 72.5,
+      "end": 76.1,
+      "rows": [
+        {
+          "type": "logos",
+          "id": "users",
+          "title": "They use it",
+          "items": [
+            {
+              "name": "Nvidia",
+              "at": 72.66,
+              "enter": "drop"
+            },
+            {
+              "name": "Qualcomm",
+              "at": 73.11,
+              "enter": "drop"
+            },
+            {
+              "name": "Broadcom",
+              "at": 73.83,
+              "enter": "drop"
+            }
+          ],
+          "paper": "news"
+        }
+      ]
+    },
+    {
+      "id": "stacked",
+      "start": 78.6,
+      "end": 80.4,
+      "rows": [
+        {
+          "id": "stacked",
+          "type": "object",
+          "lib": {
+            "object": "gen-chip",
+            "hand": "pose-pinch"
+          },
+          "verb": "pinch",
+          "at": 79.2,
+          "stage": "table",
+          "label": "Connected + stacked",
+          "libAsset": {
+            "object": "lib:object:gen-chip:12",
+            "hand": "lib:hand:pose-pinch:13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osat",
+      "layout": "split",
+      "start": 81.94,
+      "end": 83.8,
+      "rows": [
+        {
+          "type": "logos",
+          "title": "OSAT",
+          "items": [
+            {
+              "name": "ASE",
+              "at": 82.44,
+              "wikidata": "ASE Technology Holding",
+              "domain": "aseglobal.com",
+              "enter": "slide",
+              "from": "left"
+            },
+            {
+              "name": "Amkor",
+              "at": 82.9,
+              "wikidata": "Amkor Technology",
+              "enter": "slide",
+              "from": "right"
+            }
+          ],
+          "id": "osat"
+        }
+      ],
+      "sheet": "news"
+    },
+    {
+      "id": "india",
+      "layout": "split",
+      "start": 83.8,
+      "end": 86.1,
+      "rows": [
+        {
+          "type": "map",
+          "countries": [
+            {
+              "name": "India",
+              "at": 84.44,
+              "label": "India expanding"
+            }
+          ],
+          "id": "india"
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "layout": "full",
+      "start": 88.5,
+      "end": 95.2,
+      "rows": [
+        {
+          "type": "chain",
+          "full": true,
+          "title": "The real risk",
+          "breakAt": 92.9,
+          "breakIndex": 3,
+          "breakText": "Chain stops",
+          "items": [
+            {
+              "text": "Japan",
+              "at": 89
+            },
+            {
+              "text": "USA",
+              "at": 89.4
+            },
+            {
+              "text": "Netherlands",
+              "at": 90
+            },
+            {
+              "text": "Taiwan",
+              "at": 90.9
+            },
+            {
+              "text": "Korea",
+              "at": 91.5
+            },
+            {
+              "text": "China",
+              "at": 92
+            }
+          ],
+          "id": "risk"
+        }
+      ],
+      "sheet": "kraft"
+    },
+    {
+      "id": "cta",
+      "layout": "full",
+      "start": 96.7,
+      "end": 101.18,
+      "rows": [
+        {
+          "type": "comment",
+          "keyword": "CHIPS",
+          "full": true,
+          "powerOff": true,
+          "at": 97.1,
+          "id": "cta"
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "sfx": [
+      {
+        "at": 2.66,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 3.62,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 4.57,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 5.4,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 5.91,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 6.46,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 11,
+        "key": "click",
+        "gainDb": -9
+      },
+      {
+        "at": 14.1,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 15,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 16.1,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 19.61,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 20.38,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 21.75,
+        "key": "swish",
+        "gainDb": -12
+      },
+      {
+        "at": 21.9,
+        "key": "punch",
+        "gainDb": -6
+      },
+      {
+        "at": 21.95,
+        "key": "sparkle",
+        "gainDb": -14
+      },
+      {
+        "at": 24.4,
+        "key": "slap",
+        "gainDb": -8
+      },
+      {
+        "at": 26.45,
+        "key": "swish",
+        "gainDb": -12
+      },
+      {
+        "at": 26.6,
+        "key": "tap",
+        "gainDb": -9
+      },
+      {
+        "at": 29.14,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 29.94,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 33.4,
+        "key": "flip",
+        "gainDb": -10
+      },
+      {
+        "at": 33.95,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 34.4,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 35.78,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 36.8,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 38,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 42.45,
+        "key": "swish",
+        "gainDb": -12
+      },
+      {
+        "at": 42.6,
+        "key": "tap",
+        "gainDb": -8
+      },
+      {
+        "at": 42.85,
+        "key": "tap",
+        "gainDb": -9
+      },
+      {
+        "at": 46.1,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 47.4,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 49.2,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 50.81,
+        "key": "flip",
+        "gainDb": -10
+      },
+      {
+        "at": 51.31,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 51.87,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 52.43,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 55.4,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 59.55,
+        "key": "swish",
+        "gainDb": -12
+      },
+      {
+        "at": 66.72,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 67.39,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 72.66,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 73.11,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 73.83,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 79.2,
+        "key": "slap",
+        "gainDb": -8
+      },
+      {
+        "at": 82.44,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 82.9,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 84.44,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 89,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 89.4,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 90,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 90.9,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 91.5,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 92,
+        "key": "pop",
+        "gainDb": -12
+      },
+      {
+        "at": 92.9,
+        "key": "punch",
+        "gainDb": -7
+      }
+    ]
+  },
+  "libAsset": {
+    "texture": [
+      "lib:texture:paper grain overlay:1000",
+      "lib:texture:crumpled paper texture:1001",
+      "lib:texture:dust scratches overlay texture:1002"
+    ],
+    "background": [
+      "lib:background:pick-kraft:1000",
+      "lib:background:pick-news:1001"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "key": "slap",
+  "file": "grid-collage-slap.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "cut-out slapped onto the page (mgaudio)"
+ },
+ {
+  "key": "flip",
+  "file": "grid-collage-flip.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "card flip (page turn) (mgaudio)"
+ },
+ {
+  "key": "rustle",
+  "file": "grid-collage-rustle.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "paper rustle (mgaudio)"
+ },
+ {
+  "key": "pop",
+  "file": "grid-collage-pop.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "paper pop (mgaudio)"
+ },
+ {
+  "key": "punch",
+  "file": "grid-collage-punch.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "fist punch impact (mgaudio)"
+ },
+ {
+  "key": "click",
+  "file": "grid-collage-click.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "button press click (mgaudio)"
+ },
+ {
+  "key": "swish",
+  "file": "grid-collage-swish.wav",
+  "sync": 0.121,
+  "gainOffsetDb": 0,
+  "description": "hand swish in (mgaudio)"
+ },
+ {
+  "key": "sparkle",
+  "file": "grid-collage-sparkle.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "yellow sparks (mgaudio)"
+ },
+ {
+  "key": "tap",
+  "file": "grid-collage-tap.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "finger tap (mgaudio)"
+ },
+ {
+  "key": "stamp",
+  "file": "grid-collage-stamp.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "rubber stamp (mgaudio)"
+ }
+]
