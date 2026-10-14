@@ -8,7 +8,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadPack, loadState, markStage, parseArgs, projectDir, readJson, round, run, writeJson } from "./lib/util.mjs";
 import { resolveLogo } from "./lib/logos.mjs";
-import { AssetLedger, generateImage, mediaUse, resolveMusic, resolveSfx } from "./lib/media.mjs";
+import { AssetLedger, generateImage, generateMusic, mediaUse, resolveMusic, resolveSfx } from "./lib/media.mjs";
+import { layoutTimeline } from "./lib/compose-kit.mjs";
+import { musicCues, placeCue, segmentsFrom } from "./lib/sound.mjs";
 
 const args = parseArgs();
 const slug = args._[0];
@@ -40,7 +42,8 @@ for (const ch of sb.chapters)
 // ---------- images ----------
 for (const ch of sb.chapters)
   for (const row of ch.rows) {
-    if (row.type !== "image") continue;
+    // Image rows, plus any row (cutout, item, …) that names an image by prompt / query / file.
+    if (!(row.type === "image" || row.prompt || row.query || row.file)) continue;
     const id = `image:${row.id || row.prompt || row.query || row.file}`.slice(0, 120);
     let hit = null;
     try {
@@ -51,7 +54,12 @@ for (const ch of sb.chapters)
       warnings.push(`image ${row.id || ""}: ${e.message}`);
     }
     if (!hit) warnings.push(`image ${row.id || row.prompt || row.query}: not resolved`);
-    else hit.path = trimLetterbox(hit.path);
+    else {
+      hit.path = trimLetterbox(hit.path);
+      // media-use has no minimum-size option; catalog hits can be 270–620 px tall, too small for full-frame 9:16.
+      const h = imageHeight(hit.path);
+      if (row.query && h && h < 900) warnings.push(`image ${row.id || row.query}: only ${h}px tall — try another query, or fit "contain"`);
+    }
     ledger.add({
       id,
       type: "image",
@@ -90,20 +98,38 @@ for (const c of cues) {
 }
 const sfx = [];
 for (const c of kept) {
-  const hit = resolveSfx(dir, c.key);
+  const hit = resolveSfx(dir, c.key, pack.name);
   if (!hit) {
     warnings.push(`sfx "${c.key}" not resolved`);
     continue;
   }
-  ledger.add({ id: `sfx:${c.key}`, type: "sfx", path: rel(hit.path), source: hit.provider, license: "HyperFrames bundled SFX library", description: hit.description });
+  const id = hit.kit ? `sfx:${hit.kit}:${c.key}` : `sfx:${c.key}`;
+  ledger.add({ id, type: "sfx", path: rel(hit.path), source: hit.provider, license: hit.kit ? "MIT code (mgaudio); VCSL samples CC0" : "HyperFrames bundled SFX library", description: hit.description });
   const duration = hit.duration ?? Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", hit.path]).trim());
-  sfx.push({ at: round(c.at, 3), key: c.key, path: rel(hit.path), gainDb: c.gainDb ?? -12, duration: round(duration, 3) });
+  // The sound's sync point (transient, whoosh peak, riser end) lands on the visual time.
+  const placed = placeCue(c, hit);
+  if (placed.clamped) warnings.push(`sfx "${c.key}" at ${c.at}s: sync point before 0 — clamped`);
+  sfx.push({ at: placed.at, visualAt: placed.visualAt, key: c.key, path: rel(hit.path), gainDb: placed.gainDb, duration: round(duration, 3) });
 }
 
 // ---------- music ----------
 let music = null;
 const want = sb.audio?.music === undefined ? pack.sound?.music : sb.audio.music;
-if (want && want.intent) {
+if (want?.generate) {
+  // mgaudio bed fitted to this reel: same layout defaults the pack's compose.mjs uses, so the music sees the
+  // layouts the page renders. On failure, fall through to the intent lookup below.
+  const D = readJson(path.join(dir, "cuts.json")).cutDuration;
+  const { layouts } = layoutTimeline({ sb, D }, pack.layoutDefaults || {});
+  const chapterStarts = sb.chapters.map((ch) => ch.start);
+  writeJson(path.join(dir, "music", "cues.json"), musicCues({ D, hero: sb.hero, chapterStarts, segments: segmentsFrom(layouts, D), generate: want.generate }));
+  const r = generateMusic(slug);
+  if (r.error) warnings.push(`music generation failed (${r.error}) — falling back to "${want.intent}"`);
+  else {
+    ledger.add({ id: "music", type: "music", path: rel(r.path), source: "generated (mgaudio)", license: "MIT code (mgaudio); VCSL samples CC0", intent: want.intent, description: `${r.recipe} ${r.bpm} bpm, drop ${r.drop}s` });
+    music = { path: rel(r.path), gainDb: want.gainDb ?? -20, duck: want.duck !== false, intent: want.intent, generated: true };
+  }
+}
+if (!music && want && want.intent) {
   const hit = resolveMusic(dir, want.intent);
   if (hit) {
     ledger.add({ id: "music", type: "music", path: rel(hit.path), source: hit.provider, license: hit.license || "HeyGen catalog", intent: want.intent, description: hit.description });
@@ -123,6 +149,14 @@ for (const w of warnings) console.warn(`⚠ ${w}`);
 // Every array-of-objects field on a row is a timed sub-list (items, chips, countries, cards, …).
 function subLists(row) {
   return Object.keys(row).filter((k) => Array.isArray(row[k]) && row[k].length && typeof row[k][0] === "object" && !Array.isArray(row[k][0]));
+}
+
+function imageHeight(file) {
+  try {
+    return Number(run("ffprobe", ["-v", "error", "-select_streams", "v", "-show_entries", "stream=height", "-of", "csv=p=0", file]).trim()) || null;
+  } catch {
+    return null;
+  }
 }
 
 // Stock stills often arrive letterboxed (black bars baked in). Detect with ffmpeg cropdetect and write a
