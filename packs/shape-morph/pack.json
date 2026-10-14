@@ -2,7 +2,7 @@
   "name": "shape-morph",
   "label": "Shape Morph",
   "reference": "mg-styles-15 / Shape Morph (morphe.)",
-  "summary": "Apple-keynote-grade shape morphing around a clean talking head: one hero shape runs through the whole reel, becoming each noun the speaker names (A \u2192 circle \u2192 B, squash on contact) while flat colour fields flood out from it. Big claims get full-frame colour-field title cards; numbers bud out of the hero circle as glyphs.",
+  "summary": "One hero shape runs through the whole reel and becomes what the speaker names: the outline of each country, a card the company's real logo settles onto, a window onto the real photo, the glyphs of the number said \u2014 Apple-keynote morphing (A \u2192 circle \u2192 B, squash on contact) with flat colour fields blooming from it, the face clean below.",
   "canvas": {
     "width": 1080,
     "height": 1920,
@@ -68,7 +68,7 @@
           "radius": 40
         },
         "stage": 1,
-        "capTop": 1330,
+        "capTop": 1480,
         "capLines": 2
       }
     }
@@ -113,43 +113,85 @@
         "key": "swish",
         "gainDb": -12
       },
-      "wipe": {
+      "map": {
+        "key": "morph",
+        "gainDb": -10
+      },
+      "logos": {
+        "key": "morph",
+        "gainDb": -10
+      },
+      "image": {
         "key": "whoosh",
-        "gainDb": -9
+        "gainDb": -10
       },
       "stat": {
         "key": "stretch",
         "gainDb": -9
       },
-      "morph": {
+      "checklist": {
+        "key": "pop",
+        "gainDb": -10
+      },
+      "chain": {
+        "key": "pop",
+        "gainDb": -10
+      },
+      "title": {
+        "key": "stretch",
+        "gainDb": -9
+      },
+      "clipping": {
         "key": "morph",
         "gainDb": -10
+      },
+      "stamp": {
+        "key": "land",
+        "gainDb": -8
+      },
+      "boxes": {
+        "key": "morph",
+        "gainDb": -10
+      },
+      "comment": {
+        "key": "stretch",
+        "gainDb": -8
       }
     }
   },
   "components": [
-    "morph",
-    "wipe",
-    "stat"
+    "map",
+    "logos",
+    "image",
+    "stat",
+    "checklist",
+    "chain",
+    "title",
+    "clipping",
+    "stamp",
+    "boxes",
+    "comment"
   ],
   "gallery": {
-    "tagline": "One line a creator would understand.",
+    "tagline": "One shape becomes everything you name: the country, the company card with its real logo, the photo, the number \u2014 keynote-smooth morphs over flat colour.",
     "bestFor": [
-      "content type 1",
-      "content type 2"
+      "clean product and business explainers",
+      "country and company breakdowns",
+      "minimal, premium brands"
     ],
     "tags": [
-      "pace",
-      "look",
-      "graphics",
-      "sound"
+      "morphing",
+      "minimal",
+      "colour fields",
+      "keynote",
+      "split screen"
     ],
     "references": [
       {
-        "creator": "mg-styles-15 \u00b7 08-morph",
-        "platform": "instagram",
-        "url": "https://\u2026",
-        "title": "\u2026"
+        "creator": "mg-styles-15 \u00b7 Shape Morph (Claude Opus 5.5)",
+        "platform": "x",
+        "url": "https://vincentwei1021.github.io/mg-styles-15/#08-morph",
+        "title": "morphe. \u2014 One Shape, Every Story"
       }
     ]
   },

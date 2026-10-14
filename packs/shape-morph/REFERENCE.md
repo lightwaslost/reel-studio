@@ -5,6 +5,15 @@ Source style: **mg-styles-15 · 06 Shape Morph** ("morphe. — One Shape, Every 
 converts that film's look and morph code into a talking-head grammar (spec
 `docs/specs/2026-10-14-mg-style-packs-design.md`); it is not measured from creator reels.
 
+
+## Content-block redesign (2026-10-14)
+The first build (stopped) morphed a hero through Phosphor icons standing in for nouns — decoration. The user
+rejected that approach on pixel-quest (the graphics did not show what was said), so this pack now draws the
+canonical content blocks (`pipeline/lib/blocks.mjs`): the hero becomes each named country's real mainland outline
+(Natural Earth via the pipeline's map data, d3 projection, largest polygon), a card carrying the company's real
+logo, a window onto the real photo, the glyph outlines of the number said; lists, chains, quotes, stamps and
+comparisons split out of it. The Phosphor icon set and its prepare step were removed.
+
 ## Style
 一个图形丝滑连续地变成另一个图形 — one shape continuously becomes another (phone → map pin, cup → sunset): the core
 grammar of visual storytelling in keynote motion and high-end explainers.
