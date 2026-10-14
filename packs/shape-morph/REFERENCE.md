@@ -59,3 +59,22 @@ grammar of visual storytelling in keynote motion and high-end explainers.
 
 ## Render
 See the end of this file for render time and jury scores (written after the demo render).
+
+## Jury (chips demo, rubric.md; separate review pass by the building fork — no fresh agent available)
+| criterion | v1 | v2 |
+|---|---|---|
+| meaning (every beat shows what is said) | 8 | 8 |
+| style_fidelity | 7 | 7 |
+| concept_wow | 6 | 6 |
+| motion_craft | 6 | 7 |
+| design_typography | 7 | 7 |
+| finish_texture | 6 | 6 |
+| sound_sync | 6 | 6 |
+| technical | 8 | 8 |
+Hard fails: none (captions in their bands, face clean, no invented claims, no blank/magenta panels).
+v1 → v2: chapters opened up to 2.8 s before their first beat, leaving the hero as a blank white circle/card
+(Japan 16.8–19.6, foundries, design software, OSAT) — openings tightened to ≤ 0.8 s before the first beat, the face
+covers the freed time. Spec: 1080×1920, 30 fps, 101.3 s, −14.0 LUFS, −1.2 dBTP; LRA 1.8 LU (dense mix).
+Remaining: the hero is always centred in the panel, so consecutive blocks read alike; logos with very wide
+wordmarks (Samsung) render small on the card; the glyph set is uppercase + digits only.
+Render: ~5–10 min for the 101 s reel at 1080p while other renders shared the machine (511 s last run).
