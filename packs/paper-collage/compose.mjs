@@ -26,6 +26,7 @@ ${capCss}`;
   return page(api, {
     css,
     body: `${whole("pcpage", "pcPage")}\n<div id="stage">\n${api.chaptersHtml}\n</div>\n${whole("pcover", "pcOverlay")}\n<div id="caps">\n${caps}\n</div>`,
-    reel: { layouts, geometry: L.layouts },
+    // chapter transitions for the overlay (05-moves.js: tear | flip | slam), on the chapter's start
+    reel: { layouts, geometry: L.layouts, transitions: sb.chapters.filter((c) => c.transition).map((c) => ({ at: c.start, kind: c.transition })) },
   });
 }

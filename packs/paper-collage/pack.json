@@ -1,7 +1,7 @@
 {
   "name": "paper-collage",
   "label": "Paper Collage",
-  "reference": "mg-styles-15 / Collage \u00b7 Cut-out (NOGGIN Quarterly)",
+  "reference": "mg-styles-15 / Collage · Cut-out (NOGGIN Quarterly)",
   "summary": "A cut-and-paste magazine collage on kraft paper for what you say: the company you name is slapped on as its real logo on a scissor-cut sticker, the countries you name are cut from red paper and pasted onto a newspaper atlas, photos become halftone cut-outs, numbers and headlines are constructivist ransom chips, your own sentence becomes a newsprint clipping with highlighter, all moving on a 12 fps stop-motion step around your taped photo.",
   "canvas": {
     "width": 1080,
@@ -45,6 +45,13 @@
       "style": "normal",
       "files": {
         "900": "fonts/PlayfairDisplay-900.woff2"
+      }
+    },
+    "hand": {
+      "family": "Caveat",
+      "style": "normal",
+      "files": {
+        "700": "fonts/Caveat-700.woff2"
       }
     }
   },
@@ -234,10 +241,10 @@
     ],
     "references": [
       {
-        "creator": "mg-styles-15 \u00b7 Collage / Cut-out (Claude Opus 5.5)",
+        "creator": "mg-styles-15 · Collage / Cut-out (Claude Opus 5.5)",
         "platform": "x",
         "url": "https://vincentwei1021.github.io/mg-styles-15/#06-collage",
-        "title": "NOGGIN Quarterly \u2014 10 s collage film"
+        "title": "NOGGIN Quarterly — 10 s collage film"
       }
     ]
   },

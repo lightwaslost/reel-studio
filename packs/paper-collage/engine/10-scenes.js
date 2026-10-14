@@ -3,7 +3,7 @@
 // `at` (squash + collapsing shadow + paper flecks) and are lifted off by the hand at the chapter's end.
 // Canvases are full frame (1080 × 1920, transparent); each row draws in its layout's `zone` (pack.json).
 (() => {
-  const P = window.PCC, { DEG } = P;
+  const P = window.PCC, M = window.PCM, { DEG } = P;
   const W = 1080, H = 1920;
   const R = () => window.REEL;
   const layoutAt = (t) => { let cur = R().layouts[0].layout; for (const l of R().layouts) if (l.at <= t + 1e-6) cur = l.layout; return cur; };
@@ -12,12 +12,21 @@
   const fit = (c, s, font, maxW, size) => { for (let z = size; z > 24; z -= 4) { c.font = font.replace('$', z); if (c.measureText(s).width <= maxW) return z; } return 24; };
   const domReady = () => new Promise((r) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', r) : r()));
   const clear = (c) => { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.setTransform(c.canvas.width / W, 0, 0, c.canvas.height / H, 0, 0); P.noShadow(c); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; };
-  // slap + lift-off envelope for a piece that lands on t0 (reel s) and leaves at the window end
-  function env(t, box, t0, pre = 3) {
-    const s = P.slap(t, t0 - box.start, pre); if (!s) return null;
+  // entrance + lift-off envelope for a piece that lands on t0 (reel s) and leaves at the window end.
+  // mv = {kind: 'slap'|'drop'|'slide'|'crumple'|'build', energy, seed, from, len} (05-moves.js); default slap.
+  function env(t, box, t0, pre = 3, mv = {}) {
     const o = P.liftOff(t, box.end - box.start - 1 / 12, 2); if (!o) return null;
-    return { s: s.s * o.s, lift: Math.max(s.lift, o.lift), k: s.k, dx: o.dx, dy: o.dy, moving: s.lift > 0 || o.lift > 0 };
+    if (mv.kind && mv.kind !== 'slap') {
+      const e = M.enter(mv.kind, t, t0 - box.start, mv); if (!e) return null;
+      return { ...e, s: e.s * o.s, lift: Math.max(e.lift, o.lift), dx: e.dx + o.dx, dy: e.dy + o.dy, moving: e.moving || o.lift > 0 };
+    }
+    const s = P.slap(t, t0 - box.start, pre); if (!s) return null;
+    return { s: s.s * o.s, lift: Math.max(s.lift, o.lift), k: s.k, dx: o.dx, dy: o.dy, rot: 0, crumple: 0, moving: s.lift > 0 || o.lift > 0 };
   }
+  // the move an item/row asks for, else a default that rotates through `cycle` so consecutive beats differ
+  const moveOf = (it, row, i, cycle, seed) => ({ kind: it?.enter || row.enter || cycle[(i + seed) % cycle.length], energy: it?.energy || row.energy, seed: seed + i * 7, from: it?.from });
+  // emphasis timing: drawings since row.emphasisAt (default: 0.4 s after the last thing lands)
+  const emK = (t, box, row, lastAt) => (row.emphasis ? P.ks(t, (row.emphasisAt ?? lastAt + 0.4) - box.start) : -99);
 
   // ---------------------------------------------------------------- page (whole reel, under the face)
   MG.scene('pcPage', { preload: P.base, draw(c) { clear(c); P.kraftPage(c, W, H); } });
@@ -31,8 +40,16 @@
     c.globalAlpha = 0.18; c.fillStyle = '#fff'; for (let i = 0; i < 5; i++) c.fillRect(-w / 2 + 6, -18 + i * 9, w - 12, 2);
     c.restore();
   }
+  // torn-sheet sweep: up over 2 steps, 1 held, off the top over 2 (k = steps since the switch)
+  function tearSweep(c, k, seed) {
+    const y = [H * 0.55, H * 0.02, -60, -H * 0.55, -H * 1.1][k + 2];
+    c.save(); c.translate(W / 2, y + H / 2 + 40); c.rotate(-2.5 * DEG);
+    P.shadow(c, 0.8, 0.4); P.tornSheet(c, W + 200, H + 80, seed, 18); c.fillStyle = P.PAT.news; c.fill(); P.noShadow(c);
+    c.fillStyle = 'rgba(236,229,214,.55)'; c.fill(); c.restore();
+    if (k === 0) P.flecks(c, [[W * 0.3, 60, -1, 1], [W * 0.7, 50, 1, 1]], 0, 300 + seed, 8);
+  }
   MG.scene('pcOverlay', {
-    preload: P.base,
+    async preload() { await P.base(); await M.loadHands(); return {}; },
     draw(c, t) {
       clear(c);
       const L = layoutAt(t), g = R().geometry[L];
@@ -43,16 +60,18 @@
         tape(c, x1 + 4, y1 + 6, 190, -38 * DEG + a, 31, t);
         tape(c, x2 - 4, y2 + 6, 190, 36 * DEG + a, 32, t);
       }
-      // torn-sheet sweep around switches into / out of `full`: up over 2 steps, 1 held, off the top over 2
-      const ls = R().layouts;
+      // transitions: a chapter's own `transition` (tear | flip | slam, 05-moves.js); switches into / out of `full`
+      // get the torn-sheet sweep unless their chapter asked for something else
+      const TR = R().transitions || [], ls = R().layouts;
+      for (const [i, tr] of TR.entries()) {
+        const k = P.ks(t, tr.at); if (k < -2 || k > 2) continue;
+        if (tr.kind === 'tear') tearSweep(c, k, 500 + i); else M.transition(c, tr.kind, k, 600 + i);
+      }
       for (let i = 1; i < ls.length; i++) {
         if (ls[i].layout !== 'full' && ls[i - 1].layout !== 'full') continue;
+        if (TR.some((tr) => Math.abs(tr.at - ls[i].at) < 0.25)) continue;
         const k = P.ks(t, ls[i].at); if (k < -2 || k > 2) continue;
-        const y = [H * 0.55, H * 0.02, -60, -H * 0.55, -H * 1.1][k + 2];
-        c.save(); c.translate(W / 2, y + H / 2 + 40); c.rotate(-2.5 * DEG);
-        P.shadow(c, 0.8, 0.4); P.tornSheet(c, W + 200, H + 80, 40 + i, 18); c.fillStyle = P.PAT.news; c.fill(); P.noShadow(c);
-        c.fillStyle = 'rgba(236,229,214,.55)'; c.fill(); c.restore();
-        if (k === 0) P.flecks(c, [[W * 0.3, 60, -1, 1], [W * 0.7, 50, 1, 1]], 0, 300 + i, 8);
+        tearSweep(c, k, 40 + i);
       }
       P.finish(c, t, W, H);
     },
@@ -97,11 +116,18 @@
     },
     draw(c, t, row, box) {
       clear(c);
-      const z = zoneAt(box.start), e = env(t, box, row.at ?? box.start + 0.3); if (!e) return;
-      const id = seedOf(row.id || row.src), piece = cut.get(row.id); if (!piece) return;
+      const z = zoneAt(box.start), id = seedOf(row.id || row.src), at = row.at ?? box.start + 0.3;
+      const e = env(t, box, at, 3, { kind: row.enter, energy: row.energy, seed: id, from: row.from }); if (!e) return;
+      const piece = cut.get(row.id); if (!piece) return;
       const cx = z.x + z.w * (row.x ?? 0.5), cy = z.y + z.h * (row.y ?? 0.52), rot = (row.rot ?? (P.hash(id, 3) * 2 - 1) * 6) * DEG;
-      P.piece(c, piece, cx + 30 * e.lift + e.dx, cy - 40 * e.lift + e.dy, { s: e.s, rot, lift: e.lift, id, t, ...P.boil(e.moving) });
-      if (e.k >= 0 && e.k < 2) P.flecks(c, [[cx - piece.width * 0.4, cy + piece.height * 0.4, -1, 0.4], [cx + piece.width * 0.4, cy + piece.height * 0.35, 1, 0.3], [cx, cy - piece.height * 0.45, 0, -1]], e.k, id, 7);
+      // emphasis may be one move or several (e.g. ["isolate", "arrow"]) on the same cue
+      const em = [].concat(row.emphasis || []), bb = { x: cx - piece.width / 2, y: cy - piece.height / 2, w: piece.width, h: piece.height }, ek = emK(t, box, row, at);
+      if (em.includes('isolate')) M.isolate(c, bb, ek);
+      if (em.includes('burst')) M.burst(c, bb, ek, id);
+      const push = em.includes('push') ? M.pushScale(ek) : 1;
+      slapPiece(c, piece, cx, cy, rot, e, id, t, push, em.includes('push') ? M.pushGhosts(ek) : []);
+      if (e.k >= 0 && e.k < 2 && !e.crumple) P.flecks(c, [[cx, cy - piece.height * 0.45, 0, -1]], e.k, id + 1, 3);
+      for (const m of em) M.emphasis(c, m, bb, ek, id, row.emphasisText);
       if (row.label) {                                         // typed label strip under the piece, 2 steps later
         const el = env(t, box, (row.at ?? box.start + 0.3) + 2 / 12, 2); if (!el) return;
         const [jx, jy, jr] = P.jit(id + 5, t, el.moving ? 2 : 1, el.moving ? 12 : 6);
@@ -206,10 +232,13 @@
   // a typed label strip: black torn tape, cream Bebas caps (also used under logos / cards / list items)
   function strip(c, text, x, y, rot, e, id, t, size = 52) {
     const [jx, jy, jr] = P.jit(id, t, e.moving ? 2 : 1, e.moving ? 12 : 6);
-    c.save(); c.translate(x + jx + e.dx, y + jy + e.dy - 40 * e.lift); c.rotate(rot + jr); c.scale(e.s, e.s);
+    c.save(); c.translate(x + jx + e.dx, y + jy + e.dy - 40 * e.lift); c.rotate(rot + jr + (e.rot || 0)); c.scale(e.s, e.s);
     c.font = `400 ${size}px "Bebas Neue"`; c.letterSpacing = '3px'; const tw = c.measureText(String(text).toUpperCase()).width;
     P.shadow(c, e.lift); P.tornStrip(c, tw + size, size * 1.36, id + 6, 8); c.fillStyle = '#16130F'; c.fill(); P.noShadow(c);
-    c.fillStyle = '#F2ECDF'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text).toUpperCase(), 0, size * 0.06);
+    // build: the tape is down first, the letters are typed on one per drawing (left-aligned so they don't shuffle)
+    const full = String(text).toUpperCase(), shown = e.chars != null ? full.slice(0, e.chars) : full;
+    c.fillStyle = '#F2ECDF'; c.textBaseline = 'middle';
+    if (e.chars != null) { c.textAlign = 'left'; c.fillText(shown, -tw / 2, size * 0.06); } else { c.textAlign = 'center'; c.fillText(shown, 0, size * 0.06); }
     c.restore(); c.letterSpacing = '0px';
     return tw + size;
   }
@@ -222,9 +251,13 @@
     c.restore();
   }
   // a slapped piece (any canvas) centred on (x, y) with the shared envelope + flecks on impact
-  function slapPiece(c, img, x, y, rot, e, id, t) {
-    P.piece(c, img, x + 30 * e.lift + e.dx, y - 40 * e.lift + e.dy, { s: e.s, rot, lift: e.lift, id, t, ...P.boil(e.moving) });
-    if (e.k >= 0 && e.k < 2) P.flecks(c, [[x - img.width * 0.42, y + img.height * 0.42, -1, 0.4], [x + img.width * 0.42, y + img.height * 0.4, 1, 0.3]], e.k, id, 6);
+  // push = emphasis scale (1 = none); ghosts are faint copies for the crash push-in's blur
+  function slapPiece(c, img, x, y, rot, e, id, t, push = 1, ghosts = []) {
+    const px = x + 30 * e.lift + e.dx, py = y - 40 * e.lift + e.dy, r = rot + (e.rot || 0);
+    for (const g of ghosts) P.piece(c, img, px, py, { s: e.s * push * g, rot: r, lift: 0, id, t, alpha: 0.28, sh: false, ...P.boil(true) });
+    if (e.crumple > 0.01) { const [jx, jy, jr] = P.jit(id, t, 2, 12); M.crumpled(c, img, px + jx, py + jy, { amt: e.crumple, s: e.s * push, rot: r + jr, seed: id, lift: e.lift }); }
+    else P.piece(c, img, px, py, { s: e.s * push, rot: r, lift: e.lift, id, t, ...P.boil(e.moving) });
+    if (e.k >= 0 && e.k < 2 && !e.crumple) P.flecks(c, [[x - img.width * 0.42, y + img.height * 0.42, -1, 0.4], [x + img.width * 0.42, y + img.height * 0.4, 1, 0.3]], e.k, id, 6);
   }
   // a title strip at the top of the zone (on its chapter's start)
   function zoneTitle(c, row, z, box, t) {
@@ -258,15 +291,27 @@
       const z = zoneAt(box.start), items = row.items || [], top = row.title ? 110 : 0;
       zoneTitle(c, row, z, box, t);
       const gx = z.x + (z.w - (st.cols * st.cw + (st.cols - 1) * 50)) / 2, gy = z.y + top + (z.h - top - (st.rows * (st.ch + 60) + (st.rows - 1) * 70)) / 2;
+      // emphasis on one logo (row.emphasisItem, default the first): its box, timing, and the scene-side parts
+      const ei = row.emphasisItem ?? 0, lastAt = Math.max(...items.map((it) => it.at ?? box.start)), ek = emK(t, box, row, items[ei]?.at ?? lastAt);
+      const rs = seedOf(sel(row)), boxes = [];
       items.forEach((it, i) => {
-        const e = env(t, box, it.at ?? box.start + 0.3); if (!e) return;
+        const mv = moveOf(it, row, i, ['drop', 'slap', 'slide'], rs % 3);
+        const e = env(t, box, it.at ?? box.start + 0.3, 3, { ...mv, seed: seedOf(it.name) }); if (!e) return;
         const n = items.length, inLast = n - (st.rows - 1) * st.cols, r = Math.floor(i / st.cols), lastRow = r === st.rows - 1 && inLast < st.cols;
         const x = gx + (i % st.cols) * (st.cw + 50) + st.cw / 2 + (lastRow ? (st.cols - inLast) * (st.cw + 50) / 2 : 0), y = gy + r * (st.ch + 130) + st.ch / 2;
         const id = seedOf(it.name) + 17 * i, rot = (P.hash(id, 3) * 2 - 1) * 5 * DEG, img = st.stickers[i];
-        slapPiece(c, img, x, y, rot, e, id, t);
-        if (!e.moving) tapeAt(c, x - st.cw * 0.32, y - st.ch * 0.5, 110, -30 * DEG, id + 1, t);
-        strip(c, it.label || it.name, x + 20, y + st.ch / 2 + 34, (i % 2 ? 2 : -2) * DEG, e, id + 2, t, n === 1 ? 64 : 46);
+        const bb = { x: x - st.cw / 2, y: y - st.ch / 2, w: st.cw, h: st.ch + 70 }; boxes[i] = bb;
+        const hit = i === ei && ek >= 0;
+        if (hit && row.emphasis === 'isolate') M.isolate(c, bb, ek);
+        if (hit && row.emphasis === 'burst') M.burst(c, bb, ek, id);
+        const push = hit && row.emphasis === 'push' ? M.pushScale(ek) : 1;
+        slapPiece(c, img, x, y, rot, e, id, t, push, hit && row.emphasis === 'push' ? M.pushGhosts(ek) : []);
+        if (!e.moving && !e.crumple) tapeAt(c, x - st.cw * 0.32, y - st.ch * 0.5, 110, -30 * DEG, id + 1, t);
+        if (!e.crumple || e.crumple < 0.2) strip(c, it.label || it.name, x + 20, y + st.ch / 2 + 34, (i % 2 ? 2 : -2) * DEG, { ...e, crumple: 0 }, id + 2, t, n === 1 ? 64 : 46);
+        // a hand pushes a sliding sticker in from its trailing edge (falls back to the engraved ☞)
+        if ((it.hand || row.hand) && mv.kind === 'slide' && e.k < 1) M.hand(c, it.hand || row.hand, x + e.dx + (e.dir || 1) * (st.cw / 2 + 10), y + e.dy + 20, { flip: (e.dir || 1) > 0, s: 0.55, t, id: id + 3 });
       });
+      if (boxes[ei]) M.emphasis(c, row.emphasis, boxes[ei], ek, rs, row.emphasisText);
     },
   });
 
@@ -296,6 +341,10 @@
       const z = zoneAt(box.start), id = seedOf(sel(row));
       zoneTitle(c, row, z, box, t);
       const e = env(t, box, box.start + 1 / 12, 2); if (!e) return;
+      // push emphasis: crash push-in toward one country (row.emphasisItem, default the last named)
+      const ei = row.emphasisItem ?? st.hits.length - 1, ek = emK(t, box, row, st.hits[ei]?.at ?? box.start);
+      const push = row.emphasis === 'push' ? M.pushScale(ek) : 1, fl = st.labels[ei], fx = fl ? st.x0 + fl.x : W / 2, fy = fl ? st.y0 + fl.y : st.y0 + st.h / 2;
+      c.save(); c.translate(fx, fy); c.scale(push, push); c.translate(-fx, -fy);
       // the atlas page: torn newsprint sheet with the halftone land
       const cx = st.x0 + st.w / 2, cy = st.y0 + st.h / 2, [jx, jy, jr] = P.jit(id, t, e.moving ? 2 : 1, e.moving ? 12 : 6);
       c.save(); c.translate(cx + jx + e.dx, cy + jy + e.dy - 40 * e.lift); c.rotate(-1.2 * DEG + jr); c.scale(e.s, e.s);
@@ -327,6 +376,9 @@
         c.save(); c.strokeStyle = '#16130F'; c.lineWidth = 3; c.setLineDash([6, 6]); c.beginPath(); c.moveTo(px, py); c.lineTo(best.x + w / 2, best.y + h / 2); c.stroke(); c.restore();
         strip(c, l.text, best.x + w / 2, best.y + h / 2, (P.hash(seedOf(l.text), 2) * 2 - 1) * 3 * DEG, el2, seedOf(l.text) + 9, t, 46);
       }
+      c.restore();
+      if (row.emphasis && row.emphasis !== 'push') M.emphasis(c, row.emphasis, { x: fx - 90, y: fy - 70, w: 180, h: 140 }, ek, id, row.emphasisText);
+      if (row.emphasis === 'push') M.speedLines(c, { x: fx - 120, y: fy - 120, w: 240, h: 240 }, ek, id);
     },
   });
 
@@ -342,6 +394,7 @@
       const ws = chars.map((ch) => c.measureText(ch).width + size * 0.18), total = ws.reduce((a, b) => a + b, 0);
       let x = z.x + z.w / 2 - total / 2;
       const STY = [['#16130F', '#F2ECDF'], [P.PAT.red, '#F2ECDF'], ['#F2ECDF', '#D2261C'], [P.PAT.news, '#16130F']];
+      if (row.emphasis === 'burst') M.burst(c, { x: z.x + z.w / 2 - total / 2, y: cy - size * 0.55, w: total, h: size * 1.1 }, emK(t, box, row, t0), id);
       chars.forEach((ch, i) => {
         const e = env(t, box, t0 + i / 12, 2), cw = ws[i]; x += cw;
         if (!e || ch === ' ') return;
@@ -363,10 +416,15 @@
       zoneTitle(c, row, z, box, t);
       const gap = Math.min(150, (z.h - top - 40) / Math.max(1, items.length));
       items.forEach((it, i) => {
-        const e = env(t, box, it.at ?? box.start + 0.3, 2); if (!e) return;
+        // default 'build': the tape slaps down, then the words are typed onto it one letter per drawing
+        const kind = it.enter || row.enter || 'build', at = it.at ?? box.start + 0.3;
+        let e = env(t, box, at, 2, kind === 'build' ? {} : { kind, energy: row.energy, seed: id + i, from: i % 2 ? 'right' : 'left' }); if (!e) return;
+        if (kind === 'build') { const b = M.enter('build', t, at - box.start, { len: String(it.text).length }); e = { ...e, chars: b ? b.chars : 0 }; }
         const y = z.y + top + 50 + i * gap, x = z.x + z.w / 2 + 40 + (i % 2 ? 24 : -24);
         const w = strip(c, it.text, x, y, (i % 2 ? 1.6 : -1.8) * DEG, e, id + i * 7, t, Math.min(64, gap * 0.5));
-        const k = P.ks(t, (it.at ?? box.start) - box.start) - 3; if (k < 0) return;
+        // the red tick waits until the words are typed (build) or the strip has landed
+        const typedSteps = kind === 'build' ? Math.ceil(String(it.text).length / (String(it.text).length > 14 ? 2 : 1)) : 0;
+        const k = P.ks(t, (it.at ?? box.start) - box.start) - 3 - typedSteps; if (k < 0) return;
         const tx = x - w / 2 - 70, ty = y;
         c.save(); c.strokeStyle = '#D2261C'; c.lineWidth = 11; c.lineCap = 'round'; c.lineJoin = 'round';
         const u = Math.min(1, (k + 1) / 2);
@@ -452,10 +510,14 @@
       const z = zoneAt(box.start), items = row.items || [], n = items.length, id = seedOf(sel(row)), top = row.title ? 110 : 0;
       zoneTitle(c, row, z, box, t);
       const gap = n === 2 ? 130 : 40, cw = (z.w - (n - 1) * gap) / n, chh = Math.min(520, z.h - top - 100), cy = z.y + top + (z.h - top) / 2;
+      const ei = row.emphasisItem ?? 0, ek = emK(t, box, row, items[ei]?.at ?? box.start), bbs = [];
       items.forEach((it, i) => {
-        const e = env(t, box, it.at ?? box.start + 0.3); if (!e) return;
+        // default: the two sides are pushed in from opposite edges
+        const mv = { kind: it.enter || row.enter || (n === 2 ? 'slide' : 'drop'), from: it.from || (i === 0 ? 'left' : 'right'), energy: it.energy || row.energy, seed: id + i };
+        const e = env(t, box, it.at ?? box.start + 0.3, 3, mv); if (!e) return;
         const x = z.x + cw / 2 + i * (cw + gap), rot = (i % 2 ? 3 : -3.5) * DEG, [jx, jy, jr] = P.jit(id + i, t, e.moving ? 2 : 1, e.moving ? 12 : 6);
-        c.save(); c.translate(x + jx + e.dx + 30 * e.lift, cy + jy + e.dy - 40 * e.lift); c.rotate(rot + jr); c.scale(e.s, e.s);
+        bbs[i] = { x: x - cw / 2, y: cy - chh / 2, w: cw, h: chh };
+        c.save(); c.translate(x + jx + e.dx + 30 * e.lift, cy + jy + e.dy - 40 * e.lift); c.rotate(rot + jr + (e.rot || 0)); c.scale(e.s, e.s);
         P.shadow(c, e.lift); P.cutQuad(c, cw, chh, id + 10 + i, 8); c.fillStyle = i % 2 ? P.PAT.news : '#F2ECDF'; c.fill(); P.noShadow(c);
         if (i % 2) { c.fillStyle = 'rgba(240,233,218,.72)'; c.fill(); }
         let size = 110; c.font = `400 ${size}px "Anton"`; while (c.measureText(String(it.label).toUpperCase()).width > cw - 50 && size > 40) { size -= 6; c.font = `400 ${size}px "Anton"`; }
@@ -466,6 +528,7 @@
           lines.slice(0, 3).forEach((ln, k) => c.fillText(ln, 0, chh * 0.12 + k * 60)); }
         c.restore();
       });
+      if (bbs[ei]) M.emphasis(c, row.emphasis, bbs[ei], ek, id, row.emphasisText);
       if (n === 2 && row.vs !== false && items.every((it) => P.ks(t, (it.at ?? box.start) - box.start) >= 0)) {
         const e = env(t, box, Math.max(...items.map((it) => it.at ?? box.start)) + 2 / 12, 2);
         if (e) P.chip(c, e, 'VS', '400 120px "Anton"', P.PAT.red, '#F2ECDF', 140, 140, id + 90, -6 * DEG, z.x + z.w / 2, cy, t);
