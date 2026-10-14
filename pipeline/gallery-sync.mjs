@@ -16,6 +16,11 @@ for (const name of fs.readdirSync(PACKS)) {
   const pf = path.join(PACKS, name, "pack.json");
   if (!fs.existsSync(pf)) continue;
   const pack = readJson(pf);
+  // Unfinished packs still carry the scaffold's placeholder copy — keep them out of the public gallery.
+  if (!pack.gallery?.tagline || /One line a creator would understand/.test(pack.gallery.tagline)) {
+    console.warn(`skip ${name}: gallery copy not written yet`);
+    continue;
+  }
   const candidates = [path.join(ROOT, "projects", `${demo}-${name}`), path.join(ROOT, "projects", demo)];
   const proj = candidates.find((d) => {
     const st = path.join(d, "state.json");

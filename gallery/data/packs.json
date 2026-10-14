@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-05T14:47:34.406Z",
+  "generatedAt": "2026-10-14T11:15:32.035Z",
   "packs": [
     {
       "name": "cinematic-trend",
@@ -273,6 +273,65 @@
       }
     },
     {
+      "name": "pixel-quest",
+      "label": "Pixel Quest",
+      "summary": "8-bit pixel art for what you say: name a company and its real logo pops onto a pixel card, name countries and a pixel world map lights them up, photos become dithered Game Boy-style stills, numbers drop in with LEVEL UP, all on a strict 180-pixel grid in a 32-colour palette with a CRT finish and RPG dialog-box captions.",
+      "tagline": "8-bit pixel art for what you say: real logos on pixel cards, a pixel world map that lights up the countries you name, dithered Game Boy photos, LEVEL UP numbers.",
+      "bestFor": [
+        "tech and gaming explainers",
+        "company and country breakdowns",
+        "playful, nostalgic channels"
+      ],
+      "tags": [
+        "8-bit",
+        "pixel art",
+        "retro game",
+        "split screen",
+        "CRT"
+      ],
+      "references": [
+        {
+          "creator": "mg-styles-15 · Pixel Art (Claude Opus 5.5)",
+          "platform": "x",
+          "url": "https://vincentwei1021.github.io/mg-styles-15/#20-pixel",
+          "title": "PIXEL QUEST — 10 s pixel-art film"
+        }
+      ],
+      "components": [
+        "logos",
+        "map",
+        "image",
+        "stat",
+        "bars",
+        "checklist",
+        "chain",
+        "title",
+        "clipping",
+        "stamp",
+        "boxes",
+        "comment"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          3,
+          6
+        ],
+        "captionMaxWords": 7,
+        "captionMaxSeconds": 2.8,
+        "minChapterSeconds": 2.5,
+        "maxRowsPerChapter": 4,
+        "hookFullFaceMax": 2.5
+      },
+      "soundNotes": "Chiptune bed generated per reel (mgaudio chiptune), ducked under the voice. 8-bit kit cues at −7…−12 dB.",
+      "jumpCuts": "Hard layout cuts (split ↔ face ↔ full) every 2–6 s; full-frame scenes cover the seam.",
+      "sample": {
+        "video": "/samples/pixel-quest.mp4",
+        "poster": "/samples/pixel-quest.jpg",
+        "duration": 101.3,
+        "sizeMB": 7.5
+      }
+    },
+    {
       "name": "product-dark",
       "label": "Product dark",
       "summary": "Dark grid stage, one lime accent. The layout flips every 2–4 s between a full-frame face punch-in, a split (graphic on top, face as a rounded card below) and graphic-only beats. Kinetic type with an italic-serif emphasis voice, inspector cards, leader-line callouts, a typed comment-box CTA.",
@@ -505,6 +564,88 @@
         "poster": "/samples/split-broll.jpg",
         "duration": 101.3,
         "sizeMB": 6.3
+      }
+    },
+    {
+      "name": "vlog-series",
+      "label": "Vlog series",
+      "summary": "A daily-vlog episode: hard cuts every 2–3 s between the speaker, punch-ins and wide handheld B-roll, opened by a stacked serif series card (name, day counter, mascot inset). Sparse overlays only — tracker-style stat cards with a hand-drawn route, small yellow name tags, and a mascot reaction insert for the gag beats.",
+      "tagline": "Your video as a daily vlog episode — series card, hard cuts, stat cards and a mascot reaction gag.",
+      "bestFor": [
+        "day-in-the-life and challenge series",
+        "fitness, food and travel vlogs",
+        "casual voiceover over your own footage"
+      ],
+      "tags": [
+        "vlog",
+        "hard cuts",
+        "series card",
+        "stat overlay",
+        "no captions"
+      ],
+      "references": [
+        {
+          "creator": "@ye.shu21",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DeRdWH9NfGZ/",
+          "title": "Mucchi with Tucchi — day 04"
+        },
+        {
+          "creator": "@ye.shu21",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DeO4ohTt5iz/",
+          "title": "Mucchi with Tucchi — day 03 (mobility day)"
+        },
+        {
+          "creator": "@ye.shu21",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DeMT2tyNmPe/",
+          "title": "Mucchi with Tucchi — day 02"
+        },
+        {
+          "creator": "@ye.shu21",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DeJtGtCpgXd/",
+          "title": "Mucchi with Tucchi — cafe and route"
+        },
+        {
+          "creator": "@ye.shu21",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DeW6SF-yuKn/",
+          "title": "Mucchi with Tucchi — run club"
+        },
+        {
+          "creator": "@ye.shu21",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DeUCLiiNdA-/",
+          "title": "Mucchi with Tucchi — gym and court"
+        }
+      ],
+      "components": [
+        "series",
+        "image",
+        "stat",
+        "tag",
+        "meme"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          3,
+          6
+        ],
+        "captionMaxWords": 3,
+        "captionMaxSeconds": 1.5,
+        "minChapterSeconds": 1.2,
+        "maxRowsPerChapter": 3,
+        "hookFullFaceMax": 1
+      },
+      "soundNotes": "References: casual voiceover over a continuous music bed ~15–18 dB under voice peaks (pause floor ≈ −28 dB RMS vs voice p95 ≈ −10); cuts are dry. Cues kept sparse and set to peak 4–12 dB under the voice.",
+      "jumpCuts": "Every jump cut becomes a hard cut to a different shot: face ↔ punch-in (1.2×) ↔ full-frame B-roll ↔ mascot close-up (1.6×). No transitions — shots change every 2–3 s like the references (≈20 hard cuts/min).",
+      "sample": {
+        "video": "/samples/vlog-series.mp4",
+        "poster": "/samples/vlog-series.jpg",
+        "duration": 101.3,
+        "sizeMB": 9.7
       }
     }
   ]

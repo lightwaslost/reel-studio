@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T10:52:22.565Z",
+  "generatedAt": "2026-10-14T11:15:24.419Z",
   "blocks": [
     {
       "id": "logos",
@@ -168,14 +168,14 @@
         },
         "map": {
           "type": "map",
-          "what": "India \u00b7 expanding",
+          "what": "India · expanding",
           "at": 85.04,
           "poster": "/blocks/editorial-broll/map.jpg",
           "video": "/blocks/editorial-broll/map.mp4"
         },
         "chain": {
           "type": "chain",
-          "what": "Japan, USA, Nether\u00adlands",
+          "what": "Japan, USA, Nether­lands",
           "at": 92.57,
           "poster": "/blocks/editorial-broll/chain.jpg",
           "video": "/blocks/editorial-broll/chain.mp4"
@@ -194,7 +194,7 @@
       "blocks": {
         "headline": {
           "type": "title",
-          "what": "2 \u00b7 The machines",
+          "what": "2 · The machines",
           "at": 31.9,
           "poster": "/blocks/infographic-build/headline.jpg",
           "video": "/blocks/infographic-build/headline.mp4"
@@ -229,7 +229,7 @@
         },
         "chain": {
           "type": "steps",
-          "what": "Japan, USA, Nether\u00adlands",
+          "what": "Japan, USA, Nether­lands",
           "at": 92.57,
           "poster": "/blocks/infographic-build/chain.jpg",
           "video": "/blocks/infographic-build/chain.mp4"
@@ -337,14 +337,14 @@
         },
         "stamp": {
           "type": "chips",
-          "what": "Designs \u2713, Manufactures \u2717",
+          "what": "Designs ✓, Manufactures ✗",
           "at": 62.17,
           "poster": "/blocks/product-dark/stamp.jpg",
           "video": "/blocks/product-dark/stamp.mp4"
         },
         "chain": {
           "type": "chain",
-          "what": "Japan, USA, Nether\u00adlands",
+          "what": "Japan, USA, Nether­lands",
           "at": 92.57,
           "poster": "/blocks/product-dark/chain.jpg",
           "video": "/blocks/product-dark/chain.mp4"
@@ -510,6 +510,88 @@
           "at": 92.49,
           "poster": "/blocks/vlog-series/number.jpg",
           "video": "/blocks/vlog-series/number.mp4"
+        }
+      }
+    },
+    "pixel-quest": {
+      "label": "Pixel Quest",
+      "blocks": {
+        "map": {
+          "type": "map",
+          "what": "JP, US, NL, TW, KR, CN",
+          "at": 7.06,
+          "poster": "/blocks/pixel-quest/map.jpg",
+          "video": "/blocks/pixel-quest/map.mp4"
+        },
+        "number": {
+          "type": "stat",
+          "what": "90s",
+          "at": 11.3,
+          "poster": "/blocks/pixel-quest/number.jpg",
+          "video": "/blocks/pixel-quest/number.mp4"
+        },
+        "list": {
+          "type": "checklist",
+          "what": "Before the chip",
+          "at": 16.7,
+          "poster": "/blocks/pixel-quest/list.jpg",
+          "video": "/blocks/pixel-quest/list.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "The machines",
+          "at": 38.3,
+          "poster": "/blocks/pixel-quest/logos.jpg",
+          "video": "/blocks/pixel-quest/logos.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "Choke point",
+          "at": 22.3,
+          "poster": "/blocks/pixel-quest/stamp.jpg",
+          "video": "/blocks/pixel-quest/stamp.mp4"
+        },
+        "compare": {
+          "type": "boxes",
+          "what": "Nvidia, TSMC",
+          "at": 65,
+          "poster": "/blocks/pixel-quest/compare.jpg",
+          "video": "/blocks/pixel-quest/compare.mp4"
+        },
+        "photo": {
+          "type": "image",
+          "what": "image",
+          "at": 39.2,
+          "poster": "/blocks/pixel-quest/photo.jpg",
+          "video": "/blocks/pixel-quest/photo.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "Who makes chips",
+          "at": 49.7,
+          "poster": "/blocks/pixel-quest/chain.jpg",
+          "video": "/blocks/pixel-quest/chain.mp4"
+        },
+        "quote": {
+          "type": "clipping",
+          "what": "Think of them as the companies that make the software that N",
+          "at": 72.4,
+          "poster": "/blocks/pixel-quest/quote.jpg",
+          "video": "/blocks/pixel-quest/quote.mp4"
+        },
+        "headline": {
+          "type": "title",
+          "what": "Connected + stacked",
+          "at": 79.8,
+          "poster": "/blocks/pixel-quest/headline.jpg",
+          "video": "/blocks/pixel-quest/headline.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 97.7,
+          "poster": "/blocks/pixel-quest/cta.jpg",
+          "video": "/blocks/pixel-quest/cta.mp4"
         }
       }
     }
