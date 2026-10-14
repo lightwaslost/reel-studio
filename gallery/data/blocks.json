@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T12:48:03.400Z",
+  "generatedAt": "2026-10-14T12:50:56.877Z",
   "blocks": [
     {
       "id": "logos",
@@ -838,6 +838,88 @@
           "at": 97.7,
           "poster": "/blocks/cel-boil/cta.jpg",
           "video": "/blocks/cel-boil/cta.mp4"
+        }
+      }
+    },
+    "cyber-hud": {
+      "label": "Cyber HUD",
+      "blocks": {
+        "map": {
+          "type": "map",
+          "what": "JP, US, NL, TW, KR, CN",
+          "at": 7.06,
+          "poster": "/blocks/cyber-hud/map.jpg",
+          "video": "/blocks/cyber-hud/map.mp4"
+        },
+        "number": {
+          "type": "stat",
+          "what": "90s",
+          "at": 11.3,
+          "poster": "/blocks/cyber-hud/number.jpg",
+          "video": "/blocks/cyber-hud/number.mp4"
+        },
+        "list": {
+          "type": "checklist",
+          "what": "Before the chip",
+          "at": 16.7,
+          "poster": "/blocks/cyber-hud/list.jpg",
+          "video": "/blocks/cyber-hud/list.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "The machines",
+          "at": 38.3,
+          "poster": "/blocks/cyber-hud/logos.jpg",
+          "video": "/blocks/cyber-hud/logos.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "Choke point",
+          "at": 22.3,
+          "poster": "/blocks/cyber-hud/stamp.jpg",
+          "video": "/blocks/cyber-hud/stamp.mp4"
+        },
+        "compare": {
+          "type": "boxes",
+          "what": "Nvidia, TSMC",
+          "at": 65,
+          "poster": "/blocks/cyber-hud/compare.jpg",
+          "video": "/blocks/cyber-hud/compare.mp4"
+        },
+        "photo": {
+          "type": "image",
+          "what": "image",
+          "at": 39.2,
+          "poster": "/blocks/cyber-hud/photo.jpg",
+          "video": "/blocks/cyber-hud/photo.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "Who makes chips",
+          "at": 49.7,
+          "poster": "/blocks/cyber-hud/chain.jpg",
+          "video": "/blocks/cyber-hud/chain.mp4"
+        },
+        "quote": {
+          "type": "clipping",
+          "what": "Think of them as the companies that make the software that N",
+          "at": 72.4,
+          "poster": "/blocks/cyber-hud/quote.jpg",
+          "video": "/blocks/cyber-hud/quote.mp4"
+        },
+        "headline": {
+          "type": "title",
+          "what": "Connected + stacked",
+          "at": 79.8,
+          "poster": "/blocks/cyber-hud/headline.jpg",
+          "video": "/blocks/cyber-hud/headline.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 97.7,
+          "poster": "/blocks/cyber-hud/cta.jpg",
+          "video": "/blocks/cyber-hud/cta.mp4"
         }
       }
     }

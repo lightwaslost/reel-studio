@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T12:48:03.157Z",
+  "generatedAt": "2026-10-14T12:53:54.068Z",
   "packs": [
     {
       "name": "cel-boil",
@@ -118,6 +118,65 @@
         "poster": "/samples/cinematic-trend.jpg",
         "duration": 101.3,
         "sizeMB": 6.7
+      }
+    },
+    {
+      "name": "cyber-hud",
+      "label": "Cyber HUD",
+      "summary": "Film-UI / HUD for what you say: name a company and its real logo is scanned and locked in target brackets, name countries and a tactical map locks onto each with coordinates, figures roll into readouts, lists type into a system log, and a broken chain throws a red alert \u2014 cyan linework on teal-black with bloom and scanlines, the face clean in a HUD frame.",
+      "tagline": "Sci-fi HUD for what you say: real logos locked in target brackets, a tactical map that locks onto the countries you name, rolling readouts and red alerts.",
+      "bestFor": [
+        "tech, AI and hardware explainers",
+        "geopolitics and supply chains",
+        "gaming and sci-fi channels"
+      ],
+      "tags": [
+        "HUD",
+        "sci-fi",
+        "cyan",
+        "target lock",
+        "split screen"
+      ],
+      "references": [
+        {
+          "creator": "mg-styles-15 \u00b7 Cyberpunk HUD (Claude Opus 5.5)",
+          "platform": "x",
+          "url": "https://vincentwei1021.github.io/mg-styles-15/#22-hud",
+          "title": "KESTREL-9 \u00b7 Target Acquired \u2014 10 s FUI film"
+        }
+      ],
+      "components": [
+        "logos",
+        "map",
+        "image",
+        "stat",
+        "bars",
+        "checklist",
+        "chain",
+        "title",
+        "clipping",
+        "stamp",
+        "boxes",
+        "comment"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          3,
+          6
+        ],
+        "captionMaxWords": 7,
+        "captionMaxSeconds": 2.8,
+        "minChapterSeconds": 2,
+        "maxRowsPerChapter": 4,
+        "hookFullFaceMax": 2.5
+      },
+      "soundNotes": "Darksynth bed generated per reel, ducked under the voice; HUD beeps, scans and lock-on tones at -7\u2026-12 dB.",
+      "jumpCuts": "Hard layout cuts (split \u2194 face \u2194 full) every 2\u20136 s; panels power in with a 4-frame flicker.",
+      "sample": {
+        "video": "/samples/cyber-hud.mp4",
+        "poster": "/samples/cyber-hud.jpg",
+        "duration": 101.3,
+        "sizeMB": 7.7
       }
     },
     {
