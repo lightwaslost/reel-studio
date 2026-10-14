@@ -28,8 +28,11 @@ and the storyboard (what each line shows). Keep them separate — punch goes on 
 5. **Pace with the speed setting** (ElevenLabs 0.7–1.2; HeyGen 0.5–2.0), never by cramming words. Target 3.3–3.5
    words/s; measure the take's real duration.
 6. **Prompts over ~250 characters** — generate the whole script in one call, not line by line.
-7. **Generate 3 takes and pick** — outputs vary; the cheapest quality lever.
-8. **Engine:** prefer the creator's ElevenLabs Professional Voice Clone on Eleven v4 (recommended for PVCs) with
+7. **Generate 3 takes and pick** on ElevenLabs — outputs vary; the cheapest quality lever. (HeyGen TTS is
+   deterministic: identical takes for identical text — change the text or speed instead.)
+   Measured on openai-spy: removing fragments took the longest gap from 1.2 s to 0.33 s at 3.37 words/s.
+8. **Write for the ear** (HeyGen Skills): short sentences, active voice, contractions; hook inside the first 5 s.
+9. **Engine:** prefer the creator's ElevenLabs Professional Voice Clone on Eleven v4 (recommended for PVCs) with
    sparing audio tags ([curious], [lowers voice]) on 1–2 reveal lines; HeyGen TTS is the fallback.
 
 ## Visual plan written with the script

@@ -76,6 +76,9 @@ Run each reel in a fresh session where possible — a long conversation is re-se
   watching the artifact ("Approved G1 … for <slug>. Please continue the edit."). When one arrives, read that gate's
   `gates/<g>` doc, run `apply-review.mjs`, reply in the thread with what happens next, and continue. With no session
   watching, the approval still saves; the creator says "continue <slug>" and the same steps run.
+- **Generated-presenter reels** (no footage: topic → research → script → voice → HeyGen avatar → edit): follow
+  `references/generated-presenter.md` (Twitter topic research, channel study, HeyGen costs/avatars/voices,
+  framing avatar footage, checklist). Keep it updated after every generated reel.
 - **Scripts written for TTS** — a generated reel's spoken text has no fragments, spelled-out numbers and
   punctuation-shaped pauses; punch goes on screen. Full rules: `references/scripts-and-voice.md` (from ElevenLabs'
   prompting guide and the openai-spy voice, whose fragments read with odd pauses).
