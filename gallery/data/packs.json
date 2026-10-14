@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T15:02:26.224Z",
+  "generatedAt": "2026-10-14T19:19:53.363Z",
   "packs": [
     {
       "name": "archive-doc",
@@ -322,6 +322,84 @@
         "poster": "/samples/editorial-broll.webp",
         "duration": 101.3,
         "sizeMB": 5.2
+      }
+    },
+    {
+      "name": "grid-collage",
+      "label": "Grid Collage",
+      "summary": "A minimal collage stop-motion on boiling graph paper: what you name appears as ONE real photo cut-out in colour, centred on a table or in a yellow ring, and a black-and-white hand does what you say to it — points, presses, punches (yellow starburst), drops it in, holds it up, flicks it away; logos, maps, numbers and quotes are cut-out cards in the same language, everything on a 12 fps step with a hard black-grid invert on the big beats.",
+      "tagline": "Minimal collage stop-motion on boiling graph paper: one real object per idea, a black-and-white hand does the verb — point, press, punch, drop — with yellow starbursts.",
+      "bestFor": [
+        "explainers built on everyday metaphors",
+        "money, business and \"how it works\" topics",
+        "punchy one-idea-per-shot reels"
+      ],
+      "tags": [
+        "collage",
+        "stop-motion",
+        "graph paper",
+        "cut-out hands",
+        "12 fps"
+      ],
+      "references": [
+        {
+          "creator": "Rafizal Fasha (@_rfzl)",
+          "platform": "pinterest",
+          "url": "https://in.pinterest.com/pin/701506079484616383/",
+          "title": ".ANIMATION//MOTION STUDY 04"
+        },
+        {
+          "creator": "Rafizal Fasha (@_rfzl)",
+          "platform": "pinterest",
+          "url": "https://in.pinterest.com/pin/701506079484616353/",
+          "title": ".ANIMATION//MOTION STUDY 03"
+        },
+        {
+          "creator": "Rafizal Fasha (@_rfzl)",
+          "platform": "pinterest",
+          "url": "https://in.pinterest.com/pin/701506079485041854/",
+          "title": ".ANIMATION//MOTION STUDY 09"
+        },
+        {
+          "creator": "Rafizal Fasha (@_rfzl)",
+          "platform": "pinterest",
+          "url": "https://in.pinterest.com/pin/701506079484616412/",
+          "title": ".ANIMATION//MOTION STUDY 05"
+        }
+      ],
+      "components": [
+        "object",
+        "logos",
+        "map",
+        "image",
+        "stat",
+        "checklist",
+        "chain",
+        "title",
+        "clipping",
+        "stamp",
+        "boxes",
+        "comment"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          3,
+          6
+        ],
+        "captionMaxWords": 5,
+        "captionMaxSeconds": 2.4,
+        "minChapterSeconds": 2.5,
+        "maxRowsPerChapter": 4,
+        "hookFullFaceMax": 2.5
+      },
+      "soundNotes": "Dusty lo-fi boom-bap bed (mgaudio lofi, piano, vinyl) ducked under the voice; paper + hand foley one-shots (slap, flip, punch, click, swish, sparkle) levelled to -16 LUFS short-term.",
+      "jumpCuts": "Hard layout cuts on the 12 fps grid; a graph-paper sheet sweeps over switches into or out of a full-page beat; big beats hard-cut the page to a black grid (chapter bg: \"black\").",
+      "sample": {
+        "video": "/samples/grid-collage.mp4",
+        "teaser": "/samples/grid-collage.teaser.mp4",
+        "poster": "/samples/grid-collage.webp",
+        "duration": 101.3,
+        "sizeMB": 10
       }
     },
     {

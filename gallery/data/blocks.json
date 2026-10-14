@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T15:03:02.331Z",
+  "generatedAt": "2026-10-14T19:20:09.493Z",
   "blocks": [
     {
       "id": "logos",
@@ -66,6 +66,31 @@
       "id": "ui",
       "label": "UI / terminal",
       "when": "software, code, an app screen"
+    },
+    {
+      "id": "board",
+      "label": "Evidence board",
+      "when": "a story whose clues build up: an investigation, a leak, a case"
+    },
+    {
+      "id": "chat",
+      "label": "Chat window",
+      "when": "someone asked an AI or sent a message \u2014 the exact prompt"
+    },
+    {
+      "id": "cctv",
+      "label": "CCTV / surveillance",
+      "when": "camera footage, security, someone was watched"
+    },
+    {
+      "id": "price",
+      "label": "Price tag",
+      "when": "what something costs, said as a price"
+    },
+    {
+      "id": "timeline",
+      "label": "Timeline",
+      "when": "dated events in order"
     },
     {
       "id": "cta",
@@ -168,14 +193,14 @@
         },
         "map": {
           "type": "map",
-          "what": "India · expanding",
+          "what": "India \u00b7 expanding",
           "at": 85.04,
           "poster": "/blocks/editorial-broll/map.webp",
           "video": "/blocks/editorial-broll/map.mp4"
         },
         "chain": {
           "type": "chain",
-          "what": "Japan, USA, Nether­lands",
+          "what": "Japan, USA, Nether\u00adlands",
           "at": 92.57,
           "poster": "/blocks/editorial-broll/chain.webp",
           "video": "/blocks/editorial-broll/chain.mp4"
@@ -194,7 +219,7 @@
       "blocks": {
         "headline": {
           "type": "title",
-          "what": "2 · The machines",
+          "what": "2 \u00b7 The machines",
           "at": 31.9,
           "poster": "/blocks/infographic-build/headline.webp",
           "video": "/blocks/infographic-build/headline.mp4"
@@ -229,7 +254,7 @@
         },
         "chain": {
           "type": "steps",
-          "what": "Japan, USA, Nether­lands",
+          "what": "Japan, USA, Nether\u00adlands",
           "at": 92.57,
           "poster": "/blocks/infographic-build/chain.webp",
           "video": "/blocks/infographic-build/chain.mp4"
@@ -337,14 +362,14 @@
         },
         "stamp": {
           "type": "chips",
-          "what": "Designs ✓, Manufactures ✗",
+          "what": "Designs \u2713, Manufactures \u2717",
           "at": 62.17,
           "poster": "/blocks/product-dark/stamp.webp",
           "video": "/blocks/product-dark/stamp.mp4"
         },
         "chain": {
           "type": "chain",
-          "what": "Japan, USA, Nether­lands",
+          "what": "Japan, USA, Nether\u00adlands",
           "at": 92.57,
           "poster": "/blocks/product-dark/chain.webp",
           "video": "/blocks/product-dark/chain.mp4"
@@ -1077,6 +1102,100 @@
           "at": 97.7,
           "poster": "/blocks/archive-doc/cta.webp",
           "video": "/blocks/archive-doc/cta.mp4"
+        }
+      }
+    },
+    "grid-collage": {
+      "label": "Grid Collage",
+      "blocks": {
+        "map": {
+          "type": "map",
+          "what": "Japan, USA, Netherlands, Taiwan, Korea, China",
+          "at": 7.06,
+          "poster": "/blocks/grid-collage/map.webp",
+          "video": "/blocks/grid-collage/map.mp4"
+        },
+        "list": {
+          "type": "checklist",
+          "what": "Before the chip",
+          "at": 16.3,
+          "poster": "/blocks/grid-collage/list.webp",
+          "video": "/blocks/grid-collage/list.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "The machines",
+          "at": 37.9,
+          "poster": "/blocks/grid-collage/logos.webp",
+          "video": "/blocks/grid-collage/logos.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "The real risk",
+          "at": 92.6,
+          "poster": "/blocks/grid-collage/chain.webp",
+          "video": "/blocks/grid-collage/chain.mp4"
+        },
+        "compare": {
+          "type": "boxes",
+          "what": "Nvidia, TSMC",
+          "at": 64.7,
+          "poster": "/blocks/grid-collage/compare.webp",
+          "video": "/blocks/grid-collage/compare.mp4"
+        },
+        "quote": {
+          "type": "clipping",
+          "what": "Think of them as the companies that make the software that N",
+          "at": 72,
+          "poster": "/blocks/grid-collage/quote.webp",
+          "video": "/blocks/grid-collage/quote.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 97.7,
+          "poster": "/blocks/grid-collage/cta.webp",
+          "video": "/blocks/grid-collage/cta.mp4"
+        },
+        "board": {
+          "type": "board",
+          "what": "Evidence board: device, prompts, CCTV, bag",
+          "at": 32.6,
+          "poster": "/blocks/grid-collage/board.webp",
+          "video": "/blocks/grid-collage/board.mp4",
+          "demo": "openai-spy"
+        },
+        "chat": {
+          "type": "chat",
+          "what": "How do I build a continuous audio recorder?",
+          "at": 3.1,
+          "poster": "/blocks/grid-collage/chat.webp",
+          "video": "/blocks/grid-collage/chat.mp4",
+          "demo": "openai-spy"
+        },
+        "cctv": {
+          "type": "cctv",
+          "what": "OCT 05 13:20 \u00b7 zoom on the TV",
+          "at": 25.2,
+          "poster": "/blocks/grid-collage/cctv.webp",
+          "video": "/blocks/grid-collage/cctv.mp4",
+          "demo": "openai-spy"
+        },
+        "price": {
+          "type": "pricetag",
+          "what": "$23 \u00b7 the \"sophisticated\" device",
+          "at": 38.7,
+          "poster": "/blocks/grid-collage/price.webp",
+          "video": "/blocks/grid-collage/price.mp4",
+          "demo": "openai-spy"
+        },
+        "timeline": {
+          "type": "timeline",
+          "what": "Sep 30 \u2192 Oct 5 \u2192 Oct 9",
+          "at": 32.2,
+          "poster": "/blocks/grid-collage/timeline.webp",
+          "video": "/blocks/grid-collage/timeline.mp4",
+          "demo": "openai-spy"
         }
       }
     }
