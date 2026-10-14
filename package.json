@@ -9,7 +9,9 @@
     "roughcut": "node pipeline/roughcut.mjs",
     "build": "node pipeline/build.mjs",
     "render": "node pipeline/render.mjs",
-    "stills": "node pipeline/stills.mjs"
+    "stills": "node pipeline/stills.mjs",
+    "test": "node --test pipeline/test/",
+    "setup:audio": "bash vendor/mgaudio/setup.sh"
   },
   "engines": {
     "node": ">=22"
