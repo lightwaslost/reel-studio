@@ -1,0 +1,19 @@
+/* cyber-hud — colours from pack.json → theme tokens. Post effects live in the engine panels only; the face stays clean. */
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "JetBrains Mono", monospace; }
+
+/* The face: clean video in a thin cyan HUD frame with corner brackets (no tint, no scanlines). */
+#face { position: absolute; overflow: hidden; background: #000; box-sizing: border-box; border: 2px solid var(--dim); box-shadow: 0 0 0 1px var(--bg), 0 0 18px rgba(0,229,255,.25); }
+#face video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#face::before, #face::after { content: ""; position: absolute; width: 56px; height: 56px; z-index: 2; pointer-events: none; }
+#face::before { left: 8px; top: 8px; border-left: 4px solid var(--accent); border-top: 4px solid var(--accent); }
+#face::after { right: 8px; bottom: 8px; border-right: 4px solid var(--accent); border-bottom: 4px solid var(--accent); }
+
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.mg.hud { position: absolute; left: 0; top: 0; width: 1080px; display: block; }
+
+/* Captions = terminal lines: ink box, cyan rule on the left, prompt mark, typed text. */
+#caps { position: absolute; inset: 0; pointer-events: none; }
+.cap { position: absolute; left: 30px; right: 30px; box-sizing: border-box; min-height: 120px; padding: 20px 28px 20px 64px; background: rgba(2,10,13,.92);
+  border-left: 6px solid var(--accent); border-top: 1px solid var(--dim); border-bottom: 1px solid var(--dim); color: var(--text); font-size: 34px; font-weight: 500; line-height: 1.4; text-align: left; }
+.cap::before { content: "▸"; position: absolute; left: 26px; color: var(--accent); }
+.cap em { font-style: normal; color: var(--accent); }

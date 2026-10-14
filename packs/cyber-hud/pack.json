@@ -1,0 +1,224 @@
+{
+  "name": "cyber-hud",
+  "label": "Cyber HUD",
+  "reference": "mg-styles-15 / Cyberpunk HUD (KESTREL-9)",
+  "summary": "Film-UI / HUD for what you say: name a company and its real logo is scanned and locked in target brackets, name countries and a tactical map locks onto each with coordinates, figures roll into readouts, lists type into a system log, and a broken chain throws a red alert \u2014 cyan linework on teal-black with bloom and scanlines, the face clean in a HUD frame.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#020A0D",
+    "text": "#E8FEFF",
+    "accent": "#00E5FF",
+    "dim": "#0B7C8C",
+    "alert": "#FF2A1F",
+    "surface": "#041218",
+    "ink": "#020A0D"
+  },
+  "fonts": {
+    "mono": {
+      "family": "JetBrains Mono",
+      "style": "normal",
+      "files": {
+        "400": "fonts/JetBrainsMono-400.woff2",
+        "500": "fonts/JetBrainsMono-500.woff2",
+        "700": "fonts/JetBrainsMono-700.woff2"
+      }
+    },
+    "display": {
+      "family": "Rajdhani",
+      "style": "normal",
+      "files": {
+        "600": "fonts/Rajdhani-600.woff2",
+        "700": "fonts/Rajdhani-700.woff2"
+      }
+    },
+    "tech": {
+      "family": "Chakra Petch",
+      "style": "normal",
+      "files": {
+        "500": "fonts/ChakraPetch-500.woff2",
+        "600": "fonts/ChakraPetch-600.woff2"
+      }
+    }
+  },
+  "layout": {
+    "faceObjectPosition": "50% 42%",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920
+    },
+    "layouts": {
+      "split": {
+        "face": {
+          "x": 18,
+          "y": 1230,
+          "w": 1044,
+          "h": 672
+        },
+        "stage": 1,
+        "capTop": 1074,
+        "capLines": 2,
+        "faceScale": 1.35,
+        "faceOrigin": "50% 38%"
+      },
+      "face": {
+        "face": {
+          "x": 18,
+          "y": 18,
+          "w": 1044,
+          "h": 1884
+        },
+        "stage": 0,
+        "capTop": 1440,
+        "capLines": 2
+      },
+      "full": {
+        "face": {
+          "x": 18,
+          "y": 1230,
+          "w": 1044,
+          "h": 672
+        },
+        "stage": 1,
+        "capTop": 880,
+        "capLines": 2
+      }
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "captionMaxWords": 7,
+    "captionMaxSeconds": 2.8,
+    "minChapterSeconds": 2.0,
+    "maxRowsPerChapter": 4,
+    "hookFullFaceMax": 2.5
+  },
+  "jumpCuts": "Hard layout cuts (split \u2194 face \u2194 full) every 2\u20136 s; panels power in with a 4-frame flicker.",
+  "motion": {
+    "layout": {
+      "duration": 0,
+      "ease": "none"
+    }
+  },
+  "sound": {
+    "notes": "Darksynth bed generated per reel, ducked under the voice; HUD beeps, scans and lock-on tones at -7\u2026-12 dB.",
+    "music": {
+      "intent": "dark synth pulse, cyberpunk, no vocals",
+      "gainDb": -19,
+      "generate": {
+        "recipe": "darksynth",
+        "energy": {
+          "full": 0.8,
+          "split": 0.5,
+          "face": 0.4
+        },
+        "default": 0.4
+      }
+    },
+    "auto": {
+      "minGap": 0.3,
+      "chapter": {
+        "key": "hud_open",
+        "gainDb": -13
+      },
+      "logos": {
+        "key": "lock_on",
+        "gainDb": -10
+      },
+      "map": {
+        "key": "hud_scan",
+        "gainDb": -11
+      },
+      "image": {
+        "key": "hud_scan",
+        "gainDb": -12
+      },
+      "stat": {
+        "key": "lock_on",
+        "gainDb": -9
+      },
+      "bars": {
+        "key": "hud_data",
+        "gainDb": -12
+      },
+      "checklist": {
+        "key": "hud_data",
+        "gainDb": -12
+      },
+      "chain": {
+        "key": "data_chirp",
+        "gainDb": -12
+      },
+      "title": {
+        "key": "hud_open",
+        "gainDb": -10
+      },
+      "clipping": {
+        "key": "hud_data",
+        "gainDb": -13
+      },
+      "stamp": {
+        "key": "hud_alert",
+        "gainDb": -8
+      },
+      "boxes": {
+        "key": "hud_beep",
+        "gainDb": -10
+      },
+      "comment": {
+        "key": "lock_on",
+        "gainDb": -9
+      }
+    }
+  },
+  "components": [
+    "logos",
+    "map",
+    "image",
+    "stat",
+    "bars",
+    "checklist",
+    "chain",
+    "title",
+    "clipping",
+    "stamp",
+    "boxes",
+    "comment"
+  ],
+  "gallery": {
+    "tagline": "Sci-fi HUD for what you say: real logos locked in target brackets, a tactical map that locks onto the countries you name, rolling readouts and red alerts.",
+    "bestFor": [
+      "tech, AI and hardware explainers",
+      "geopolitics and supply chains",
+      "gaming and sci-fi channels"
+    ],
+    "tags": [
+      "HUD",
+      "sci-fi",
+      "cyan",
+      "target lock",
+      "split screen"
+    ],
+    "references": [
+      {
+        "creator": "mg-styles-15 \u00b7 Cyberpunk HUD (Claude Opus 5.5)",
+        "platform": "x",
+        "url": "https://vincentwei1021.github.io/mg-styles-15/#22-hud",
+        "title": "KESTREL-9 \u00b7 Target Acquired \u2014 10 s FUI film"
+      }
+    ]
+  },
+  "engine": true,
+  "layoutDefaults": {
+    "inChapter": "split",
+    "between": "face"
+  }
+}

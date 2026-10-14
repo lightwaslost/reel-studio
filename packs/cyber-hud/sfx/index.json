@@ -1,0 +1,58 @@
+[
+ {
+  "key": "hud_beep",
+  "file": "cyber-hud-hud_beep.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "interface beep (mgaudio)"
+ },
+ {
+  "key": "hud_scan",
+  "file": "cyber-hud-hud_scan.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "scanning sweep (mgaudio)"
+ },
+ {
+  "key": "lock_on",
+  "file": "cyber-hud-lock_on.wav",
+  "sync": 0.7,
+  "gainOffsetDb": 0,
+  "description": "target lock: accelerating beeps -> confirm tone (sync on the lock) (mgaudio)"
+ },
+ {
+  "key": "hud_data",
+  "file": "cyber-hud-hud_data.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "computing blips (mgaudio)"
+ },
+ {
+  "key": "hud_open",
+  "file": "cyber-hud-hud_open.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "panel open: rising glassy tone (mgaudio)"
+ },
+ {
+  "key": "hud_alert",
+  "file": "cyber-hud-hud_alert.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "alarm (mgaudio)"
+ },
+ {
+  "key": "hud_ping",
+  "file": "cyber-hud-hud_ping.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "sonar ping (mgaudio)"
+ },
+ {
+  "key": "data_chirp",
+  "file": "cyber-hud-data_chirp.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "computer chirps (mgaudio)"
+ }
+]
