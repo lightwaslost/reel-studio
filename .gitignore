@@ -9,3 +9,6 @@ library/images/generated/
 data/
 vendor/mgaudio/.venv/
 vendor/mgaudio/samples/
+library/.venv-cutout/
+library/assets/*
+!library/assets/index.json

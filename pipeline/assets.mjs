@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadPack, loadState, markStage, parseArgs, projectDir, readJson, round, run, writeJson } from "./lib/util.mjs";
 import { resolveLogo } from "./lib/logos.mjs";
+import { assetPath, resolveAsset } from "./lib/library.mjs";
 import { AssetLedger, generateImage, generateMusic, mediaUse, resolveMusic, resolveSfx } from "./lib/media.mjs";
 import { layoutTimeline } from "./lib/compose-kit.mjs";
 import { musicCues, placeCue, segmentsFrom } from "./lib/sound.mjs";
@@ -70,6 +71,49 @@ for (const ch of sb.chapters)
     });
     row.asset = id;
   }
+
+// ---------- library assets (collage worlds) ----------
+// Any row, or item of a row, may ask the asset library for parts: lib: {object: "money bag", hand: "drop", …}
+// (kinds: object, hand, shape, texture, background, clip). Each is resolved (library first, else generated and
+// added to the library), copied into media/library/, and its ledger id written to <node>.libAsset[kind].
+// The pack may ask for reel-wide parts too: pack.json "library": {background: "grid paper", texture: "paper grain"}.
+{
+  const used = new Set();
+  const libDir = path.join(dir, "media", "library");
+  const take = async (kind, query, seed) => {
+    const id = `lib:${kind}:${query}:${seed}`.slice(0, 160);
+    try {
+      const rec = await resolveAsset(kind, query, { used, seed, licensed: !!sb.licensedOnly, generate: generateImage, project: slug });
+      if (!rec) { warnings.push(`library ${kind} "${query}": nothing found`); return null; }
+      fs.mkdirSync(libDir, { recursive: true });
+      const dest = path.join(libDir, path.basename(rec.file));
+      if (!fs.existsSync(dest)) fs.copyFileSync(assetPath(rec), dest);
+      const poster = assetPath(rec).replace(/\.webm$/, ".poster.png");
+      if (rec.kind === "clip" && fs.existsSync(poster)) fs.copyFileSync(poster, dest.replace(/\.webm$/, ".poster.png"));
+      ledger.add({ id, type: `library:${kind}`, path: rel(dest), source: rec.source?.url || rec.source?.provider || null, asset: rec.id, license: rec.licence, w: rec.w, h: rec.h, alpha: rec.alpha, bw: rec.bw });
+      if (rec.licence === "unverified") warnings.push(`library ${kind} "${query}" → ${rec.id}: licence unverified (Pinterest) — check before publishing`);
+      return id;
+    } catch (e) {
+      warnings.push(`library ${kind} "${query}": ${e.message.split("\n")[0]}`);
+      return null;
+    }
+  };
+  let n = 0;
+  const visit = async (node) => {
+    if (!node?.lib) return;
+    node.libAsset = {};
+    for (const [kind, query] of Object.entries(node.lib)) if (query) node.libAsset[kind] = await take(kind, String(query), n++);
+  };
+  for (const ch of sb.chapters)
+    for (const row of ch.rows) {
+      await visit(row);
+      for (const it of row.items || []) await visit(it);
+    }
+  if (pack.library) {
+    sb.libAsset = {};
+    for (const [kind, q] of Object.entries(pack.library)) for (const [i, query] of [q].flat().entries()) (sb.libAsset[kind] ||= []).push(await take(kind, query, 1000 + i));
+  }
+}
 
 // ---------- sound effects ----------
 const auto = pack.sound?.auto || {};
