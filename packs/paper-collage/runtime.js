@@ -6,6 +6,7 @@
   const tl = gsap.timeline({ paused: true });
   const face = document.getElementById("face");
   const stage = document.getElementById("stage");
+  const video = document.getElementById("aroll");
   const layoutAt = (t) => { let cur = R.layouts[0].layout; for (const l of R.layouts) if (l.at <= t + 1e-6) cur = l.layout; return cur; };
   const D = R.duration;
   const times = new Set();
@@ -14,6 +15,8 @@
   for (const t of [...times].sort((a, b) => a - b)) {
     const g = R.geometry[layoutAt(t)], f = g.face, [jx, jy, jr] = P.jit(7, t + 1e-4, 1.1, 6);
     if (face) tl.set(face, { left: f.x, top: f.y, width: f.w, height: f.h, x: jx, y: jy, rotation: (f.rot || 0) + jr / P.DEG, opacity: f.hide ? 0 : 1 }, t);
+    // punch the footage in inside the print (the photo is small on the page) — around the eyes, headroom kept
+    if (video) tl.set(video, { scale: g.faceScale || 1, transformOrigin: g.faceOrigin || "50% 40%" }, t);
     tl.set(stage, { opacity: g.stage }, t);
   }
   document.querySelectorAll(".cap").forEach((el, i) => {

@@ -199,4 +199,300 @@
       if (poke) P.flecks(c, [[tx, ty, m, -0.5]], 0, id + 1, 3);
     },
   });
+
+  // ================================================================ content blocks (2026-10-14 redesign)
+  // Every block shows what the speaker names — the real logo, the real map, the number said — cut from paper.
+  const sel = (row) => (row.id ? row.id : 'x');
+  // a typed label strip: black torn tape, cream Bebas caps (also used under logos / cards / list items)
+  function strip(c, text, x, y, rot, e, id, t, size = 52) {
+    const [jx, jy, jr] = P.jit(id, t, e.moving ? 2 : 1, e.moving ? 12 : 6);
+    c.save(); c.translate(x + jx + e.dx, y + jy + e.dy - 40 * e.lift); c.rotate(rot + jr); c.scale(e.s, e.s);
+    c.font = `400 ${size}px "Bebas Neue"`; c.letterSpacing = '3px'; const tw = c.measureText(String(text).toUpperCase()).width;
+    P.shadow(c, e.lift); P.tornStrip(c, tw + size, size * 1.36, id + 6, 8); c.fillStyle = '#16130F'; c.fill(); P.noShadow(c);
+    c.fillStyle = '#F2ECDF'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text).toUpperCase(), 0, size * 0.06);
+    c.restore(); c.letterSpacing = '0px';
+    return tw + size;
+  }
+  // a strip of translucent tape across a point
+  function tapeAt(c, x, y, w, rot, seed, t) {
+    const [jx, jy, jr] = P.jit(seed, t, 1, 6);
+    c.save(); c.translate(x + jx, y + jy); c.rotate(rot + jr);
+    P.shadow(c, 0, 0.14); P.tornStrip(c, w, 40, seed, 4); c.fillStyle = 'rgba(232,222,196,.82)'; c.fill(); P.noShadow(c);
+    c.globalAlpha = 0.18; c.fillStyle = '#fff'; for (let i = 0; i < 4; i++) c.fillRect(-w / 2 + 6, -15 + i * 9, w - 12, 2);
+    c.restore();
+  }
+  // a slapped piece (any canvas) centred on (x, y) with the shared envelope + flecks on impact
+  function slapPiece(c, img, x, y, rot, e, id, t) {
+    P.piece(c, img, x + 30 * e.lift + e.dx, y - 40 * e.lift + e.dy, { s: e.s, rot, lift: e.lift, id, t, ...P.boil(e.moving) });
+    if (e.k >= 0 && e.k < 2) P.flecks(c, [[x - img.width * 0.42, y + img.height * 0.42, -1, 0.4], [x + img.width * 0.42, y + img.height * 0.4, 1, 0.3]], e.k, id, 6);
+  }
+  // a title strip at the top of the zone (on its chapter's start)
+  function zoneTitle(c, row, z, box, t) {
+    if (!row.title) return;
+    const e = env(t, box, box.start + 1 / 12, 2); if (!e) return;
+    c.font = '400 58px "Bebas Neue"'; c.letterSpacing = '3px'; const tw = c.measureText(String(row.title).toUpperCase()).width; c.letterSpacing = '0px';
+    strip(c, row.title, z.x + 30 + (tw + 58) / 2, z.y + 40, -2.5 * DEG, e, seedOf(row.title) + 3, t, 58);
+  }
+
+  // ---------------------------------------------------------------- logos: real logos on scissor-cut stickers
+  // row: {title?, items[{name, label?, src, at}]}. 1 → one big sticker; 2 side by side; 3–4 a 2×2; 5–6 a 3×2. Each
+  // logo is printed on a white sticker cut with a wobbly scissor edge, taped down, its name on a label strip below.
+  MG.scene('pcLogos', {
+    preload: P.base,
+    async prepare(el, row) {
+      await P.base();
+      const items = row.items || [], n = items.length, cols = n <= 1 ? 1 : n <= 4 ? 2 : 3, rows = Math.ceil(n / cols);
+      const z = { w: 960, h: 830 - (row.title ? 110 : 0) }, cw = n === 1 ? 640 : (z.w - (cols - 1) * 50) / cols - 16, ch = Math.min(n === 1 ? 420 : 300, (z.h - (rows - 1) * 70) / rows - 60);
+      const stickers = await Promise.all(items.map(async (it, i) => {
+        const card = P.off(cw, ch), x = card.getContext('2d'), seed = seedOf(it.name) + i;
+        x.translate(cw / 2, ch / 2); P.cutQuad(x, cw - 10, ch - 10, seed, 7); x.fillStyle = '#FBF8F1'; x.fill();
+        let img = null; try { img = it.src ? await P.load(it.src) : null; } catch { img = null; }
+        if (img) { const iw = img.naturalWidth || img.width || 1, ih = img.naturalHeight || img.height || 1, k = Math.min((cw - 70) / iw, (ch - 60) / ih); x.drawImage(img, -iw * k / 2, -ih * k / 2, iw * k, ih * k); }
+        else { x.fillStyle = '#16130F'; x.font = `400 ${Math.round(ch * 0.45)}px "Anton"`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(it.name).slice(0, 3).toUpperCase(), 0, 4); }
+        return P.rimmed(card, 5);
+      }));
+      return { stickers, cols, rows, cw, ch };
+    },
+    draw(c, t, row, box, _s, st) {
+      clear(c);
+      const z = zoneAt(box.start), items = row.items || [], top = row.title ? 110 : 0;
+      zoneTitle(c, row, z, box, t);
+      const gx = z.x + (z.w - (st.cols * st.cw + (st.cols - 1) * 50)) / 2, gy = z.y + top + (z.h - top - (st.rows * (st.ch + 60) + (st.rows - 1) * 70)) / 2;
+      items.forEach((it, i) => {
+        const e = env(t, box, it.at ?? box.start + 0.3); if (!e) return;
+        const n = items.length, inLast = n - (st.rows - 1) * st.cols, r = Math.floor(i / st.cols), lastRow = r === st.rows - 1 && inLast < st.cols;
+        const x = gx + (i % st.cols) * (st.cw + 50) + st.cw / 2 + (lastRow ? (st.cols - inLast) * (st.cw + 50) / 2 : 0), y = gy + r * (st.ch + 130) + st.ch / 2;
+        const id = seedOf(it.name) + 17 * i, rot = (P.hash(id, 3) * 2 - 1) * 5 * DEG, img = st.stickers[i];
+        slapPiece(c, img, x, y, rot, e, id, t);
+        if (!e.moving) tapeAt(c, x - st.cw * 0.32, y - st.ch * 0.5, 110, -30 * DEG, id + 1, t);
+        strip(c, it.label || it.name, x + 20, y + st.ch / 2 + 34, (i % 2 ? 2 : -2) * DEG, e, id + 2, t, n === 1 ? 64 : 46);
+      });
+    },
+  });
+
+  // ---------------------------------------------------------------- map: newspaper atlas, named countries in red paper
+  // row: {title?, countries[{name, at, label?}]} + <template> with the pipeline's projected SVG (zone coordinates).
+  MG.scene('pcMap', {
+    preload: P.base,
+    async prepare(el) {
+      await P.base();
+      const holder = document.createElement('div'); holder.innerHTML = el.nextElementSibling.innerHTML;
+      const svg = holder.querySelector('svg'), w = +svg.getAttribute('width'), h = +svg.getAttribute('height');
+      const base = [...holder.querySelectorAll('.map-base path')].map((p) => new Path2D(p.getAttribute('d')));
+      const hits = [...holder.querySelectorAll('.map-hit')].map((p) => ({ path: new Path2D(p.getAttribute('d')), at: +p.dataset.in }));
+      const labels = [...holder.querySelectorAll('.map-label')].map((l) => ({ x: parseFloat(l.style.left), y: parseFloat(l.style.top), text: l.textContent, at: +l.dataset.in }));
+      // the printed atlas: land in a mono halftone screen on newsprint, drawn once
+      const atlas = P.off(w, h), ax = atlas.getContext('2d');
+      const land = P.off(w, h), lx = land.getContext('2d'); lx.fillStyle = '#a3957d'; for (const p of base) lx.fill(p); for (const hh of hits) lx.fill(hh.path);
+      const ht = P.halftone(land, w, h, 'mono', { period: 7, tone: 0.2 });
+      ax.drawImage(ht, 0, 0); ax.globalCompositeOperation = 'destination-in'; ax.drawImage(land, 0, 0); ax.globalCompositeOperation = 'source-over';
+      ax.strokeStyle = 'rgba(22,19,15,.55)'; ax.lineWidth = 1.2; for (const p of base) ax.stroke(p);
+      // each country as a red-paper cut-out with a white scissor rim
+      const pieces = hits.map((hh) => { const m = P.off(w, h), mx = m.getContext('2d'); mx.fillStyle = P.PAT.red; mx.fill(hh.path); return P.rimmed(m, 4); });
+      return { w, h, atlas, pieces, hits, labels, x0: +el.dataset.mapX, y0: +el.dataset.mapY };
+    },
+    draw(c, t, row, box, _s, st) {
+      clear(c);
+      const z = zoneAt(box.start), id = seedOf(sel(row));
+      zoneTitle(c, row, z, box, t);
+      const e = env(t, box, box.start + 1 / 12, 2); if (!e) return;
+      // the atlas page: torn newsprint sheet with the halftone land
+      const cx = st.x0 + st.w / 2, cy = st.y0 + st.h / 2, [jx, jy, jr] = P.jit(id, t, e.moving ? 2 : 1, e.moving ? 12 : 6);
+      c.save(); c.translate(cx + jx + e.dx, cy + jy + e.dy - 40 * e.lift); c.rotate(-1.2 * DEG + jr); c.scale(e.s, e.s);
+      P.shadow(c, e.lift); P.tornStrip(c, st.w + 40, st.h + 30, id, 10); c.fillStyle = P.PAT.news; c.fill(); P.noShadow(c);
+      c.fillStyle = 'rgba(240,233,218,.88)'; c.fill();
+      c.drawImage(st.atlas, -st.w / 2, -st.h / 2);
+      st.hits.forEach((hh, i) => {
+        const k = P.ks(t, hh.at - box.start); if (k < -2) return;
+        // pasted on: lifted (offset + long shadow) for 2 steps before `at`, pressed flat on it
+        const pc = st.pieces[i], u = k < 0 ? -k / 2 : 0;
+        c.save(); c.translate(-st.w / 2 - pc.pad - 14 * u, -st.h / 2 - pc.pad - 22 * u);
+        P.shadow(c, u, 0.35); c.drawImage(pc, 0, 0); P.noShadow(c); c.restore();
+        if (k >= 0 && k < 2) { const l = st.labels[i]; if (l) P.flecks(c, [[l.x - st.w / 2, l.y - st.h / 2, -1, -0.5], [l.x - st.w / 2, l.y - st.h / 2, 1, 0.5]], k, i + 5, 5); }
+      });
+      c.restore();
+      // labels: typed strips beside each country, placed in speaking order without overlapping
+      const placed = [];
+      for (const l of [...st.labels].sort((a, b) => a.at - b.at)) {
+        const el2 = env(t, box, l.at + 1 / 12, 2); if (!el2) continue;
+        c.font = '400 46px "Bebas Neue"'; c.letterSpacing = '3px'; const w = c.measureText(l.text.toUpperCase()).width + 46, h = 62; c.letterSpacing = '0px';
+        const px = st.x0 + l.x, py = st.y0 + l.y;
+        let best = null, bc = 1e12;
+        for (let y = st.y0 + 10; y <= st.y0 + st.h - h; y += 12) for (let x = z.x + 10; x <= z.x + z.w - w; x += 12) {
+          if (placed.some((q) => x < q.x + q.w + 8 && q.x < x + w + 8 && y < q.y + q.h + 6 && q.y < y + h + 6)) continue;
+          const dx = x + w / 2 - px, dy = y + h - py + 20, cost = dx * dx + dy * dy * 1.3 + (dy > 0 ? 3000 : 0);
+          if (cost < bc) { bc = cost; best = { x, y }; }
+        }
+        if (!best) continue; placed.push({ ...best, w, h });
+        c.save(); c.strokeStyle = '#16130F'; c.lineWidth = 3; c.setLineDash([6, 6]); c.beginPath(); c.moveTo(px, py); c.lineTo(best.x + w / 2, best.y + h / 2); c.stroke(); c.restore();
+        strip(c, l.text, best.x + w / 2, best.y + h / 2, (P.hash(seedOf(l.text), 2) * 2 - 1) * 3 * DEG, el2, seedOf(l.text) + 9, t, 46);
+      }
+    },
+  });
+
+  // ---------------------------------------------------------------- number: constructivist numerals cut from paper
+  // row: {value, label?, at}. One ransom chip per character, slapped 1 step apart, stepping down a −6° line.
+  MG.scene('pcNumber', {
+    preload: P.base,
+    draw(c, t, row, box) {
+      clear(c);
+      const z = zoneAt(box.start), t0 = row.at ?? box.start + 0.3, id = seedOf(sel(row)), chars = [...String(row.value)];
+      const size = Math.min(380, (z.w * 0.9) / Math.max(1.6, chars.length * 0.62)), cy = z.y + z.h * 0.42;
+      c.font = `400 ${Math.round(size)}px "Anton"`;
+      const ws = chars.map((ch) => c.measureText(ch).width + size * 0.18), total = ws.reduce((a, b) => a + b, 0);
+      let x = z.x + z.w / 2 - total / 2;
+      const STY = [['#16130F', '#F2ECDF'], [P.PAT.red, '#F2ECDF'], ['#F2ECDF', '#D2261C'], [P.PAT.news, '#16130F']];
+      chars.forEach((ch, i) => {
+        const e = env(t, box, t0 + i / 12, 2), cw = ws[i]; x += cw;
+        if (!e || ch === ' ') return;
+        const [bg, fg] = STY[(i + (id & 3)) % STY.length], xx = x - cw / 2, yy = cy + (i - chars.length / 2) * size * 0.06;
+        P.chip(c, e, ch, `400 ${Math.round(size)}px "Anton"`, bg, fg, cw - 10, size * 1.05, id + 30 + i, (i % 2 ? 4 : -5) * DEG, xx + 30 * e.lift + e.dx, yy - 40 * e.lift + e.dy, t);
+        if (e.k >= 0 && e.k < 2) P.flecks(c, [[xx, yy + size * 0.5, 0, 1]], e.k, id + i, 4);
+      });
+      if (row.label) { const e = env(t, box, t0 + (chars.length + 2) / 12, 2); if (e) strip(c, row.label, z.x + z.w / 2, cy + size * 0.78, -2 * DEG, e, id + 50, t, 64); }
+    },
+  });
+
+  // ---------------------------------------------------------------- list: typed label strips stuck down one by one
+  // row: {title?, items[{text, at}]}. Each strip lands on its `at`; 3 steps later a red pen tick is scribbled beside it.
+  MG.scene('pcList', {
+    preload: P.base,
+    draw(c, t, row, box) {
+      clear(c);
+      const z = zoneAt(box.start), items = row.items || [], top = row.title ? 120 : 20, id = seedOf(sel(row));
+      zoneTitle(c, row, z, box, t);
+      const gap = Math.min(150, (z.h - top - 40) / Math.max(1, items.length));
+      items.forEach((it, i) => {
+        const e = env(t, box, it.at ?? box.start + 0.3, 2); if (!e) return;
+        const y = z.y + top + 50 + i * gap, x = z.x + z.w / 2 + 40 + (i % 2 ? 24 : -24);
+        const w = strip(c, it.text, x, y, (i % 2 ? 1.6 : -1.8) * DEG, e, id + i * 7, t, Math.min(64, gap * 0.5));
+        const k = P.ks(t, (it.at ?? box.start) - box.start) - 3; if (k < 0) return;
+        const tx = x - w / 2 - 70, ty = y;
+        c.save(); c.strokeStyle = '#D2261C'; c.lineWidth = 11; c.lineCap = 'round'; c.lineJoin = 'round';
+        const u = Math.min(1, (k + 1) / 2);
+        c.beginPath(); c.moveTo(tx - 26, ty - 4); c.lineTo(tx - 8, ty + 18); if (u > 0.5) c.lineTo(tx - 8 + 48 * (u - 0.5) * 2, ty + 18 - 56 * (u - 0.5) * 2); c.stroke(); c.restore();
+      });
+    },
+  });
+
+  // ---------------------------------------------------------------- chain: cut-out cards on a string
+  // row: {title?, items[{text, sub?, at}], breakAt?, breakIndex?, breakText?}. Cards slap on along a slight zig-zag,
+  // a drawn string links them; on breakAt scissors cut the string beside the broken card, which falls away, and a
+  // red stamp lands.
+  MG.scene('pcChain', {
+    preload: P.base,
+    draw(c, t, row, box) {
+      clear(c);
+      const z = zoneAt(box.start), items = row.items || [], n = items.length, id = seedOf(sel(row)), top = row.title ? 120 : 0;
+      zoneTitle(c, row, z, box, t);
+      const perRow = n > 4 ? 3 : n, rowsN = Math.ceil(n / perRow), cw = Math.min(260, (z.w - 40) / perRow - 40), chh = cw * 0.66;
+      const pos = items.map((_, i) => { const r = Math.floor(i / perRow), col = r % 2 ? perRow - 1 - (i % perRow) : i % perRow;
+        return { x: z.x + (z.w - perRow * (cw + 40)) / 2 + col * (cw + 40) + cw / 2 + 20, y: z.y + top + Math.max(120, (z.h - top - (rowsN * chh + (rowsN - 1) * 150)) / 2 + chh / 2) + r * (chh + 150) + (col % 2 ? 26 : -18) }; });
+      const kB = Number.isFinite(row.breakAt) ? P.ks(t, row.breakAt - box.start) : -99, bi = row.breakIndex ?? Math.floor(n / 2);
+      const on = items.map((it) => P.ks(t, (it.at ?? box.start) - box.start) >= 0);
+      // string
+      c.save(); c.strokeStyle = '#16130F'; c.lineWidth = 5; c.lineCap = 'round';
+      for (let i = 0; i < n - 1; i++) { if (!on[i + 1]) continue;
+        const cutHere = kB >= 0 && (i === bi - 1 || i === bi); if (cutHere && kB >= 1) continue;
+        const a = pos[i], b = pos[i + 1], [j1, j2] = P.jit(id + i, t, 2, 6);
+        c.beginPath(); c.moveTo(a.x, a.y); c.quadraticCurveTo((a.x + b.x) / 2 + j1 * 3, (a.y + b.y) / 2 + 30 + j2 * 3, b.x, b.y); c.stroke(); }
+      c.restore();
+      items.forEach((it, i) => {
+        const e = env(t, box, it.at ?? box.start + 0.3, 2); if (!e) return;
+        let { x, y } = pos[i], rot = (P.hash(id + i, 4) * 2 - 1) * 4 * DEG;
+        if (i === bi && kB >= 2) { const u = kB - 1; y += 40 * u * u; x += 10 * u; rot += 0.25 * u; if (y > 2000) return; }
+        const [jx, jy, jr] = P.jit(id + i, t, e.moving ? 2 : 1, e.moving ? 12 : 6);
+        c.save(); c.translate(x + jx + e.dx, y + jy + e.dy - 40 * e.lift); c.rotate(rot + jr); c.scale(e.s, e.s);
+        P.shadow(c, e.lift + (i === bi && kB >= 2 ? 0.6 : 0)); P.cutQuad(c, cw, chh, id + 40 + i, 6); c.fillStyle = i % 2 ? '#F2ECDF' : P.PAT.news; c.fill(); P.noShadow(c);
+        if (i % 2 === 0) { c.fillStyle = 'rgba(240,233,218,.7)'; c.fill(); }
+        let size = Math.min(110, chh * 0.62); c.font = `400 ${size}px "Anton"`; while (c.measureText(String(it.text).toUpperCase()).width > cw - 30 && size > 30) { size -= 6; c.font = `400 ${size}px "Anton"`; }
+        c.fillStyle = '#16130F'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(it.text).toUpperCase(), 0, it.sub ? -chh * 0.1 : 4);
+        if (it.sub) { c.font = '600 26px "IBM Plex Mono"'; c.fillStyle = '#D2261C'; c.fillText(String(it.sub).toUpperCase(), 0, chh * 0.3); }
+        c.beginPath(); c.arc(0, -chh / 2 + 14, 7, 0, 2 * PI); c.fillStyle = '#16130F'; c.fill();
+        c.restore();
+      });
+      if (kB >= -2 && kB < 3) { const p = pos[Math.max(0, bi - 1)], q = pos[bi]; P.scissors(c, (p.x + q.x) / 2, (p.y + q.y) / 2 + 20, -0.6, kB <= 0 ? 0.32 : 0.04, 0.9); }
+      if (kB >= 3 && row.breakText) { const e = env(t, box, row.breakAt + 3 / 12, 1); if (e) stamp(c, row.breakText, z.x + z.w / 2, z.y + z.h - 120, -7 * DEG, P.ks(t, row.breakAt + 3 / 12 - box.start), id + 77); }
+    },
+  });
+
+  // ---------------------------------------------------------------- stamp: red rubber-stamp ink
+  // k = steps since impact. Lands at 1.25× and settles; ink has speckled voids (seeded) like a real stamp.
+  const PI = Math.PI;
+  function stamp(c, text, x, y, rot, k, seed) {
+    if (k < 0) return;
+    const s = k === 0 ? 1.25 : k === 1 ? 0.98 : 1;
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
+    c.font = '400 120px "Anton"'; c.letterSpacing = '6px'; const tw = c.measureText(String(text).toUpperCase()).width; c.letterSpacing = '0px';
+    const sc = Math.min(1, 860 / (tw + 120)); c.scale(sc, sc);
+    const w = tw + 110, h = 190, ink = P.off(w + 20, h + 20), ix = ink.getContext('2d');
+    ix.translate((w + 20) / 2, (h + 20) / 2); ix.strokeStyle = ix.fillStyle = '#C8241B';
+    ix.lineWidth = 12; ix.strokeRect(-w / 2, -h / 2, w, h); ix.lineWidth = 4; ix.strokeRect(-w / 2 + 18, -h / 2 + 18, w - 36, h - 36);
+    ix.font = '400 120px "Anton"'; ix.letterSpacing = '6px'; ix.textAlign = 'center'; ix.textBaseline = 'middle'; ix.fillText(String(text).toUpperCase(), 0, 8);
+    ix.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < 420; i++) { ix.globalAlpha = 0.5 + P.hash(seed, i) * 0.5; ix.beginPath(); ix.arc((P.hash(seed + 1, i) - 0.5) * w, (P.hash(seed + 2, i) - 0.5) * h, 1 + P.hash(seed + 3, i) * 4, 0, 2 * PI); ix.fill(); }
+    c.globalAlpha = k === 0 ? 0.75 : 0.92; c.drawImage(ink, -(w + 20) / 2, -(h + 20) / 2); c.restore();
+  }
+  MG.scene('pcStamp', {
+    preload: P.base,
+    draw(c, t, row, box) {
+      clear(c);
+      const z = zoneAt(box.start), k = P.ks(t, (row.at ?? box.start + 0.2) - box.start);
+      stamp(c, row.text, z.x + z.w / 2, z.y + z.h * 0.45, -8 * DEG, k, seedOf(sel(row)));
+      if (k >= 0 && k < 2) P.flecks(c, [[z.x + z.w * 0.2, z.y + z.h * 0.55, -1, 0.5], [z.x + z.w * 0.8, z.y + z.h * 0.35, 1, -0.5]], k, seedOf(sel(row)) + 1, 6);
+    },
+  });
+
+  // ---------------------------------------------------------------- compare: pasted cards with a ransom VS
+  // row: {title?, items[{label, sub?, at}], vs? (default on for 2)}
+  MG.scene('pcCompare', {
+    preload: P.base,
+    draw(c, t, row, box) {
+      clear(c);
+      const z = zoneAt(box.start), items = row.items || [], n = items.length, id = seedOf(sel(row)), top = row.title ? 110 : 0;
+      zoneTitle(c, row, z, box, t);
+      const gap = n === 2 ? 130 : 40, cw = (z.w - (n - 1) * gap) / n, chh = Math.min(520, z.h - top - 100), cy = z.y + top + (z.h - top) / 2;
+      items.forEach((it, i) => {
+        const e = env(t, box, it.at ?? box.start + 0.3); if (!e) return;
+        const x = z.x + cw / 2 + i * (cw + gap), rot = (i % 2 ? 3 : -3.5) * DEG, [jx, jy, jr] = P.jit(id + i, t, e.moving ? 2 : 1, e.moving ? 12 : 6);
+        c.save(); c.translate(x + jx + e.dx + 30 * e.lift, cy + jy + e.dy - 40 * e.lift); c.rotate(rot + jr); c.scale(e.s, e.s);
+        P.shadow(c, e.lift); P.cutQuad(c, cw, chh, id + 10 + i, 8); c.fillStyle = i % 2 ? P.PAT.news : '#F2ECDF'; c.fill(); P.noShadow(c);
+        if (i % 2) { c.fillStyle = 'rgba(240,233,218,.72)'; c.fill(); }
+        let size = 110; c.font = `400 ${size}px "Anton"`; while (c.measureText(String(it.label).toUpperCase()).width > cw - 50 && size > 40) { size -= 6; c.font = `400 ${size}px "Anton"`; }
+        c.fillStyle = '#16130F'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(it.label).toUpperCase(), 0, -chh * 0.16);
+        c.fillStyle = '#D2261C'; c.fillRect(-cw * 0.3, -chh * 0.16 + size * 0.62, cw * 0.6, 8);
+        if (it.sub) { c.font = '900 50px "Playfair Display"'; c.fillStyle = '#16130F'; const words = String(it.sub).split(' '), lines = []; let cur = '';
+          for (const w of words) { const tt = cur ? cur + ' ' + w : w; if (cur && c.measureText(tt).width > cw - 60) { lines.push(cur); cur = w; } else cur = tt; } if (cur) lines.push(cur);
+          lines.slice(0, 3).forEach((ln, k) => c.fillText(ln, 0, chh * 0.12 + k * 60)); }
+        c.restore();
+      });
+      if (n === 2 && row.vs !== false && items.every((it) => P.ks(t, (it.at ?? box.start) - box.start) >= 0)) {
+        const e = env(t, box, Math.max(...items.map((it) => it.at ?? box.start)) + 2 / 12, 2);
+        if (e) P.chip(c, e, 'VS', '400 120px "Anton"', P.PAT.red, '#F2ECDF', 140, 140, id + 90, -6 * DEG, z.x + z.w / 2, cy, t);
+      }
+    },
+  });
+
+  // ---------------------------------------------------------------- cta: the keyword in ransom chips, the hand pointing
+  // row: {keyword, label? (default COMMENT), at}
+  MG.scene('pcCta', {
+    preload: P.base,
+    draw(c, t, row, box) {
+      clear(c);
+      const z = zoneAt(box.start), t0 = row.at ?? box.start + 0.3, id = seedOf(sel(row)), chars = [...String(row.keyword).toUpperCase()];
+      const size = Math.min(260, z.w * 0.85 / Math.max(2, chars.length * 0.66)), cy = z.y + z.h * 0.46;
+      const lab = env(t, box, t0 - 2 / 12, 2); if (lab) strip(c, row.label || 'Comment', z.x + z.w / 2, cy - size * 0.95, -3 * DEG, lab, id + 3, t, 70);
+      c.font = `400 ${Math.round(size)}px "Anton"`;
+      const ws = chars.map((ch) => c.measureText(ch).width + size * 0.2), total = ws.reduce((a, b) => a + b, 0);
+      let x = z.x + z.w / 2 - total / 2;
+      const STY = [[P.PAT.red, '#F2ECDF'], ['#16130F', '#F2ECDF'], ['#F2ECDF', '#16130F'], [P.PAT.news, '#D2261C']];
+      chars.forEach((ch, i) => { const e = env(t, box, t0 + i / 12, 2), cw = ws[i]; x += cw; if (!e) return;
+        const [bg, fg] = STY[i % STY.length]; P.chip(c, e, ch, `400 ${Math.round(size)}px "Anton"`, bg, fg, cw - 12, size * 1.05, id + 20 + i, (i % 2 ? 5 : -4) * DEG, x - cw / 2 + 30 * e.lift + e.dx, cy - 40 * e.lift + e.dy, t); });
+      // the engraved hand slides in from the left and taps under the word
+      const km = P.ks(t, t0 + (chars.length + 3) / 12 - box.start); if (km < -2) return;
+      const PATH = [[-560, 40], [-180, 12], [-30, 0], [0, 0]], p = PATH[P.clamp(km + 2, 0, 3)], poke = (km === 2 || km === 6) ? 22 : 0;
+      const tx = z.x + z.w / 2 - total / 2 - 20, ty = cy + size * 0.55;
+      P.piece(c, P.I.maniR, tx + p[0] + poke, ty + p[1], { ax: P.I.maniTip[0], ay: P.I.maniTip[1], rot: -0.15, s: 0.62, lift: km < 1 ? 0.5 : 0, id: id + 5, t, ...P.boil(km < 1) });
+    },
+  });
 })();

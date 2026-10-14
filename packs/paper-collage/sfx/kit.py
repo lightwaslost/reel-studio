@@ -34,6 +34,8 @@ KIT = {
     'rustle': ('paper rustle', lambda: sfx.paper(kind='rustle', dur=0.5)),
     'flip': ('page flip', lambda: sfx.paper(kind='flip', dur=0.6)),
     'crumple': ('paper crumple', lambda: sfx.paper(kind='crumple', dur=0.6)),
+    'pop': ('paper pop', lambda: sfx.pop(kind='mouth')),
+    'crackle': ('vinyl crackle', lambda: sfx.vinyl(dur=0.8)),
 }
 index = []
 for key, (desc, make) in KIT.items():

@@ -2,7 +2,7 @@
   "name": "paper-collage",
   "label": "Paper Collage",
   "reference": "mg-styles-15 / Collage \u00b7 Cut-out (NOGGIN Quarterly)",
-  "summary": "A cut-and-paste magazine collage around a clean talking head: the speaker is a photo print taped to a kraft page, and what they name gets slapped onto the page as halftone cut-outs with paper-white scissor rims, ransom-note headlines on a red bar, newsprint clippings with highlighted phrases and an engraved pointing hand. Everything moves on a 12 fps step with hand-placed jitter; captions are typed label strips.",
+  "summary": "A cut-and-paste magazine collage on kraft paper for what you say: the company you name is slapped on as its real logo on a scissor-cut sticker, the countries you name are cut from red paper and pasted onto a newspaper atlas, photos become halftone cut-outs, numbers and headlines are constructivist ransom chips, your own sentence becomes a newsprint clipping with highlighter, all moving on a 12 fps stop-motion step around your taped photo.",
   "canvas": {
     "width": 1080,
     "height": 1920,
@@ -49,7 +49,7 @@
     }
   },
   "layout": {
-    "faceObjectPosition": "50% 30%",
+    "faceObjectPosition": "50% 42%",
     "stage": {
       "x": 0,
       "y": 0,
@@ -59,10 +59,10 @@
     "layouts": {
       "split": {
         "face": {
-          "x": 170,
+          "x": 120,
           "y": 1150,
-          "w": 740,
-          "h": 560,
+          "w": 840,
+          "h": 600,
           "rot": -2
         },
         "zone": {
@@ -73,7 +73,9 @@
         },
         "stage": 1,
         "capTop": 1010,
-        "capLines": 2
+        "capLines": 2,
+        "faceScale": 1.35,
+        "faceOrigin": "50% 40%"
       },
       "face": {
         "face": {
@@ -89,10 +91,10 @@
       },
       "full": {
         "face": {
-          "x": 170,
+          "x": 120,
           "y": 1150,
-          "w": 740,
-          "h": 560,
+          "w": 840,
+          "h": 600,
           "rot": -2,
           "hide": true
         },
@@ -104,7 +106,9 @@
         },
         "stage": 1,
         "capTop": 1630,
-        "capLines": 2
+        "capLines": 2,
+        "faceScale": 1.35,
+        "faceOrigin": "50% 40%"
       }
     }
   },
@@ -150,17 +154,49 @@
         "key": "rustle",
         "gainDb": -12
       },
-      "cutout": {
+      "logos": {
         "key": "slap",
         "gainDb": -8
       },
-      "headline": {
+      "map": {
+        "key": "flip",
+        "gainDb": -10
+      },
+      "image": {
+        "key": "scissors",
+        "gainDb": -9
+      },
+      "stat": {
+        "key": "slap",
+        "gainDb": -8
+      },
+      "checklist": {
+        "key": "tape",
+        "gainDb": -10
+      },
+      "chain": {
+        "key": "slap",
+        "gainDb": -9
+      },
+      "title": {
         "key": "slap",
         "gainDb": -8
       },
       "clipping": {
         "key": "tape",
         "gainDb": -10
+      },
+      "stamp": {
+        "key": "slap",
+        "gainDb": -6
+      },
+      "boxes": {
+        "key": "slap",
+        "gainDb": -9
+      },
+      "comment": {
+        "key": "slap",
+        "gainDb": -8
       },
       "hand": {
         "key": "flip",
@@ -169,29 +205,39 @@
     }
   },
   "components": [
-    "cutout",
-    "headline",
+    "logos",
+    "map",
+    "image",
+    "stat",
+    "checklist",
+    "chain",
+    "title",
     "clipping",
+    "stamp",
+    "boxes",
+    "comment",
     "hand"
   ],
   "gallery": {
-    "tagline": "One line a creator would understand.",
+    "tagline": "A cut-and-paste magazine collage: real logos on scissor-cut stickers, countries cut from red paper onto a newspaper atlas, halftone photo cut-outs, ransom-note headlines.",
     "bestFor": [
-      "content type 1",
-      "content type 2"
+      "culture and business explainers",
+      "history and \"how it works\" stories",
+      "editorial, zine-style channels"
     ],
     "tags": [
-      "pace",
-      "look",
-      "graphics",
-      "sound"
+      "collage",
+      "stop-motion",
+      "halftone",
+      "paper",
+      "taped photo"
     ],
     "references": [
       {
-        "creator": "mg-styles-15 \u00b7 06-collage",
-        "platform": "instagram",
-        "url": "https://\u2026",
-        "title": "\u2026"
+        "creator": "mg-styles-15 \u00b7 Collage / Cut-out (Claude Opus 5.5)",
+        "platform": "x",
+        "url": "https://vincentwei1021.github.io/mg-styles-15/#06-collage",
+        "title": "NOGGIN Quarterly \u2014 10 s collage film"
       }
     ]
   },

@@ -40,5 +40,19 @@
   "sync": 0.0,
   "gainOffsetDb": 0,
   "description": "paper crumple (mgaudio)"
+ },
+ {
+  "key": "pop",
+  "file": "paper-collage-pop.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "paper pop (mgaudio)"
+ },
+ {
+  "key": "crackle",
+  "file": "paper-collage-crackle.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "vinyl crackle (mgaudio)"
  }
 ]
