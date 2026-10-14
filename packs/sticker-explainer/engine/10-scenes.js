@@ -169,8 +169,8 @@
     draw(ctx, t, row, box) {
       const { W, H } = frame(ctx, box, t, null), A = area(H), items = row.items || [], n = items.length;
       const perRow = n <= 3 ? n : Math.ceil(n / 2), rowsN = Math.ceil(n / perRow);
-      const nw = Math.min(280, Math.floor((W - 120 - (perRow - 1) * 70) / perRow)), nh = 120, gx = (W - perRow * nw) / (perRow + 1);
-      const yMid = (A.top + A.bottom) / 2, ys = Array.from({ length: rowsN }, (_, r) => yMid + (r - (rowsN - 1) / 2) * 260);
+      const nw = Math.min(300, Math.floor((W - 100 - (perRow - 1) * 60) / perRow)), nh = 160, gx = (W - perRow * nw) / (perRow + 1);
+      const yMid = (A.top + A.bottom) / 2, ys = Array.from({ length: rowsN }, (_, r) => yMid + (r - (rowsN - 1) / 2) * 300);
       const pos = items.map((_, i) => ({ x: gx + (i % perRow) * (nw + gx) + nw / 2, y: ys[Math.floor(i / perRow)] }));
       const bt = Number.isFinite(row.breakAt) ? loc(row.breakAt, box) : 1e9, bi = row.breakIndex ?? Math.floor(n / 2), broke = t >= bt;
       for (let i = 0; i < n - 1; i++) {
@@ -184,9 +184,9 @@
         ctx.save(); ctx.translate(x, y); ctx.rotate(((sl.r + (off ? -4 * clamp((t - bt) / 0.2) : 0)) * Math.PI) / 180); ctx.scale(sl.s, sl.s); ctx.globalAlpha = sl.o;
         ctx.shadowColor = `rgba(22,34,46,${0.24 - 0.08 * sl.lift})`; ctx.shadowBlur = 10 + 30 * sl.lift; ctx.shadowOffsetY = 6 + 28 * sl.lift;
         ctx.fillStyle = off ? '#C5CFD8' : '#fff'; ctx.beginPath(); ctx.roundRect(-nw / 2, -nh / 2, nw, nh, 24); ctx.fill(); ctx.shadowColor = 'transparent';
-        let fs = 52; ctx.font = `800 ${fs}px Inter`; while (ctx.measureText(String(it.text)).width > nw - 40 && fs > 24) { fs -= 2; ctx.font = `800 ${fs}px Inter`; }
+        let fs = 64; ctx.font = `800 ${fs}px Inter`; while (ctx.measureText(String(it.text)).width > nw - 36 && fs > 24) { fs -= 2; ctx.font = `800 ${fs}px Inter`; }
         ctx.fillStyle = off ? MID : INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(it.text), 0, it.sub ? -12 : 2);
-        if (it.sub) { ctx.font = '500 26px Inter'; ctx.fillStyle = MID; ctx.fillText(String(it.sub), 0, 34); }
+        if (it.sub) { ctx.font = '500 34px Inter'; ctx.fillStyle = MID; ctx.fillText(String(it.sub), 0, 46); }
         ctx.textAlign = 'left';
         if (off) { const u = clamp((t - bt) / 0.15); ctx.strokeStyle = OR; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-nw / 2 + 20, -nh / 2 + 20); ctx.lineTo(-nw / 2 + 20 + (nw - 40) * u, -nh / 2 + 20 + (nh - 40) * u); ctx.stroke(); }
         ctx.restore();
@@ -203,15 +203,15 @@
     preload: fonts,
     draw(ctx, t, row, box) {
       const { W, H } = frame(ctx, box, t, null), A = area(H), lt = loc(row.at, box, 0.4);
-      const font = '800 104px Inter', lines = S.wrap(ctx, String(row.text), W - 140, font), lh = 112;
+      const font = '800 132px Inter', lines = S.wrap(ctx, String(row.text), W - 140, font), lh = 140;
       let y = (A.top + A.bottom) / 2 - (lines.length * lh) / 2 + 80;
       lines.forEach((ln, i) => {
         const u = oC(clamp((t - (lt - 0.35) - i * 0.08) / 0.35)); if (u <= 0) return;
         ctx.save(); ctx.globalAlpha = u; ctx.font = font;
-        if (i === lines.length - 1) S.marker(ctx, 70, y + i * lh - 70, ctx.measureText(ln).width, 82, eFly(clamp((t - lt - 0.05) / 0.35)));
+        if (i === lines.length - 1) S.marker(ctx, 70, y + i * lh - 92, ctx.measureText(ln).width, 104, eFly(clamp((t - lt - 0.05) / 0.35)));
         ctx.fillStyle = INK; ctx.fillText(ln, 70, y + i * lh + (1 - u) * 40); ctx.restore();
       });
-      if (row.sub) { const u = oC(clamp((t - lt - 0.35) / 0.3)); ctx.globalAlpha = u; ctx.fillStyle = MID; ctx.font = '500 40px Inter'; ctx.fillText(String(row.sub), 72, y + lines.length * lh + 20); ctx.globalAlpha = 1; }
+      if (row.sub) { const u = oC(clamp((t - lt - 0.35) / 0.3)); ctx.globalAlpha = u; ctx.fillStyle = MID; ctx.font = '500 48px Inter'; ctx.fillText(String(row.sub), 72, y + lines.length * lh + 20); ctx.globalAlpha = 1; }
       done(ctx, row, t);
     },
   });
@@ -275,16 +275,16 @@
     preload: fonts,
     draw(ctx, t, row, box) {
       const { W, H } = frame(ctx, box, t, null), A = area(H), items = row.items || [], n = items.length;
-      const gap = n === 2 ? 110 : 30, cw = (W - 100 - (n - 1) * gap) / n, ch = 360, cy = (A.top + A.bottom) / 2;
+      const gap = n === 2 ? 110 : 30, cw = (W - 100 - (n - 1) * gap) / n, ch = 460, cy = (A.top + A.bottom) / 2;
       items.forEach((it, i) => {
         const lt = loc(it.at, box), sl = slap(t, lt), x = 50 + i * (cw + gap) + cw / 2;
         ctx.save(); ctx.translate(x, cy); ctx.rotate(((sl.r + (i % 2 ? 2 : -2)) * Math.PI) / 180); ctx.scale(sl.s, sl.s); ctx.globalAlpha = sl.o;
         ctx.shadowColor = `rgba(22,34,46,${0.24 - 0.08 * sl.lift})`; ctx.shadowBlur = 10 + 30 * sl.lift; ctx.shadowOffsetY = 6 + 28 * sl.lift;
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 30); ctx.fill(); ctx.shadowColor = 'transparent';
         ctx.fillStyle = i === 0 ? OR : INK; ctx.fillRect(-cw / 2 + 30, -ch / 2 + 34, 44, 8);
-        let fs = 58; ctx.font = `800 ${fs}px Inter`; while (ctx.measureText(String(it.label)).width > cw - 60 && fs > 26) { fs -= 2; ctx.font = `800 ${fs}px Inter`; }
-        ctx.fillStyle = INK; ctx.textBaseline = 'alphabetic'; ctx.fillText(String(it.label), -cw / 2 + 30, -ch / 2 + 120);
-        if (it.sub) { ctx.fillStyle = MID; S.wrap(ctx, String(it.sub), cw - 60, '500 36px Inter').slice(0, 3).forEach((ln, k) => ctx.fillText(ln, -cw / 2 + 30, -ch / 2 + 190 + k * 46)); }
+        let fs = 72; ctx.font = `800 ${fs}px Inter`; while (ctx.measureText(String(it.label)).width > cw - 60 && fs > 26) { fs -= 2; ctx.font = `800 ${fs}px Inter`; }
+        ctx.fillStyle = INK; ctx.textBaseline = 'alphabetic'; ctx.fillText(String(it.label), -cw / 2 + 30, -ch / 2 + 140);
+        if (it.sub) { ctx.fillStyle = MID; S.wrap(ctx, String(it.sub), cw - 60, '500 46px Inter').slice(0, 3).forEach((ln, k) => ctx.fillText(ln, -cw / 2 + 30, -ch / 2 + 230 + k * 58)); }
         ctx.restore();
       });
       if (n === 2 && row.vs !== false && items.every((it) => t >= loc(it.at, box))) {
