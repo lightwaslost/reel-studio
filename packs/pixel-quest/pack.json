@@ -177,23 +177,25 @@
     "comment"
   ],
   "gallery": {
-    "tagline": "One line a creator would understand.",
+    "tagline": "8-bit pixel art for what you say: real logos on pixel cards, a pixel world map that lights up the countries you name, dithered Game Boy photos, LEVEL UP numbers.",
     "bestFor": [
-      "content type 1",
-      "content type 2"
+      "tech and gaming explainers",
+      "company and country breakdowns",
+      "playful, nostalgic channels"
     ],
     "tags": [
-      "pace",
-      "look",
-      "graphics",
-      "sound"
+      "8-bit",
+      "pixel art",
+      "retro game",
+      "split screen",
+      "CRT"
     ],
     "references": [
       {
-        "creator": "mg-styles-15 \u00b7 20-pixel",
-        "platform": "instagram",
-        "url": "https://\u2026",
-        "title": "\u2026"
+        "creator": "mg-styles-15 \u00b7 Pixel Art (Claude Opus 5.5)",
+        "platform": "x",
+        "url": "https://vincentwei1021.github.io/mg-styles-15/#20-pixel",
+        "title": "PIXEL QUEST \u2014 10 s pixel-art film"
       }
     ]
   },

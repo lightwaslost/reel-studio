@@ -22,7 +22,14 @@ sprite animation at 8–12 fps, ordered-dither gradients, an optional CRT pass.
 - Game UI language: RPG dialog box (white rim, navy fill, typed text), red name tags and ribbons, ITEM GET!,
   LEVEL UP!, coin pickups with sparks, chest opening with a white flash, rays and a coin fountain.
 
-## How the pack maps the film
+## Redesign (2026-10-14): content blocks, not decoration
+The first version turned the reel into a side-scroller (a hero running, a quest log, a chest) and the user rejected
+it: the animation did not illustrate what was being said. The pack now draws the canonical content blocks
+(`pipeline/lib/blocks.mjs`) in the film's pixel language: real logos snapped to the 32-colour palette, the pipeline's
+projected world map rasterised to pixels, photos ordered-dithered, numbers/charts/lists/chains/quotes/stamps/compare
+in RPG windows and ribbons. The film's world (sky, hills, ground) remains only as a backdrop.
+
+## How the pack maps the film (v1, kept for the engine)
 | film element | pack |
 |---|---|
 | 320×180 frame, scripted 10 s run | 180-wide panels: split = 180×177 (top 1062 px), full = 180×320 (world in the bottom 180 rows, sky above) |
