@@ -1,0 +1,214 @@
+{
+  "name": "sticker-explainer",
+  "label": "Sticker Explainer",
+  "reference": "mg-styles-15 / Sticker Explainer (PaperClip)",
+  "summary": "A PaperClip-style explainer board: whatever the speaker names lands on a cool dotted board as a die-cut sticker \u2014 the company's real logo, the photo of the thing, pins on a flat map of the countries named, the number counting up \u2014 linked by dashed arrows and highlighter swipes, with the face as a white-bordered photo below.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#E9EEF2",
+    "board": "#E9EEF2",
+    "ink": "#25313D",
+    "text": "#25313D",
+    "accent": "#FF5A36",
+    "surface": "#FFFFFF",
+    "muted": "#8C9AA8"
+  },
+  "fonts": {
+    "board": {
+      "family": "Inter",
+      "style": "normal",
+      "files": {
+        "500": "fonts/Inter-500.woff2",
+        "700": "fonts/Inter-700.woff2",
+        "800": "fonts/Inter-800.woff2"
+      }
+    },
+    "caption": {
+      "family": "Nunito",
+      "style": "normal",
+      "files": {
+        "800": "fonts/Nunito-800.woff2",
+        "900": "fonts/Nunito-900.woff2"
+      }
+    }
+  },
+  "layout": {
+    "faceObjectPosition": "50% 42%",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920
+    },
+    "layouts": {
+      "split": {
+        "face": {
+          "x": 60,
+          "y": 1236,
+          "w": 960,
+          "h": 630,
+          "radius": 36
+        },
+        "stage": 1,
+        "capTop": 1092,
+        "capLines": 2,
+        "faceScale": 1.3,
+        "faceOrigin": "50% 38%"
+      },
+      "face": {
+        "face": {
+          "x": 40,
+          "y": 40,
+          "w": 1000,
+          "h": 1840,
+          "radius": 40
+        },
+        "stage": 0,
+        "capTop": 1460,
+        "capLines": 2
+      },
+      "full": {
+        "face": {
+          "x": 60,
+          "y": 1236,
+          "w": 960,
+          "h": 630,
+          "radius": 36
+        },
+        "stage": 1,
+        "capTop": 1390,
+        "capLines": 2
+      }
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "captionMaxWords": 5,
+    "captionMaxSeconds": 2.4,
+    "minChapterSeconds": 2.5,
+    "maxRowsPerChapter": 4,
+    "hookFullFaceMax": 2.5
+  },
+  "jumpCuts": "Layout switches ease the face sticker between boxes; a fresh sticker lands every 1\u20133 s.",
+  "motion": {
+    "layout": {
+      "duration": 0.45,
+      "ease": "expo.inOut"
+    }
+  },
+  "sound": {
+    "notes": "Clean tech-explainer bed (mgaudio explainer: marimba) under the voice; sticker slaps, clicks, ticks during count-ups, soft swishes.",
+    "music": {
+      "intent": "clean minimal tech explainer bed, marimba, no vocals",
+      "gainDb": -19,
+      "generate": {
+        "recipe": "explainer",
+        "energy": {
+          "full": 0.75,
+          "split": 0.5,
+          "face": 0.4
+        },
+        "default": 0.45
+      }
+    },
+    "auto": {
+      "minGap": 0.3,
+      "chapter": {
+        "key": "swish",
+        "gainDb": -12
+      },
+      "logos": {
+        "key": "slap",
+        "gainDb": -9
+      },
+      "map": {
+        "key": "pop",
+        "gainDb": -10
+      },
+      "image": {
+        "key": "slap",
+        "gainDb": -9
+      },
+      "stat": {
+        "key": "tick",
+        "gainDb": -10
+      },
+      "checklist": {
+        "key": "slap",
+        "gainDb": -10
+      },
+      "chain": {
+        "key": "click",
+        "gainDb": -10
+      },
+      "title": {
+        "key": "swish",
+        "gainDb": -10
+      },
+      "clipping": {
+        "key": "paper",
+        "gainDb": -11
+      },
+      "stamp": {
+        "key": "slap",
+        "gainDb": -7
+      },
+      "boxes": {
+        "key": "slap",
+        "gainDb": -9
+      },
+      "comment": {
+        "key": "pop",
+        "gainDb": -8
+      }
+    }
+  },
+  "components": [
+    "logos",
+    "map",
+    "image",
+    "stat",
+    "checklist",
+    "chain",
+    "title",
+    "clipping",
+    "stamp",
+    "boxes",
+    "comment"
+  ],
+  "gallery": {
+    "tagline": "An explainer board: what you name lands as a die-cut sticker \u2014 real logos, photos, map pins, counting numbers \u2014 linked by dashed arrows.",
+    "bestFor": [
+      "science and finance explainers",
+      "supply-chain and company breakdowns",
+      "calm, information-dense videos"
+    ],
+    "tags": [
+      "explainer",
+      "stickers",
+      "clean",
+      "maps",
+      "data"
+    ],
+    "references": [
+      {
+        "creator": "mg-styles-15 \u00b7 Sticker Explainer (Claude Opus 5.5)",
+        "platform": "x",
+        "url": "https://vincentwei1021.github.io/mg-styles-15/#19-paperclip",
+        "title": "How Many Elements Hide in a Phone? \u2014 10 s sticker-explainer film"
+      }
+    ]
+  },
+  "engine": true,
+  "layoutDefaults": {
+    "inChapter": "split",
+    "between": "face"
+  }
+}

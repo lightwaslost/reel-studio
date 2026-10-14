@@ -1,0 +1,51 @@
+[
+ {
+  "key": "slap",
+  "file": "sticker-explainer-slap.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "sticker slapped on (mgaudio)"
+ },
+ {
+  "key": "peel",
+  "file": "sticker-explainer-peel.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "sticker peel (mgaudio)"
+ },
+ {
+  "key": "pop",
+  "file": "sticker-explainer-pop.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "soft pop (mgaudio)"
+ },
+ {
+  "key": "click",
+  "file": "sticker-explainer-click.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "UI click (mgaudio)"
+ },
+ {
+  "key": "tick",
+  "file": "sticker-explainer-tick.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "count-up tick (mgaudio)"
+ },
+ {
+  "key": "swish",
+  "file": "sticker-explainer-swish.wav",
+  "sync": 0.154,
+  "gainOffsetDb": 0,
+  "description": "camera swish (mgaudio)"
+ },
+ {
+  "key": "paper",
+  "file": "sticker-explainer-paper.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "paper rustle (mgaudio)"
+ }
+]
