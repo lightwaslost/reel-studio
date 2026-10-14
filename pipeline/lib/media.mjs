@@ -4,7 +4,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { LIB, readJson, run, writeJson } from "./util.mjs";
+import { LIB, PACKS, ROOT, readJson, run, writeJson } from "./util.mjs";
 
 const HF = "hyperframes@0.8.124";
 
@@ -57,9 +57,32 @@ export const SFX_KEYS = [
   "key-press", "notification", "ping", "pop", "riser", "sparkle", "typing", "whoosh-cinematic", "whoosh-short", "whoosh",
 ];
 
-export function resolveSfx(projectDir, key) {
+// A pack's own SFX kit (packs/<pack>/sfx/index.json, rendered by its sfx/kit.py) wins over the library.
+export function loadKit(pack) {
+  const f = pack && path.join(PACKS, pack, "sfx", "index.json");
+  return f && fs.existsSync(f) ? readJson(f) : null;
+}
+
+export function resolveSfx(projectDir, key, pack = null, { offline = false } = {}) {
+  const k = loadKit(pack)?.find((x) => x.key === key);
+  if (k)
+    return { path: path.join(PACKS, pack, "sfx", k.file), sync: k.sync || 0, gainOffsetDb: k.gainOffsetDb || 0, provider: "pack kit (mgaudio)", description: k.description, kit: pack };
+  if (offline) return null;
   const intent = SFX_KEYS.includes(key) ? key.replace(/-\d$/, "").replace("-", " ") : key;
-  return mediaUse(projectDir, "sfx", intent, ["--local-only"]) || mediaUse(projectDir, "sfx", intent);
+  const hit = mediaUse(projectDir, "sfx", intent, ["--local-only"]) || mediaUse(projectDir, "sfx", intent);
+  return hit && { ...hit, sync: 0, gainOffsetDb: 0 };
+}
+
+const VENV_PY = path.join(ROOT, "vendor", "mgaudio", ".venv", "bin", "python");
+// mgaudio bed for packs with sound.music.generate. {error} (caller falls back to intent lookup) on any failure.
+export function generateMusic(slug) {
+  if (!fs.existsSync(VENV_PY)) return { error: "mgaudio venv missing — run npm run setup:audio" };
+  try {
+    const out = run(VENV_PY, [path.join(ROOT, "pipeline", "music-gen.py"), slug], { stdio: ["ignore", "pipe", "pipe"], timeout: 300000 });
+    return JSON.parse(out.trim().split("\n").filter((l) => l.startsWith("{")).pop());
+  } catch (e) {
+    return { error: String(e.message || e).trim().split("\n").pop() }; // last stderr line = the Python error
+  }
 }
 
 // User library first: library/music/index.json [{ file, title, moods[], bpm?, license, source }]
