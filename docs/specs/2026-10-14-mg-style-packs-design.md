@@ -25,16 +25,16 @@ cutaways.
 
 ```
 references/mg-styles-15/          clone at the pinned commit (gitignored, like all of references/); forks read it
-vendor/mgaudio/                   NEW  mgaudio code (committed), LICENSE (MIT), CREDITS.md, requirements.txt
+vendor/mgaudio/                   NEW  LICENSE (MIT), CREDITS.md, requirements.txt, setup.sh
+  mgaudio/                             the package (committed); nested so samples.py finds ../samples
   samples/                             VCSL CC0 samples, fetched by setup:audio (gitignored, ~55 MB)
   .venv/                               made by setup:audio (gitignored)
 pipeline/
   lib/mg-engine.js                NEW  browser shim, classic script exposing window.MG
   lib/compose-kit.mjs             EDIT mgEngine(api) helper: copies engine files/assets, returns <head> HTML
-  lib/media.mjs                   EDIT resolveSfx(projectDir, key, pack); resolveMusic(projectDir, want, ctx)
-  assets.mjs                      EDIT kit-aware SFX, sync-point placement, writes music/cues.json, calls music-gen
+  lib/media.mjs                   EDIT resolveSfx(projectDir, key, pack) + kit lookup; new generateMusic(slug)
+  assets.mjs                      EDIT kit-aware SFX, sync placement, image rows by prompt/query/file, music cues + music-gen
   music-gen.py                    NEW  music/cues.json → music/bed.wav
-  stills.mjs                      EDIT fail loudly when window.__mgErrors is non-empty
 packs/
   pixel-quest/  cel-boil/  shape-morph/  paper-collage/      NEW, each with the standard pack files plus:
     "engine": true in pack.json
@@ -67,8 +67,13 @@ packs/
   inside → `draw(target, time − start, row, box, state)`. Draws are synchronous and must render the whole frame
   from `t` alone: no state carried between calls except what `preload` returned, and seeded random only
   (`MG.random(seed)`). `MG.steps(t, fps)` quantises time for on-2s / 12 fps / 6 fps motion.
-- **Errors:** a throwing scene is caught per element, logged, and pushed to `window.__mgErrors`; `stills.mjs`
-  fails when that array is non-empty, so a blank panel can't ship silently.
+- **Errors:** a throwing scene is caught per element, painted as a magenta error tile, and reported with
+  `console.error("MG_ERROR …")`. `hyperframes check` turns console errors into error-severity findings and
+  `render.mjs` already refuses to render unless check passes, so a broken scene blocks the render. The tile makes
+  it visible in stills too. Phase 0 confirms check seeks inside MG windows.
+- **Sizing:** boxes are measured with `offsetWidth/offsetHeight` (unaffected by GSAP transforms). For `webgl2`
+  scenes `internal` sizes the source framebuffer, not the canvas, so a CRT shader can upscale at full resolution.
+- **Early seeks:** an `hf-seek` that arrives before preloads finish calls `e.detail.waitUntil(ready)`.
 
 ### `compose-kit.mjs → mgEngine(api)`
 Returns the `<head>` HTML to pass as `page(api, { head })`: the shim, then each `packs/<p>/engine/*.js` in file-name
@@ -83,7 +88,7 @@ order, all copied to `out/assets/mg/` and loaded with `<script src>`. It copies 
 `{path, sync, gainOffsetDb, provider: "pack kit (mgaudio)"}`; a library hit has `sync: 0, gainOffsetDb: 0`.
 Ledger ids for kit sounds are `sfx:<pack>:<key>`, so they never collide with library sounds of the same name.
 
-**Kit levels.** mgaudio normalises SFX to about −18 dB short-term; library SFX are not normalised the same way.
+**Kit levels.** Offsets must keep `gainDb + gainOffsetDb ≤ 0` (`build.mjs` caps volume at 1). mgaudio normalises SFX to about −18 dB short-term; library SFX are not normalised the same way.
 `gainOffsetDb` per kit sound is calibrated once in Phase 1 (voice-muted slice, kit cue vs a library cue at the same
 `gainDb`) so the pack's usual −6…−14 dB gains land at the same perceived level. The final gain is
 `cue.gainDb + gainOffsetDb`.
@@ -100,11 +105,14 @@ Ledger ids for kit sounds are `sfx:<pack>:<key>`, so they never collide with lib
   with `generate` must also set `intent`.
 - `audio.json.music` keeps the shape render needs, `{path, gainDb, duck: true, intent}`, plus `generated: true`.
 
-`resolveMusic(projectDir, want, ctx)` gets `ctx = {slug, pack, cues, segments}` for generation.
+Generation is a separate `generateMusic(slug)` in `media.mjs`; `resolveMusic(projectDir, intent)` is unchanged and
+remains the fallback.
 
 **Order in `assets.mjs`:**
 1. resolve every SFX cue, explicit and `pack.sound.auto`;
-2. compute layout segments with `layoutTimeline({sb, D})` (the same defaults as compose-kit);
+2. compute layout segments with `layoutTimeline({sb, D}, pack.layoutDefaults)`. Every engine pack declares
+   `layoutDefaults: {inChapter, between}` in `pack.json`, and its `compose.mjs` reads the same object, so the music
+   sees exactly the layouts the page renders;
 3. write `music/cues.json = {duration, hero, hits: [visualAt…], segments: [{start, end, layout}], generate}`;
 4. call `music-gen.py`;
 5. write `audio.json`.
@@ -115,7 +123,8 @@ tracks; `render.mjs` applies `gainDb`, ducks under the voice and masters) and pr
 - `generate` = `{recipe, key?, bpm?, prog?, flavor?, energy: {<layout>: 0..1}, default: 0.4}`. The energy map is
   per pack because layouts mean different things per pack (e.g. pixel-quest `full` = MG scene, energy 0.8).
 - `drop` = `hero` if set, else the start of the first segment with energy ≥ 0.7, else the recipe default.
-- `hits` = all cue `visualAt` times, so the tempo grid fits them.
+- `hits` = the hero time plus chapter-start cues only (fitting every cue over 60–90 s to an 8th-note grid gives
+  a large fit error).
 - `energy` curve = segment energies, with 0.6 for the last segment to the end.
 - seed = slug.
 - **Reel lengths 15–90 s.** One pass with the energy curve for the first version. Phase 0 renders 30, 60 and 90 s
@@ -138,15 +147,21 @@ face or any element, cropped faces eyes-to-chin with headroom, only facts the sp
 | `pixel-quest` | `demos/20-pixel/film.js` (indexed frame + WebGL2 CRT pass → `ctx: "webgl2"`) | `split` MG panel at fixed internal px, integer-scaled; face in a chunky 8-bit window frame | `quest` (list as quest log), `levelup` (stat + coin burst), `item` (chest reveal for a product/tool), `scene` (sprite hero over parallax, `full`) | captions **are** the RPG dialog box (typewriter + blip); no separate dialog component, so nothing else competes for that band | `chiptune`; kit: blip, coin, jump, chest, levelup |
 | `cel-boil` | `demos/05-cel-boil/js/engine.js` + `scene.js` | paper ground; face in a hand-inked boiling frame; motion on 2s | `doodle` (keyword as boiling ink icon), `title` (boiling hand lettering), `burst` (cel FX on a stat), `poof` (chapter transition) | hand-lettered, slight boil | `variety` (`flavor='bouncy'`; the film's jazzy cue was hand-arranged, not a recipe); kit: strike, pop, poof, sparkle, fwoosh |
 | `shape-morph` | `demos/08-morph/index.html` (its own `resamplePoly`/`alignTo` polygon morph; no flubber) | `chain`: one hero shape morphs through the reel's key nouns on the words that name them | `morph` (icon chain from storyboard keywords), `wipe` (colour-field chapter change), `stat` (number morphs out of the previous shape) | geometric sans | `future_bass`; kit: pitched whoosh per morph, pluck |
-| `paper-collage` | `demos/06-collage/index.html`; halftone and scissor edge ported from `work/prep.py` to canvas inside the engine | kraft/newsprint page; face as a taped photo with a white border (a frame, not a cut-out); 12 fps stepped elements with ±2 px jitter | `cutout` (B-roll/object image → halftone sticker), `headline` (red/black constructivist diagonal), `clipping` (newsprint scrap), `hand` (manicule) | typed-label strips | `lofi` (`flavor='boombap'`, `keys='piano'`, `vinyl=True`, as the film used); kit: scissors, tape, slap, rustle, crackle |
+| `paper-collage` | `demos/06-collage/index.html`; halftone and scissor edge ported from `demos/06-collage/work/prep.py` to canvas inside the engine | kraft/newsprint page; face as a taped photo with a white border (a frame, not a cut-out); 12 fps stepped elements with ±2 px jitter | `cutout` (B-roll/object image → halftone sticker), `headline` (red/black constructivist diagonal), `clipping` (newsprint scrap), `hand` (manicule) | typed-label strips | `lofi` (`flavor='boombap'`, `keys='piano'`, `vinyl=True`, as the film used); kit: scissors, tape, slap, rustle, crackle |
 
 - **shape-morph icons:** Phosphor icons, `fill` weight (MIT), vendored as SVG paths in `engine/assets/`. They're
-  already filled shapes, so they go straight into the lifted polygon morph (sampled in the browser with
-  `getPointAtLength`); no stroke outlining and no extra library.
-- **paper-collage cutouts:** `prepare.mjs` removes backgrounds from the reel's cutout images with
-  `npx hyperframes@0.8.124 remove-background` (the tool `packs/cinematic-trend/matte.mjs` uses), caching to
-  `projects/<slug>/media/cutouts/`. If the tool rejects still images, wrap each in a 1-frame clip. No Python on this
-  path; the halftone is drawn in the engine.
+  already filled shapes, so they go straight into the lifted polygon morph, split into outer contour + holes
+  per subpath (as 08-morph does for glyphs) and sampled with `getPointAtLength`; no stroke outlining and no extra
+  library.
+- **Image rows in new components:** `assets.mjs` resolves images only for `type: "image"`. It is changed to
+  resolve any row that carries `prompt`, `query` or `file` (same providers, same ledger), so `cutout` and `item`
+  rows get images without forks touching the pipeline.
+- **paper-collage cutouts:** `prepare.mjs` removes backgrounds with `npx hyperframes@0.8.124 remove-background`
+  (accepts jpg/png/webp, writes png), caching to `projects/<slug>/media/cutouts/`. No Python on this path; the
+  halftone is drawn in the engine.
+- **Layout meanings** (the names mean different things in older packs): in all four engine packs `face` = the
+  face fills the frame inside the pack's frame treatment, `split` = MG panel over the face, `full` = full-frame MG
+  with the face hidden. `layoutDefaults = {inChapter: "split", between: "face"}`.
 - Pack names are working names.
 
 ### Storyboard additions
@@ -162,7 +177,7 @@ key a hero MG beat to it. Documented in `.claude/skills/reel/references/examples
    installs `requirements.txt` (mgaudio's own imports only, at the versions the source pins: numpy, scipy,
    soundfile, numba, pedalboard, pyloudnorm, librosa, matplotlib; not the asset-prep deps opencv/rembg/pillow),
    copies the samples from the pinned clone into `vendor/mgaudio/samples/` and warms the JIT.
-3. `mg-engine.js` + `mgEngine(api)` + the `__mgErrors` check in `stills.mjs`. **Prove it first** with a throwaway
+3. `mg-engine.js` + `mgEngine(api)`. **Prove it first** with a throwaway
    test pack: one 2D scene with an async preload (an image and a font) and one WebGL2 scene. It must pass
    `hyperframes check`, give correct `snapshot`s seeked out of order, and render the same frames twice.
 4. The sound changes in `media.mjs` / `assets.mjs`, `music-gen.py`, the `hero` field; the 30/60/90 s bed test.
@@ -184,12 +199,12 @@ and copy the demo renders to `~/Downloads/reel-styles/`. A `--from-mg` mode for 
 batch of eleven, not this spec.
 
 ## Testing / done criteria (per pack)
-- The shared demo project renders end to end with `/reel --pack <name>` (build + final render, no errors, empty
-  `__mgErrors`).
+- The shared demo project renders end to end with `/reel --pack <name>` (build + final render, `hyperframes check`
+  with no errors, no `MG_ERROR`).
 - **Determinism:** two renders of the same 3 s slice are byte-identical in the video stream, or ≥ 50 dB PSNR if the
   GPU path makes that impossible (record which). Stills seeked out of order equal stills seeked in order.
 - **Stills check:** face clean and fully visible in every layout; no caption over the face or any element; MG
-  panels not blank; no fallback fonts.
+  panels not blank or magenta; no fallback fonts.
 - **Sound:** on a voice-muted slice, every SFX cue is audible and on its visual hit (±1 frame); the bed is audible,
   ducked under speech, and has no section > 20 s without change; the final is at −14 LUFS ±1 and ≤ −1 dBTP.
 - **Fallback:** with the venv removed, the reel still builds with intent-lookup music and a warning.
@@ -201,9 +216,10 @@ batch of eleven, not this spec.
   each `engine/*.js` naming the source file and commit. VCSL samples are CC0.
 - **Every non-code asset copied from mg-styles** (textures, images, glyph data) gets a row in the pack's
   `REFERENCE.md`: file, original source, licence. mg-styles documents only the paper texture, photos, HDRI and
-  map data as CC0/PD, and the glyph outlines as OFL. Anything whose licence the source doesn't state (e.g. the
-  grain, dust and washi textures) is **not copied**: regenerate it procedurally in the engine or use a CC0
-  replacement.
+  map data as CC0/PD, and the glyph outlines as OFL. Assets generated by the repo's own scripts (e.g. cel-boil's
+  `tools/gen_paper.py`, `gen_dust.py`) count as "made for this project" (MIT) and may be regenerated with those
+  scripts. Anything else whose licence isn't stated (e.g. the shared grain and washi textures) is **not copied**:
+  regenerate it procedurally or use a CC0 replacement.
 - Fonts (e.g. Caveat, Outfit; the mg-styles repo doesn't include them) are fetched as OFL with
   `.claude/skills/reel-pack/scripts/fetch-font.mjs`. Collage source images must be CC0/public domain.
 
