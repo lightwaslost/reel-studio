@@ -67,4 +67,11 @@ Every beat illustrates what is said: the blocks of `pipeline/lib/blocks.mjs` dra
 - Night pass / light pool multiplied into paper — tied to the fire story.
 
 ## Render + jury
-Filled in below after the demo render.
+- Demo: `projects/chips-supply-chain-cel-boil` (101.3 s, 1080×1920, 30 fps, −14.0 LUFS, −1.3 dBFS peak).
+- Render time: v1 19.7 min (~11.7 s per reel-second, 3 other renders sharing the machine); v2 12.9 min (~7.6 s
+  per reel-second). The ink boil is redrawn every frame — the slowest pack so far.
+- Jury (rubric.md, judged by the finishing fork in a separate pass): no hard fails; meaning 8 (every beat shows
+  what is said). v1 → v2: style 7→7, wow 6→6, motion 6→6, design 6→7, finish 7→7, sound 6→6, technical 7→7.
+  Fixed: multi-country map fitted to the whole world (was cropped at both panel edges); full-frame chain on two
+  rows of three (was six small cards mid-frame). Remaining: East Asia tags crowd on the world map; the lower third
+  of full frames is plain paper. Table: `projects/chips-supply-chain-cel-boil/review/jury/jury.md`.
