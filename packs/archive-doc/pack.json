@@ -2,7 +2,7 @@
   "name": "archive-doc",
   "label": "Archive Documentary",
   "reference": "Pinterest reference (Hedy Lamarr doc edit)",
-  "summary": "A documentary on film paper: the real photos become archival prints with slow pushes, crash zooms, colour isolation and handwritten arrows; logos are ink impressions on specimen cards; lists are typed over faint patent drawings; THEN-vs-NOW cuts jump between the paper archive and a dark modern panel. Everything ticks on 3s (10 fps) with grain and flicker; one accent red.",
+  "summary": "A premium documentary on film paper: what you say becomes archive material \u2014 real logos inked onto specimen cards, an old atlas that tints the countries you name red, photos as archival prints (one subject kept in colour, crash zooms, handwritten arrows), typewritten lists over patent drawings, ink line-art that draws itself, a gilded frame for the hero beat \u2014 everything ticking on 3s with grain and flicker; your face stays a clean mounted print.",
   "canvas": {
     "width": 1080,
     "height": 1920,
@@ -130,51 +130,51 @@
       "minGap": 0.3,
       "chapter": {
         "key": "shutter",
-        "gainDb": -12
+        "gainDb": -14
       },
       "logos": {
         "key": "stamp",
-        "gainDb": -10
+        "gainDb": -12
       },
       "map": {
         "key": "pen",
-        "gainDb": -10
+        "gainDb": -12
       },
       "image": {
         "key": "shutter",
-        "gainDb": -11
+        "gainDb": -13
       },
       "stat": {
         "key": "hit",
-        "gainDb": -9
+        "gainDb": -11
       },
       "checklist": {
         "key": "typing",
-        "gainDb": -11
+        "gainDb": -13
       },
       "chain": {
         "key": "pen",
-        "gainDb": -10
+        "gainDb": -12
       },
       "title": {
         "key": "pen",
-        "gainDb": -11
+        "gainDb": -13
       },
       "clipping": {
         "key": "typing",
-        "gainDb": -11
+        "gainDb": -13
       },
       "stamp": {
         "key": "stamp",
-        "gainDb": -7
+        "gainDb": -9
       },
       "boxes": {
         "key": "hit",
-        "gainDb": -10
+        "gainDb": -12
       },
       "comment": {
         "key": "stamp",
-        "gainDb": -8
+        "gainDb": -10
       }
     }
   },
@@ -192,23 +192,25 @@
     "comment"
   ],
   "gallery": {
-    "tagline": "One line a creator would understand.",
+    "tagline": "A premium documentary on film paper: real logos inked on specimen cards, an old atlas that lights up the countries you name, archival photos with handwritten arrows and a gilded hero frame.",
     "bestFor": [
-      "content type 1",
-      "content type 2"
+      "\"the story behind\u2026\" explainers",
+      "history and biographies",
+      "industry and supply-chain breakdowns"
     ],
     "tags": [
-      "pace",
-      "look",
-      "graphics",
-      "sound"
+      "documentary",
+      "archival",
+      "film grain",
+      "serif",
+      "stop-motion 10 fps"
     ],
     "references": [
       {
-        "creator": "Pinterest reference (Hedy Lamarr doc edit)",
-        "platform": "instagram",
-        "url": "https://\u2026",
-        "title": "\u2026"
+        "creator": "Derived from a Pinterest-found documentary motion piece (Hedy Lamarr)",
+        "platform": "x",
+        "url": "#",
+        "title": "Reference analysed for moves and timing; no footage used"
       }
     ]
   },
