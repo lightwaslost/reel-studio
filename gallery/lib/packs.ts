@@ -13,7 +13,7 @@ export type Pack = {
   pacing: { eventsPer10s?: number[]; hookFullFaceMax?: number; maxRowsPerChapter?: number };
   soundNotes: string;
   jumpCuts: string;
-  sample: { video: string; poster: string; duration: number; sizeMB: number };
+  sample: { video: string; teaser: string; poster: string; duration: number; sizeMB: number };
 };
 
 export const packs = data.packs as Pack[];

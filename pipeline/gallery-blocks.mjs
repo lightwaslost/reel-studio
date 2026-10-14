@@ -55,14 +55,16 @@ for (const name of fs.readdirSync(PACKS)) {
   for (const [b, list] of cands) {
     // the beat with the most elements landed tends to read best; ties → the earliest
     const c = list.sort((x, y) => y.shot - y.first - (x.shot - x.first) || x.shot - y.shot)[0];
-    const jpg = path.join(dir, `${b}.jpg`), mp4 = path.join(dir, `${b}.mp4`);
+    const webp = path.join(dir, `${b}.webp`), mp4 = path.join(dir, `${b}.mp4`);
     // the loop starts just as the block lands and holds on it (never on the face before it)
     const t0 = Math.max(0, Math.min(c.shot - 0.9, D - 2.5));
     if (args.force || !fs.existsSync(mp4) || fs.statSync(mp4).mtimeMs < fs.statSync(src).mtimeMs) {
-      run("ffmpeg", ["-y", "-v", "error", "-ss", String(c.shot), "-i", src, "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "4", jpg]);
-      run("ffmpeg", ["-y", "-v", "error", "-ss", String(t0), "-i", src, "-t", "2.5", "-an", "-vf", "scale=540:960", "-c:v", "libx264", "-preset", "slow", "-crf", "30", "-movflags", "+faststart", mp4]);
+      // small: the Blocks page shows ~150 of these at ~170 px wide
+      run("ffmpeg", ["-y", "-v", "error", "-ss", String(c.shot), "-i", src, "-frames:v", "1", "-vf", "scale=270:480", "-c:v", "libwebp", "-quality", "70", webp]);
+      run("ffmpeg", ["-y", "-v", "error", "-ss", String(t0), "-i", src, "-t", "2.5", "-an", "-vf", "scale=360:640", "-c:v", "libx264", "-preset", "slow", "-crf", "31", "-movflags", "+faststart", mp4]);
+      fs.rmSync(path.join(dir, `${b}.jpg`), { force: true });
     }
-    entries[b] = { type: c.type, what: c.what, at: round(c.shot, 2), poster: `/blocks/${name}/${b}.jpg`, video: `/blocks/${name}/${b}.mp4` };
+    entries[b] = { type: c.type, what: c.what, at: round(c.shot, 2), poster: `/blocks/${name}/${b}.webp`, video: `/blocks/${name}/${b}.mp4` };
   }
   packs[name] = { label: readJson(path.join(PACKS, name, "pack.json")).label, blocks: entries };
   console.log(`${name}: ${Object.keys(entries).length} blocks (${Object.keys(entries).join(", ")})`);

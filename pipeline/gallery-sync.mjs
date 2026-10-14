@@ -32,11 +32,16 @@ for (const name of fs.readdirSync(PACKS)) {
   }
   const src = path.join(proj, "out", "final.mp4");
   const mp4 = path.join(outDir, `${name}.mp4`);
-  const jpg = path.join(outDir, `${name}.jpg`);
-  // 720p, faststart, modest bitrate: these autoplay muted in a grid.
-  if (!fs.existsSync(mp4) || fs.statSync(mp4).mtimeMs < fs.statSync(src).mtimeMs) {
-    run("ffmpeg", ["-y", "-v", "error", "-i", src, "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", mp4]);
-    run("ffmpeg", ["-y", "-v", "error", "-ss", "40", "-i", src, "-frames:v", "1", "-vf", "scale=720:1280", "-q:v", "4", jpg]);
+  const teaser = path.join(outDir, `${name}.teaser.mp4`);
+  const webp = path.join(outDir, `${name}.webp`);
+  const at = pack.gallery?.teaserAt ?? 33; // a graphics-heavy moment of the demo (the machines' logos)
+  // Style page: 540p, 2 s keyframes (fast seeking), faststart. Grid: a 6 s silent 360p teaser + a WebP poster.
+  // Keeps the home page to ~250 KB per card instead of a 7 MB full reel.
+  if (args.force || ![mp4, teaser, webp].every(fs.existsSync) || fs.statSync(mp4).mtimeMs < fs.statSync(src).mtimeMs) {
+    run("ffmpeg", ["-y", "-v", "error", "-i", src, "-vf", "scale=540:960", "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-g", "60", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", mp4]);
+    run("ffmpeg", ["-y", "-v", "error", "-ss", String(at), "-i", src, "-t", "6", "-an", "-vf", "scale=360:640", "-c:v", "libx264", "-preset", "slow", "-crf", "30", "-movflags", "+faststart", teaser]);
+    run("ffmpeg", ["-y", "-v", "error", "-ss", String(at + 1), "-i", src, "-frames:v", "1", "-vf", "scale=360:640", "-c:v", "libwebp", "-quality", "72", webp]);
+    fs.rmSync(path.join(outDir, `${name}.jpg`), { force: true });
   }
   const duration = Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4]).trim());
   packs.push({
@@ -51,7 +56,7 @@ for (const name of fs.readdirSync(PACKS)) {
     pacing: pack.pacing || {},
     soundNotes: pack.sound?.notes || "",
     jumpCuts: pack.jumpCuts || "",
-    sample: { video: `/samples/${name}.mp4`, poster: `/samples/${name}.jpg`, duration: round(duration, 1), sizeMB: round(fs.statSync(mp4).size / 1e6, 1) },
+    sample: { video: `/samples/${name}.mp4`, teaser: `/samples/${name}.teaser.mp4`, poster: `/samples/${name}.webp`, duration: round(duration, 1), sizeMB: round(fs.statSync(mp4).size / 1e6, 1) },
   });
 }
 writeJson(path.join(ROOT, "gallery", "data", "packs.json"), { demo, generatedAt: new Date().toISOString(), packs });

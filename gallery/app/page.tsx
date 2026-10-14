@@ -16,12 +16,12 @@ export default function Home() {
       </section>
 
       <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {packs.map((p) => (
+        {packs.map((p, i) => (
           <li key={p.name}>
             <Link href={`/styles/${p.name}`} className="group grid gap-4">
               <div className="overflow-hidden rounded-[26px] border-[6px] border-frame bg-frame shadow-[0_18px_40px_-20px_rgba(0,0,0,0.45)] transition-transform group-hover:-translate-y-1">
                 <div className="aspect-[9/16]">
-                  <VideoLoop src={p.sample.video} poster={p.sample.poster} label={p.label} />
+                  <VideoLoop src={p.sample.teaser} poster={p.sample.poster} label={p.label} eager={i < 3} />
                 </div>
               </div>
               <div className="grid gap-1.5">

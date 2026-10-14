@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T12:55:06.216Z",
+  "generatedAt": "2026-10-14T13:24:33.922Z",
   "packs": [
     {
       "name": "cel-boil",
@@ -56,9 +56,10 @@
       "jumpCuts": "Hard layout cuts covered by a 0.5 s puff of cartoon smoke around the face frame; full-frame cel drawings cover the rest.",
       "sample": {
         "video": "/samples/cel-boil.mp4",
-        "poster": "/samples/cel-boil.jpg",
+        "teaser": "/samples/cel-boil.teaser.mp4",
+        "poster": "/samples/cel-boil.webp",
         "duration": 101.3,
-        "sizeMB": 10.8
+        "sizeMB": 8
       }
     },
     {
@@ -115,9 +116,10 @@
       "jumpCuts": "covered by layout flips (full ↔ insert) and blur-in titles; no punch-ins on the face",
       "sample": {
         "video": "/samples/cinematic-trend.mp4",
-        "poster": "/samples/cinematic-trend.jpg",
+        "teaser": "/samples/cinematic-trend.teaser.mp4",
+        "poster": "/samples/cinematic-trend.webp",
         "duration": 101.3,
-        "sizeMB": 6.7
+        "sizeMB": 5.2
       }
     },
     {
@@ -174,9 +176,10 @@
       "jumpCuts": "Hard layout cuts (split ↔ face ↔ full) every 2–6 s; panels power in with a 4-frame flicker.",
       "sample": {
         "video": "/samples/cyber-hud.mp4",
-        "poster": "/samples/cyber-hud.jpg",
+        "teaser": "/samples/cyber-hud.teaser.mp4",
+        "poster": "/samples/cyber-hud.webp",
         "duration": 101.3,
-        "sizeMB": 7.7
+        "sizeMB": 6
       }
     },
     {
@@ -256,9 +259,10 @@
       "jumpCuts": "Hidden by B-roll — the speaker is only on screen in short bursts, so cuts fall under footage or paper.",
       "sample": {
         "video": "/samples/editorial-broll.mp4",
-        "poster": "/samples/editorial-broll.jpg",
+        "teaser": "/samples/editorial-broll.teaser.mp4",
+        "poster": "/samples/editorial-broll.webp",
         "duration": 101.3,
-        "sizeMB": 5.8
+        "sizeMB": 5.2
       }
     },
     {
@@ -326,9 +330,10 @@
       "jumpCuts": "hidden — the face box is small and the graphics carry attention; never punch in",
       "sample": {
         "video": "/samples/infographic-build.mp4",
-        "poster": "/samples/infographic-build.jpg",
+        "teaser": "/samples/infographic-build.teaser.mp4",
+        "poster": "/samples/infographic-build.webp",
         "duration": 101.3,
-        "sizeMB": 4.1
+        "sizeMB": 3.6
       }
     },
     {
@@ -385,9 +390,10 @@
       "jumpCuts": "Hard layout cuts on the 12 fps grid; a torn newsprint sheet sweeps over every switch into or out of a full-page collage.",
       "sample": {
         "video": "/samples/paper-collage.mp4",
-        "poster": "/samples/paper-collage.jpg",
+        "teaser": "/samples/paper-collage.teaser.mp4",
+        "poster": "/samples/paper-collage.webp",
         "duration": 101.3,
-        "sizeMB": 11.9
+        "sizeMB": 8.2
       }
     },
     {
@@ -444,9 +450,10 @@
       "jumpCuts": "none — faceless; the 3D camera hard-cuts between angles every 4–7 s instead",
       "sample": {
         "video": "/samples/pixel-diorama.mp4",
-        "poster": "/samples/pixel-diorama.jpg",
+        "teaser": "/samples/pixel-diorama.teaser.mp4",
+        "poster": "/samples/pixel-diorama.webp",
         "duration": 101.3,
-        "sizeMB": 5.2
+        "sizeMB": 4.1
       }
     },
     {
@@ -503,9 +510,10 @@
       "jumpCuts": "Hard layout cuts (split ↔ face ↔ full) every 2–6 s; full-frame scenes cover the seam.",
       "sample": {
         "video": "/samples/pixel-quest.mp4",
-        "poster": "/samples/pixel-quest.jpg",
+        "teaser": "/samples/pixel-quest.teaser.mp4",
+        "poster": "/samples/pixel-quest.webp",
         "duration": 101.3,
-        "sizeMB": 7.5
+        "sizeMB": 6.7
       }
     },
     {
@@ -580,9 +588,10 @@
       "jumpCuts": "hidden by layout flips — every rough-cut joint should land on a layout change or inside a graphicOnly beat",
       "sample": {
         "video": "/samples/product-dark.mp4",
-        "poster": "/samples/product-dark.jpg",
+        "teaser": "/samples/product-dark.teaser.mp4",
+        "poster": "/samples/product-dark.webp",
         "duration": 101.3,
-        "sizeMB": 6
+        "sizeMB": 4.6
       }
     },
     {
@@ -638,9 +647,10 @@
       "jumpCuts": "Hard layout cuts (chain ↔ face ↔ full) every 2–8 s; the colour fields and the hero carry the motion.",
       "sample": {
         "video": "/samples/shape-morph.mp4",
-        "poster": "/samples/shape-morph.jpg",
+        "teaser": "/samples/shape-morph.teaser.mp4",
+        "poster": "/samples/shape-morph.webp",
         "duration": 101.3,
-        "sizeMB": 6.1
+        "sizeMB": 4.7
       }
     },
     {
@@ -723,9 +733,10 @@
       "jumpCuts": "rare — one continuous take; panels change on hard cuts while the speaker keeps talking",
       "sample": {
         "video": "/samples/sketch-split.mp4",
-        "poster": "/samples/sketch-split.jpg",
+        "teaser": "/samples/sketch-split.teaser.mp4",
+        "poster": "/samples/sketch-split.webp",
         "duration": 101.3,
-        "sizeMB": 7.2
+        "sizeMB": 5.5
       }
     },
     {
@@ -796,9 +807,10 @@
       "jumpCuts": "Jump cuts hide under layout switches every 2–5 s (split ↔ face ↔ full ↔ list) and under B-roll swaps; the face is never on screen full-size for more than ~4 s.",
       "sample": {
         "video": "/samples/split-broll.mp4",
-        "poster": "/samples/split-broll.jpg",
+        "teaser": "/samples/split-broll.teaser.mp4",
+        "poster": "/samples/split-broll.webp",
         "duration": 101.3,
-        "sizeMB": 6.3
+        "sizeMB": 5.2
       }
     },
     {
@@ -854,9 +866,10 @@
       "jumpCuts": "Layout switches ease the face sticker between boxes; a fresh sticker lands every 1–3 s.",
       "sample": {
         "video": "/samples/sticker-explainer.mp4",
-        "poster": "/samples/sticker-explainer.jpg",
+        "teaser": "/samples/sticker-explainer.teaser.mp4",
+        "poster": "/samples/sticker-explainer.webp",
         "duration": 101.3,
-        "sizeMB": 6.6
+        "sizeMB": 5.1
       }
     },
     {
@@ -936,9 +949,10 @@
       "jumpCuts": "Every jump cut becomes a hard cut to a different shot: face ↔ punch-in (1.2×) ↔ full-frame B-roll ↔ mascot close-up (1.6×). No transitions — shots change every 2–3 s like the references (≈20 hard cuts/min).",
       "sample": {
         "video": "/samples/vlog-series.mp4",
-        "poster": "/samples/vlog-series.jpg",
+        "teaser": "/samples/vlog-series.teaser.mp4",
+        "poster": "/samples/vlog-series.webp",
         "duration": 101.3,
-        "sizeMB": 9.7
+        "sizeMB": 7.3
       }
     }
   ]
