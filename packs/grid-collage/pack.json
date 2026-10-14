@@ -2,7 +2,7 @@
   "name": "grid-collage",
   "label": "Grid Collage",
   "reference": "Rafizal Fasha (@_rfzl) \"Animation // Motion Study\" collage stop-motion series (Pinterest pins, REFERENCE.md)",
-  "summary": "A minimal collage stop-motion on boiling graph paper: what you name appears as ONE real photo cut-out in colour, centred on a table or in a yellow ring, and a black-and-white hand does what you say to it \u2014 points, presses, punches (yellow starburst), drops it in, holds it up, flicks it away; logos, maps, numbers and quotes are cut-out cards in the same language, everything on a 12 fps step with a hard black-grid invert on the big beats.",
+  "summary": "A minimal collage stop-motion on boiling graph paper: what you name appears as ONE real photo cut-out in colour, centred on a table or in a yellow ring, and a black-and-white hand does what you say to it — points, presses, punches (yellow starburst), drops it in, holds it up, flicks it away; logos, maps, numbers and quotes are cut-out cards in the same language, everything on a 12 fps step with a hard black-grid invert on the big beats.",
   "canvas": {
     "width": 1080,
     "height": 1920,
@@ -138,7 +138,7 @@
     }
   },
   "sound": {
-    "notes": "Dusty lo-fi boom-bap bed (mgaudio lofi, piano, vinyl) ducked under the voice; paper + hand foley one-shots (slap, flip, punch, click, swish, sparkle) levelled to -16 LUFS short-term.",
+    "notes": "Dusty lo-fi boom-bap bed (mgaudio lofi, piano, vinyl) under the voice, dipping under hits. Paper + hand foley by material (several takes each, round-robined), all in one room (pipeline/mix.py): contacts dry, air and big hits bloom. Levels by material relative to the voice: measured against the surrounding speech: labels/taps ~12 dB under, flips ~10, slaps ~6, a punch about level with it.",
     "music": {
       "intent": "dusty lo-fi boom-bap with piano and vinyl crackle, no vocals",
       "gainDb": -20,
@@ -159,56 +159,131 @@
       "minGap": 0.3,
       "chapter": {
         "key": "rustle",
-        "gainDb": -12
+        "when": "change"
       },
       "logos": {
-        "key": "slap",
-        "gainDb": -8
+        "key": "slap"
       },
       "map": {
-        "key": "flip",
-        "gainDb": -10
+        "key": "flip"
       },
       "image": {
-        "key": "flip",
-        "gainDb": -10
+        "key": "flip"
       },
       "stat": {
-        "key": "slap",
-        "gainDb": -8
+        "key": "slap"
       },
       "checklist": {
-        "key": "tap",
-        "gainDb": -10
+        "key": "tap"
       },
       "chain": {
-        "key": "slap",
-        "gainDb": -8
+        "key": "slap"
       },
       "title": {
-        "key": "slap",
-        "gainDb": -8
+        "key": "slap"
       },
       "clipping": {
-        "key": "rustle",
-        "gainDb": -10
+        "key": "rustle"
       },
       "stamp": {
-        "key": "stamp",
-        "gainDb": -6
+        "key": "stamp"
       },
       "boxes": {
-        "key": "slap",
-        "gainDb": -8
+        "key": "slap"
       },
       "comment": {
-        "key": "slap",
-        "gainDb": -8
+        "key": "slap"
       },
       "object": {
-        "key": "flip",
-        "gainDb": -10
+        "key": "flip"
+      },
+      "verbs": {
+        "press": {
+          "key": "click"
+        },
+        "punch": {
+          "key": "punch"
+        },
+        "drop": {
+          "key": "slap"
+        },
+        "pinch": {
+          "key": "slide"
+        },
+        "point": {
+          "key": "tap"
+        },
+        "tap": {
+          "key": "tap"
+        },
+        "flick": {
+          "key": "swish"
+        }
       }
+    },
+    "materials": {
+      "pop": {
+        "gainDb": -11,
+        "send": 0.12
+      },
+      "tap": {
+        "gainDb": -5,
+        "send": 0.12
+      },
+      "click": {
+        "gainDb": -1,
+        "send": 0.1
+      },
+      "slap": {
+        "gainDb": -5,
+        "send": 0.2
+      },
+      "stamp": {
+        "gainDb": -5,
+        "send": 0.22
+      },
+      "punch": {
+        "gainDb": -9,
+        "send": 0.28
+      },
+      "flip": {
+        "gainDb": -6,
+        "send": 0.25
+      },
+      "rustle": {
+        "gainDb": -10,
+        "send": 0.3
+      },
+      "slide": {
+        "gainDb": -9,
+        "send": 0.3
+      },
+      "tape": {
+        "gainDb": -6,
+        "send": 0.18
+      },
+      "snip": {
+        "gainDb": -5,
+        "send": 0.15
+      },
+      "peel": {
+        "gainDb": -8,
+        "send": 0.15
+      },
+      "swish": {
+        "gainDb": -12,
+        "send": 0.45
+      },
+      "sparkle": {
+        "gainDb": -30,
+        "send": 0.5
+      }
+    },
+    "thin": {
+      "window": 0.04,
+      "runGap": 1.2,
+      "every": 2,
+      "midDb": -3
     }
   },
   "components": [
@@ -226,7 +301,7 @@
     "comment"
   ],
   "gallery": {
-    "tagline": "Minimal collage stop-motion on boiling graph paper: one real object per idea, a black-and-white hand does the verb \u2014 point, press, punch, drop \u2014 with yellow starbursts.",
+    "tagline": "Minimal collage stop-motion on boiling graph paper: one real object per idea, a black-and-white hand does the verb — point, press, punch, drop — with yellow starbursts.",
     "teaserAt": 20,
     "bestFor": [
       "explainers built on everyday metaphors",

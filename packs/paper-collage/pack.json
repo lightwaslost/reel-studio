@@ -159,7 +159,8 @@
       "minGap": 0.3,
       "chapter": {
         "key": "rustle",
-        "gainDb": -12
+        "gainDb": -12,
+        "when": "change"
       },
       "logos": {
         "key": "slap",
@@ -209,6 +210,46 @@
         "key": "flip",
         "gainDb": -13
       }
+    },
+    "materials": {
+      "pop": {
+        "gainDb": -11,
+        "send": 0.12
+      },
+      "slap": {
+        "gainDb": -5,
+        "send": 0.2
+      },
+      "scissors": {
+        "gainDb": -5,
+        "send": 0.15
+      },
+      "tape": {
+        "gainDb": -6,
+        "send": 0.18
+      },
+      "rustle": {
+        "gainDb": -10,
+        "send": 0.3
+      },
+      "flip": {
+        "gainDb": -6,
+        "send": 0.25
+      },
+      "crumple": {
+        "gainDb": -8,
+        "send": 0.25
+      },
+      "crackle": {
+        "gainDb": -14,
+        "send": 0.1
+      }
+    },
+    "thin": {
+      "window": 0.04,
+      "runGap": 1.2,
+      "every": 2,
+      "midDb": -3
     }
   },
   "components": [

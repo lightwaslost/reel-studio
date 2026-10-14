@@ -9,9 +9,9 @@ import path from "node:path";
 import { loadPack, loadState, markStage, parseArgs, projectDir, readJson, round, run, writeJson } from "./lib/util.mjs";
 import { resolveLogo } from "./lib/logos.mjs";
 import { assetPath, resolveAsset } from "./lib/library.mjs";
-import { AssetLedger, generateImage, generateMusic, mediaUse, resolveMusic, resolveSfx } from "./lib/media.mjs";
+import { AssetLedger, generateImage, generateMusic, loadKit, mediaUse, resolveMusic, resolveSfx } from "./lib/media.mjs";
 import { layoutTimeline } from "./lib/compose-kit.mjs";
-import { musicCues, placeCue, segmentsFrom } from "./lib/sound.mjs";
+import { musicCues, pickVariant, placeCue, segmentsFrom, thinCues, velocityDb } from "./lib/sound.mjs";
 
 const args = parseArgs();
 const slug = args._[0];
@@ -120,7 +120,10 @@ const auto = pack.sound?.auto || {};
 const cues = [...(sb.audio?.sfx || [])];
 if (sb.audio?.autoSfx !== false) {
   for (const ch of sb.chapters) {
-    if (auto.chapter && ch.start > 0) cues.push({ at: ch.start, key: auto.chapter.key, gainDb: auto.chapter.gainDb, auto: true });
+    // when: "change" → only where the page visibly changes: a new sheet, a bg invert (either way), entering full frame.
+    const prev = sb.chapters[sb.chapters.indexOf(ch) - 1];
+    const changes = !prev || ch.sheet || (ch.bg || null) !== (prev.bg || null) || (ch.layout === "full" && prev.layout !== "full");
+    if (auto.chapter && ch.start > 0 && (auto.chapter.when !== "change" || changes)) cues.push({ at: ch.start, key: auto.chapter.key, gainDb: auto.chapter.gainDb, auto: true });
     for (const row of ch.rows) {
       const rule = auto[row.type] || auto.row;
       const subs = subLists(row).flatMap((k) => row[k].map((i) => i.at)).filter((t) => Number.isFinite(t));
@@ -131,15 +134,31 @@ if (sb.audio?.autoSfx !== false) {
   }
   for (const a of sb.actions || []) if (auto[a.type]) cues.push({ at: a.at, key: auto[a.type].key, gainDb: auto[a.type].gainDb, auto: true });
 }
+// The hand's verb is an action with a material (grid-collage object beats): press → click, punch → punch, …
+// pack.sound.auto.verbs maps verb → {key, gainDb?}; the cue lands on the hand's contact (handAt) when given.
+const verbs = auto.verbs || {};
+if (sb.audio?.autoSfx !== false)
+  for (const ch of sb.chapters)
+    for (const row of ch.rows)
+      if (row.verb && verbs[row.verb]) cues.push({ at: row.handAt ?? row.at, key: verbs[row.verb].key, gainDb: verbs[row.verb].gainDb, auto: true });
 // Explicit cues win; drop auto cues that crowd another cue (< minGap apart).
 const minGap = auto.minGap ?? 0.35;
 cues.sort((a, b) => a.at - b.at || Number(a.auto) - Number(b.auto));
-const kept = [];
+const crowded = [];
 for (const c of cues) {
-  const near = kept.find((k) => Math.abs(k.at - c.at) < minGap);
+  const near = crowded.find((k) => Math.abs(k.at - c.at) < minGap);
   if (near && c.auto) continue;
-  kept.push(c);
+  crowded.push(c);
 }
+// Level by material: a pack's sound.materials[key].gainDb sets the level (a cue nudges it with trimDb); keys
+// without a material level keep the cue's gainDb. Then fewer, better events: runs of one sound thinned, 40 ms
+// collisions resolved (lib/sound.mjs thinCues).
+const materials = pack.sound?.materials || {};
+for (const c of crowded) if (materials[c.key]?.gainDb != null) c.gainDb = materials[c.key].gainDb + (c.trimDb || 0);
+const kept = sb.audio?.thin === false ? crowded : thinCues(crowded, pack.sound?.thin || {});
+if (kept.length < crowded.length) console.log(`sfx: ${crowded.length} cues → ${kept.length} (runs thinned, collisions dropped)`);
+const kit = loadKit(pack.name) || [];
+const seen = {};
 const sfx = [];
 for (const c of kept) {
   const hit = resolveSfx(dir, c.key, pack.name);
@@ -147,13 +166,28 @@ for (const c of kept) {
     warnings.push(`sfx "${c.key}" not resolved`);
     continue;
   }
+  // Round-robin the kit's variants so repeats of one sound are different takes, at a slightly different level.
+  const n = (seen[c.key] = (seen[c.key] ?? -1) + 1);
+  const entry = kit.find((x) => x.key === c.key);
+  if (entry?.variants?.length) hit.path = path.join(path.dirname(hit.path), pickVariant(entry, n));
   const id = hit.kit ? `sfx:${hit.kit}:${c.key}` : `sfx:${c.key}`;
   ledger.add({ id, type: "sfx", path: rel(hit.path), source: hit.provider, license: hit.kit ? "MIT code (mgaudio); VCSL samples CC0" : "HyperFrames bundled SFX library", description: hit.description });
   const duration = hit.duration ?? Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", hit.path]).trim());
   // The sound's sync point (transient, whoosh peak, riser end) lands on the visual time.
   const placed = placeCue(c, hit);
   if (placed.clamped) warnings.push(`sfx "${c.key}" at ${c.at}s: sync point before 0 — clamped`);
-  sfx.push({ at: placed.at, visualAt: placed.visualAt, key: c.key, path: rel(hit.path), gainDb: placed.gainDb, duration: round(duration, 3) });
+  const m = materials[c.key] || {};
+  sfx.push({
+    at: placed.at,
+    visualAt: placed.visualAt,
+    key: c.key,
+    path: rel(hit.path),
+    gainDb: round(placed.gainDb + (n ? velocityDb(c.key, n) : 0), 2),
+    duration: round(duration, 3),
+    // Space in the mix (pipeline/mix.py): room send and pan; the cue's own values win over the material's.
+    ...(c.send ?? m.send) != null && { send: c.send ?? m.send },
+    ...(c.pan ?? m.pan) != null && { pan: c.pan ?? m.pan },
+  });
 }
 
 // ---------- music ----------

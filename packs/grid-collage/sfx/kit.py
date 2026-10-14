@@ -27,23 +27,51 @@ def level(data):
     g = min(g, 10 ** (-1 / 20) / max(1e-9, np.abs(y).max()))                    # peak ≤ −1 dBFS
     return (y * g).T
 
+def take(sound, dur=None):
+    """Optionally cut a sound to `dur` s with a 15 ms fade (a short 'tack' from a full sticker slap)."""
+    d = np.asarray(sound.data)
+    if dur:
+        n = int(dur * 48000)
+        d = d[..., :n].copy()
+        f = int(0.015 * 48000)
+        d[..., -f:] *= np.linspace(1, 0, f)
+    return d
+
+
+# key: (description, [take, take, …]) — several takes per material, round-robined by assets.mjs ("variants"),
+# so a run of labels never fires the identical sample twice. Paper materials only: no raw sines (a falling-sine
+# "mouth pop" on every label read as a chiptune).
 KIT = {
-    'slap': ('cut-out slapped onto the page', sfx.sticker_slap),
-    'flip': ('card flip (page turn)', lambda: sfx.paper(kind='flip', dur=0.45)),
-    'rustle': ('paper rustle', lambda: sfx.paper(kind='rustle', dur=0.5)),
-    'pop': ('paper pop', lambda: sfx.pop(kind='mouth')),
-    'punch': ('fist punch impact', lambda: sfx.impact(kind='punch', size=0.8)),
-    'click': ('button press click', lambda: sfx.click(kind='mech')),
-    'swish': ('hand swish in', lambda: sfx.swish(dur=0.22)),
-    'sparkle': ('yellow sparks', lambda: sfx.sparkle(dur=0.6, density=20)),
-    'tap': ('finger tap', lambda: sfx.tick(kind='wood')),
-    'stamp': ('rubber stamp', lambda: sfx.stamp(kind='rubber')),
+    'pop': ('label tacked onto the page (short sticker contact)', [lambda s=s: take(sfx.sticker_slap(seed=s), 0.14) for s in (1, 2, 3)]),
+    'slap': ('cut-out slapped onto the page', [lambda s=s: take(sfx.sticker_slap(seed=s)) for s in (4, 5, 6)]),
+    'flip': ('card flip (page turn)', [lambda s=s: take(sfx.paper(kind='flip', dur=0.45, seed=s)) for s in (1, 2, 3)]),
+    'rustle': ('paper rustle', [lambda s=s: take(sfx.paper(kind='rustle', dur=0.4, seed=s)) for s in (1, 2, 3)]),
+    'slide': ('sheet sliding over paper', [lambda s=s: take(sfx.paper(kind='slide', dur=0.35, seed=s)) for s in (1, 2)]),
+    'tape': ('tape strip pulled and pressed', [lambda s=s: take(sfx.tape_rip(dur=0.35, seed=s)) for s in (1, 2)]),
+    'snip': ('scissor snip', [lambda s=s: take(sfx.scissors(seed=s)) for s in (1, 2)]),
+    'peel': ('sticker peeled off', [lambda s=s: take(sfx.sticker_peel(seed=s)) for s in (1, 2)]),
+    'punch': ('fist punch impact', [lambda: take(sfx.impact(kind='punch', size=0.8))]),
+    'click': ('button press click', [lambda: take(sfx.click(kind='mech'))]),
+    'swish': ('hand swish in', [lambda s=s: take(sfx.swish(dur=0.22, seed=s)) for s in (1, 2)]),
+    'sparkle': ('yellow sparks', [lambda: take(sfx.sparkle(dur=0.6, density=20))]),
+    'tap': ('finger tap', [lambda: take(sfx.tick(kind='wood'))]),
+    'stamp': ('rubber stamp', [lambda: take(sfx.stamp(kind='rubber'))]),
 }
+SYNC = {'pop': 0.0, 'slap': 0.0, 'stamp': 0.0}
 index = []
-for key, (desc, make) in KIT.items():
-    s = make()
-    f = f'grid-collage-{key}.wav'
-    write(os.path.join(HERE, f), level(s.data))
-    index.append({'key': key, 'file': f, 'sync': round(float(s.sync), 4), 'gainOffsetDb': 0, 'description': f'{desc} (mgaudio)'})
+for f in os.listdir(HERE):
+    if f.startswith('grid-collage-') and f.endswith('.wav'):
+        os.remove(os.path.join(HERE, f))
+for key, (desc, takes) in KIT.items():
+    files = []
+    for i, make in enumerate(takes):
+        f = f'grid-collage-{key}.wav' if i == 0 else f'grid-collage-{key}-{i + 1}.wav'
+        write(os.path.join(HERE, f), level(make()))
+        files.append(f)
+    probe = {'punch': sfx.impact(kind='punch', size=0.8), 'swish': sfx.swish(dur=0.22, seed=1), 'flip': sfx.paper(kind='flip', dur=0.45, seed=1)}.get(key)
+    entry = {'key': key, 'file': files[0], 'sync': round(float(probe.sync), 4) if probe is not None else SYNC.get(key, 0.0), 'gainOffsetDb': 0, 'description': f'{desc} (mgaudio)'}
+    if len(files) > 1:
+        entry['variants'] = files[1:]
+    index.append(entry)
 json.dump(index, open(os.path.join(HERE, 'index.json'), 'w'), indent=1)
-print(f'{len(index)} sounds:', ', '.join(f"{i['key']} (sync {i['sync']}s)" for i in index))
+print(f'{len(index)} materials, {sum(1 + len(i.get("variants", [])) for i in index)} takes:', ', '.join(f"{i['key']}×{1 + len(i.get('variants', []))}" for i in index))

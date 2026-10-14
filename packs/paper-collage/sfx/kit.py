@@ -27,6 +27,15 @@ def level(data):
     g = min(g, 10 ** (-1 / 20) / max(1e-9, np.abs(y).max()))                    # peak ≤ −1 dBFS
     return (y * g).T
 
+class tack:
+    """First 0.14 s of a sound with a 15 ms fade: the 'tack' of a sticker without its thump tail."""
+    def __init__(self, s, dur=0.14):
+        d = np.asarray(s.data)[..., :int(dur * 48000)].copy()
+        f = int(0.015 * 48000)
+        d[..., -f:] *= np.linspace(1, 0, f)
+        self.data, self.sync = d, s.sync
+
+
 KIT = {
     'slap': ('paper piece slapped onto the page', sfx.sticker_slap),
     'scissors': ('scissor snip', sfx.scissors),
@@ -34,7 +43,8 @@ KIT = {
     'rustle': ('paper rustle', lambda: sfx.paper(kind='rustle', dur=0.5)),
     'flip': ('page flip', lambda: sfx.paper(kind='flip', dur=0.6)),
     'crumple': ('paper crumple', lambda: sfx.paper(kind='crumple', dur=0.6)),
-    'pop': ('paper pop', lambda: sfx.pop(kind='mouth')),
+    # A short sticker contact, not the falling-sine 'mouth' pop (a raw sine on every label read as a chiptune).
+    'pop': ('label tacked onto the page', lambda: tack(sfx.sticker_slap(seed=1))),
     'crackle': ('vinyl crackle', lambda: sfx.vinyl(dur=0.8)),
 }
 index = []
@@ -43,5 +53,16 @@ for key, (desc, make) in KIT.items():
     f = f'paper-collage-{key}.wav'
     write(os.path.join(HERE, f), level(s.data))
     index.append({'key': key, 'file': f, 'sync': round(float(s.sync), 4), 'gainOffsetDb': 0, 'description': f'{desc} (mgaudio)'})
+# Extra takes (round-robined by assets.mjs) so a run of labels / pieces never repeats one sample.
+VARIANTS = {}
+for key, makes in {'pop': [lambda: tack(sfx.sticker_slap(seed=2)), lambda: tack(sfx.sticker_slap(seed=3))],
+                   'slap': [lambda: sfx.sticker_slap(seed=5), lambda: sfx.sticker_slap(seed=6)],
+                   'rustle': [lambda: sfx.paper(kind='rustle', dur=0.5, seed=2)]}.items():
+    entry = next(i for i in index if i['key'] == key)
+    entry['variants'] = []
+    for n, make in enumerate(makes, 2):
+        f = f'paper-collage-{key}-{n}.wav'
+        write(os.path.join(HERE, f), level(make().data))
+        entry['variants'].append(f)
 json.dump(index, open(os.path.join(HERE, 'index.json'), 'w'), indent=1)
 print(f'{len(index)} sounds:', ', '.join(f"{i['key']} (sync {i['sync']}s)" for i in index))

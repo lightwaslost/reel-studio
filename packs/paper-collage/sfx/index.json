@@ -4,7 +4,11 @@
   "file": "paper-collage-slap.wav",
   "sync": 0.0,
   "gainOffsetDb": 0,
-  "description": "paper piece slapped onto the page (mgaudio)"
+  "description": "paper piece slapped onto the page (mgaudio)",
+  "variants": [
+   "paper-collage-slap-2.wav",
+   "paper-collage-slap-3.wav"
+  ]
  },
  {
   "key": "scissors",
@@ -25,7 +29,10 @@
   "file": "paper-collage-rustle.wav",
   "sync": 0.0,
   "gainOffsetDb": 0,
-  "description": "paper rustle (mgaudio)"
+  "description": "paper rustle (mgaudio)",
+  "variants": [
+   "paper-collage-rustle-2.wav"
+  ]
  },
  {
   "key": "flip",
@@ -46,7 +53,11 @@
   "file": "paper-collage-pop.wav",
   "sync": 0.0,
   "gainOffsetDb": 0,
-  "description": "paper pop (mgaudio)"
+  "description": "label tacked onto the page (mgaudio)",
+  "variants": [
+   "paper-collage-pop-2.wav",
+   "paper-collage-pop-3.wav"
+  ]
  },
  {
   "key": "crackle",

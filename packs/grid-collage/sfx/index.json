@@ -1,31 +1,87 @@
 [
  {
+  "key": "pop",
+  "file": "grid-collage-pop.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "label tacked onto the page (short sticker contact) (mgaudio)",
+  "variants": [
+   "grid-collage-pop-2.wav",
+   "grid-collage-pop-3.wav"
+  ]
+ },
+ {
   "key": "slap",
   "file": "grid-collage-slap.wav",
   "sync": 0.0,
   "gainOffsetDb": 0,
-  "description": "cut-out slapped onto the page (mgaudio)"
+  "description": "cut-out slapped onto the page (mgaudio)",
+  "variants": [
+   "grid-collage-slap-2.wav",
+   "grid-collage-slap-3.wav"
+  ]
  },
  {
   "key": "flip",
   "file": "grid-collage-flip.wav",
   "sync": 0.0,
   "gainOffsetDb": 0,
-  "description": "card flip (page turn) (mgaudio)"
+  "description": "card flip (page turn) (mgaudio)",
+  "variants": [
+   "grid-collage-flip-2.wav",
+   "grid-collage-flip-3.wav"
+  ]
  },
  {
   "key": "rustle",
   "file": "grid-collage-rustle.wav",
   "sync": 0.0,
   "gainOffsetDb": 0,
-  "description": "paper rustle (mgaudio)"
+  "description": "paper rustle (mgaudio)",
+  "variants": [
+   "grid-collage-rustle-2.wav",
+   "grid-collage-rustle-3.wav"
+  ]
  },
  {
-  "key": "pop",
-  "file": "grid-collage-pop.wav",
+  "key": "slide",
+  "file": "grid-collage-slide.wav",
   "sync": 0.0,
   "gainOffsetDb": 0,
-  "description": "paper pop (mgaudio)"
+  "description": "sheet sliding over paper (mgaudio)",
+  "variants": [
+   "grid-collage-slide-2.wav"
+  ]
+ },
+ {
+  "key": "tape",
+  "file": "grid-collage-tape.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "tape strip pulled and pressed (mgaudio)",
+  "variants": [
+   "grid-collage-tape-2.wav"
+  ]
+ },
+ {
+  "key": "snip",
+  "file": "grid-collage-snip.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "scissor snip (mgaudio)",
+  "variants": [
+   "grid-collage-snip-2.wav"
+  ]
+ },
+ {
+  "key": "peel",
+  "file": "grid-collage-peel.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "sticker peeled off (mgaudio)",
+  "variants": [
+   "grid-collage-peel-2.wav"
+  ]
  },
  {
   "key": "punch",
@@ -46,7 +102,10 @@
   "file": "grid-collage-swish.wav",
   "sync": 0.121,
   "gainOffsetDb": 0,
-  "description": "hand swish in (mgaudio)"
+  "description": "hand swish in (mgaudio)",
+  "variants": [
+   "grid-collage-swish-2.wav"
+  ]
  },
  {
   "key": "sparkle",
