@@ -121,10 +121,12 @@
     }
     c.restore(); void u;
   }
-  function isolate(c, bb, k) {                               // everything but the subject sinks into a dim wash
+  // everything but the subject sinks into a dim wash — only down to `bottom` (the caption band in split layouts),
+  // so the face print and captions are never dimmed (the face stays clean video).
+  function isolate(c, bb, k, bottom = H) {
     if (k < 0) return;
     const a = [0.22, 0.42, 0.52][Math.min(k, 2)], pad = 26;
-    c.save(); c.fillStyle = `rgba(36,30,24,${a})`; c.beginPath(); c.rect(0, 0, W, H);
+    c.save(); c.fillStyle = `rgba(36,30,24,${a})`; c.beginPath(); c.rect(0, 0, W, bottom);
     const x = bb.x - pad, y = bb.y - pad, w = bb.w + pad * 2, h = bb.h + pad * 2, r = 30;
     c.moveTo(x + r, y); c.arcTo(x, y, x, y + h, r); c.arcTo(x, y + h, x + w, y + h, r); c.arcTo(x + w, y + h, x + w, y, r); c.arcTo(x + w, y, x, y, r); c.closePath();
     c.fill('evenodd'); c.restore();

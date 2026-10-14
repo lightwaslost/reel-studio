@@ -114,6 +114,7 @@ export async function compose(api) {
     themeSwitches,
     capStyles: L.captionStyles,
     facePos: sb.face?.objectPosition || null,
+    defaultPos: L.faceObjectPosition,
   };
   const capStyle = L.captionStyles?.[first.cap.style || (first.cap.pill ? "pill" : "plain")] || { size: 58, bg: "rgba(0,0,0,0)", ink: "var(--capInk)" };
 
@@ -127,7 +128,7 @@ export async function compose(api) {
 <style>
 ${faces.join("\n")}
 :root{${tokens}--zoomOrigin:${sb.face?.zoomOrigin || L.faceZoomOrigin};}
-#face{--faceObj:${sb.face?.objectPosition || first.face.pos || L.faceObjectPosition};}
+#face{--faceObj:${layouts[0].pos || sb.face?.objectPosition || first.face.pos || L.faceObjectPosition};}
 #caps{--capBg:${capStyle.bg};--capInk2:${capStyle.ink};--capSize:${capStyle.size}px;}
 body{margin:0;background:${T.bg};}
 #caps{left:${L.captionBox.x}px;width:${L.captionBox.w}px;top:${first.cap.y}px;}

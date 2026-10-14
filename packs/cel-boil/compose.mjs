@@ -12,7 +12,7 @@ export async function compose(api) {
   const { layouts, layoutAt } = layoutTimeline(api, pack.layoutDefaults);
 
   const chunks = chunkCaptions(words, { maxWords: pack.pacing.captionMaxWords, maxSec: pack.pacing.captionMaxSeconds, layoutAt, glueShort: true });
-  const caps = captionsHtml(chunks, api, { cls: (c) => layoutAt(c[0].start) });
+  const caps = captionsHtml(chunks, api, { cls: (c) => layoutAt(c[0].start), cuts: layouts.map((l) => l.at) });
 
   // tag each chapter with its layout so its canvas gets the right height
   let chapters = api.chaptersHtml;

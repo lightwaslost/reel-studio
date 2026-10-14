@@ -122,7 +122,7 @@
       const cx = z.x + z.w * (row.x ?? 0.5), cy = z.y + z.h * (row.y ?? 0.52), rot = (row.rot ?? (P.hash(id, 3) * 2 - 1) * 6) * DEG;
       // emphasis may be one move or several (e.g. ["isolate", "arrow"]) on the same cue
       const em = [].concat(row.emphasis || []), bb = { x: cx - piece.width / 2, y: cy - piece.height / 2, w: piece.width, h: piece.height }, ek = emK(t, box, row, at);
-      if (em.includes('isolate')) M.isolate(c, bb, ek);
+      if (em.includes('isolate')) M.isolate(c, bb, ek, row.full ? undefined : 1000);
       if (em.includes('burst')) M.burst(c, bb, ek, id);
       const push = em.includes('push') ? M.pushScale(ek) : 1;
       slapPiece(c, piece, cx, cy, rot, e, id, t, push, em.includes('push') ? M.pushGhosts(ek) : []);
@@ -302,7 +302,7 @@
         const id = seedOf(it.name) + 17 * i, rot = (P.hash(id, 3) * 2 - 1) * 5 * DEG, img = st.stickers[i];
         const bb = { x: x - st.cw / 2, y: y - st.ch / 2, w: st.cw, h: st.ch + 70 }; boxes[i] = bb;
         const hit = i === ei && ek >= 0;
-        if (hit && row.emphasis === 'isolate') M.isolate(c, bb, ek);
+        if (hit && row.emphasis === 'isolate') M.isolate(c, bb, ek, row.full ? undefined : 1000);
         if (hit && row.emphasis === 'burst') M.burst(c, bb, ek, id);
         const push = hit && row.emphasis === 'push' ? M.pushScale(ek) : 1;
         slapPiece(c, img, x, y, rot, e, id, t, push, hit && row.emphasis === 'push' ? M.pushGhosts(ek) : []);

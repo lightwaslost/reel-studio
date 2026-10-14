@@ -12,7 +12,7 @@ export function packFontFaces(api) {
     for (const [w, f] of Object.entries(role.files || {})) {
       const name = path.basename(f);
       fs.copyFileSync(path.join(api.packDir, f), path.join(api.out, "assets", "fonts", name));
-      out.push(`@font-face{font-family:"${role.family}";font-weight:${w};font-style:normal;src:url("assets/fonts/${name}") format("woff2");}`);
+      out.push(`@font-face{font-family:"${role.family}";font-weight:${w};font-style:${role.style || "normal"};src:url("assets/fonts/${name}") format("woff2");}`);
     }
   }
   return out.join("\n");
@@ -76,13 +76,16 @@ export function chunkCaptions(words, { maxWords = 6, maxSec = 2.6, minClause = 4
 
 // Timed caption divs. Each chunk holds until the next starts (max `tail` s after its last word).
 // `cls(chunk)` may add per-chunk classes (e.g. the layout name, so CSS can position it per layout).
-export function captionsHtml(chunks, api, { tail = 0.4, emphasis = api.sb.emphasis || [], cls = () => "" } = {}) {
+// `cuts` (layout switch times, e.g. layoutTimeline().layouts.map(l => l.at)) stop a caption from holding past a
+// layout switch into a layout where its band sits on the face or a graphic.
+export function captionsHtml(chunks, api, { tail = 0.4, emphasis = api.sb.emphasis || [], cls = () => "", cuts = [] } = {}) {
   const { D, esc, norm, round } = api;
   const accent = new Set(emphasis.map(norm));
   return chunks
     .map((c, k) => {
       const start = c[0].start;
-      const end = Math.min(chunks[k + 1]?.[0].start ?? D, c.at(-1).end + tail, D);
+      const cut = cuts.find((t) => t > start + 0.05) ?? D;
+      const end = Math.min(chunks[k + 1]?.[0].start ?? D, c.at(-1).end + tail, D, cut);
       const text = c.map((w) => (accent.has(norm(w.text)) ? `<em>${esc(w.text)}</em>` : esc(w.text))).join(" ");
       return `<div class="cap clip ${cls(c)}" id="cap-${k}" data-start="${round(start, 3)}" data-duration="${round(end - start, 3)}" data-track-index="3">${text}</div>`;
     })

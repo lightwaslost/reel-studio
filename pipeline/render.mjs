@@ -39,7 +39,8 @@ const dest = path.join(out, preview ? "preview.mp4" : "final.mp4");
 const audioFile = path.join(dir, "audio.json");
 const music = fs.existsSync(audioFile) ? readJson(audioFile).music : null;
 const dur = Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", raw]).trim());
-const loud = "loudnorm=I=-14:TP=-1:LRA=11";
+// loudnorm alone can overshoot −1 dBTP on transients (one pack hit −0.07): limit at 4× oversampling after it.
+const loud = "loudnorm=I=-14:TP=-1:LRA=11,aresample=192000,alimiter=limit=0.84:attack=1:release=50:level=false,aresample=48000";
 const inputs = ["-i", raw];
 let graph;
 if (music) {

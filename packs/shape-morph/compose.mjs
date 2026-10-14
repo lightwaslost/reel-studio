@@ -10,7 +10,7 @@ export async function compose(api) {
   const L = pack.layout;
   const { layouts, layoutAt } = layoutTimeline(api, pack.layoutDefaults);
   const chunks = chunkCaptions(words, { maxWords: pack.pacing.captionMaxWords, maxSec: pack.pacing.captionMaxSeconds, layoutAt, glueShort: true });
-  const caps = captionsHtml(chunks, api, { cls: (c) => layoutAt(c[0].start) });
+  const caps = captionsHtml(chunks, api, { cls: (c) => layoutAt(c[0].start), cuts: layouts.map((l) => l.at) });
   const tokens = Object.entries(pack.theme).map(([k, v]) => `--${k}:${v};`).join("");
   const capCss = Object.entries(L.layouts).map(([name, g]) => `.cap.${name}{top:${g.capTop}px;}`).join("");
   const css = `${fontFaces}
