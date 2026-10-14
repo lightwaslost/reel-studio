@@ -65,3 +65,31 @@ voice). Verify by rendering a slice with the voice muted (ANALYSIS.md §4). Musi
 - **Logos**: Wikidata rate-limits bursts; provide `wikidata` names for ambiguous brands and `domain` as fallback.
   Shin-Etsu has no logo on Wikidata (monogram).
 - **Faceless packs** still need the voice: the kit's `page(api, { faceless: true })` keeps `#voice`.
+
+## 7. Engine packs (MG styles lifted from mg-styles-15)
+Packs converted from `references/mg-styles-15` (see `references/mg-convert.md` once written; spec
+`docs/specs/2026-10-14-mg-style-packs-design.md`; working example `packs/pixel-quest`).
+- `"engine": true` in pack.json → `page()` loads `pipeline/lib/mg-engine.js` + `packs/<p>/engine/*.js` (file-name
+  order, classic scripts) + `engine/assets/**` into `build/assets/mg/` (`MG.url(file)` → that path).
+- Register scenes: `MG.scene(name, { ctx: "2d"|"webgl2"|"svg", preload: async (MG) => state, draw(target, t, row, box, state) })`.
+  `draw` must render the WHOLE frame from `t` alone (seeded random only; `MG.steps(t, fps)` for stepped motion).
+  `preload` loads images/JSON/fonts (`document.fonts.load`) — the film sources use top-level `await`/`fetch`,
+  which classic scripts can't: move all of it into `preload`.
+- Components emit `<canvas class="mg" data-mg-scene="…" data-mg-row="${esc(JSON.stringify(row))}">` (double-quoted,
+  escaped — rows contain apostrophes). Never `data-start`: HyperFrames treats it as a clip. Without
+  `data-mg-start/end` the canvas spans its chapter's window and `box.start` = chapter start, so a scene can open
+  before the row's `at` and land its key moment on `at − box.start`.
+- Size the framebuffer from the box (`box.h * IW / box.w`), not a fixed `internal`, so split panels and full
+  frames share one scene.
+- `hyperframes check` does NOT see errors thrown inside hf-seek handlers. The shim paints a broken scene magenta;
+  `render.mjs` snapshots every MG window first and refuses to render if it finds magenta (`pipeline/lib/mg-gate.mjs`).
+  During development, `snapshot --at …` inside each window is the fastest check.
+- Determinism holds: snapshots seeked in reverse order are pixel-identical (PSNR ∞) to forward order.
+- Layout defaults go in `pack.layoutDefaults` and compose.mjs passes them to `layoutTimeline` — assets.mjs reads
+  the same object for the music, so segments match what renders.
+- Sound: `sfx/kit.py` (run with `vendor/mgaudio/.venv/bin/python`) renders the pack's one-shots and levels each to
+  −16 LUFS max short-term, peak ≤ −1 dBFS (the HyperFrames library is inconsistent: pop −21, whoosh −15,
+  impact −4). Name files `<pack>-<key>.wav` (build copies cues by basename). `sound.music.generate` gives a
+  per-reel mgaudio bed; music-gen opens the bus filter/level on high-energy layouts (recipes alone stay flat).
+  Sound names per style: `vendor/mgaudio/mgaudio/recipes/__init__.py` → STYLES; functions in `sfx.py`, `chip.py`.
+- Render cost: the probe (two simple scenes, 101 s, 540p preview) took 217 s; pixel-quest numbers in its REFERENCE.md.
