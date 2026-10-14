@@ -10,7 +10,7 @@
     "build": "node pipeline/build.mjs",
     "render": "node pipeline/render.mjs",
     "stills": "node pipeline/stills.mjs",
-    "test": "node --test pipeline/test/",
+    "test": "node --test pipeline/test/*.test.mjs",
     "setup:audio": "bash vendor/mgaudio/setup.sh"
   },
   "engines": {
