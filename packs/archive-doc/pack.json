@@ -136,25 +136,60 @@
         "key": "stamp",
         "gainDb": -10
       },
-      "stamp": {
-        "key": "stamp",
-        "gainDb": -7
+      "map": {
+        "key": "pen",
+        "gainDb": -10
       },
       "image": {
         "key": "shutter",
         "gainDb": -11
       },
+      "stat": {
+        "key": "hit",
+        "gainDb": -9
+      },
+      "checklist": {
+        "key": "typing",
+        "gainDb": -11
+      },
+      "chain": {
+        "key": "pen",
+        "gainDb": -10
+      },
+      "title": {
+        "key": "pen",
+        "gainDb": -11
+      },
+      "clipping": {
+        "key": "typing",
+        "gainDb": -11
+      },
+      "stamp": {
+        "key": "stamp",
+        "gainDb": -7
+      },
       "boxes": {
         "key": "hit",
         "gainDb": -10
+      },
+      "comment": {
+        "key": "stamp",
+        "gainDb": -8
       }
     }
   },
   "components": [
     "logos",
-    "boxes",
+    "map",
+    "image",
+    "stat",
+    "checklist",
+    "chain",
+    "title",
+    "clipping",
     "stamp",
-    "image"
+    "boxes",
+    "comment"
   ],
   "gallery": {
     "tagline": "One line a creator would understand.",

@@ -6,14 +6,23 @@
 // the face) < captions.
 import fs from "node:fs";
 import path from "node:path";
-import { captionsHtml, chunkCaptions, layoutTimeline, page } from "../../pipeline/lib/compose-kit.mjs";
+import { chunkCaptions, layoutTimeline, page } from "../../pipeline/lib/compose-kit.mjs";
 
 export async function compose(api) {
   const { sb, pack, words, fontFaces, D } = api;
   const L = pack.layout;
   const { layouts, layoutAt } = layoutTimeline(api, pack.layoutDefaults);
   const chunks = chunkCaptions(words, { maxWords: pack.pacing.captionMaxWords, maxSec: pack.pacing.captionMaxSeconds, layoutAt, glueShort: true });
-  const caps = captionsHtml(chunks, { ...api, sb: { ...sb, emphasis: [] } }, { cls: (c) => layoutAt(c[0].start) });
+  // Captions end at the next layout switch at the latest: the kit's captionsHtml holds a caption until the next one
+  // starts, which carried a split-band caption into the face layout (over the face) for a beat at 28.2 s.
+  const switches = layouts.map((l) => l.at);
+  const nextSwitch = (t) => switches.find((s) => s > t + 1e-3) ?? D;
+  const caps = chunks
+    .map((c, k) => {
+      const start = c[0].start, end = Math.min(chunks[k + 1]?.[0].start ?? D, c.at(-1).end + 0.4, D, nextSwitch(start));
+      return `<div class="cap clip ${layoutAt(start)}" id="cap-${k}" data-start="${api.round(start, 3)}" data-duration="${api.round(end - start, 3)}" data-track-index="3">${c.map((w) => api.esc(w.text)).join(" ")}</div>`;
+    })
+    .join("\n");
 
   // own @font-face (the kit's helper writes every face as style normal; Instrument Serif needs its italic face)
   const faces = [];

@@ -135,16 +135,23 @@
   function stamp(c, text, x, y, t, t0, { size = 92, rot = -0.08, color = RED, sub = null } = {}) {
     const st = ST(t); if (st < t0) return false;
     const k = K(t) - Math.round(t0 * FPS), s = k === 0 ? 1.35 : k === 1 ? 0.97 : 1, a = k === 0 ? 0.55 : 0.92;
-    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.globalAlpha = a;
-    c.font = `${size}px ${F.type}`; const w = c.measureText(text).width + size * 0.8, h = size * (sub ? 1.95 : 1.45);
-    c.strokeStyle = color; c.fillStyle = color; c.lineWidth = 7; c.strokeRect(-w / 2, -h / 2, w, h); c.lineWidth = 2.5; c.strokeRect(-w / 2 + 12, -h / 2 + 12, w - 24, h - 24);
-    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, sub ? -size * 0.18 : 4);
-    if (sub) { c.font = `${size * 0.32}px ${F.type}`; c.fillText(sub, 0, size * 0.55); }
-    // distress: knock paper-coloured specks out of the ink (fixed pattern, so it doesn't crawl)
-    c.globalCompositeOperation = 'destination-out'; c.globalAlpha = 0.85; const r = rng(77);
-    for (let i = 0; i < 260; i++) { c.beginPath(); c.arc((r() - 0.5) * w, (r() - 0.5) * h, r() * 3.2, 0, 2 * PI); c.fill(); }
-    c.restore(); return true;
+    // the stamp is inked on its own sheet (distress knocks holes in the ink only, never in what's underneath)
+    const key = text + '|' + sub + '|' + size + '|' + color;
+    if (!stampCache.has(key)) {
+      const m = off(10, 10).getContext('2d'); m.font = `${size}px ${F.type}`;
+      const w = m.measureText(text).width + size * 0.8, h = size * (sub ? 1.95 : 1.45), cv = off(w + 20, h + 20), x2 = cv.getContext('2d');
+      x2.translate(cv.width / 2, cv.height / 2); x2.font = `${size}px ${F.type}`;
+      x2.strokeStyle = color; x2.fillStyle = color; x2.lineWidth = 7; x2.strokeRect(-w / 2, -h / 2, w, h); x2.lineWidth = 2.5; x2.strokeRect(-w / 2 + 12, -h / 2 + 12, w - 24, h - 24);
+      x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.fillText(text, 0, sub ? -size * 0.18 : 4);
+      if (sub) { x2.font = `${size * 0.32}px ${F.type}`; x2.fillText(sub, 0, size * 0.55); }
+      x2.globalCompositeOperation = 'destination-out'; x2.globalAlpha = 0.85; const r = rng(77);
+      for (let i = 0; i < 260; i++) { x2.beginPath(); x2.arc((r() - 0.5) * w, (r() - 0.5) * h, r() * 3.2, 0, 2 * PI); x2.fill(); }
+      stampCache.set(key, cv);
+    }
+    const cv = stampCache.get(key);
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.globalAlpha = a; c.drawImage(cv, -cv.width / 2, -cv.height / 2); c.restore(); return true;
   }
+  const stampCache = new Map();
 
   // ---------------------------------------------------------------- archival photo treatment (cached per image)
   // B&W with film contrast, slight lift, halftone-ish screen; `isolate` keeps colour inside a circle (u, v, r in 0..1).
@@ -187,7 +194,92 @@
     x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, w, h); return c;
   }
 
+
+  // ---------------------------------------------------------------- line art: ink drawings that draw on (stepped) + red pulses
+  // Drawings are polylines in unit space (0..1). drawArt reveals them by cumulative length over `steps` steps from t0.
+  const ART = {
+    chip: (() => { const P = [];
+      P.push([[0.25, 0.25], [0.75, 0.25], [0.75, 0.75], [0.25, 0.75], [0.25, 0.25]]);
+      P.push([[0.37, 0.37], [0.63, 0.37], [0.63, 0.63], [0.37, 0.63], [0.37, 0.37]]);
+      for (let i = 0; i < 6; i++) { const u = 0.3 + i * 0.08;
+        P.push([[u, 0.25], [u, 0.15], [u + (i - 2.5) * 0.04, 0.06]]); P.push([[u, 0.75], [u, 0.85], [u - (i - 2.5) * 0.04, 0.94]]);
+        P.push([[0.25, u], [0.15, u], [0.06, u + (i - 2.5) * 0.04]]); P.push([[0.75, u], [0.85, u], [0.94, u - (i - 2.5) * 0.04]]); }
+      P.push([[0.41, 0.45], [0.59, 0.45]]); P.push([[0.41, 0.5], [0.59, 0.5]]); P.push([[0.41, 0.55], [0.52, 0.55]]);
+      return { paths: P, pulse: 'traces' }; })(),
+    machine: { paths: [
+      [[0.08, 0.92], [0.92, 0.92]], [[0.12, 0.92], [0.12, 0.68], [0.88, 0.68], [0.88, 0.92]],
+      [[0.12, 0.68], [0.12, 0.34], [0.3, 0.34], [0.3, 0.68]], [[0.7, 0.68], [0.7, 0.34], [0.88, 0.34], [0.88, 0.68]],
+      [[0.32, 0.08], [0.68, 0.08], [0.68, 0.18], [0.32, 0.18], [0.32, 0.08]],
+      [[0.42, 0.18], [0.42, 0.62]], [[0.58, 0.18], [0.58, 0.62]],
+      [[0.38, 0.28], [0.62, 0.28]], [[0.38, 0.38], [0.62, 0.38]], [[0.38, 0.48], [0.62, 0.48]], [[0.4, 0.62], [0.6, 0.62]],
+      [[0.34, 0.66], [0.66, 0.66]], [[0.16, 0.42], [0.26, 0.42]], [[0.16, 0.5], [0.26, 0.5]], [[0.74, 0.42], [0.84, 0.42]], [[0.74, 0.5], [0.84, 0.5]],
+    ], pulse: 'beam' },
+    tower: { paths: [
+      [[0.5, 0.08], [0.32, 0.92]], [[0.5, 0.08], [0.68, 0.92]], [[0.42, 0.4], [0.58, 0.4]], [[0.38, 0.58], [0.62, 0.58]], [[0.35, 0.75], [0.65, 0.75]],
+      [[0.42, 0.4], [0.62, 0.58]], [[0.58, 0.4], [0.38, 0.58]], [[0.38, 0.58], [0.65, 0.75]], [[0.62, 0.58], [0.35, 0.75]], [[0.25, 0.92], [0.75, 0.92]],
+    ], pulse: 'waves' },
+  };
+  function polyLen(p) { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return L; }
+  function drawArt(c, name, x, y, w, h, t, t0, { steps = 8, lw = 4, color = INK, pulse = true } = {}) {
+    const art = ART[name]; if (!art || ST(t) < t0) return;
+    const k = K(t) - Math.round(t0 * FPS), u = clamp((k + 1) / steps), total = art.paths.reduce((a, p) => a + polyLen(p), 0);
+    let budget = u * total;
+    c.save(); c.strokeStyle = color; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round';
+    for (const p of art.paths) { if (budget <= 0) break; c.beginPath(); c.moveTo(x + p[0][0] * w, y + p[0][1] * h);
+      for (let i = 1; i < p.length; i++) { const seg = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+        if (budget >= seg) { c.lineTo(x + p[i][0] * w, y + p[i][1] * h); budget -= seg; }
+        else { const f = budget / seg; c.lineTo(x + (p[i - 1][0] + (p[i][0] - p[i - 1][0]) * f) * w, y + (p[i - 1][1] + (p[i][1] - p[i - 1][1]) * f) * h); budget = 0; break; } }
+      c.stroke(); }
+    if (pulse && u >= 1) {
+      const ph = K(t) % 6; c.strokeStyle = RED; c.fillStyle = RED;
+      if (art.pulse === 'waves') for (let r = 0; r < 3; r++) { const rr = (0.08 + ((ph + r * 2) % 6) * 0.05) * w; c.globalAlpha = 1 - ((ph + r * 2) % 6) / 6; c.lineWidth = lw * 1.4;
+        for (const sd of [-1, 1]) { c.beginPath(); c.arc(x + 0.5 * w, y + 0.12 * h, rr, sd < 0 ? Math.PI * 0.8 : -Math.PI * 0.2, sd < 0 ? Math.PI * 1.2 : Math.PI * 0.2); c.stroke(); } }
+      else if (art.pulse === 'beam') { c.globalAlpha = 0.9; for (let i = 0; i < 3; i++) { const v = 0.2 + (((ph + i * 2) % 6) / 6) * 0.42; c.fillRect(x + 0.47 * w, y + v * h, 0.06 * w, 0.03 * h); } }
+      else if (art.pulse === 'traces') { for (let i = 0; i < 4; i++) { const p = art.paths[2 + ((i * 7 + Math.floor(K(t) / 6)) % (art.paths.length - 5))], f = (ph / 6), j = Math.min(p.length - 2, Math.floor(f * (p.length - 1))), g = f * (p.length - 1) - j;
+        c.beginPath(); c.arc(x + (p[j][0] + (p[j + 1][0] - p[j][0]) * g) * w, y + (p[j][1] + (p[j + 1][1] - p[j][1]) * g) * h, lw * 1.6, 0, 2 * PI); c.fill(); } }
+    }
+    c.restore();
+  }
+
+  // ---------------------------------------------------------------- gilded frame (ornate gilt moulding, procedural)
+  function gilt(c, x, y, w, h, { b = 46 } = {}) {
+    c.save();
+    c.fillStyle = 'rgba(30,18,6,0.38)'; c.fillRect(x - b + 14, y - b + 22, w + b * 2, h + b * 2);
+    const g = c.createLinearGradient(x - b, y - b, x + w + b, y + h + b);
+    g.addColorStop(0, '#6e4f17'); g.addColorStop(0.18, '#e9c66e'); g.addColorStop(0.35, '#a37a2a'); g.addColorStop(0.55, '#f3dc8e'); g.addColorStop(0.75, '#8a6420'); g.addColorStop(1, '#d9b259');
+    c.fillStyle = g; c.fillRect(x - b, y - b, w + b * 2, h + b * 2);
+    // mouldings: dark grooves + light ridges
+    const ring = (o, col, lw) => { c.strokeStyle = col; c.lineWidth = lw; c.strokeRect(x - b + o, y - b + o, w + (b - o) * 2, h + (b - o) * 2); };
+    ring(3, '#4a330c', 3); ring(10, 'rgba(255,240,190,0.75)', 2); ring(17, '#5a3e10', 4); ring(b - 12, 'rgba(255,236,170,0.8)', 2); ring(b - 5, '#3d2a08', 3);
+    // bead ornament along the middle groove
+    c.fillStyle = '#fff1bd'; const bo = 24;
+    for (let i = 0; i < (w + b * 2 - bo * 2) / 18; i++) { const px = x - b + bo + i * 18; for (const py of [y - b + bo, y + h + b - bo]) { c.beginPath(); c.arc(px, py, 3.2, 0, 2 * PI); c.fill(); } }
+    for (let i = 0; i < (h + b * 2 - bo * 2) / 18; i++) { const py = y - b + bo + i * 18; for (const px of [x - b + bo, x + w + b - bo]) { c.beginPath(); c.arc(px, py, 3.2, 0, 2 * PI); c.fill(); } }
+    // corner rosettes
+    for (const [cx, cy] of [[x - b / 2, y - b / 2], [x + w + b / 2, y - b / 2], [x - b / 2, y + h + b / 2], [x + w + b / 2, y + h + b / 2]]) {
+      const rg = c.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, b * 0.55); rg.addColorStop(0, '#fff3c4'); rg.addColorStop(0.5, '#c79a3e'); rg.addColorStop(1, '#5a3e10');
+      c.fillStyle = rg; c.beginPath(); c.arc(cx, cy, b * 0.5, 0, 2 * PI); c.fill(); c.strokeStyle = '#3d2a08'; c.lineWidth = 2; c.stroke(); }
+    // inner shadow onto the picture
+    c.strokeStyle = 'rgba(20,10,0,0.55)'; c.lineWidth = 6; c.strokeRect(x + 3, y + 3, w - 6, h - 6);
+    c.restore();
+  }
+
+  // ---------------------------------------------------------------- a card on the page (specimen / placard)
+  function card(c, x, y, w, h, { fill = '#f7f4ec', rot = 0 } = {}) {
+    c.save(); c.translate(x + w / 2, y + h / 2); c.rotate(rot);
+    c.fillStyle = 'rgba(40,28,15,0.22)'; c.fillRect(-w / 2 + 8, -h / 2 + 12, w, h);
+    c.fillStyle = fill; c.fillRect(-w / 2, -h / 2, w, h); c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(-w / 2 + 14, -h / 2 + 14, w - 28, h - 28);
+    c.restore();
+  }
+  // hand-drawn red ellipse that draws on over 4 steps (emphasis)
+  function circle(c, cx, cy, rx, ry, t, t0, { color = RED, lw = 6 } = {}) {
+    if (ST(t) < t0) return; const k = K(t) - Math.round(t0 * FPS), u = clamp((k + 1) / 4), j = (hash(Math.round(t0 * 10), 3) - 0.5) * 0.2;
+    c.save(); c.strokeStyle = color; c.lineWidth = lw; c.lineCap = 'round'; c.beginPath();
+    for (let i = 0; i <= 40 * u * 1.08; i++) { const a = -Math.PI * 0.6 + (i / 40) * 2 * PI, wob = 1 + Math.sin(a * 3 + j * 10) * 0.025; const px = cx + Math.cos(a) * rx * wob, py = cy + Math.sin(a + j) * ry * wob; i ? c.lineTo(px, py) : c.moveTo(px, py); }
+    c.stroke(); c.restore();
+  }
+
   function loadImage(src) { return new Promise((res) => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
 
-  window.ADC = { FPS, K, ST, clamp, lerp, easeOut, easeInOut, hash, rng, off, INK, RED, PAPER, F, paper, patent, film, words, typewriter, annotate, stamp, archival, photo, inkLogo, loadImage };
+  window.ADC = { ART, drawArt, gilt, card, circle, FPS, K, ST, clamp, lerp, easeOut, easeInOut, hash, rng, off, INK, RED, PAPER, F, paper, patent, film, words, typewriter, annotate, stamp, archival, photo, inkLogo, loadImage };
 })();
