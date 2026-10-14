@@ -267,13 +267,42 @@ textarea { min-height: 64px; resize: vertical; }
   const statusEls = {};
   function setStatus(gate, text) { if (statusEls[gate]) statusEls[gate].textContent = text; }
 
+  // Approving also wakes Claude: the page posts a comment and sends it to the Claude session watching this
+  // review (comments.sendToClaude). Without a watching session the approval still saves; Claude reads it on
+  // the next "continue". canSend is re-checked whenever the bar renders.
+  let commentsApi = null, canSend = "off";
+  const GATE_NAMES = { g0: "direction", g1: "brief & rough cut", g2: "storyboard", g3: "preview" };
+  async function refreshCanSend() {
+    if (!commentsApi) return;
+    try { const v = await commentsApi.canSendToClaude(); if (v !== canSend) { canSend = v; render(false); } } catch { canSend = "off"; }
+  }
+  async function wakeClaude(gate, btnEl) {
+    if (!commentsApi || canSend !== "available") return "saved";
+    const g = docs[gate] || {};
+    const extra = gate === "g0" && g.pick ? ` Pick: ${g.pick}${(g.moments || []).length ? ", moments: " + g.moments.join(", ") : ""}.` : "";
+    try {
+      const anchor = await commentsApi.anchorFor(btnEl);
+      await commentsApi.sendToClaude({ anchor, text: `Approved ${gate.toUpperCase()} · ${GATE_NAMES[gate]} (round ${D.round[gate]}) for ${D.slug}.${extra} Please continue the edit.` });
+      return "sent";
+    } catch (e) {
+      return e && e.code === "consent_required" ? "consent" : "saved";
+    }
+  }
   function approveBar(gate, label, note) {
-    const st = h("span", { class: "status" + (approved(gate) ? " ok" : "") }, approved(gate) ? "Approved — Claude will pick this up" : note);
+    const sentMsg = { sent: "Approved and sent to Claude — it's continuing now", saved: `Approved — tell Claude "continue ${D.slug}" to pick it up`, consent: `Approved — allow comments from this page to send it to Claude, or tell Claude "continue ${D.slug}"` };
+    const st = h("span", { class: "status" + (approved(gate) ? " ok" : "") }, approved(gate) ? (sentMsg[docs[gate]?.wake] || sentMsg.saved) : note);
     statusEls[gate] = st;
+    const send = canSend === "available";
     const btn = h("button", {
       class: "btn primary", disabled: !canWrite || approved(gate),
-      onclick: () => save(gate, { approvedRound: D.round[gate], approvedAt: new Date().toISOString(), approvedBy: uid }).then(() => render()),
-    }, approved(gate) ? "Approved" : label);
+      onclick: async (e) => {
+        const el = e.currentTarget;
+        await save(gate, { approvedRound: D.round[gate], approvedAt: new Date().toISOString(), approvedBy: uid });
+        const wake = await wakeClaude(gate, el);
+        await save(gate, { wake });
+        render();
+      },
+    }, approved(gate) ? "Approved" : send ? `${label} · send to Claude` : label);
     const undo = approved(gate) && canWrite ? h("button", { class: "btn", onclick: () => save(gate, { approvedRound: 0 }).then(() => render()) }, "Reopen") : null;
     return h("div", { class: "actions" }, st, h("div", { class: "opts" }, undo, btn));
   }
@@ -486,6 +515,10 @@ textarea { min-height: 64px; resize: vertical; }
     const user = await window.claude?.use?.("user");
     if (!db) { $("#ro-note").hidden = false; $("#ro-note").textContent = "Sign in to claude.ai to answer and approve. You are seeing a read-only copy."; return; }
     uid = user ? await user.id() : null;
+    commentsApi = await window.claude?.use?.("comments");
+    refreshCanSend();
+    addEventListener("focus", refreshCanSend);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshCanSend(); });
     const may = user ? await user.can("data.write") : null;
     canWrite = may !== false;
     $("#ro-note").hidden = canWrite;
