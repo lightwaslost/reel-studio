@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadState, markStage, parseArgs, projectDir, readJson, run } from "./lib/util.mjs";
+import { mgGate } from "./lib/mg-gate.mjs";
 
 const HF = "hyperframes@0.8.124";
 const args = parseArgs();
@@ -22,6 +23,9 @@ if (!/Check passed/.test(check)) {
   console.error(check.slice(-3000));
   throw new Error("hyperframes check failed — fix the build before rendering");
 }
+// Engine packs: check can't see errors thrown while a scene draws, so look for the error fill instead.
+const gated = mgGate(build);
+if (gated) console.log(`mg gate: ${gated} frames inside MG windows clean`);
 
 const raw = path.join(out, preview ? "preview.raw.mp4" : "final.raw.mp4");
 console.log(`rendering ${preview ? "preview (draft)" : "final (delivery)"}…`);
