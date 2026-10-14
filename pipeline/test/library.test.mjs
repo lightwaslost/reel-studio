@@ -11,3 +11,10 @@ test("pinMedia derives the 720p MP4 next to an HLS playlist", () => {
   assert.equal(p.video.mp4, "https://v1.pinimg.com/videos/iht/720p/89/50/1b/abc.mp4");
   assert.equal(p.image, "https://i.pinimg.com/originals/a/b.jpg");
 });
+
+test("relevance: adjectives alone are not relevant, the head noun is", async () => {
+  const { relevanceOf } = await import("../lib/library.mjs");
+  assert.equal(relevanceOf(["white", "cap"], "white ceramic toilet"), false);
+  assert.equal(relevanceOf(["toilet"], "white ceramic toilet"), true);
+  assert.equal(relevanceOf(["pose-pinch"], "pose"), false);
+});

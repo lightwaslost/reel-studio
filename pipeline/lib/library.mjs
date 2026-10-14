@@ -18,7 +18,7 @@ export const ASSETS = path.join(LIB, "assets");
 const INDEX = path.join(ASSETS, "index.json");
 const PY = path.join(LIB, ".venv-cutout", "bin", "python");
 const CUTOUT_PY = path.join(path.dirname(new URL(import.meta.url).pathname), "cutout.py");
-export const KINDS = ["background", "texture", "object", "hand", "shape", "clip"];
+export const KINDS = ["background", "texture", "object", "hand", "figure", "shape", "clip"];
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36";
 
 // ---------- index ----------
@@ -54,25 +54,40 @@ export function tagWords(...texts) {
   return [...out];
 }
 
-// find("hand", "punch fist") → best records by tag overlap. Options: licensed (skip unverified), bw, alpha, n.
+// Score one asset's tags against query words. A word hits on an exact tag, or a prefix match when both are 4+
+// letters ("vintage" ~ "vintag…", never "pose" ~ every "pose-*" tag). Each hit is weighted by how rare the word
+// is in the library (idf), so "lithography" outranks "vintage machine". Relevant = the head noun (last word)
+// hits, or at least half the words do ("white ceramic toilet" is not answered by a white cap).
+export function scoreTags(tags, q, idf = () => 1) {
+  const hit = (w) => tags.has(w) || (w.length >= 4 && [...tags].some((t) => t.length >= 4 && !t.includes("-") && (t.startsWith(w) || w.startsWith(t))));
+  let s = 0, hits = 0;
+  for (const w of q) if (tags.has(w)) { s += 2 * idf(w); hits++; } else if (hit(w)) { s += idf(w); hits++; }
+  const relevant = !q.length || hit(q[q.length - 1]) || hits / q.length >= 0.5;
+  return { s, hits, relevant };
+}
+export const relevanceOf = (tags, query) => scoreTags(new Set(tags), tagWords(query)).relevant;
+
+// find("hand", "punch fist") → best records, relevant ones first. Options: licensed (skip unverified), n, seed.
 export function find(kind, query, { n = 1, licensed = false, exclude = [], seed = 0 } = {}) {
   const q = tagWords(query);
-  const items = loadIndex().items.filter((r) => r.kind === kind && !r.rejected && !exclude.includes(r.id) && (!licensed || r.licence !== "unverified"));
+  const all = loadIndex().items.filter((r) => r.kind === kind && !r.rejected);
+  const df = (w) => all.filter((r) => (r.tags || []).some((t) => t === w || (w.length >= 4 && t.startsWith(w)))).length;
+  const idfs = Object.fromEntries(q.map((w) => [w, Math.log(1 + all.length / (1 + df(w)))]));
+  const items = all.filter((r) => !exclude.includes(r.id) && (!licensed || r.licence !== "unverified"));
+  // Photo cut-outs suit the collage worlds; drawings (icons, cartoons, line art) only when asked for.
+  const wantsDrawing = q.some((w) => ["drawing", "icon", "doodle", "cartoon", "line", "sketch", "illustration"].includes(w));
   const scored = items
     .map((r) => {
-      const tags = new Set([...(r.tags || []), ...(r.poses || [])]);
-      let s = 0;
-      for (const w of q) if (tags.has(w)) s += 2; else if ([...tags].some((t) => t.startsWith(w) || w.startsWith(t))) s += 1;
+      const { s, hits, relevant } = scoreTags(new Set([...(r.tags || []), ...(r.poses || [])]), q, (w) => idfs[w]);
       // A stable tie-break so different seeds pick different, equally good assets.
       const h = parseInt(crypto.createHash("md5").update(`${seed}:${r.id}`).digest("hex").slice(0, 6), 16) / 0xffffff;
-      // Photo cut-outs suit the collage worlds; drawings (icons, cartoons, line art) only when asked for.
-      const wantsDrawing = q.some((w) => ["drawing", "icon", "doodle", "cartoon", "line", "sketch", "illustration"].includes(w));
-      const lookAdj = r.look === "drawing" && !wantsDrawing && (kind === "object" || kind === "hand") ? -3 : 0;
-      return { r, s: s + lookAdj + (r.rating || 0) * 0.5 + h * 0.01 };
+      const drawn = r.look === "drawing" || (r.tags || []).some((t) => ["emoji", "clipart", "vector", "icon", "cartoon", "illustration", "doodle"].includes(t));
+      const lookAdj = drawn && !wantsDrawing && ["object", "hand", "figure"].includes(kind) ? -3 : 0;
+      return { r, hits, relevant, s: s + lookAdj + (r.rating || 0) * 0.5 + h * 0.01 };
     })
-    .filter((x) => !q.length || x.s >= 1)
-    .sort((a, b) => b.s - a.s);
-  return scored.slice(0, n).map((x) => x.r);
+    .filter((x) => !q.length || x.hits >= 1)
+    .sort((a, b) => b.relevant - a.relevant || b.s - a.s);
+  return scored.slice(0, n).map((x) => Object.defineProperty(x.r, "relevant", { value: x.relevant, enumerable: false }));
 }
 
 // ---------- Pinterest ----------
@@ -290,6 +305,7 @@ export function updateAsset(id, patch) {
 const GEN = {
   object: (q) => `A real photograph of ${q}: one single object, the whole object in frame, centred, isolated on a plain pure white background, soft studio light, sharp, no shadow on the floor.`,
   hand: (q) => `A black-and-white photograph of one human hand ${q}, the forearm entering from the left edge, isolated on a plain pure white background, studio light, realistic skin texture, no jewellery.`,
+  figure: (q) => `A black-and-white vintage photograph of ${q}, full figure or head as described, isolated on a plain pure white background, halftone print look, realistic.`,
   shape: (q) => `A flat ${q} graphic, single colour, bold, isolated on a plain pure white background, centred.`,
   texture: (q) => `A seamless high-resolution ${q} texture, flat scan, even light, no objects.`,
   background: (q) => `A flat ${q}, vertical 9:16, even light, empty, no objects, no text.`,
@@ -298,11 +314,11 @@ const GEN = {
 // Pick an asset for (kind, query) for this reel. `used` (Set of ids) spreads repeats across different assets;
 // generate(prompt, opts) is media.mjs's generateImage. Returns the library record or null.
 export async function resolveAsset(kind, query, { used = new Set(), seed = 0, licensed = false, generate = null, project = "unknown" } = {}) {
-  const hits = find(kind, query, { n: 6, licensed, seed });
-  const fresh = hits.find((r) => !used.has(r.id)) || hits[0];
-  const good = fresh && tagWords(query).some((w) => (fresh.tags || []).includes(w) || (fresh.poses || []).includes(w));
-  if (good) { used.add(fresh.id); return fresh; }
-  if (!generate || !GEN[kind]) return fresh || null;
+  // Relevant matches only; prefer one this reel hasn't used, else reuse one before generating anything new.
+  const rel = find(kind, query, { n: 8, licensed, seed }).filter((r) => r.relevant);
+  const pick = rel.find((r) => !used.has(r.id)) || rel[0];
+  if (pick) { used.add(pick.id); return pick; }
+  if (!generate || !GEN[kind]) return null;
   const aspect = kind === "background" ? "9:16" : "1:1";
   const img = await generate(GEN[kind](query), { aspect, project });
   const { rec } = await addAsset({ kind, file: img.path, tags: tagWords(query), licence: "generated", source: { provider: img.provider, prompt: GEN[kind](query) } });

@@ -10,7 +10,7 @@
 //   node pipeline/library.mjs find <kind> "<query>" [--n 5]
 //   node pipeline/library.mjs stats
 //
-// kinds: background | texture | object | hand | shape | clip (green-screen video → alpha WebM).
+// kinds: background | texture | object | hand | figure | shape | clip (green-screen video → alpha WebM).
 import path from "node:path";
 import { KINDS, addAsset, assetPath, find, loadIndex, pinterestBoard, pinterestPin, pinterestSearch, saveIndex, saveRecord, updateAsset } from "./lib/library.mjs";
 import { LIB, parseArgs, run } from "./lib/util.mjs";

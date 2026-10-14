@@ -21,6 +21,7 @@ export const KINDS = [
   { id: "texture", label: "Textures", note: "grain, dust, tape, torn edges, halftone" },
   { id: "object", label: "Objects", note: "photo cut-outs for the nouns you say" },
   { id: "hand", label: "Hands", note: "cut-out hands that perform the verbs" },
+  { id: "figure", label: "Figures", note: "vintage people, heads, eyes, mouths" },
   { id: "shape", label: "Shapes", note: "starbursts, arrows, scribbles, stickers" },
   { id: "clip", label: "Clips", note: "green-screen footage, keyed to alpha" },
 ] as const;
