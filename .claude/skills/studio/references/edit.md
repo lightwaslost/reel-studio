@@ -16,20 +16,22 @@ Run each reel in a fresh session where possible — a long conversation is re-se
 
 Files below are relative to `projects/<slug>/` unless they say otherwise.
 
-1. **Ingest**: `node pipeline/ingest.mjs <video> --creator <h> --pack <p> [--slug <s>]` normalises to 30 fps and
-   writes `media/source.mp4` and `media/source.wav`. If it warns about a low-resolution source (under 1080 wide),
+1. **Ingest**: `node pipeline/ingest.mjs <video> --creator <h> [--slug <s>] [--pack <p>]` normalises to 30 fps and
+   writes `media/source.mp4` and `media/source.wav`. Leave `--pack` out before G0; the pick sets it. If it warns about a low-resolution source (under 1080 wide),
    tell the creator now: the final will be upscaled and look soft.
 2. **Transcribe**: `node pipeline/transcribe.mjs <slug> --provider whisper|elevenlabs` writes
    `transcript/words.json`.
    - The language comes from `state.json → language` (default `en`). For anything else, set it before this step.
      Whisper small is fine for English and unreliable for Hindi/Hinglish.
-   - Names the model would mangle (ASML, Amkor, a brand): put them in `creators/<h>/glossary.json` as
-     `{ "terms": ["ASML", "Amkor"] }` before transcribing. They bias recognition.
+   - Names the model would mangle (ASML, Amkor, a brand) go in `creators/<h>/glossary.json` as
+     `{ "terms": ["ASML", "Amkor"] }`, which biases recognition. You usually learn them only from the first
+     transcript: fix them in `edits.json → fix` (stage 4), then add them to the glossary for the creator's next reel.
 3. **Understand**: read the transcript and write `brief.json` and `notes.json` (shapes in examples.md). Notes are
    things the creator can act on: promises not kept, factual slips, length against a promised length.
 4. **Rough cut**: put retakes, false starts and misheard words into `edits.json`, then run
-   `node pipeline/roughcut.mjs <slug>`. It writes `transcript/words_cut.json` and `media/cut.mp4`, and removes fillers
-   and pauses over 0.25 s automatically. Show the cut summary.
+   `node pipeline/roughcut.mjs <slug>`. It writes `transcript/words_cut.json` and `media/cut.mp4`, and automatically removes
+   fillers (um, uh, er, hmm, ah, mm) and pauses over 0.25 s. Show the cut summary in the "After Understand + first
+   cut" format in examples.md.
    - A clean take with nothing to cut is normal. Say so.
    - If the cut runs over a length the creator promised, or over about 60 s for a reel, raise it as a note with a
      proposed trim. Never cut content silently.
@@ -43,11 +45,14 @@ Files below are relative to `projects/<slug>/` unless they say otherwise.
    - **Write `direction/plan.json`** (shape in examples.md). Per direction, write chapters that cover only the hero
      beats, in that pack's own vocabulary (`packs/<pack>/STORYBOARD.md`). Rules:
      - `direction.mjs` takes **one still per row**. A row that looks empty on its own (a title) wastes a still, so
-       put the hero content in one or two rows per chapter.
+       put the hero content in one or two rows per chapter. In build-up packs (infographic-build), rows stack and
+       the stills come out near-identical, so give each chapter one dense row.
      - The pack's tiling and density rules don't apply here, because G0 chapters cover only the hero beats.
-     - Images: no `prompt` (generation is off before G0). Use `file` with an absolute path under
-       `library/assets/` (find one with `node pipeline/library.mjs find object "<q>"`), or `query` for a stock still.
-       Prefer landscape images for photo panels.
+     - Images: no `prompt` (generation is off before G0).
+       - Library objects (`library/assets/object/…`, found with `node pipeline/library.mjs find object "<q>"`) are
+         transparent cut-outs. Use them as `file` (absolute path) only in packs that cut out: grid-collage,
+         paper-collage, archive-doc, sticker-explainer. infographic-build draws them on black.
+       - For photo panels, use `query` (a stock still), preferring landscape.
      - Logos come by name as usual.
      - Put `shot` on a row to capture it after a slow reveal finishes.
      - Reel-wide `actions` (e.g. infographic-build's break and dim) go on the direction as `actions`.
@@ -55,15 +60,20 @@ Files below are relative to `projects/<slug>/` unless they say otherwise.
      (delete them after the pick), the stills in `review/direction/`, and one contact sheet per style
      (`review/direction/<pack>-sheet.jpg`). It takes seconds and costs nothing.
    - **Check**: look at every sheet before anyone sees it. Fix overlaps, cut-off text, near-empty stills and
-     colliding labels in the plan, then re-run one style with `--only <pack>`; the others are kept.
+     colliding labels in the plan, then re-run with `--only <pack>[,<pack>]`; the other styles are kept.
+     - Some defects live in the pack, not the plan: a washed-out logo, labels that collide whatever the order, a
+       stamp that always lands on the same card (open ones: `pack-authoring.md`, end). Don't edit `packs/` in the
+       middle of a reel. Swap that direction for another pack if the defect would decide the pick; otherwise
+       mention it to the creator in one line. Log new ones at the end of `pack-authoring.md`.
    - **Publish**: run `node pipeline/review.mjs <slug> --gate g0`, then publish with the Artifact tool: the
-     `file_path` and `files` it prints, `capabilities: {db: {}, user: {}, comments: {}}`, and `icon: "video"` on the
-     first publish. Save the URL to `state.json → review.url` and reuse it for later gates. Tell the creator what
+     `file_path` and `files` it prints (absolute paths), `capabilities: {db: {}, user: {}, comments: {}}`,
+     `icon: "video"` and a one-line `description` on the first publish. Write the returned URL into
+     `state.json → review.url` yourself (no script does), and pass it as `url` on later gates. Tell the creator what
      each style is in one line with your pick, that nothing has been spent, and to share as **Contributor** if
      someone else votes.
-   - **Collect**: when the approval arrives, `ArtifactData get` `gates/g0` → `review/feedback-g0.json` →
+   - **Collect**: when the approval arrives, `ArtifactData get` (a deferred tool: load it with ToolSearch first) `gates/g0` → `review/feedback-g0.json` →
      `node pipeline/apply-review.mjs <slug> g0 <file>`. That sets `state.pack` and `state.direction`
-     {pick, moments, note}. G1 then skips the style question, and the storyboard reuses the plan's hero-beat chapters.
+     {pick, moments, note}. Delete the `projects/<slug>--dir-*` shadow projects now. G1 then skips the style question, and the storyboard reuses the plan's hero-beat chapters.
 6. **G1 · brief, interview, rough cut** — `node pipeline/review.mjs <slug> --gate g1`; publish to the same artifact
    as G0 (`url` from `state.json → review.url`; first publish: `capabilities: {db: {}, user: {}, comments: {}}`,
    `icon: "video"`). Tell the user to share it as **Contributor**, then

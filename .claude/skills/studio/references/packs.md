@@ -28,5 +28,7 @@ Picking three for G0:
 - **bold** = an engine pack that matches the topic's world;
 - **wild** = a surprise from a different family.
 
-Measured on the chips test (2026-10-15): archive-doc gave the most premium stills, pixel-quest the most fun, and
-infographic-build the weakest (small graphics, empty lower half).
+Notes from G0 runs, true for that topic only (chips supply chain, 2026-10-15):
+- archive-doc and paper-collage gave the strongest stills.
+- infographic-build was weakest at G0 (small graphics, an empty lower half); give it one dense row per chapter.
+- Open pack bugs that showed in stills are listed at the end of `pack-authoring.md`.
