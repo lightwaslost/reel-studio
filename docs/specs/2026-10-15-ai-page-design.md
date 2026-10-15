@@ -73,17 +73,26 @@ projects/<slug>/                the post itself — an ordinary project
 `presenter: none` is the headline capability and the one with no existing run path. Making it real is two
 contained pieces of work, both in M2.
 
-**1 · Voice-only ingest.** `pipeline/ingest.mjs` requires a video (`args._[0]`) and encodes with libx264; every
-downstream stage reads `media/cut.mp4`, and `compose-kit.page()` sources `#voice` from that file's track 1. So
-ingest gains `--voice <audio>`: it synthesises a black 1080×1920 / 30 fps video track matched to the audio
-duration and muxes the voice as track 1, producing a `media/cut.mp4` that `transcribe`, `roughcut`, `build`,
-`stills`, `render` and `verify` all consume unchanged. No other stage changes.
+**1 · Voice-only ingest.** `pipeline/ingest.mjs` requires a video (`args._[0]`) and encodes with libx264. It
+writes two artifacts: `media/source.mp4` and `media/source.wav` (16 kHz mono). `transcribe.mjs` reads
+`source.wav`; `roughcut.mjs` reads `source.mp4` and *produces* `media/cut.mp4`, which is what `build.mjs` copies
+in and `compose-kit.page()` sources `#voice` from.
+
+So ingest gains `--voice <audio>`, and it must emit **both** of ingest's normal artifacts: `source.mp4` (a black
+1080×1920 / 30 fps video track matched to the audio duration, with the voice muxed as stream 1) and
+`source.wav`. With those present, `transcribe` → `roughcut` → `build` → `stills` → `render` → `verify` run
+unchanged and `cut.mp4` appears where it always does. No other stage changes.
 
 **2 · Faceless packs.** 15 of 16 packs own their composition through `packs/<pack>/compose.mjs` → `page(api, …)`,
 whose `faceless: true` branch omits the `#face` div while keeping `#voice`. No pack passes it today, and each
 pack's `styles.css` positions `#face` itself, so a faceless layout is a per-pack change. `infographic-build` is
-excluded: it is the one pack with no `compose.mjs`, rendering through `build.mjs`'s inline HTML around
-`pack.layout.face`.
+excluded: it is the one pack with no `compose.mjs`, rendering through `build.mjs`'s inline HTML around a
+resolved `face` rect.
+
+A faceless storyboard must also avoid the `face` layout itself. `verify.mjs` derives its face share from the
+**storyboard layout timeline**, not the DOM, so a `face` chapter on a faceless pack is simply a black stretch
+on screen that verify reports only as the WARN below. The run treats a `face` layout on a `presenter: none`
+page as a storyboard defect and fixes it.
 
 A pack declares `"facelessReady": true` in its `pack.json` once its compose passes the flag and its styles lay
 out without a face. `schema.mjs` enforces the cross-slot rule: **a page with `presenter: none` may only list
@@ -231,7 +240,7 @@ Shown in the conversation — page design is an operator task, not a creator gat
 
 `--posts` overrides `character.cadence.postsPerRun`; `--topic` overrides the research capability for this run.
 
-1. **Preflight.** Take `run.lock`. Resolve requirements and confirm agent-checked mcp legs; abort before any spend if unmet. Check the OpenRouter monthly cap (`usage.mjs`, a local file) and, on HeyGen's `api` path only, the wallet — on the `plan` path the wallet is not the budget that matters. These are read-only. `--dry-run` stops here and prints what the run would do and cost, having spent nothing.
+1. **Preflight.** Take `run.lock`. Resolve requirements and confirm agent-checked mcp legs; abort before any spend if unmet. Check the OpenRouter monthly cap by calling `imageUsage()` from `pipeline/lib/media.mjs` directly — `usage.mjs` only prints a human report and has no machine-readable output — and, on HeyGen's `api` path only, the wallet; on the `plan` path the wallet is not the budget that matters. These are read-only. `--dry-run` stops here and prints what the run would do and cost, having spent nothing.
 2. **Scan.** `runner === "script"` → `pipeline/page/scan.mjs <handle>`; `"agent"` → the agent gathers candidates with its own tools. `research: none` is a script path that synthesises a single candidate from `--topic`, so steps 3–5 and 15 stay uniform. Output is always `pages/<handle>/run/candidates.json`.
 3. **Filter.** `pipeline/page/memory.mjs <handle> --filter` annotates each candidate with what the page already knows.
 4. **Decide.** The agent picks a topic and an angle, or decides none is worth posting. Skipping is a valid, logged outcome; the run never manufactures a post to fill an empty night. A candidate contradicting a recorded position must be addressed openly in the script or dropped — silent contradiction is a defect.
@@ -239,7 +248,7 @@ Shown in the conversation — page design is an operator task, not a creator gat
 6. **Write** the script in the page's voice, for the ear, within `targetSeconds`.
 7. **Choose a style** from the page's shortlist, with a one-line reason. This stands in for G0, but is weaker than it: real G0 (`direction.mjs`) renders engine stills of the creator's own footage, which requires `media/cut.mp4` and therefore the presenter spend. Style is chosen from text here, and the first visual evidence arrives at step 12.
 8. **Voice** via the voice capability.
-9. **Presenter.** For `heygen`, the run's first real spend (~$1.73 per 45 s on the api path); for `none`, `ingest --voice` takes the audio directly. Everything above this line is free.
+9. **Presenter.** For `heygen`, the run's first real spend (~$1.73 per 45 s on the api path); for `none`, `ingest --voice` takes the audio directly. Everything above this line is free. HeyGen's audio-driven render takes an `audio_url`, not a local file, so a wav from `voice: elevenlabs` is uploaded first with `heygen asset` — the `heygen` bin is already a declared requirement of the `api` path. Whether the `plan`/MCP path accepts caller-supplied audio at all is unverified; if it does not, `presenter: heygen` is `api`-path-only and `requirements.mjs` says so.
 10. **Produce.** `ingest.mjs` (video, or `--voice <audio>` when faceless) `--creator <creator> --pack <pack> --slug <slug>` → `transcribe.mjs` → fix mangled brand words via `edits.json.fix` by word index, checking the index (whisper reliably mangles names on TTS audio) → `roughcut.mjs` → the agent authors `storyboard.json` from `packs/<pack>/STORYBOARD.md` and `words_cut.json` → `assets.mjs` (logos, images, SFX cues, music bed via `music-gen.py`) → `build.mjs`. For avatar footage, set `sb.face` per `generated-presenter.md` §4. `/reel` stage 3 (`brief.json`, `notes.json`) is skipped deliberately: the agent wrote the script and has nothing to learn from reading it back.
 11. **Check the stills.** `stills.mjs`, then the agent reads every one: captions over a face or any element, cut-off text, overlaps, empty zones, face crops without headroom. Fix and rebuild until clean. This is `/reel` stage 9 plus G2, and it happens before the final render.
 12. **Preview, then render.** `render.mjs --preview` → the agent watches it (this is G3, and it is the only place reel-wide layers — carries, evidence boards — can be reviewed, because `stills.mjs` does not draw them) → `render.mjs` (mix and master via `mix.py`) → `verify.mjs`. A FAIL is fixed, not queued; the faceless `rest` WARN is reported once.
@@ -346,7 +355,10 @@ Three milestones, each independently useful and separately plannable.
 
 **M1 — substrate.** `capabilities/index.mjs` and `schema.mjs` (including the faceless cross-slot rule);
 `requirements.mjs`; `memory.mjs`; `pages/*/` in `.gitignore`; the `doctor.sh` page section; tests for schema,
-requirements and memory. A page can be described, validated and checked. Nothing runs.
+requirements and memory. Every capability module is created in M1 but **exports its descriptor only** — the
+implementation is a stub that throws "not implemented in M1". That is what lets M1 validate a manifest and
+resolve requirements before any capability can run. M2 and M3 fill the implementations in. A page can be
+described, validated and checked; nothing runs.
 
 **M2 — a page that posts.** Capability modules `research/none`, `voice/elevenlabs`, `presenter/none`,
 `presenter/heygen`, `style/packs`, `publisher/folder`, `policy/draft-queue`, `memory/standard`. The faceless

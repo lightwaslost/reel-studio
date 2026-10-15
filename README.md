@@ -218,7 +218,7 @@ pipeline/          ingest · transcribe · roughcut · direction · assets · bu
 packs/<name>/      pack.json · components.mjs · styles.css · runtime.js ·
                    STORYBOARD.md (the pack's own vocabulary) · engine/ · fonts/
 library/           logos · fonts · music · models · assets (cut-outs, with provenance)
-creators/<handle>/ brand.json — colours, fonts, caption defaults, glossary, don'ts
+creators/<handle>/ brand.json — colours, fonts, caption defaults, CTA, don'ts (+ glossary.json)
 projects/<slug>/   state.json · transcript · edits · storyboard · assets/ · build/ · out/
 gallery/           Next.js style gallery (the public showcase)
 studio/            optional multi-user web front end (Next.js + Supabase)
