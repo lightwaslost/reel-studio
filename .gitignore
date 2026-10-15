@@ -33,3 +33,4 @@ library/images/usage.jsonl
 
 pages/*/
 !pages/.gitkeep
+mods/*/.open-review

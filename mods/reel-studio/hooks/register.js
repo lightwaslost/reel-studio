@@ -157,6 +157,20 @@ export function register(on) {
     try {
       await $.command.register({ name: 'review', description: 'reel-studio: review a reel storyboard (G2) in a panel', argumentHint: '[slug]', immediate: true })
     } catch {}
+    // Claude can ask for the panel: a slug in mods/reel-studio/.open-review opens it once on load
+    if (root) {
+      const flag = root + '/mods/reel-studio/.open-review'
+      const want = (await $.fs.exists(flag)) ? (await $.fs.read(flag)).trim() : ''
+      if (want) {
+        await $.fs.write(flag, '')
+        try {
+          rv = await loadReview($, want)
+          marks = {}
+          const placed = await $.ui.open({ id: PANE, title: 'Review · ' + want, closeOnEscape: true })
+          if (!placed.isPlaced) $.ui.toast('Storyboard ready: type /review ' + want)
+        } catch {}
+      }
+    }
     return next(e)
   })
 
