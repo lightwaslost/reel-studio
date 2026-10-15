@@ -30,12 +30,12 @@ You talk to Claude Code. It runs the pipeline, shows you the work, and waits for
 
 | You say | What happens |
 | --- | --- |
-| `/reel my-recording.mp4` | Full edit: ingest → transcribe → rough cut → pick a direction → storyboard → assets → render → verify. Stops at four gates for your approval. |
-| `/reel my-recording.mp4 --express` | Same, minus the storyboard gate. For when you trust the style already. |
-| `/reel my-recording.mp4 --pack grid-collage` | Skips the direction gate — you already know the look you want. |
-| "make a reel about *&lt;topic&gt;*" | No footage needed. Ranks what's trending, verifies the facts, writes three scripts for text-to-speech, clones your voice, renders your AI avatar presenting it, then edits that. |
-| `/reel <slug>` | Resumes an unfinished project at the first incomplete stage or open gate. |
-| `/reel-pack <links…>` | Downloads reels you admire, measures how they're edited, and builds a reusable new style from them. |
+| `/studio my-recording.mp4` | Full edit: ingest → transcribe → rough cut → pick a direction → storyboard → assets → render → verify. Stops at four gates for your approval. |
+| `/studio my-recording.mp4 --express` | Same, minus the storyboard gate. For when you trust the style already. |
+| `/studio my-recording.mp4 --pack grid-collage` | Skips the direction gate — you already know the look you want. |
+| `/studio` "make a reel about *&lt;topic&gt;*" | No footage needed. Ranks what's trending, verifies the facts, writes three scripts for text-to-speech, clones your voice, renders your AI avatar presenting it, then edits that. |
+| `/studio <slug>` | Resumes an unfinished project at the first incomplete stage or open gate. |
+| `/studio <links…>` | Downloads reels you admire, measures how they're edited, and builds a reusable new style from them. |
 
 Every render is checked before you see it: the pipeline tiles stills and looks for captions over faces,
 overlapping elements, cut-off text and empty zones, and fixes them first. A final `verify` pass scores
@@ -96,7 +96,7 @@ rules and sound rules — applied to whatever footage you give it.
 </tr>
 </table>
 
-New styles are built by `/reel-pack`: give it links to reels you like and it measures their cut rhythm,
+New styles are built by `/studio` (new style mode): give it links to reels you like and it measures their cut rhythm,
 palette, motion and sound, then writes a pack that reproduces that grammar on your own footage.
 
 ## How it works
@@ -133,10 +133,10 @@ Everything runs locally. `bash scripts/setup.sh` installs all of it on macOS or 
 | **Node ≥ 22** | everything | [nodejs.org](https://nodejs.org) |
 | **ffmpeg / ffprobe** | every cut, mix, master and encode | `brew install ffmpeg` · `apt install ffmpeg` |
 | **HyperFrames** + its Chrome | renders the HTML composition to video | `npx --yes hyperframes@0.8.124 browser ensure` |
-| **Claude Code** | runs the `/reel` and `/reel-pack` skills; the Artifact tools publish review pages | [claude.com/claude-code](https://claude.com/claude-code) |
+| **Claude Code** | runs the `/studio` skill; the Artifact tools publish review pages | [claude.com/claude-code](https://claude.com/claude-code) |
 | **whisper.cpp** (`whisper-cli`) + `ggml-small.bin` | local, free transcription. *Or* use an ElevenLabs key instead | `brew install whisper-cpp`; setup.sh fetches the 465 MB model |
-| *yt-dlp* | `/reel-pack` only — downloading reference reels | `brew install yt-dlp` |
-| *agent-browser* | `/reel-pack` only — Instagram references | optional |
+| *yt-dlp* | `/studio` new-style mode only — downloading reference reels | `brew install yt-dlp` |
+| *agent-browser* | `/studio` new-style mode only — Instagram references | optional |
 | *Python 3 + `library/.venv-cutout`* | automatic background removal (rembg) for collage styles | setup.sh, optional |
 | *Python 3 + `vendor/mgaudio/.venv`* | generated music beds | `npm run setup:audio` |
 | *heygen CLI* | the HeyGen music and stock-still catalog | optional |
@@ -146,7 +146,7 @@ Bold = required. *Italic* = optional; without it exactly one feature turns off a
 
 ## API keys
 
-**None are required.** With an empty `.env`, `/reel` transcribes locally with whisper.cpp, draws on the assets
+**None are required.** With an empty `.env`, `/studio` transcribes locally with whisper.cpp, draws on the assets
 already in `library/`, generates its own music bed, and renders a complete reel — for free, offline after setup.
 
 Each key below buys one capability and nothing else. Copy `.env.example` to `.env` and fill in only what you want.
@@ -156,7 +156,7 @@ Each key below buys one capability and nothing else. Copy `.env.example` to `.en
 | `ELEVENLABS_API_KEY` | Cloud transcription (noticeably better than whisper-small on Hindi/Hinglish) and voice cloning for topic-first reels | Usage-based; free tier available | [elevenlabs.io](https://elevenlabs.io) → Profile → API key |
 | `OPENROUTER_API_KEY` | AI-generated images for storyboard `image` rows that carry a prompt. Without it those rows fall back to the local library | Pay per image; **hard-capped** by `OPENROUTER_MAX_IMAGES_PER_VIDEO` (6) and `OPENROUTER_MONTHLY_BUDGET_USD` (5) | [openrouter.ai/keys](https://openrouter.ai/keys) |
 | `HEYGEN_API_KEY` + `HEYGEN_AVATAR_ID` | AI-avatar reels from a topic with no footage filmed; HeyGen's music and stock-still catalog | Credits; roughly 2× the video length for audio-driven avatar renders. Check `heygen user me get` before and after | [app.heygen.com](https://app.heygen.com) → Settings → API |
-| `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` | The optional multi-user `studio/` web app only. The `/reel` skill never touches these | Free tier | [supabase.com](https://supabase.com) → Settings → API |
+| `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` | The optional multi-user `studio/` web app only. The `/studio` skill never touches these | Free tier | [supabase.com](https://supabase.com) → Settings → API |
 
 Pinterest asset search needs no key or account. Assets it finds are recorded as
 `licence: "unverified"` and flagged before publishing — they are re-uploads whose owner is unknown.
@@ -177,7 +177,7 @@ bash scripts/doctor.sh
 
 # 3 · edit a reel
 claude            # start Claude Code in this directory
-> /reel my-recording.mp4
+> /studio my-recording.mp4
 ```
 
 The skills in `.claude/skills/` are picked up automatically because you're running Claude Code inside this
@@ -200,7 +200,7 @@ node pipeline/verify.mjs <slug>
 
 | Component | Count | Location |
 | --- | --- | --- |
-| Skills (`/reel`, `/reel-pack`) | 2 | `.claude/skills/` |
+| Skill (`/studio`) | 1 | `.claude/skills/` |
 | Style packs | 16 | `packs/<name>/` |
 | Graphic block types | 19 | shared across packs |
 | Pipeline stages and tools | 22 | `pipeline/` |
@@ -210,8 +210,8 @@ node pipeline/verify.mjs <slug>
 
 ```
 .claude/skills/
-  reel/            SKILL.md + references (examples, generated presenter, scripts & voice)
-  reel-pack/       SKILL.md + ANALYSIS.md, pack-authoring, rubric, scaffolding scripts
+  studio/          SKILL.md (front door) + references: edit, topic, style, page modes; craft (hooks, scripts,
+                   voice, analysis); pack-authoring, rubric, asset library; pack scaffolding scripts
 pipeline/          ingest · transcribe · roughcut · direction · assets · build · stills ·
                    review · apply-review · render · verify · mix · music-gen · gallery-sync
   lib/             blocks, motion, sound, maps, logos, library, media, mix
@@ -231,7 +231,7 @@ vendor/mgaudio/    music generation (MIT code, CC0 samples)
 `studio/` is a Next.js app that wraps the same pipeline for people who don't live in a terminal: upload
 footage, watch stages run, chat with an editing agent, approve gates in the browser. It needs Supabase and a
 `DATA_DIR` volume; the `Dockerfile` at the repo root builds the whole thing — whisper.cpp, Chrome, pipeline
-and app — into one container. **The `/reel` skill does not need any of it.**
+and app — into one container. **The `/studio` skill does not need any of it.**
 
 ## Acknowledgments
 

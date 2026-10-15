@@ -1,7 +1,7 @@
 // G0 · Direction — before any real work, show the creator 2–4 directions for this video and let them pick.
 // usage: node pipeline/direction.mjs <slug> [--only <pack>] [--keep]
 //
-// Claude writes projects/<slug>/direction/plan.json first (shape in .claude/skills/reel/references/examples.md):
+// Claude writes projects/<slug>/direction/plan.json first (shape in .claude/skills/studio/references/examples.md):
 //   { beats: [{id, start, end, line}],            the 2–4 hero beats, cut-timeline seconds
 //     moments: [{id, label, desc}],              optional extras the creator can tick (cut-out hook, apex type…)
 //     directions: [{pack, role: safe|bold|wild, why, moments: [ids], chapters: [storyboard chapters]}] }

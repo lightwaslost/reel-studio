@@ -1,6 +1,6 @@
 # __LABEL__ — reference analysis
 
-Follows `.claude/skills/reel-pack/ANALYSIS.md`. Raw numbers come from `scripts/analyze-ref.sh` (summary.json per reel).
+Follows `.claude/skills/studio/references/style-analysis.md`. Raw numbers come from `scripts/analyze-ref.sh` (summary.json per reel).
 
 ## References
 | id | creator | url | duration | cuts/min | layout changes/min | motion (mean Δ) | loudness |
@@ -18,7 +18,7 @@ Follows `.claude/skills/reel-pack/ANALYSIS.md`. Raw numbers come from `scripts/a
 - Sound (music genre + level under voice, SFX types + levels, LUFS):
 - Hook and CTA patterns:
 
-## Element sources (ANALYSIS.md §2)
+## Element sources (style-analysis.md §2)
 | element | looks like | we build it with |
 |---|---|---|
 

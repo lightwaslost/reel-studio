@@ -4,10 +4,11 @@ Guidance for Claude Code working in this repository.
 
 ## What this repo is
 
-A local video pipeline that turns a raw talking-head recording into a finished 9:16 reel. It is driven by two
-skills in `.claude/skills/` — **`/reel`** (edit a video) and **`/reel-pack`** (build a new style from reference
-reels). Read the relevant `SKILL.md` before doing any reel or pack work; it is the spec, and its `references/`
-hold the formats, rules and measured numbers.
+A local studio for short-form 9:16 video: edit a creator's recording into a finished reel, make a reel from a topic
+with their cloned voice and HeyGen avatar (or faceless), build new style packs from reference reels, and (in
+progress) run AI creator pages. One skill drives it all: **`/studio`** in `.claude/skills/studio/`. Read its
+`SKILL.md` first. It routes to one mode file in `references/`, which holds the steps, formats, rules and measured
+numbers.
 
 Design decisions live in `docs/specs/2026-10-04-reel-edit-design.md` — read it before changing pipeline shape.
 
@@ -38,14 +39,15 @@ These came from real rejected renders. Packs enforce them; the visual check catc
 - Pack names describe the **style**, never the creator who inspired it — packs get applied to other people's footage.
 - A pack owns `packs/<name>/` only. Parallel pack work must not touch `pipeline/*`, other packs, `.claude/`,
   `gallery/` or `vendor/` — that is how several pack agents run at once without colliding.
-- When you learn something while editing a reel or building a pack, write it back into the owning `SKILL.md`,
-  `ANALYSIS.md` or `references/pack-authoring.md` and commit it, so the next run doesn't rediscover it.
+- When you learn something while editing a reel or building a pack, write it back into the owning file of the
+  studio skill (`SKILL.md`, the mode file, `references/craft/`, `style-analysis.md` or `pack-authoring.md`) and
+  commit it, so the next run doesn't rediscover it.
 - Secrets live in `.env` (gitignored). `.env.example` documents every variable the code reads — keep it in sync.
 
 ## Layout
 
 ```
-.claude/skills/   reel, reel-pack  (the entry points)
+.claude/skills/   studio  (the one entry point: edit · topic · new style · page)
 pipeline/         stage scripts + lib/ (blocks, motion, sound, maps, logos, media, mix)
 packs/<name>/     pack.json, components.mjs, styles.css, runtime.js, STORYBOARD.md, engine/, fonts/
 library/          logos, fonts, music, whisper models, cut-out assets (with provenance)

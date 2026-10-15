@@ -1,4 +1,4 @@
-// System prompts for the edit agent's judgement steps. Condensed from .claude/skills/reel/SKILL.md.
+// System prompts for the edit agent's judgement steps. Condensed from .claude/skills/studio/SKILL.md.
 export const RULES = `Rules:
 - Captions never sit on the face or on any other element (graphics, logos, maps). They get their own band.
 - When the face is cropped, the whole face stays clearly visible with headroom.

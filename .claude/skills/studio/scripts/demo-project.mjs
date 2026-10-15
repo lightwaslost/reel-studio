@@ -1,6 +1,6 @@
 // Create projects/<demo>-<pack>/ from an already-cut demo project, so a new pack can be rendered on the
 // same clip as every other pack (the gallery compares styles on identical footage).
-// usage: node .claude/skills/reel-pack/scripts/demo-project.mjs <pack> [--demo chips-supply-chain]
+// usage: node .claude/skills/studio/scripts/demo-project.mjs <pack> [--demo chips-supply-chain]
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

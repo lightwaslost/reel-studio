@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Standard measurements for one reference reel (ANALYSIS.md §1, §4, §5). Writes into <outdir>:
+# Standard measurements for one reference reel (style-analysis.md §1, §4, §5). Writes into <outdir>:
 #   summary.json   cuts/min, layout-change proxy/min, motion stats, loudness, language, transcript path
 #   sheet_*.jpg    2 fps contact sheets (6x3) — look at them
 #   burst_*.jpg    8 fps bursts of 2.5 s at 15 % / 50 % / 85 % — tells animation from stills
 #   transcript.srt whisper (library/models/ggml-small.bin), language auto-detected
-# usage: .claude/skills/reel-pack/scripts/analyze-ref.sh <video> <outdir>
+# usage: .claude/skills/studio/scripts/analyze-ref.sh <video> <outdir>
 set -euo pipefail
 v="$1"; out="$2"; mkdir -p "$out"
 root="$(cd "$(dirname "$0")/../../../.." && pwd)"

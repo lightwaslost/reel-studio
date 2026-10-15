@@ -21,7 +21,7 @@ Start from `scripts/new-pack.mjs` (copies `assets/pack-template/`, a working two
 | `runtime.js` | browser; builds ONE paused GSAP timeline from data attributes; registers `window.__timelines["reel"]` |
 | `styles.css` | all colours via theme tokens |
 | `prepare.mjs` | optional; slow media prep run by `build.mjs` before compose (must cache its outputs) — e.g. person matte |
-| `STORYBOARD.md` | the grammar `/reel` follows to write storyboards for this pack |
+| `STORYBOARD.md` | the grammar `/studio` follows to write storyboards for this pack |
 | `REFERENCE.md` | the measured analysis (template provided) |
 | `fonts/` | OFL woff2 via `scripts/fetch-font.mjs` |
 
@@ -52,7 +52,7 @@ sfxHtml, fontFaces, tokens, esc, norm, round, readPackFile(f), packDir, chapters
 
 ## 5. Sound
 Auto cues per component type in `pack.json → sound.auto` at **−6…−14 dB** (cues at −24 dB were inaudible under the
-voice). Verify by rendering a slice with the voice muted (ANALYSIS.md §4). Music intent at about −20 dB, ducked by render.
+voice). Verify by rendering a slice with the voice muted (style-analysis.md §4). Music intent at about −20 dB, ducked by render.
 
 ## 6. Gotchas from past packs
 - **Stills land in the wrong shot** for packs with camera cuts or many layouts — give rows explicit `at` and check

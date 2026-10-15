@@ -8,18 +8,18 @@ What the triage grid already shows: {{2–4 observations from the batch grid}}.
 {{If upgrading an existing pack instead: which pack, what to keep unchanged, what to add.}}
 
 Read first, in order:
-1. `.claude/skills/reel-pack/ANALYSIS.md` — run its checklist; use `scripts/analyze-ref.sh <video> <outdir>`
+1. `.claude/skills/studio/references/style-analysis.md` — run its checklist; use `scripts/analyze-ref.sh <video> <outdir>`
    for the measurements (cuts, layout changes, motion, loudness, language, transcript, sheets, bursts).
-2. `.claude/skills/reel-pack/references/pack-authoring.md` — the pack contract, compose API, motion rules,
+2. `.claude/skills/studio/references/pack-authoring.md` — the pack contract, compose API, motion rules,
    caption/face budgets, sound levels and past gotchas.
 
 Build:
-- `node .claude/skills/reel-pack/scripts/new-pack.mjs {{pack-name}} --label "{{Label}}" --creator "{{creator}}"`
+- `node .claude/skills/studio/scripts/new-pack.mjs {{pack-name}} --label "{{Label}}" --creator "{{creator}}"`
   then shape it to the analysis; fonts via `scripts/fetch-font.mjs`; write `REFERENCE.md` (template provided)
   and `STORYBOARD.md`.
 - {{Approach decisions already made, e.g. "all 3D in Three.js, no generative images" or "B-roll from HeyGen
   image search via storyboard image rows with `query`".}}
-- `node .claude/skills/reel-pack/scripts/demo-project.mjs {{pack-name}}` → write `storyboard.json` →
+- `node .claude/skills/studio/scripts/demo-project.mjs {{pack-name}}` → write `storyboard.json` →
   `node pipeline/assets.mjs <slug>` → `node pipeline/build.mjs <slug>` → `npx --yes hyperframes@0.8.124 check`
   in the build dir (0 errors) → `node pipeline/stills.mjs <slug>` and look at a tiled sheet (≤ 3 fix rounds) →
   `node pipeline/render.mjs <slug>` → copy `out/final.mp4` to `~/Downloads/{{demo}}-{{pack-name}}.mp4`.
@@ -65,23 +65,23 @@ Blocks page can compare styles.
 Read first, in order:
 1. `docs/specs/2026-10-14-mg-style-packs-design.md` (decisions: one full pack per style, the face is ALWAYS clean
    video, the look lives in panels/frames/captions/transitions/full-screen MG chapters).
-2. `.claude/skills/reel-pack/references/pack-authoring.md` — especially §7 Engine packs.
+2. `.claude/skills/studio/references/pack-authoring.md` — especially §7 Engine packs.
 3. `packs/pixel-quest/` end to end — the finished example of this conversion (engine/00-pxcore.js lifted core,
    engine/10-scenes.js scenes, components/compose/runtime/styles, sfx/kit.py, STORYBOARD.md, REFERENCE.md).
 
 Build:
-- `node .claude/skills/reel-pack/scripts/new-pack.mjs {{pack-name}} --label "{{Label}}" --creator "mg-styles-15 · {{demo}}"`;
+- `node .claude/skills/studio/scripts/new-pack.mjs {{pack-name}} --label "{{Label}}" --creator "mg-styles-15 · {{demo}}"`;
   fonts via `scripts/fetch-font.mjs` (OFL only); `"engine": true`, `layoutDefaults`, layouts, sound in pack.json.
 - Engine: one scene per block (pack-authoring §7; scenes are `ctx: "2d"` — share one WebGL context if you need GL, browsers allow ~16). Lift the film's drawing code into `engine/*.js` (header comment: source file + commit + MIT). Keep its craft —
   the point of the pack is the film's look, not an imitation.
 - Provenance: copy no asset whose licence the source doesn't state. Assets the repo's own scripts generated may be
   regenerated with those scripts (log it); otherwise draw procedurally. Log every asset in REFERENCE.md.
 - `sfx/kit.py` with the venv (`vendor/mgaudio/.venv/bin/python`), levelled like pixel-quest's.
-- `node .claude/skills/reel-pack/scripts/demo-project.mjs {{pack-name}}` → storyboard.json (beats on the words that
+- `node .claude/skills/studio/scripts/demo-project.mjs {{pack-name}}` → storyboard.json (beats on the words that
   name them; `hero`) → `node pipeline/assets.mjs <slug>` → `node pipeline/build.mjs <slug>` →
   `npx --yes hyperframes@0.8.124 check` in build/ → snapshots inside every MG window → fix (≤ 3 rounds) →
   `node pipeline/render.mjs <slug>`.
-- Jury: prepare the evidence and run `.claude/skills/reel-pack/references/rubric.md` as written (you may judge it
+- Jury: prepare the evidence and run `.claude/skills/studio/references/rubric.md` as written (you may judge it
   yourself in a clearly separate pass if you cannot get a fresh agent — say so), apply the hard fails and top
   fixes once, re-render. Record scores before/after + render time in REFERENCE.md.
 

@@ -1,4 +1,18 @@
-# Generated-presenter reels: topic → research → script → voice → avatar → edit
+# Mode 2 · Reel from a topic: research → script → voice → avatar (or faceless) → edit
+
+The steps, in order. The sections below and the craft files hold the details.
+1. **Topics**: rank what is trending now on Twitter (labs, influencers, builders, by likes) (§1). Offer about 5,
+   each with a hook angle, and pull asset images from the top tweets.
+2. **Facts**: verify against the primary source (§1). Unsourceable claims don't go on screen.
+3. **Scripts**: write 3 options with different hook levers (`craft/hooks.md`, `craft/scripts.md`), written for TTS
+   (`scripts-and-voice.md`). The creator picks script, hook and style; this replaces G0.
+4. **Voice**: the creator's ElevenLabs clone (preferred, `craft/voice-elevenlabs.md`) or HeyGen TTS (§3). Measure
+   duration, words per second and the longest gap.
+5. **Presenter**: check the wallet, render the audio-driven 9:16 avatar with their look (§3,
+   `craft/presenter-realism.md`), and report spend. Faceless reels skip this step (see `page.md` for the
+   voice-only ingest, which is not built yet).
+6. **Edit**: run `edit.md` stages 1–2 on the avatar video, skip G0/G1, then continue from stage 7, with the
+   storyboard built around the story's set pieces (§4).
 
 The creator doesn't film: a topic becomes a script, the script becomes their cloned voice, the voice drives their
 HeyGen avatar, and the avatar video goes through the normal edit (G0 direction → storyboard → render → verify).

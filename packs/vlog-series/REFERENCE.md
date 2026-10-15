@@ -1,6 +1,6 @@
 # Vlog series — reference analysis
 
-Follows `.claude/skills/reel-pack/ANALYSIS.md`. Raw numbers come from `scripts/analyze-ref.sh` (summary.json per reel).
+Follows `.claude/skills/studio/references/style-analysis.md`. Raw numbers come from `scripts/analyze-ref.sh` (summary.json per reel).
 Source: 6 consecutive episodes of @ye.shu21's daily fitness vlog "Mucchi with Tucchi" (Instagram, Oct 2026).
 All 720 × 1280, ~24 fps.
 
@@ -49,7 +49,7 @@ Median ≈ 21 hard cuts/min; static share ≤ 0.09 everywhere, so the footage is
 - **Language**: whisper `small` detected Hindi on all six; on DeO4 it produced garbage, on DeRd an English transcript. Speech is
   largely English with Hindi interjections.
 
-## Element sources (ANALYSIS.md §2)
+## Element sources (style-analysis.md §2)
 | element | looks like | we build it with |
 |---|---|---|
 | Action-cam footage | creator's own handheld wide shots | creator footage; for talking-head demos, HeyGen stock stills with push + seeded handheld wobble |

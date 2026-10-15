@@ -3,7 +3,7 @@
 Source style: **mg-styles-15 · 08 Cyberpunk HUD / FUI** ("KESTREL-9 · Target Acquired", `demos/22-hud`, commit
 `49052d80`, MIT, © Vincentwei1021), a 10 s 16:9 film-UI piece made by Claude Opus 5.5. Not measured from creator
 reels: the film's look and code are converted into the content-block grammar (spec
-`docs/specs/2026-10-14-mg-style-packs-design.md`; content-first rule in `.claude/skills/reel-pack/references/fork-prompt.md`).
+`docs/specs/2026-10-14-mg-style-packs-design.md`; content-first rule in `.claude/skills/studio/references/fork-prompt.md`).
 
 ## Style
 模拟科幻电影/游戏界面的抬头显示包装 — cyan/orange neon linework, target-lock brackets and crosshairs, radar and ring

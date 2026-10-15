@@ -1,4 +1,4 @@
-# /reel — examples and output formats
+# /studio — examples and output formats
 
 Real snippets from the chips-supply-chain project. Copy their shape.
 

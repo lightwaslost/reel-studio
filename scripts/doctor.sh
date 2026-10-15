@@ -92,10 +92,10 @@ if have heygen; then ok "heygen CLI" "$(heygen --version 2>/dev/null | head -1)"
 else opt "heygen CLI" "not installed — needed for the HeyGen music/stock catalog"; fi
 
 if have yt-dlp; then ok yt-dlp "$(yt-dlp --version 2>/dev/null)"
-else opt yt-dlp "not installed — /reel-pack cannot fetch reference reels (brew install yt-dlp)"; fi
+else opt yt-dlp "not installed — /studio (new style) cannot fetch reference reels (brew install yt-dlp)"; fi
 
 if have agent-browser; then ok agent-browser "present"
-else opt agent-browser "not installed — /reel-pack cannot fetch Instagram references"; fi
+else opt agent-browser "not installed — /studio (new style) cannot fetch Instagram references"; fi
 
 if [ -x library/.venv-cutout/bin/python ]; then ok "cutout venv" "library/.venv-cutout · rembg background removal"
 else opt "cutout venv" "missing — collage packs cannot auto-cut-out new library assets"; fi

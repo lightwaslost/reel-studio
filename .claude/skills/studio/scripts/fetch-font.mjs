@@ -1,6 +1,6 @@
 // Download an OFL font family (latin woff2, chosen weights) into packs/<pack>/fonts/ and register it in
 // pack.json → fonts.<role>. Source: Fontsource CDN (Google Fonts families).
-// usage: node .claude/skills/reel-pack/scripts/fetch-font.mjs <pack> "<Family Name>" <role> <weight…> [--italic]
+// usage: node .claude/skills/studio/scripts/fetch-font.mjs <pack> "<Family Name>" <role> <weight…> [--italic]
 //   e.g. fetch-font.mjs editorial-broll "Instrument Serif" emphasis 400 --italic
 import fs from "node:fs";
 import path from "node:path";

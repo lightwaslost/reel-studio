@@ -42,7 +42,7 @@ packs/
     engine/assets/                images, textures, JSON the scenes load (provenance logged in REFERENCE.md)
     sfx/kit.py, sfx/*.wav, sfx/index.json
     prepare.mjs                   paper-collage only (background removal for cutouts)
-.claude/skills/reel-pack/
+.claude/skills/studio/
   references/rubric.md            NEW  reel-adapted jury prompt (Phase 0)
   references/mg-convert.md        NEW  the conversion recipe, written after the pilot (Phase 3)
 ```
@@ -166,7 +166,7 @@ face or any element, cropped faces eyes-to-chin with headroom, only facts the sp
 
 ### Storyboard additions
 Optional top-level `hero` (seconds, cut timeline): the reel's peak moment. Used for the music drop; packs may also
-key a hero MG beat to it. Documented in `.claude/skills/reel/references/examples.md` and each pack's
+key a hero MG beat to it. Documented in `.claude/skills/studio/references/examples.md` and each pack's
 `STORYBOARD.md`.
 
 ## Build order
@@ -221,7 +221,7 @@ batch of eleven, not this spec.
   scripts. Anything else whose licence isn't stated (e.g. the shared grain and washi textures) is **not copied**:
   regenerate it procedurally or use a CC0 replacement.
 - Fonts (e.g. Caveat, Outfit; the mg-styles repo doesn't include them) are fetched as OFL with
-  `.claude/skills/reel-pack/scripts/fetch-font.mjs`. Collage source images must be CC0/public domain.
+  `.claude/skills/studio/scripts/fetch-font.mjs`. Collage source images must be CC0/public domain.
 
 ## Cost
 Packs cost about USD 3–8 each in tokens (measured for `/reel-pack`), so roughly USD 15–35 for the pilot plus

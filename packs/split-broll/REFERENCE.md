@@ -1,7 +1,7 @@
 # split-broll — reference analysis
 
 Four Instagram reels, one creator (an Indian AI/tech explainer channel; name not shown on screen), all
-720×1280 30 fps, English, −14…−15 LUFS. Measured with `.claude/skills/reel-pack/scripts/analyze-ref.sh`.
+720×1280 30 fps, English, −14…−15 LUFS. Measured with `.claude/skills/studio/scripts/analyze-ref.sh`.
 
 | reel | length | hard cuts/min | soft changes/min | motion (mean Δ / static share) |
 |---|---|---|---|---|

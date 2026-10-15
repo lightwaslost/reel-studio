@@ -3,7 +3,7 @@
 //     showing the estimate and the HeyGen wallet; logs what each call actually spent (/spend).
 //  2. Status band — one line above the prompt: latest reel project, its last stage, a running render, wallet.
 //  3. /storyboard [slug] — opens that reel's review page (the Artifact) in the browser.
-// Costs are the measured ones from .claude/skills/reel/references/generated-presenter.md §3.
+// Costs are the measured ones from .claude/skills/studio/references/topic.md §3.
 
 // Paid calls, matched against a Bash command. `est` is dollars when known.
 const PAID = [

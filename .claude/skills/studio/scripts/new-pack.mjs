@@ -1,5 +1,5 @@
 // Scaffold packs/<name>/ from the working template (two layouts, five components, compose-kit based).
-// usage: node .claude/skills/reel-pack/scripts/new-pack.mjs <name> --label "Readable name" [--creator "Who"] [--reference "Who / series"]
+// usage: node .claude/skills/studio/scripts/new-pack.mjs <name> --label "Readable name" [--creator "Who"] [--reference "Who / series"]
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
