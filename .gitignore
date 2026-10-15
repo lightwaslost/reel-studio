@@ -30,3 +30,6 @@ gallery/public/library/
 
 # local spend log
 library/images/usage.jsonl
+
+pages/*/
+!pages/.gitkeep

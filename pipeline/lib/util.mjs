@@ -7,6 +7,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 export const LIB = path.join(ROOT, "library");
 export const PACKS = process.env.REEL_PACKS_DIR || path.join(ROOT, "packs");
 export const CREATORS = process.env.REEL_CREATORS_DIR || path.join(ROOT, "creators");
+export const PAGES = process.env.REEL_PAGES_DIR || path.join(ROOT, "pages");
 
 // CLIs installed by vendor scripts (heygen) land in ~/.local/bin, which non-login shells may not have.
 const localBin = path.join(process.env.HOME || "", ".local", "bin");
