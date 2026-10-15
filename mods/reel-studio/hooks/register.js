@@ -1,7 +1,10 @@
-// reel-studio: two helpers for the reel-edit repo.
+// reel-studio: helpers for the reel-edit repo.
 //  1. Spend guard — holds any paid API call (HeyGen avatar/voice, ElevenLabs, Replicate) and asks first,
-//     showing the estimate and the HeyGen wallet; logs what each call actually spent.
+//     showing the estimate and the HeyGen wallet; logs what each call actually spent (/spend).
 //  2. Status band — one line above the prompt: latest reel project, its last stage, a running render, wallet.
+//  3. /storyboard — the G2 review as a panel: a frame preview you can play and scrub, a timeline of beats over
+//     the voice waveform, a thumbnail per beat, OK / Change per beat, Approve or Send. Pictures are drawn as
+//     half-block cells (▀ with fg = top pixel, bg = bottom pixel), so they work in any truecolor terminal.
 // Costs are the measured ones from .claude/skills/reel/references/generated-presenter.md §3.
 
 // Paid calls, matched against a Bash command. `est` is dollars when known.
@@ -21,9 +24,9 @@ let trusted = false      // "don't ask again this session"
 
 // ---------- helpers (top-level so the validator can follow $) ----------
 
-async function sh($, cmd) {
+async function sh($, cmd, timeoutMs) {
   try {
-    const r = await $.process.run(['sh', '-c', cmd])
+    const r = await $.process.run(['sh', '-c', cmd], { timeoutMs: timeoutMs || 30000 })
     return r.exitCode === 0 ? r.stdout : ''
   } catch {
     return ''
@@ -87,18 +90,110 @@ function money(n) {
   return '$' + n.toFixed(2)
 }
 
-// ---------- /review panel (G2 storyboard in the terminal) ----------
+// ---------- /storyboard panel ----------
 // Writes projects/<slug>/review/feedback-g2.json in the shape apply-review.mjs reads, then starts a turn.
 
 const PANE = 'reel-review'
-let rv = null            // { slug, round, beats: [{ id, start, end, what, said }] }
-let marks = {}           // beat id → { status: 'ok' | 'change', comment }
-let editing = null       // beat id whose note field is open
-let sent = ''            // message after a send
+const FPS = 6                         // preview frames per second
+const PW = 30, PH = 54                // preview size in pixels → 30 columns × 27 rows
+const TW = 8, TH = 14                 // beat thumbnail → 8 columns × 7 rows
+const DEF = 0x01000000                // the terminal's default colour
+const BEAT_COLORS = [0xff6b6b, 0xffc93c, 0x6bcb77, 0x4d96ff, 0xc77dff, 0xff9f43, 0x2ec4b6, 0xf72585]
+const WAVE = ' ▁▂▃▄▅▆▇█'
 
-function clock(t) {
-  const s = Math.max(0, Math.round(t))
-  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')
+let rv = null            // { slug, round, video, dur, beats: [{ id, start, end, what, said }], legs }
+let marks = {}           // beat id → { status: 'ok' | 'change', comment }
+let editing = false      // note field open for the selected beat
+let sent = ''            // message after a send
+let sel = 0              // selected beat index
+let t = 0                // playhead, seconds
+let playing = null       // the playback timer, or null
+let frames = null        // Uint8Array of rgb24 frames, PW×PH each, FPS per second
+let wave = null          // loudness per 0.1 s, 0..1
+let tlw = 60             // timeline width in columns, from the pane's width
+
+function clock(s) {
+  const n = Math.max(0, Math.round(s))
+  return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0')
+}
+
+function fromB64(s) {
+  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s)
+  const bin = atob(s)
+  const out = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
+  return out
+}
+
+function toB64(words) {
+  const bytes = new Uint8Array(words.buffer)
+  if (bytes.toBase64) return bytes.toBase64()
+  let s = ''
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000))
+  return btoa(s)
+}
+
+function nFrames() {
+  return frames ? Math.floor(frames.length / (PW * PH * 3)) : 0
+}
+
+// A picture as half-block cells: every terminal row shows two pixel rows. (w, h) = target size in pixels,
+// sampled from the stored PW×PH frame nearest to time `at`.
+function pictureCells(at, w, h) {
+  const words = new Uint32Array(w * (h / 2) * 3)
+  const n = nFrames()
+  if (!n) {
+    for (let k = 0; k < words.length; k += 3) { words[k] = 0x20; words[k + 1] = DEF; words[k + 2] = DEF }
+    return toB64(words)
+  }
+  const f = Math.min(n - 1, Math.max(0, Math.round(at * FPS)))
+  const base = f * PW * PH * 3
+  const px = (x, y) => {
+    const i = base + (Math.min(PH - 1, Math.floor((y * PH) / h)) * PW + Math.min(PW - 1, Math.floor((x * PW) / w))) * 3
+    return (frames[i] << 16) | (frames[i + 1] << 8) | frames[i + 2]
+  }
+  let k = 0
+  for (let r = 0; r < h / 2; r++) {
+    for (let c = 0; c < w; c++) {
+      words[k++] = 0x2580          // ▀
+      words[k++] = px(c, r * 2)
+      words[k++] = px(c, r * 2 + 1)
+    }
+  }
+  return toB64(words)
+}
+
+function beatAt(s) {
+  const i = rv.beats.findIndex((b) => s >= b.start && s < b.end)
+  return i < 0 ? (s >= rv.dur - 0.01 ? rv.beats.length - 1 : 0) : i
+}
+
+function dim(c) {
+  return (Math.round(((c >> 16) & 255) * 0.45) << 16) | (Math.round(((c >> 8) & 255) * 0.45) << 8) | Math.round((c & 255) * 0.45)
+}
+
+// Two rows: the voice waveform coloured by beat, then the beat bar with the playhead.
+function timelineCells() {
+  const w = tlw
+  const words = new Uint32Array(w * 2 * 3)
+  const head = Math.min(w - 1, Math.floor((t / rv.dur) * w))
+  for (let c = 0; c < w; c++) {
+    const s = ((c + 0.5) / w) * rv.dur
+    const bi = beatAt(s)
+    const col = BEAT_COLORS[bi % BEAT_COLORS.length]
+    const amp = wave && wave.length ? wave[Math.min(wave.length - 1, Math.floor(s * 10))] : 0
+    const ch = WAVE[Math.max(0, Math.min(8, Math.round(amp * 8)))]
+    const fg = c === head ? 0xffffff : bi === sel ? col : dim(col)
+    const k = c * 3
+    words[k] = ch.codePointAt(0)
+    words[k + 1] = fg
+    words[k + 2] = DEF
+    const k2 = (w + c) * 3
+    words[k2] = c === head ? 0x2588 : 0x2580                       // █ playhead, ▀ bar
+    words[k2 + 1] = fg
+    words[k2 + 2] = DEF
+  }
+  return toB64(words)
 }
 
 async function loadReview($, slug) {
@@ -110,21 +205,96 @@ async function loadReview($, slug) {
     const w = JSON.parse(await $.fs.read(dir + '/transcript/words_cut.json'))
     words = Array.isArray(w) ? w : w.words || []
   } catch {}
+  let legs = []
+  try {
+    legs = (JSON.parse(await $.fs.read(dir + '/review/verify.json')).legs || []).map((l) => ({ name: l.name, state: l.state }))
+  } catch {}
   const beats = (sb.chapters || []).map((c) => {
     const rows = (c.rows || []).map((r) => r.type || r.kind).filter(Boolean)
     const said = words.filter((x) => x.start >= c.start && x.start < c.end).map((x) => x.text).join(' ')
     return { id: c.id, start: c.start, end: c.end, what: [c.layout || 'face', ...new Set(rows)].join(' · '), said }
   })
-  return { slug, round: (st.review && st.review.rounds && st.review.rounds.g2) || 1, beats }
+  const video = (await sh($, 'cd "' + dir + '" && ls -t out/final.mp4 out/preview.mp4 2>/dev/null | head -1')).trim()
+  const dur = beats.length ? beats[beats.length - 1].end : 1
+  return { slug, round: (st.review && st.review.rounds && st.review.rounds.g2) || 1, video, dur, beats, legs }
 }
 
-async function grabFrame($, slug, t) {
-  const dir = root + '/projects/' + slug
-  const out = dir + '/review/frame-' + Math.round(t * 10) + '.jpg'
-  await sh($, 'cd "' + dir + '" && mkdir -p review && V=out/preview.mp4; [ -f "$V" ] || V=out/final.mp4; ffmpeg -loglevel error -y -ss ' + t.toFixed(2) + ' -i "$V" -frames:v 1 -vf scale=540:-2 "' + out + '" && open "' + out + '"')
+// Small frames + a loudness curve from the newest render, cached next to it.
+async function loadMedia($) {
+  frames = null
+  wave = null
+  if (!rv.video) return
+  const dir = root + '/projects/' + rv.slug
+  const rgb = 'review/frames-' + PW + 'x' + PH + '.rgb'
+  const pcm = 'review/wave-1khz.s16'
+  await sh($, 'cd "' + dir + '" && mkdir -p review && ' +
+    '{ [ "' + rgb + '" -nt "' + rv.video + '" ] || ffmpeg -loglevel error -y -i "' + rv.video + '" -vf fps=' + FPS + ',scale=' + PW + ':' + PH + ':flags=area -f rawvideo -pix_fmt rgb24 "' + rgb + '"; } && ' +
+    '{ [ "' + pcm + '" -nt "' + rv.video + '" ] || ffmpeg -loglevel error -y -i "' + rv.video + '" -vn -ac 1 -ar 1000 -f s16le "' + pcm + '"; }', 120000)
+  try {
+    frames = fromB64((await $.fs.read(dir + '/' + rgb, { as: 'bytes' })).base64)
+  } catch {}
+  try {
+    const raw = fromB64((await $.fs.read(dir + '/' + pcm, { as: 'bytes' })).base64)
+    const s = new Int16Array(raw.buffer, raw.byteOffset, Math.floor(raw.length / 2))
+    const out = []
+    for (let i = 0; i < s.length; i += 100) {           // 1000 Hz → one value per 0.1 s
+      let sum = 0
+      const end = Math.min(s.length, i + 100)
+      for (let j = i; j < end; j++) sum += s[j] * s[j]
+      out.push(Math.sqrt(sum / Math.max(1, end - i)))
+    }
+    let peak = 1
+    for (const v of out) if (v > peak) peak = v
+    wave = out.map((v) => Math.min(1, v / peak))
+  } catch {}
+}
+
+async function paint($) {
+  await $.ui.blit({ requestId: PANE, key: 'preview', columns: PW, rows: PH / 2, cells: pictureCells(t, PW, PH) })
+  await $.ui.blit({ requestId: PANE, key: 'timeline', columns: tlw, rows: 2, cells: timelineCells() })
+}
+
+function seek($, s) {
+  t = Math.max(0, Math.min(rv.dur - 0.01, s))
+  const b = beatAt(t)
+  if (b !== sel) {
+    sel = b
+    editing = false
+    $.ui.invalidate('ui.render')
+  } else {
+    paint($)
+  }
+}
+
+function stopPlay() {
+  if (playing) playing.cancel()
+  playing = null
+}
+
+function togglePlay($) {
+  if (playing) {
+    stopPlay()
+  } else {
+    if (t >= rv.dur - 0.2) t = 0
+    playing = $.clock.every(Math.round(1000 / FPS), () => {
+      if (t + 1 / FPS >= rv.dur) {
+        stopPlay()
+        $.ui.invalidate('ui.render')
+        return
+      }
+      seek($, t + 1 / FPS)
+    })
+  }
+  $.ui.invalidate('ui.render')
+}
+
+async function openVideo($) {
+  if (!rv.video) return
+  await sh($, 'cd "' + root + '/projects/' + rv.slug + '" && open "' + rv.video + '"')
 }
 
 async function sendReview($, approve) {
+  stopPlay()
   const beats = {}
   for (const b of rv.beats) beats[b.id] = marks[b.id] || { status: 'ok', comment: '' }
   const changes = Object.entries(beats).filter(([, b]) => b.status === 'change')
@@ -137,6 +307,19 @@ async function sendReview($, approve) {
     ? 'G2 storyboard notes for ' + rv.slug + ' from the review panel (' + file + '): ' + changes.map(([id, b]) => id + ': ' + (b.comment || 'change')).join('; ') + '. Run apply-review g2 on that file, fix those beats, rebuild and tell me when to look again.'
     : 'Approved G2 storyboard for ' + rv.slug + ' in the review panel (' + file + '). Run apply-review g2 on that file and continue the edit.'
   await $.prompt.submit({ text: ask, asUser: true })
+}
+
+async function openReview($, slug, focus) {
+  stopPlay()
+  rv = await loadReview($, slug)
+  marks = {}
+  editing = false
+  sent = ''
+  sel = 0
+  t = rv.beats.length ? rv.beats[0].start : 0
+  await loadMedia($)
+  const pane = { id: PANE, title: 'Storyboard · ' + slug, closeOnEscape: true, columns: 96 }
+  return $.ui.open(focus ? { ...pane, focus: true } : pane)
 }
 
 // ---------- hooks ----------
@@ -164,9 +347,7 @@ export function register(on) {
       if (want) {
         await $.fs.write(flag, '')
         try {
-          rv = await loadReview($, want)
-          marks = {}
-          const placed = await $.ui.open({ id: PANE, title: 'Review · ' + want, closeOnEscape: true })
+          const placed = await openReview($, want, false)
           if (!placed.isPlaced) $.ui.toast('Storyboard ready: type /storyboard ' + want)
         } catch {}
       }
@@ -179,77 +360,136 @@ export function register(on) {
     const slug = (e.args || '').trim() || (project && project.slug)
     if (!slug) return { text: 'No project found. Usage: /storyboard <slug>' }
     try {
-      rv = await loadReview($, slug)
+      await openReview($, slug, true)
     } catch (err) {
       return { text: 'Could not load ' + slug + ': ' + err }
     }
-    marks = {}
-    editing = null
-    sent = ''
-    await $.ui.open({ id: PANE, title: 'Review · ' + slug, focus: true, closeOnEscape: true })
     return {}
+  })
+
+  on('ui.close', async ($, e, next) => {
+    if (e.id === PANE) stopPlay()
+    return next(e)
   })
 
   on('ui.render', { component: 'Pane' }, async ($, e, next) => {
     if (e.requestId !== PANE || !rv) return next(e)
-    const { Box, Text, Button, Input } = $.ui.resolve(e)
+    const els = $.ui.resolve(e)
+    const { Box, Text, Button, Input } = els
+    const R = e.surface === 'terminal' ? els.Raster : null
     const redraw = () => $.ui.invalidate('ui.render')
-    const rows = rv.beats.map((b, i) => {
-      const m = marks[b.id]
-      const tag = !m ? '  ' : m.status === 'ok' ? '✓ ' : '✎ '
-      const kids = [
+    const cols = e.props.bodyColumns || 96
+    tlw = Math.max(20, Math.min(160, cols - 2))
+    const b = rv.beats[sel]
+    const m = marks[b.id]
+    const hex = '#' + BEAT_COLORS[sel % BEAT_COLORS.length].toString(16).padStart(6, '0')
+
+    // header: title + verify badges
+    const badge = (l) => Text({ color: l.state === 'PASS' ? 'green' : l.state === 'FAIL' ? 'red' : 'yellow', children: [' ' + (l.state === 'PASS' ? '●' : l.state === 'FAIL' ? '✕' : '▲') + ' ' + l.name] })
+    const header = Box({
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      children: [Text({ bold: true, children: ['G2 · ' + rv.slug + ' · round ' + rv.round + '  '] }), ...rv.legs.map(badge)],
+    })
+
+    // left: preview + transport
+    const left = Box({
+      flexDirection: 'column',
+      width: PW + 2,
+      children: [
+        R ? R({ key: 'preview', columns: PW, rows: PH / 2, cells: pictureCells(t, PW, PH) }) : Text({ dimColor: true, children: ['(the preview draws in the terminal)'] }),
+        Text({ children: [(playing ? '▶ ' : '❚❚ ') + clock(t) + ' / ' + clock(rv.dur)] }),
         Box({
           flexDirection: 'row',
           columnGap: 1,
           children: [
-            Text({ bold: true, ...(m ? { color: m.status === 'change' ? 'yellow' : 'green' } : {}), children: [tag + (i + 1) + '. ' + b.id] }),
-            Text({ dimColor: true, children: [clock(b.start) + '–' + clock(b.end) + ' · ' + b.what] }),
+            Button({ key: 'back', label: '◀◀', hotkey: 'h', plain: true, onPress: () => seek($, t - 1) }),
+            Button({ key: 'play', label: playing ? 'pause' : 'play', hotkey: 'p', plain: true, onPress: () => togglePlay($) }),
+            Button({ key: 'fwd', label: '▶▶', hotkey: 'l', plain: true, onPress: () => seek($, t + 1) }),
           ],
         }),
-        Text({ wrap: 'wrap', children: ['   “' + b.said + '”'] }),
-        Box({
-          flexDirection: 'row',
-          columnGap: 2,
-          children: [
-            Text({ children: ['  '] }),
-            Button({ key: 'ok-' + b.id, label: 'OK', onPress: () => { marks = { ...marks, [b.id]: { status: 'ok', comment: '' } }; editing = null; redraw() } }),
-            Button({ key: 'ch-' + b.id, label: 'Change', onPress: () => { editing = b.id; redraw() } }),
-            Button({ key: 'fr-' + b.id, label: 'See frame', onPress: () => grabFrame($, rv.slug, (b.start + b.end) / 2) }),
-          ],
-        }),
-      ]
-      if (m && m.comment) kids.push(Text({ color: 'yellow', children: ['   note: ' + m.comment] }))
-      if (editing === b.id) {
-        kids.push(Input({
-          key: 'note-' + b.id,
-          label: '   What should change',
-          placeholder: 'e.g. bigger text, swap the photo, slower',
-          value: (m && m.comment) || '',
-          submitLabel: 'save',
-          autoFocus: true,
-          onSubmit: (v) => { marks = { ...marks, [b.id]: { status: 'change', comment: v.trim() } }; editing = null; redraw() },
-        }))
-      }
-      return Box({ key: 'beat-' + b.id, flexDirection: 'column', marginBottom: 1, children: kids })
-    })
-    const changes = Object.values(marks).filter((m) => m.status === 'change').length
-    const footer = Box({
-      flexDirection: 'row',
-      columnGap: 2,
-      children: [
-        Button({ key: 'play', label: 'Play preview', hotkey: 'p', plain: true, onPress: () => sh($, 'cd "' + root + '/projects/' + rv.slug + '" && (open out/preview.mp4 2>/dev/null || open out/final.mp4)') }),
-        changes
-          ? Button({ key: 'send', label: 'Send ' + changes + ' change(s)', hotkey: 's', plain: true, onPress: () => sendReview($, false) })
-          : Button({ key: 'approve', label: 'Approve storyboard', hotkey: 'a', plain: true, onPress: () => sendReview($, true) }),
+        Button({ key: 'open', label: 'open with sound', hotkey: 'o', plain: true, onPress: () => openVideo($) }),
       ],
     })
+
+    // right: the selected beat's card, then every beat with its thumbnail
+    const beatRow = (x, i) => {
+      const mk = marks[x.id]
+      const state = !mk ? '·' : mk.status === 'ok' ? '✓' : '✎'
+      const c = '#' + BEAT_COLORS[i % BEAT_COLORS.length].toString(16).padStart(6, '0')
+      const pick = { key: 'pick-' + x.id, label: (i + 1) + ' ' + x.id, plain: true, onPress: () => { stopPlay(); sel = i; editing = false; t = x.start; redraw() } }
+      if (i < 9) pick.hotkey = String(i + 1)
+      if (i !== sel) pick.dimColor = true
+      return Box({
+        key: 'row-' + x.id,
+        flexDirection: 'row',
+        columnGap: 1,
+        children: [
+          ...(R ? [R({ key: 'thumb-' + x.id, columns: TW, rows: TH / 2, cells: pictureCells((x.start + x.end) / 2, TW, TH) })] : []),
+          Box({
+            flexDirection: 'column',
+            children: [
+              Button(pick),
+              Text({ color: c, children: [state + ' ' + clock(x.start) + '–' + clock(x.end)] }),
+              Text({ dimColor: true, wrap: 'truncate-end', children: [x.what] }),
+            ],
+          }),
+        ],
+      })
+    }
+    const card = Box({
+      flexDirection: 'column',
+      borderStyle: 'round',
+      borderColor: hex,
+      paddingX: 1,
+      children: [
+        Text({ bold: true, color: hex, children: [(sel + 1) + ' · ' + b.id + '   ' + clock(b.start) + '–' + clock(b.end)] }),
+        Text({ dimColor: true, children: [b.what] }),
+        Text({ wrap: 'wrap', children: ['“' + b.said + '”'] }),
+        ...(m && m.comment ? [Text({ color: 'yellow', children: ['note: ' + m.comment] })] : []),
+        editing
+          ? Input({
+              key: 'note-' + b.id,
+              label: 'What should change',
+              placeholder: 'e.g. bigger text, swap the photo, slower',
+              value: (m && m.comment) || '',
+              submitLabel: 'save',
+              autoFocus: true,
+              onSubmit: (v) => { marks = { ...marks, [b.id]: { status: 'change', comment: v.trim() } }; editing = false; redraw() },
+            })
+          : Box({
+              flexDirection: 'row',
+              columnGap: 2,
+              children: [
+                Button({ key: 'ok', label: 'looks good', hotkey: 'k', plain: true, onPress: () => { marks = { ...marks, [b.id]: { status: 'ok', comment: '' } }; if (sel < rv.beats.length - 1) { sel += 1; t = rv.beats[sel].start } redraw() } }),
+                Button({ key: 'change', label: 'change…', hotkey: 'c', plain: true, onPress: () => { stopPlay(); editing = true; redraw() } }),
+              ],
+            }),
+      ],
+    })
+    const wide = cols >= PW + 50
+    const right = Box({ flexDirection: 'column', flexGrow: 1, children: [card, ...rv.beats.map(beatRow)] })
+
+    const changes = Object.values(marks).filter((x) => x.status === 'change').length
+    const reviewed = Object.keys(marks).length
+    const footer = Box({
+      flexDirection: 'row',
+      columnGap: 3,
+      children: [
+        Text({ dimColor: true, children: [reviewed + '/' + rv.beats.length + ' reviewed'] }),
+        changes
+          ? Button({ key: 'send', label: 'send ' + changes + ' change(s) to Claude', hotkey: 's', plain: true, onPress: () => sendReview($, false) })
+          : Button({ key: 'approve', label: 'approve storyboard', hotkey: 'a', plain: true, onPress: () => sendReview($, true) }),
+      ],
+    })
+
     return Box({
       flexDirection: 'column',
       children: [
-        Text({ bold: true, children: ['G2 · storyboard · ' + rv.slug + ' · round ' + rv.round] }),
-        Text({ dimColor: true, children: ['Tab moves between buttons · Enter presses · Esc closes'] }),
-        Text({ children: [' '] }),
-        ...rows,
+        header,
+        Text({ dimColor: true, children: ['1–' + rv.beats.length + ' pick beat · p play · h/l seek · k looks good · c change · o open with sound · Esc close'] }),
+        Box({ flexDirection: wide ? 'row' : 'column', columnGap: 2, children: [left, right] }),
+        ...(R ? [R({ key: 'timeline', columns: tlw, rows: 2, cells: timelineCells() })] : []),
         footer,
         ...(sent ? [Text({ color: 'green', children: [sent] })] : []),
       ],
@@ -314,7 +554,7 @@ export function register(on) {
     const w = await readWallet($)
     if (w !== null) wallet = w
     const today = new Date().toISOString().slice(0, 10)
-    const sum = (rows) => rows.reduce((t, r) => t + (r.spent || 0), 0)
+    const sum = (rows) => rows.reduce((n, r) => n + (r.spent || 0), 0)
     const lines = [
       'HeyGen wallet: ' + (wallet !== null ? money(wallet) : 'unknown'),
       'Logged today: ' + money(sum(log.filter((r) => r.at.startsWith(today)))) + ' · all time: ' + money(sum(log)),
