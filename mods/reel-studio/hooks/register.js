@@ -155,7 +155,7 @@ export function register(on) {
       await $.command.register({ name: 'spend', description: 'reel-studio: paid API calls this mod has logged, and the HeyGen wallet' })
     } catch {}
     try {
-      await $.command.register({ name: 'review', description: 'reel-studio: review a reel storyboard (G2) in a panel', argumentHint: '[slug]', immediate: true })
+      await $.command.register({ name: 'storyboard', description: 'reel-studio: review a reel storyboard (G2) in a panel', argumentHint: '[slug]', immediate: true })
     } catch {}
     // Claude can ask for the panel: a slug in mods/reel-studio/.open-review opens it once on load
     if (root) {
@@ -167,17 +167,17 @@ export function register(on) {
           rv = await loadReview($, want)
           marks = {}
           const placed = await $.ui.open({ id: PANE, title: 'Review · ' + want, closeOnEscape: true })
-          if (!placed.isPlaced) $.ui.toast('Storyboard ready: type /review ' + want)
+          if (!placed.isPlaced) $.ui.toast('Storyboard ready: type /storyboard ' + want)
         } catch {}
       }
     }
     return next(e)
   })
 
-  on('command.run', { command: 'review' }, async ($, e) => {
+  on('command.run', { command: 'storyboard' }, async ($, e) => {
     if (!root) return { text: 'Not in the reel-edit repo.' }
     const slug = (e.args || '').trim() || (project && project.slug)
-    if (!slug) return { text: 'No project found. Usage: /review <slug>' }
+    if (!slug) return { text: 'No project found. Usage: /storyboard <slug>' }
     try {
       rv = await loadReview($, slug)
     } catch (err) {

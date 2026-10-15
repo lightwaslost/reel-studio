@@ -1,6 +1,6 @@
 {
   "name": "reel-studio",
-  "version": "0.1.1",
-  "description": "Reel-edit helpers: asks before any paid API call (HeyGen, ElevenLabs, Replicate), shows the current reel, render and HeyGen wallet above the prompt, and /review opens the storyboard panel",
+  "version": "0.1.2",
+  "description": "Reel-edit helpers: asks before any paid API call (HeyGen, ElevenLabs, Replicate), shows the current reel, render and HeyGen wallet above the prompt, and /storyboard opens the storyboard review panel",
   "author": { "name": "Tanishq Mehta" }
 }
