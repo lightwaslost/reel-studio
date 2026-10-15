@@ -33,7 +33,7 @@ batch so the user isn't surprised.
    - copy its `final.mp4` to `~/Downloads/reel-styles/<n>-<name> (<creator>).mp4`;
    - `node pipeline/gallery-sync.mjs`, then in `gallery/`: `npm run build` and
      `npx --yes vercel@latest deploy --prod --yes` (skip with `--no-deploy`); confirm
-     `https://reel-styles.vercel.app/styles/<name>` answers 200;
+     `https://reelstudio-gallery.vercel.app/styles/<name>` answers 200 (old alias reel-styles.vercel.app);
    - relay the fork's honest fidelity gaps and known issues to the user;
    - apply the pipeline changes it asked for yourself (forks are scoped out of `pipeline/*` so parallel forks
      can't collide), and fold any new lesson into `ANALYSIS.md` or `references/pack-authoring.md` so the next

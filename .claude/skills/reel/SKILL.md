@@ -9,7 +9,7 @@ compatibility: Runs inside the reel-edit repo. Needs node ≥ 22, ffmpeg/ffprobe
 The pipeline lives in this repo. Every stage reads/writes `projects/<slug>/`, and `state.json → stages` records
 what is done, so `/reel <slug>` resumes at the first unfinished stage or open review gate.
 Design decisions: `docs/specs/2026-10-04-reel-edit-design.md`. Shapes of every file and the formats to show the
-user: `references/examples.md`.
+user: `references/examples.md`. Collage parts (backgrounds, cut-out objects, hands…): `references/asset-library.md`.
 
 Arguments: `<video | slug> [--creator <handle>] [--pack <name>] [--asr whisper|elevenlabs] [--express] [--chat]`.
 Defaults: creator `default`, pack from `brand.json → defaultPack`. `--express` skips the storyboard gate;
@@ -96,3 +96,24 @@ Run each reel in a fresh session where possible — a long conversation is re-se
 - **Direction before work (G0)** — the user wants to see what the reel could look like, cheaply, before any
   rendering: real engine stills of their own footage in 3 styles, then they pick. Nothing paid runs before the pick.
 - **Audible SFX (packs set −6…−14 dB)** — the user couldn't hear cues at −24 dB.
+- **Report like a non-technical creator reads** — short plain sentences, one-line options with a recommendation,
+  say when a render is done and open it; spend only after asking (HeyGen, ElevenLabs, Replicate cost real money).
+
+## Known gotchas (measured, keep adding)
+- **Snapshots lie about reel-wide layers**: `stills.mjs` / `hyperframes snapshot` don't draw carries, evidence
+  boards or other reel-wide layers. Check those beats on frames from the 540p preview render.
+- **`hyperframes check` flakes** when several Chrome renders run at once; `render.mjs` retries it once after 5 s.
+  A second failure is real.
+- **Loudness**: `render.mjs` masters in two steps (measure, then gain + true-peak limiter in a closed loop) and
+  re-checks true peak after encoding, trimming the audio only. Expect about −14 LUFS / −1.5 dBTP; anything louder
+  than −1 dBTP is a bug.
+- **A truncated `cut.mp4`** (render stops early, duration short): rebuild it from `cut.filtergraph` rather than
+  re-running the rough cut, which would shift every storyboard time.
+- **Asset swaps need `assets.mjs` again**: rows are cached in `assets.json`, and a new `file` is ignored until then.
+- **Library parts can be the wrong object**: see `references/asset-library.md` (head-noun trap, `pick-` tags,
+  unverified licences).
+- **Review page approvals**: one G2 Approve didn't save on the real page although the mock test passed (unresolved).
+  If an approval doesn't arrive, read `gates/<g>` with ArtifactData before assuming the creator didn't answer.
+- **The style gallery** is https://reelstudio-gallery.vercel.app (reel-styles.vercel.app still works). Block clips
+  from different demo reels share file names: re-running `gallery-blocks.mjs` for one demo can overwrite or drop
+  another demo's blocks (open bug), so check `gallery/data/blocks.json` in the diff before deploying.
