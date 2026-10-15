@@ -79,4 +79,6 @@ First run: `projects/openai-spy` (2026-10-15) — every number below was measure
 4. Wallet check → avatar render (audio-driven, 9:16) → download, contact sheet.
 5. Ingest → transcribe → roughcut (fix brand words) → storyboard around set pieces → build → preview stills.
 6. Final render → verify (audio PASS, carry ≥ 0.5 target) → delivery copy (CRF 23) + captions.srt.
-7. Report spend (voice + avatar) and wallet left.
+7. Report spend (voice + avatar) and wallet left. The `reel-studio` mod (`mods/reel-studio`, load with
+   `claude --plugin-dir mods/reel-studio`) asks before every paid HeyGen/ElevenLabs/Replicate call, logs the real
+   spend (`/spend`), and shows project · stage · render · wallet above the prompt.

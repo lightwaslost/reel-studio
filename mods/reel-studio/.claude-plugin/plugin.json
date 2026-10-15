@@ -1,0 +1,6 @@
+{
+  "name": "reel-studio",
+  "version": "0.1.0",
+  "description": "Reel-edit helpers: asks before any paid API call (HeyGen, ElevenLabs, Replicate) and shows the current reel, render and HeyGen wallet above the prompt",
+  "author": { "name": "Tanishq Mehta" }
+}
