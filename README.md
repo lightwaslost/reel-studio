@@ -2,19 +2,27 @@
 
 <img src="docs/assets/hero.webp" alt="One clip rendered in eight different styles" width="100%">
 
-# reel-edit
+# reel-studio
 
-**Hand Claude Code a raw talking-head recording. Get back a finished, motion-graphic 9:16 reel.**
+**A short-form video studio that runs inside Claude Code. One command: `/studio`.**
 
-Not subtitles on a video. A real edit — retakes and fillers cut, word-synced captions, logos and maps and
-charts that illustrate what you actually said, music and sound effects mixed and mastered — in a style you pick,
-with the creator approving each round on a review page before anything proceeds.
+Hand it a raw talking-head recording, or just a topic, and get back a finished, motion-graphic 9:16 reel.
+Not subtitles on a video. It's a real edit:
+- retakes and fillers cut, and word-synced captions;
+- logos, maps and charts that illustrate what was actually said;
+- music and sound effects mixed and mastered;
+- in a style you pick, with the creator approving each round on a review page before anything proceeds.
 
-`16 styles` · `19 graphic blocks` · `4 approval gates` · `runs on your machine` · `no API key required`
+No footage? It finds what's trending, writes the script, and presents it with your cloned voice and AI avatar.
+Like someone else's look? It turns their reels into a new reusable style.
+
+`edit · topic · new style · AI pages` · `16 styles` · `19+ graphic blocks` · `runs on your machine` · `no API key required`
+
+Style gallery: [reelstudio-gallery.vercel.app](https://reelstudio-gallery.vercel.app)
 
 ```bash
-git clone https://github.com/lightwaslost/reel-edit.git
-cd reel-edit && bash scripts/setup.sh
+git clone https://github.com/lightwaslost/reel-studio.git
+cd reel-studio && bash scripts/setup.sh
 ```
 
 [What it does](#what-it-does) · [The styles](#the-styles) · [How it works](#how-it-works) ·
@@ -101,7 +109,7 @@ palette, motion and sound, then writes a pack that reproduces that grammar on yo
 
 ## How it works
 
-<img src="docs/assets/pipeline.svg" alt="The reel-edit pipeline: ingest, transcribe, understand, rough cut, storyboard, assets, build, render — with four creator gates" width="100%">
+<img src="docs/assets/pipeline.svg" alt="The reel-studio pipeline: ingest, transcribe, understand, rough cut, storyboard, assets, build, render — with four creator gates" width="100%">
 
 Each stage reads and writes `projects/<slug>/`, and `state.json` records what's done — so the pipeline is
 resumable, inspectable, and survives a crashed session. Nothing is hidden in memory.
@@ -168,8 +176,8 @@ Pinterest asset search needs no key or account. Assets it finds are recorded as
 
 ```bash
 # 1 · install (macOS or Debian/Ubuntu; safe to re-run)
-git clone https://github.com/lightwaslost/reel-edit.git
-cd reel-edit
+git clone https://github.com/lightwaslost/reel-studio.git
+cd reel-studio
 bash scripts/setup.sh
 
 # 2 · check what's wired up

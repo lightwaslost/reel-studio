@@ -1,5 +1,5 @@
 {
-  "name": "reel-edit",
+  "name": "reel-studio",
   "private": true,
   "type": "module",
   "description": "Raw talking-head video in -> styled, motion-graphic reel out. Local pipeline driven by Claude skills, rendered with HyperFrames.",
