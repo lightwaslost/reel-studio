@@ -1,0 +1,23 @@
+{
+  "handle": "good",
+  "name": "Good Page",
+  "creator": "default",
+  "character": {
+    "about": "A test page.",
+    "beliefs": ["Testing is good."],
+    "voice": "Plain.",
+    "never": ["Nothing."],
+    "caption": { "hashtags": 5, "style": "lowercase" },
+    "cadence": { "postsPerRun": 1, "targetSeconds": 45 }
+  },
+  "capabilities": {
+    "research":  { "kind": "none" },
+    "voice":     { "kind": "elevenlabs", "voiceId": "v1" },
+    "presenter": { "kind": "none" },
+    "style":     { "kind": "packs", "packs": ["faceless"], "pick": "agent" },
+    "publisher": { "kind": "folder", "path": "/tmp/good" },
+    "policy":    { "kind": "draft-queue" },
+    "memory":    { "kind": "standard", "recencyDays": 45 }
+  },
+  "createdAt": "2026-10-15"
+}
