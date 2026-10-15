@@ -1,5 +1,5 @@
 // G0 · Direction — before any real work, show the creator 2–4 directions for this video and let them pick.
-// usage: node pipeline/direction.mjs <slug> [--only <pack>] [--keep]
+// usage: node pipeline/direction.mjs <slug> [--only <pack>[,<pack>…]] [--keep]
 //
 // Claude writes projects/<slug>/direction/plan.json first (shape in .claude/skills/studio/references/examples.md):
 //   { beats: [{id, start, end, line}],            the 2–4 hero beats, cut-timeline seconds
@@ -23,15 +23,16 @@ const dir = projectDir(slug);
 const plan = readJson(path.join(dir, "direction", "plan.json"));
 const out = path.join(dir, "review", "direction");
 // --only <pack> redoes one style and keeps the others' stills; a full run starts clean.
-if (args.only) {
+const only = args.only ? String(args.only).split(",").map((x) => x.trim()).filter(Boolean) : null;
+if (only) {
   fs.mkdirSync(out, { recursive: true });
-  for (const f of fs.readdirSync(out)) if (f.startsWith(`${args.only}-`)) fs.rmSync(path.join(out, f), { force: true });
+  for (const f of fs.readdirSync(out)) if (only.some((p) => f.startsWith(`${p}-`))) fs.rmSync(path.join(out, f), { force: true });
 } else {
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
 }
 
-const directions = plan.directions.filter((d) => !args.only || d.pack === args.only);
+const directions = plan.directions.filter((d) => !only || only.includes(d.pack));
 if (!directions.length) throw new Error("plan.json has no directions");
 for (const d of directions) if (!fs.existsSync(path.join(PACKS, d.pack, "pack.json"))) throw new Error(`unknown pack ${d.pack}`);
 if (!fs.existsSync(path.join(dir, "media", "cut.mp4"))) throw new Error("No rough cut yet — run node pipeline/roughcut.mjs first");
@@ -109,7 +110,7 @@ const results = await Promise.all(
 const failed = results.filter((r) => r.error);
 for (const r of failed) console.error(`✗ ${r.d.pack}: ${r.error}`);
 // With --only, the other styles keep their entries from the last full run.
-const prev = args.only && fs.existsSync(path.join(dir, "review", "direction.json")) ? readJson(path.join(dir, "review", "direction.json")) : null;
+const prev = only && fs.existsSync(path.join(dir, "review", "direction.json")) ? readJson(path.join(dir, "review", "direction.json")) : null;
 const board = {
   generatedAt: new Date().toISOString(),
   title: plan.title || state.title || slug,

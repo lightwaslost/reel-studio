@@ -111,8 +111,9 @@ const rel = (p) => path.relative(process.cwd(), p);
 console.log(
   JSON.stringify(
     {
-      file_path: rel(path.join(out, "index.html")),
-      files: Object.fromEntries(Object.entries(files).map(([k, v]) => [k, rel(v)])),
+      // absolute, so the publish works from any working directory
+      file_path: path.join(out, "index.html"),
+      files: Object.fromEntries(Object.entries(files)),
       url: state.review?.url || null,
       gate,
       round: rounds[gate],

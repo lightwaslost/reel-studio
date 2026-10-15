@@ -149,3 +149,10 @@ carries every boundary for free.
   are shared per block id across demos (open bug: one demo can overwrite or drop another's), so review the
   blocks.json diff. Set pieces nested inside a board row are not candidates; add their entries by hand. Deploy: build `gallery/`, `npx vercel deploy --prod`.
 
+
+## Open pack issues seen at G0 (2026-10-15, chips tests)
+- cyber-hud: light-coloured logos (Applied Materials) wash out on the plate; bottom-row item labels run together;
+  long names ("NETHERLANDS") overflow chain boxes; the map title can sit under the land drawing.
+- paper-collage: `breakText` (STOP stamp) has no position option and can cover a chain card.
+- pixel-quest: light-blue logos dither to near-invisible on white (Applied Materials, Tokyo Electron).
+- infographic-build: transparent library cut-outs in `image` rows render on black; rows stack, so stills repeat.
