@@ -1,5 +1,5 @@
 // Generate the creator review page (a Claude Artifact) for the project's current gate.
-// usage: node pipeline/review.mjs <slug> [--gate g1|g2|g3] [--round n]
+// usage: node pipeline/review.mjs <slug> [--gate g0|g1|g2|g3] [--round n]
 //
 // Writes projects/<slug>/review/index.html plus the files it references (stills/, preview.mp4)
 // and prints the Artifact publish call. Creator input lives in the artifact's db:

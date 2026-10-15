@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Preflight for reel-edit: what is installed, what is configured, what each gap costs you.
-# Exit 0 if everything /reel needs is present (optional gaps only warn), 1 otherwise.
+# Exit 0 if everything /studio needs is present (optional gaps only warn), 1 otherwise.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
@@ -24,7 +24,7 @@ have() { command -v "$1" >/dev/null 2>&1; }
 printf '%sreel-edit · preflight%s  %s%s%s\n' "$B" "$N" "$D" "$ROOT" "$N"
 
 # ─────────────────────────── required ───────────────────────────
-section "Required — /reel cannot run without these"
+section "Required — /studio cannot run without these"
 
 if have node; then
   v=$(node -v); major=${v#v}; major=${major%%.*}
@@ -70,7 +70,7 @@ else
 fi
 
 if [ "$asr_ok" -eq 0 ]; then
-  miss "transcription" "neither whisper-cli+model nor ELEVENLABS_API_KEY — /reel stops at stage 2"
+  miss "transcription" "neither whisper-cli+model nor ELEVENLABS_API_KEY — /studio stops at stage 2"
 fi
 
 # ─────────────────────────── optional ───────────────────────────
@@ -122,7 +122,7 @@ fi
 # ─────────────────────────── summary ───────────────────────────
 printf '\n'
 if [ "$fail" -eq 0 ] && [ "$warn" -eq 0 ]; then
-  printf '%s✓ everything is in place.%s  Run: claude  →  /reel <video.mp4>\n\n' "$G" "$N"
+  printf '%s✓ everything is in place.%s  Run: claude  →  /studio <video.mp4>\n\n' "$G" "$N"
 elif [ "$fail" -eq 0 ]; then
   printf '%s✓ ready to edit.%s  %s optional feature(s) unavailable — see ○ above.\n\n' "$G" "$N" "$warn"
 else

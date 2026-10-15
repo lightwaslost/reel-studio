@@ -14,7 +14,7 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { PACKS, ROOT, loadPack, loadState, parseArgs, projectDir, readJson, writeJson } from "./lib/util.mjs";
+import { PACKS, ROOT, loadPack, loadState, markStage, parseArgs, projectDir, readJson, writeJson } from "./lib/util.mjs";
 
 const args = parseArgs();
 const slug = args._[0];
@@ -22,8 +22,14 @@ const state = loadState(slug);
 const dir = projectDir(slug);
 const plan = readJson(path.join(dir, "direction", "plan.json"));
 const out = path.join(dir, "review", "direction");
-fs.rmSync(out, { recursive: true, force: true });
-fs.mkdirSync(out, { recursive: true });
+// --only <pack> redoes one style and keeps the others' stills; a full run starts clean.
+if (args.only) {
+  fs.mkdirSync(out, { recursive: true });
+  for (const f of fs.readdirSync(out)) if (f.startsWith(`${args.only}-`)) fs.rmSync(path.join(out, f), { force: true });
+} else {
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(out, { recursive: true });
+}
 
 const directions = plan.directions.filter((d) => !args.only || d.pack === args.only);
 if (!directions.length) throw new Error("plan.json has no directions");
@@ -57,6 +63,7 @@ function shadow(d) {
     pack: d.pack,
     direction: true, // assets.mjs: library + logos only
     ...(d.face ? { face: d.face } : {}),
+    ...(d.actions ? { actions: d.actions } : {}), // reel-wide moves (e.g. infographic-build break/dim)
     audio: { music: null, autoSfx: false, sfx: [] },
     chapters: d.chapters,
   });
@@ -91,12 +98,18 @@ const results = await Promise.all(
       fs.copyFileSync(teaser, path.join(dir, "review", loop));
     }
     if (!args.keep) fs.rmSync(path.join(projectDir(s), "build", "assets", "cut.mp4"), { force: true });
-    return { d, stills, loop, warnings: [...new Set(warnings)] };
+    // One contact sheet per style, so the check before review is a single look per direction.
+    const sheet = `direction/${d.pack}-sheet.jpg`;
+    await step("ffmpeg", ["-loglevel", "error", "-y", "-pattern_type", "glob", "-i", path.join(out, `${d.pack}-[0-9]*.jpg`),
+      "-vf", `scale=360:-2,tile=${stills.length}x1:padding=8:color=white`, "-frames:v", "1", path.join(dir, "review", sheet)]).catch(() => null);
+    return { d, stills, loop, sheet, warnings: [...new Set(warnings)] };
   }),
 );
 
 const failed = results.filter((r) => r.error);
 for (const r of failed) console.error(`✗ ${r.d.pack}: ${r.error}`);
+// With --only, the other styles keep their entries from the last full run.
+const prev = args.only && fs.existsSync(path.join(dir, "review", "direction.json")) ? readJson(path.join(dir, "review", "direction.json")) : null;
 const board = {
   generatedAt: new Date().toISOString(),
   title: plan.title || state.title || slug,
@@ -109,7 +122,15 @@ const board = {
       return { pack: d.pack, label: pack.label, role: d.role, why: d.why, moments: d.moments || [], stills, loop, warnings };
     }),
 };
+if (prev) {
+  const fresh = new Set(board.directions.map((x) => x.pack));
+  const order = plan.directions.map((x) => x.pack);
+  board.directions = [...prev.directions.filter((x) => !fresh.has(x.pack)), ...board.directions].sort((a, b) => order.indexOf(a.pack) - order.indexOf(b.pack));
+}
 writeJson(path.join(dir, "review", "direction.json"), board);
 console.log(`${board.directions.length} direction${board.directions.length === 1 ? "" : "s"} · ${board.directions.reduce((a, x) => a + x.stills.length, 0)} stills · ${((Date.now() - t0) / 1000).toFixed(1)} s → ${path.join(dir, "review", "direction.json")}`);
 for (const x of board.directions) for (const w of x.warnings) console.log(`⚠ ${x.pack}: ${w}`);
+console.log(`contact sheets: ${board.directions.map((x) => path.join(dir, "review", `direction/${x.pack}-sheet.jpg`)).join("  ")}`);
+console.log(`shadow projects (safe to delete after the pick): ${directions.map((d) => `projects/${slug}--dir-${d.pack}`).join(", ")}`);
 if (failed.length) process.exitCode = 1;
+else markStage(slug, "direction", { directions: board.directions.map((x) => x.pack) });

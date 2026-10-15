@@ -32,6 +32,7 @@ Shared references, read when a step needs them:
 | `references/craft/analysis.md` | taking apart why a reel performed (channel and reference study) |
 | `references/craft/presenter-realism.md` | making an AI presenter look less AI |
 | `references/asset-library.md` | collage parts (backgrounds, cut-out objects, hands…), and the Pinterest import |
+| `references/packs.md` | the style catalogue: every pack in one line, what it suits, how to pick safe, bold and wild |
 | `references/pack-authoring.md`, `rubric.md`, `style-analysis.md` | how styles (packs) are built and judged |
 
 Outside skills, used only where named: `hyperframes` / `hyperframes-cli` for render-engine questions, and
@@ -52,11 +53,11 @@ The user designs for non-technical creators and reads like one.
 Ask before anything paid, and report what each step spent and what is left. Measured costs:
 | step | cost |
 |---|---|
-| HeyGen Avatar IV | ~$1.73 per 45 s |
-| HeyGen TTS | ~$0.10 per take |
+| HeyGen Avatar IV | about USD 1.73 per 45 s |
+| HeyGen TTS | about USD 0.10 per take |
 | ElevenLabs | credits |
 | OpenRouter images | capped monthly |
-| one style pack (mode 3) | about $3–8 in tokens |
+| one style pack (mode 3) | about USD 3–8 in tokens |
 
 Nothing paid runs before the creator has picked a direction (G0 or the script pick). The optional `reel-studio`
 mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs and Replicate calls.
@@ -104,6 +105,8 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
 - **Run each reel in a fresh session** where possible. A long conversation is re-sent on every step and costs more.
 
 ## Keep this skill current
+Never write a dollar sign followed by a digit in this file: the skill loader reads `$1` as an argument slot and
+mangles it (measured in the 2026-10-15 fresh-agent test). Write USD. Reference files are read as-is and are fine.
 After every reel, style or research round, write what was learned into the file that owns it: this file for rules
 and gotchas, the mode file for steps, `references/craft/` for writing craft, `pack-authoring.md` for pack lessons.
 Record measured numbers, not guesses, and commit.

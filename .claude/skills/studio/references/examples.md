@@ -84,25 +84,35 @@ Music: <track/intent or none> · SFX: <n> cues · Known gaps: <list or none>
 
 ## direction/plan.json (G0)
 
+From the chips test (`projects/studio-test-1`), trimmed:
 ```json
 {
-  "title": "Six thinking hats",
+  "title": "One Nvidia chip, six countries",
   "beats": [
-    { "id": "hats", "start": 5.2, "end": 22.0, "line": "White hat - facts… Blue hat - processes and controls." },
-    { "id": "who", "start": 23.6, "end": 28.4, "line": "Who orders the most, students, families or office workers?" },
-    { "id": "chef", "start": 35.4, "end": 41.4, "line": "What if an AI chef recommended meals based on your mood…" }
+    { "id": "japan", "start": 16.82, "end": 28.1, "line": "Japanese companies like Ajinomoto and Toto… a noodle seasoning company and a toilet maker." },
+    { "id": "machines", "start": 31.25, "end": 45.0, "line": "ASML, Applied Materials, Lam Research, Tokyo Electron and KLA. ASML… a major choke point." },
+    { "id": "risk", "start": 87.5, "end": 95.1, "line": "Six countries… lose one and the chain can stop." }
   ],
   "moments": [
     { "id": "cutout", "label": "You as a cut-out", "desc": "hook and ending: you cut out into the style's world" },
-    { "id": "behind", "label": "Title behind your head", "desc": "one or two big words land behind you" },
-    { "id": "parallax", "label": "Parallax photos", "desc": "photo beats move in 3D depth layers" },
     { "id": "apex", "label": "Apex typography", "desc": "the punchline gets one big type moment" }
   ],
   "directions": [
-    { "pack": "archive-doc", "role": "safe", "why": "Calm, credible…", "moments": ["parallax", "apex"],
-      "chapters": [ { "id": "hats", "start": 5.2, "end": 22.0, "layout": "split", "rows": [ { "id": "hats", "type": "checklist", "items": [ { "text": "White · facts", "at": 5.8 } ] } ] } ] },
-    { "pack": "grid-collage", "role": "bold", "why": "…", "moments": ["cutout"], "chapters": [ "…" ] },
-    { "pack": "pixel-quest", "role": "wild", "why": "…", "moments": ["apex"], "chapters": [ "…" ] }
+    { "pack": "infographic-build", "role": "safe", "why": "Your default: face on top, the chain builds below.", "moments": [],
+      "chapters": [ "…" ], "actions": [ "… reel-wide moves such as break / dim go here …" ] },
+    { "pack": "archive-doc", "role": "bold", "why": "A premium documentary: logos inked on archive cards, a chain that snaps.",
+      "moments": ["apex"],
+      "chapters": [
+        { "id": "japan", "start": 19.3, "end": 28.1, "layout": "split",
+          "rows": [ { "type": "logos", "enter": "press", "shot": 27.6,
+                      "items": [ { "name": "Ajinomoto", "sub": "noodle seasoning", "at": 19.61, "wikidata": "Ajinomoto" },
+                                 { "name": "Toto", "sub": "toilets", "at": 20.38, "wikidata": "Toto Ltd." } ],
+                      "mark": { "index": 1, "at": 25.87, "text": "a choke point!" } } ] },
+        { "id": "machines", "start": 38.0, "end": 45.0, "layout": "split",
+          "rows": [ { "type": "photo", "file": "/abs/path/library/assets/object/<id>.png", "label": "ASML · Netherlands", "at": 38.4, "shot": 44.2 } ] }
+      ] },
+    { "pack": "pixel-quest", "role": "wild", "why": "An 8-bit world: logo cards, a pixel map, the chain breaks with STOP.",
+      "moments": ["apex"], "chapters": [ "…" ] }
   ]
 }
 ```

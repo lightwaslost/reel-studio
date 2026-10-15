@@ -47,3 +47,5 @@ saveState(slug, {
 });
 markStage(slug, "ingest");
 console.log(JSON.stringify({ slug, dir, ...media }, null, 2));
+// Tell the creator early: a 1080×1920 final from smaller footage is upscaled and looks soft.
+if (Math.min(media.width, media.height) < 1080) console.log(`⚠ low-resolution source (${media.width}×${media.height}): the 1080×1920 final will be upscaled and look soft`);
