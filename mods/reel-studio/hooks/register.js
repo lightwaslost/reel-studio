@@ -87,6 +87,58 @@ function money(n) {
   return '$' + n.toFixed(2)
 }
 
+// ---------- /review panel (G2 storyboard in the terminal) ----------
+// Writes projects/<slug>/review/feedback-g2.json in the shape apply-review.mjs reads, then starts a turn.
+
+const PANE = 'reel-review'
+let rv = null            // { slug, round, beats: [{ id, start, end, what, said }] }
+let marks = {}           // beat id → { status: 'ok' | 'change', comment }
+let editing = null       // beat id whose note field is open
+let sent = ''            // message after a send
+
+function clock(t) {
+  const s = Math.max(0, Math.round(t))
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')
+}
+
+async function loadReview($, slug) {
+  const dir = root + '/projects/' + slug
+  const sb = JSON.parse(await $.fs.read(dir + '/storyboard.json'))
+  const st = JSON.parse(await $.fs.read(dir + '/state.json'))
+  let words = []
+  try {
+    const w = JSON.parse(await $.fs.read(dir + '/transcript/words_cut.json'))
+    words = Array.isArray(w) ? w : w.words || []
+  } catch {}
+  const beats = (sb.chapters || []).map((c) => {
+    const rows = (c.rows || []).map((r) => r.type || r.kind).filter(Boolean)
+    const said = words.filter((x) => x.start >= c.start && x.start < c.end).map((x) => x.text).join(' ')
+    return { id: c.id, start: c.start, end: c.end, what: [c.layout || 'face', ...new Set(rows)].join(' · '), said }
+  })
+  return { slug, round: (st.review && st.review.rounds && st.review.rounds.g2) || 1, beats }
+}
+
+async function grabFrame($, slug, t) {
+  const dir = root + '/projects/' + slug
+  const out = dir + '/review/frame-' + Math.round(t * 10) + '.jpg'
+  await sh($, 'cd "' + dir + '" && mkdir -p review && V=out/preview.mp4; [ -f "$V" ] || V=out/final.mp4; ffmpeg -loglevel error -y -ss ' + t.toFixed(2) + ' -i "$V" -frames:v 1 -vf scale=540:-2 "' + out + '" && open "' + out + '"')
+}
+
+async function sendReview($, approve) {
+  const beats = {}
+  for (const b of rv.beats) beats[b.id] = marks[b.id] || { status: 'ok', comment: '' }
+  const changes = Object.entries(beats).filter(([, b]) => b.status === 'change')
+  const doc = { gate: { beats, approvedRound: approve && !changes.length ? rv.round : null, via: 'reel-studio panel', at: new Date().toISOString() }, comments: [] }
+  const file = 'projects/' + rv.slug + '/review/feedback-g2.json'
+  await $.fs.write(root + '/' + file, JSON.stringify(doc, null, 2))
+  sent = changes.length ? 'Sent ' + changes.length + ' change(s) to Claude.' : 'Approved. Claude is continuing.'
+  $.ui.invalidate('ui.render')
+  const ask = changes.length
+    ? 'G2 storyboard notes for ' + rv.slug + ' from the review panel (' + file + '): ' + changes.map(([id, b]) => id + ': ' + (b.comment || 'change')).join('; ') + '. Run apply-review g2 on that file, fix those beats, rebuild and tell me when to look again.'
+    : 'Approved G2 storyboard for ' + rv.slug + ' in the review panel (' + file + '). Run apply-review g2 on that file and continue the edit.'
+  await $.prompt.submit({ text: ask, asUser: true })
+}
+
 // ---------- hooks ----------
 
 export function register(on) {
@@ -102,7 +154,92 @@ export function register(on) {
     try {
       await $.command.register({ name: 'spend', description: 'reel-studio: paid API calls this mod has logged, and the HeyGen wallet' })
     } catch {}
+    try {
+      await $.command.register({ name: 'review', description: 'reel-studio: review a reel storyboard (G2) in a panel', argumentHint: '[slug]', immediate: true })
+    } catch {}
     return next(e)
+  })
+
+  on('command.run', { command: 'review' }, async ($, e) => {
+    if (!root) return { text: 'Not in the reel-edit repo.' }
+    const slug = (e.args || '').trim() || (project && project.slug)
+    if (!slug) return { text: 'No project found. Usage: /review <slug>' }
+    try {
+      rv = await loadReview($, slug)
+    } catch (err) {
+      return { text: 'Could not load ' + slug + ': ' + err }
+    }
+    marks = {}
+    editing = null
+    sent = ''
+    await $.ui.open({ id: PANE, title: 'Review · ' + slug, focus: true, closeOnEscape: true })
+    return {}
+  })
+
+  on('ui.render', { component: 'Pane' }, async ($, e, next) => {
+    if (e.requestId !== PANE || !rv) return next(e)
+    const { Box, Text, Button, Input } = $.ui.resolve(e)
+    const redraw = () => $.ui.invalidate('ui.render')
+    const rows = rv.beats.map((b, i) => {
+      const m = marks[b.id]
+      const tag = !m ? '  ' : m.status === 'ok' ? '✓ ' : '✎ '
+      const kids = [
+        Box({
+          flexDirection: 'row',
+          columnGap: 1,
+          children: [
+            Text({ bold: true, ...(m ? { color: m.status === 'change' ? 'yellow' : 'green' } : {}), children: [tag + (i + 1) + '. ' + b.id] }),
+            Text({ dimColor: true, children: [clock(b.start) + '–' + clock(b.end) + ' · ' + b.what] }),
+          ],
+        }),
+        Text({ wrap: 'wrap', children: ['   “' + b.said + '”'] }),
+        Box({
+          flexDirection: 'row',
+          columnGap: 2,
+          children: [
+            Text({ children: ['  '] }),
+            Button({ key: 'ok-' + b.id, label: 'OK', onPress: () => { marks = { ...marks, [b.id]: { status: 'ok', comment: '' } }; editing = null; redraw() } }),
+            Button({ key: 'ch-' + b.id, label: 'Change', onPress: () => { editing = b.id; redraw() } }),
+            Button({ key: 'fr-' + b.id, label: 'See frame', onPress: () => grabFrame($, rv.slug, (b.start + b.end) / 2) }),
+          ],
+        }),
+      ]
+      if (m && m.comment) kids.push(Text({ color: 'yellow', children: ['   note: ' + m.comment] }))
+      if (editing === b.id) {
+        kids.push(Input({
+          key: 'note-' + b.id,
+          label: '   What should change',
+          placeholder: 'e.g. bigger text, swap the photo, slower',
+          value: (m && m.comment) || '',
+          submitLabel: 'save',
+          autoFocus: true,
+          onSubmit: (v) => { marks = { ...marks, [b.id]: { status: 'change', comment: v.trim() } }; editing = null; redraw() },
+        }))
+      }
+      return Box({ key: 'beat-' + b.id, flexDirection: 'column', marginBottom: 1, children: kids })
+    })
+    const changes = Object.values(marks).filter((m) => m.status === 'change').length
+    const footer = Box({
+      flexDirection: 'row',
+      columnGap: 2,
+      children: [
+        Button({ key: 'play', label: 'Play preview', hotkey: 'p', plain: true, onPress: () => sh($, 'cd "' + root + '/projects/' + rv.slug + '" && (open out/preview.mp4 2>/dev/null || open out/final.mp4)') }),
+        changes
+          ? Button({ key: 'send', label: 'Send ' + changes + ' change(s)', hotkey: 's', plain: true, onPress: () => sendReview($, false) })
+          : Button({ key: 'approve', label: 'Approve storyboard', hotkey: 'a', plain: true, onPress: () => sendReview($, true) }),
+      ],
+    })
+    return Box({
+      flexDirection: 'column',
+      children: [
+        Text({ bold: true, children: ['G2 · storyboard · ' + rv.slug + ' · round ' + rv.round] }),
+        Text({ dimColor: true, children: ['Tab moves between buttons · Enter presses · Esc closes'] }),
+        Text({ children: [' '] }),
+        ...rows,
+        footer,
+        ...(sent ? [Text({ color: 'green', children: [sent] })] : []),
+      ],
+    })
   })
 
   // Spend guard for Bash commands
