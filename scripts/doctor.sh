@@ -106,6 +106,19 @@ else opt "mgaudio venv" "missing — run: npm run setup:audio (needs the mg-styl
 if have vercel || [ -d gallery/node_modules ]; then ok "gallery deploy" "vercel available via npx"
 else opt "gallery deploy" "optional — only needed to publish the public style gallery"; fi
 
+# ─────────────────────────── pages ───────────────────────────
+if [ -d pages ] && ls pages/*/page.json >/dev/null 2>&1; then
+  section "Pages"
+  for f in pages/*/page.json; do
+    h=$(basename "$(dirname "$f")")
+    if out=$(node pipeline/page/requirements.mjs "$h" 2>&1); then
+      ok "$h" "$(printf '%s' "$out" | head -1 | sed 's/^[^:]*: //')"
+    else
+      opt "$h" "$(printf '%s' "$out" | head -1 | sed 's/^[^:]*: //')"
+    fi
+  done
+fi
+
 # ─────────────────────────── summary ───────────────────────────
 printf '\n'
 if [ "$fail" -eq 0 ] && [ "$warn" -eq 0 ]; then

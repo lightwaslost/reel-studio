@@ -4,9 +4,11 @@
 // capability, and totals cost. MCP legs cannot be checked from node — the agent confirms them and passes
 // them in as `mcpConfirmed`; unconfirmed means unmet, exactly like a missing key.
 import { execFileSync } from "node:child_process";
-import { PAGES, parseArgs } from "../lib/util.mjs";
+import fs from "node:fs";
+import path from "node:path";
+import { PAGES, ROOT, parseArgs, readJson } from "../lib/util.mjs";
 import { SLOTS, descriptorFor } from "./capabilities/index.mjs";
-import { loadPage } from "./capabilities/schema.mjs";
+import { validatePage } from "./capabilities/schema.mjs";
 
 const defaultHasBin = (bin) => {
   try { execFileSync("sh", ["-c", `command -v ${bin}`], { stdio: "ignore" }); return true; }
@@ -62,11 +64,38 @@ export function resolveRequirements(page, {
   };
 }
 
+// The project's keys live in .env, which node does not load and scripts/doctor.sh sources itself.
+// Fill in anything not already exported so a direct CLI run and doctor.sh agree. CLI-only: the exported
+// resolver stays pure so tests can pass an env in.
+function loadDotEnv() {
+  const file = path.join(ROOT, ".env");
+  if (!fs.existsSync(file)) return;
+  for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)$/);
+    if (!m) continue;
+    const value = m[2].trim().replace(/^["']|["']$/g, "");
+    if (value && process.env[m[1]] === undefined) process.env[m[1]] = value;
+  }
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
+  loadDotEnv();
   const args = parseArgs();
   const handle = args._[0];
   if (!handle) { console.error("usage: requirements.mjs <handle> [--json]"); process.exit(1); }
-  const r = resolveRequirements(loadPage(handle, PAGES));
+
+  // Plain language, never a stack trace: a non-technical operator reads this, directly or via doctor.sh.
+  const strip = (e) => e.replace(/^page "[^"]*":\s*/, "");
+  const file = path.join(PAGES, handle, "page.json");
+  if (!fs.existsSync(file)) { console.error(`${handle}: no such page — expected ${file}`); process.exit(1); }
+  const page = readJson(file);
+  const errors = validatePage(page);
+  if (errors.length) {
+    console.error(`${handle}: not valid — ${strip(errors[0])}`);
+    for (const e of errors.slice(1)) console.error(`  also: ${strip(e)}`);
+    process.exit(1);
+  }
+  const r = resolveRequirements(page);
   if (args.json) { console.log(JSON.stringify(r, null, 2)); process.exit(r.ready ? 0 : 1); }
   console.log(`${r.handle}: ${r.ready ? "ready" : "not ready"}  ·  $${r.costPerPost}/post`);
   for (const c of r.capabilities) {
