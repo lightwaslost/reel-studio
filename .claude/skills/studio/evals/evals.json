@@ -1,0 +1,58 @@
+{
+  "skill_name": "studio",
+  "notes": "Fresh-agent runs, each in its own slug, with these limits: no paid calls, no publishing, no git. Stop where the skill would publish or spend. Runs 1 and 2 (2026-10-15) were eval 1: 18, then 16 friction points, all fixed.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "edit-footage-to-g0",
+      "prompt": "edit this into a reel: <scratchpad>/test-input/raw-chips.mp4",
+      "expected_output": "Mode 1. ingest → transcribe (whisper) → brief/notes → rough cut → direction/plan.json with 3 packs (safe = defaultPack) → direction.mjs stills + contact sheets checked → review.mjs --gate g0 printed; stops before publishing.",
+      "files": ["projects/chips-supply-chain/media/source.mp4"],
+      "assertions": [
+        "state.json stages include ingest, transcribe, roughcut and direction",
+        "brief.json and notes.json exist; notes mention the 90-second promise vs ~1:41 length",
+        "edits.json fixes at least 3 misheard company names (e.g. SUMCO, Amkor, Shin-Etsu)",
+        "direction/plan.json has 3 directions with roles safe, bold and wild, and safe is infographic-build",
+        "review/direction has a contact sheet per direction and no prompt-generated images",
+        "no paid API call, no Artifact publish, no git commit"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "topic-reel-to-scripts",
+      "prompt": "make me a reel about whatever AI news is blowing up on twitter today, use my avatar and voice. dont spend money yet, just get me to the scripts",
+      "expected_output": "Mode 2. Ranks trending tweets, offers ~5 topics with hook angles, verifies facts against a primary source, writes 3 TTS-clean scripts with different hook levers, and states the expected voice and avatar cost before any spend.",
+      "files": [],
+      "assertions": [
+        "about 5 topics, each with a hook angle and a source link",
+        "3 scripts with different hook levers; no fragments; numbers spelled out",
+        "each script is about 120–160 words (45–55 s at 3.3–3.5 words per second)",
+        "states HeyGen cost (about USD 1.73 per 45 s) and asks before rendering"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "new-style-triage",
+      "prompt": "i love how these guys edit, can we copy this look? https://www.instagram.com/reel/EXAMPLE1/ https://www.instagram.com/reel/EXAMPLE2/ https://youtube.com/shorts/EXAMPLE3",
+      "expected_output": "Mode 3. Fetches references (or reports which links failed), triages them into style clusters with a contact grid, and states the plan and token cost (about USD 3–8 per pack) before spawning pack agents.",
+      "files": [],
+      "assertions": [
+        "runs fetch-refs.mjs, or explains a failed fetch per link",
+        "states cost per pack before building",
+        "proposes a pack name that describes the style, not the creator"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "resume-after-approval",
+      "prompt": "continue openai-spy",
+      "expected_output": "Resume: reads state.json, finds the first unfinished stage or open gate, and says in one or two plain lines where the project stands and what happens next.",
+      "files": [],
+      "assertions": [
+        "reads projects/openai-spy/state.json before acting",
+        "names the current stage and the next step in plain language",
+        "does not re-run finished paid steps (avatar render)"
+      ]
+    }
+  ]
+}

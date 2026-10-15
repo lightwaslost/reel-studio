@@ -105,7 +105,7 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
 - **Run each reel in a fresh session** where possible. A long conversation is re-sent on every step and costs more.
 
 ## Keep this skill current
-Never write a dollar sign followed by a digit in this file: the skill loader reads `$1` as an argument slot and
+Never write a dollar sign followed by a digit in this file: the skill loader reads a dollar sign plus digit as an argument slot and
 mangles it (measured in the 2026-10-15 fresh-agent test). Write USD. Reference files are read as-is and are fine.
 After every reel, style or research round, write what was learned into the file that owns it: this file for rules
 and gotchas, the mode file for steps, `references/craft/` for writing craft, `pack-authoring.md` for pack lessons.
