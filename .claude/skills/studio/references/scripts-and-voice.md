@@ -39,3 +39,23 @@ and the storyboard (what each line shows). Keep them separate — punch goes on 
 Each spoken line gets: the on-screen punch (the fragment that was cut from the voice), the beat's visual, and
 whether it CARRIES from the previous beat (see pack-authoring §7.1). Plan the story's set pieces first (an
 evidence board, a chat window, a timeline…) and hang the beats on them; don't storyboard 12 unrelated cards.
+
+## The creator's own voice-over (the best voice when a clone's accent or flow is off)
+On openai-spy-v3 the HeyGen clone's accent was wrong and its flow was poor, and the creator chose to record the
+script instead. Their own voice gives the real accent and natural pacing, costs nothing, and HeyGen lip-syncs the
+avatar to the uploaded audio (Upload audio → Avatar IV/V).
+Recording, so the edit has clean material:
+- **Room:** small and soft (a wardrobe of clothes, a bedroom with curtains), never a bare room or bathroom. Phone
+  on airplane mode, fans and AC off.
+- **Mic:** the phone's bottom mic 15–20 cm from the mouth, slightly to the side (avoids pops), or a lav. Same spot
+  for the whole read.
+- **Level:** loud lines peak around −6 dB, never clipped. Record 2 s of silence first (room tone).
+- **Read:** stand up, the whole script in one go, like telling a friend. Aim for about 3 words a second. Breathe at
+  the full stops, not mid-sentence.
+- **Mistakes:** pause, then restart the whole sentence. The rough cut takes the bad try out (`edits.json → remove`).
+- **Takes:** 2–3 full reads; pick the one with the best hook.
+- **Format:** WAV or the phone's lossless/high-quality setting. Upload that file, not a compressed copy.
+Script for the read: the same rules as for TTS above, and **no fragments**. "Wrapped in toilet paper. Every
+recording, encrypted." sounded choppy in the v3 take for the same reason it does in TTS.
+In the edit: one clean read → `roughcut.mjs --pauses clean`; several tries with restarts → the default
+`--pauses raw` plus the retakes in `edits.json`. Never speed the result up.

@@ -1,7 +1,8 @@
 // Stage 3 — rough cut: drop fillers, retakes and dead air, then remap word timings.
-// usage: node pipeline/roughcut.mjs <slug> [--max-gap 0.25] [--dry]
+// usage: node pipeline/roughcut.mjs <slug> [--pauses raw|clean] [--max-gap s] [--keep-sentence s] [--keep-comma s] [--dry]
 //
-// Deterministic part: filler words + pauses longer than --max-gap.
+// Deterministic part: filler words + pauses longer than --max-gap, shortened (not deleted) by punctuation —
+// see lib/pauses.mjs. `--pauses clean` for voice-over, TTS and avatar takes; the choice is saved in state.json.
 // Judgement part (retakes, false starts, flubbed lines, misheard words) comes from Claude via
 // projects/<slug>/edits.json:
 //   { "remove": [[fromWordIdx, toWordIdx, "reason"], ...], "restore": [idx, ...], "fix": { "<idx>": "corrected" } }
@@ -9,15 +10,23 @@
 // Outputs: media/cut.mp4, transcript/words_cut.json, cuts.json, cutlist.md
 import fs from "node:fs";
 import path from "node:path";
+import { joinPads, pausePreset } from "./lib/pauses.mjs";
 import { loadState, markStage, parseArgs, projectDir, readJson, round, run, writeJson } from "./lib/util.mjs";
 
 const args = parseArgs();
 const slug = args._[0];
 const state = loadState(slug);
 const dir = projectDir(slug);
-const maxGap = Number(args["max-gap"] ?? state.roughcut?.maxGap ?? 0.25);
-const PRE = 0.06; // lead-in before a word
-const POST = 0.1; // tail after a word
+const saved = state.stages?.roughcut ?? {};
+const pauseMode = args.pauses ?? saved.pauses ?? "raw";
+const pauses = pausePreset(pauseMode, {
+  maxGap: args["max-gap"] ?? (args.pauses ? undefined : saved.maxGap ?? state.roughcut?.maxGap),
+  sentence: args["keep-sentence"],
+  comma: args["keep-comma"],
+});
+const maxGap = pauses.maxGap;
+const PRE = 0.06; // lead-in before the first word
+const POST = 0.1; // tail after the last word
 const FILLER = /^(u+m+|u+h+|e+r+m*|h+m+|a+h+|mm+)[,.!?]*$/i;
 
 let words = readJson(path.join(dir, "transcript", "words.json"));
@@ -45,8 +54,15 @@ for (const w of kept) {
 const total = state.media.duration;
 for (let k = 0; k < segs.length; k++) {
   const s = segs[k];
-  s.in = Math.max(0, s.words[0].start - PRE);
-  s.out = Math.min(total, s.words[s.words.length - 1].end + POST);
+  const first = s.words[0];
+  const last = s.words[s.words.length - 1];
+  const prev = segs[k - 1]?.words.at(-1);
+  const next = segs[k + 1]?.words[0];
+  // A joint keeps a punctuation-sized pause, split between this segment's tail and the next one's lead.
+  const lead = prev ? joinPads(prev.text, first.start - prev.end, pauses).lead : PRE;
+  const tail = next ? joinPads(last.text, next.start - last.end, pauses).tail : POST;
+  s.in = Math.max(0, first.start - lead);
+  s.out = Math.min(total, last.end + tail);
 }
 // Optional extra lead-in on the very first segment (edits.leadIn, s) — for openings where the first
 // consonant sits under the silence threshold and the snapped start clips it.
@@ -74,6 +90,7 @@ cutWords.forEach((w, n) => (w.i = n));
 const cutDuration = round(t);
 
 const cuts = {
+  pauses: pauseMode,
   maxGap,
   sourceDuration: total,
   cutDuration,
@@ -112,7 +129,7 @@ run("ffmpeg", [
   "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
   path.join(dir, "media", "cut.mp4"),
 ]);
-markStage(slug, "roughcut", { cutDuration, segments: segs.length, removed: removed.size });
+markStage(slug, "roughcut", { cutDuration, segments: segs.length, removed: removed.size, pauses: pauseMode, maxGap });
 console.log(`→ ${path.join(dir, "media", "cut.mp4")}`);
 
 // Whisper/DTW often stamps the first word of a phrase inside the preceding silence.

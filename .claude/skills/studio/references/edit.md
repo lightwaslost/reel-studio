@@ -30,8 +30,12 @@ Files below are relative to `projects/<slug>/` unless they say otherwise.
    things the creator can act on: promises not kept, factual slips, length against a promised length.
 4. **Rough cut**: put retakes, false starts and misheard words into `edits.json`, then run
    `node pipeline/roughcut.mjs <slug>`. It writes `transcript/words_cut.json` and `media/cut.mp4`, and automatically removes
-   fillers (um, uh, er, hmm, ah, mm) and pauses over 0.25 s. Show the cut summary in the "After Understand + first
-   cut" format in examples.md.
+   fillers (um, uh, er, hmm, ah, mm) and **shortens** pauses over 0.25 s instead of deleting them: about 0.4 s stays
+   after a full stop, 0.24 s after a comma and 0.16 s between words (`pipeline/lib/pauses.mjs`). Collapsing every
+   joint to the same 0.16 s made openai-spy-v3 sound breathless and broken. For a voice-over, TTS or avatar take,
+   use `--pauses clean`, which trims only pauses over 0.6 s; the choice is saved in state.json. Never speed a voice up
+   afterwards (`atempo`): it sounded rushed and robotic. Fix pace at the source (voice speed setting, a re-read).
+   Show the cut summary in the "After Understand + first cut" format in examples.md.
    - A clean take with nothing to cut is normal. Say so.
    - If the cut runs over a length the creator promised, or over about 60 s for a reel, raise it as a note with a
      proposed trim. Never cut content silently.
