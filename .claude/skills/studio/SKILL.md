@@ -103,7 +103,10 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
   another's (open bug). Check the `gallery/data/blocks.json` diff before deploying.
 - **HeyGen web exports of a landscape avatar in a portrait project are letterboxed** (1080×1920 with white bars, the
   picture 1080×608 at y 656). Crop the bars off before ingest; to pace a slow take, `setpts=PTS/1.12` + `atempo=1.12`
-  keeps the lips in sync. The face then only works as the `split` print, so lean on `full` chapters.
+  keeps the lips in sync. The face then only works as the `split` print, so lean on `full` chapters. Through the API,
+  render a landscape video avatar (digital twin / Motion Look) at `aspect_ratio: "16:9"` instead: no bars, ingest it
+  as a landscape source, face `objectPosition` "50% 30%". Video avatars refuse `motion_prompt` (and drop
+  `expressiveness`); those are for photo avatars only.
 - **A chapter id equal to a row id breaks carries** (`MG_ERROR gcCarry … 'carries'` in `hyperframes check`). Keep ids unique.
 - **Renders need several GB free**: `render.mjs` refuses below that. Clear `~/.npm/_cacache` or other download caches.
 - **Python's SSL certificates are broken on this machine**: fetch with curl.
