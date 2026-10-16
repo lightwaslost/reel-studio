@@ -96,3 +96,14 @@ First run: `projects/openai-spy` (2026-10-15) — every number below was measure
 7. Report spend (voice + avatar) and wallet left. The `reel-studio` mod (`mods/reel-studio`, load with
    `claude --plugin-dir mods/reel-studio`) asks before every paid HeyGen/ElevenLabs/Replicate call, logs the real
    spend (`/spend`), shows project · stage · render · wallet above the prompt; `/storyboard <slug>` opens the review page. Reviews stay on the Artifact page: the terminal can't show real images (pixel previews were rejected).
+
+## Render the avatar only where the face shows (measured on openai-spy-v4, 2026-10-16)
+When the storyboard keeps the face to a few `split` chapters (hook, one beat mid-reel, CTA) and the rest is `full`,
+pay for those seconds only. Cut the voice take at the face chapters' edges and join them (`faces.wav`), upload it with
+`heygen asset create --file faces.wav` (gives `audio_asset_id`), and render that. Then rebuild a full-length source:
+each avatar piece placed at its chapter start, the gaps filled by freezing the last frame (`tpad=stop_mode=clone`,
+never seen under `full` chapters), and the full voice take as the audio. 14.4 s of avatar instead of 42.4 s cost
+about a third. Keep chapter edges on sentence ends so the joins in `faces.wav` fall in pauses.
+Voice: the creator's clone "on ElevenLabs inside HeyGen" (`available_engines` lists `elevenlabs`; `--language en`,
+it refuses `--locale`) beat the starfish clones on accent and flow. Use it at `--speed 1.1`, then
+`roughcut.mjs --pauses clean`, and never speed the take up afterwards.
