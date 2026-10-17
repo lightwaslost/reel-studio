@@ -26,7 +26,9 @@
     async preload() { await P.base(); return {}; },
     async prepare() {
       const st = { items: [] };
-      for (const cy of R().carries || []) {
+      // window.REEL can land after prepare() starts (flaky 'reading carries' in hyperframes check): wait up to 2 s
+      for (let i = 0; !R() && i < 100; i++) await new Promise((r) => setTimeout(r, 20));
+      for (const cy of R()?.carries || []) {
         if (cy.move === 'board') continue;                       // the evidence board carries itself (40-setpieces.js)
         const row = rowOf(cy.from);
         if (!row?.src) { console.warn('gcCarry: no source row', cy.from); continue; }
