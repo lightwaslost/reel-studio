@@ -107,3 +107,10 @@ HeyGen voice is unmeasured; A/B the hook line once per creator and note the resu
 5. Master to −14 LUFS with the rest of the mix as usual; do not pre-loudness the take.
 Realism note (realistic-ugc-video): clean TTS sounds "too studio". A room-tone bed at −20…−30 dB under the
 voice helps when the avatar is shot in a room; see `presenter-realism.md`.
+
+## Accent too strong on a one-sample clone (measured 2026-10-17, openai-spy)
+A creator's instant clone at `similarity_boost` 0.9 copied the accent too hard ("too Indian, a little bad").
+`eleven_multilingual_v2` with stability 0.6, **similarity 0.65**, style 0.1 kept the voice and softened the accent;
+0.45 lost the voice. Turbo/flash v2.5 with `language_code: "en"` sounded less like him. Make 4–5 two-line test
+clips across similarity 0.45–0.9 and let the creator pick before voicing the full script. A HeyGen voice "linked to
+ElevenLabs" is the same clone, so it doesn't fix accent. The lasting fix is a Professional clone (30+ min of audio).
