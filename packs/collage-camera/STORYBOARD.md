@@ -31,18 +31,25 @@ is planned from the storyboard and moves in drawings (12 fps), like everything e
 none (graph paper). A big torn sheet under the cell, bleeding past the frame at rest; its edge passes by on a move.
 Change the ground every 2–4 beats; never two black cells in a row.
 
-**Sound**: after the storyboard is written, run `node packs/collage-camera/tools/cam-sfx.mjs <slug>`: it writes a
-`whoosh` per pan, `whip` per whip, `dive` (deep) per pull-back and dive, a soft `whoosh` as footage goes big
-(cues marked `"cam": true`, replaced on re-run), then `node pipeline/assets.mjs <slug>`.
+**Sound — quiet and few** (creator 2026-10-18: "every few seconds I hear loud sound effects"). Defaults: auto cues
+only for stamps and punches; material levels −11…−22 dB (punch −15.5, stamps −13.5, the restart click −4 on its quiet
+sample, paper/foley −17…−22); no whoosh on pans, whips or footage going big; one quiet deep `dive` on pull-backs and
+dives (`node packs/collage-camera/tools/cam-sfx.mjs <slug>`, then `node pipeline/assets.mjs <slug>`). Write explicit
+cues only for the hits that carry the story (the punch on the key word, the stamps, a phone switching off) — about one
+cue per 4–6 s, `audio.autoSfx: false` when you list them yourself. Check: every SFX peak ≥ 6 dB under the voice's
+short-term loudness at that moment (render with `--stems`, compare voice.wav vs sfx.wav in 400 ms windows; ios-jailbreak
+min margin 6.1 dB, 7 cues).
 
-**The face, many ways — rotate 3–4 per reel, no long stretch of the same small print, no face gap over ~6 s**
-(creator: "the avatar feels static"):
-`close` (big close-up; every other caption phrase hard-cuts 1.16× tighter: hook, CTA, the promise) ·
-`phone` (the face inside a drawn phone print — a calm rest line; punches too) · `face` (big print, a rest) ·
-`split` (print under the beat) · `desk` (a small print lying ON the table — it rides with the camera and slides away
-on the next move) · `corner` (a small print in the lower right while footage plays above) ·
-`reporter` row (the speaker cut out, background removed locally, standing in the world in front of footage on a
-newsprint ledge, lip-synced at 12 fps). Switching layouts slides/scales the print over 4 drawings instead of jumping.
+**Camera carries:** a chapter entered by a pan, whip, pull or dive keeps the last cell on screen while the next slides
+in — declare it `"carry": {"move": "camera"}` so verify counts it (compose ignores carries without `from`).
+
+**The face: little, but in between** (creator 2026-10-18: "as little as possible, but keep me in between the effects
+so it doesn't feel like AI blabbering in one voice"). Aim for 20–30 % of the reel: a `close` close-up right after the
+hook line (keep the hook itself face-free), 2–3 short mid-reel appearances as a `reporter` cut-out standing in the
+world or the face inside a `phone` print, and the CTA `close`. Everything else `full` (the default: `layoutDefaults`
+is full/full), no print lying on the table. `close` hard-cuts 1.16× tighter on every other caption phrase. Other
+framings exist for other creators: `face` (big print), `split`, `desk` (print on the table), `corner` (small print
+lower right while footage plays). Switching layouts slides/scales the print over 4 drawings instead of jumping.
 Reporter sheets: `packs/collage-camera/tools/reporter-sheet.sh projects/<slug> <start> <dur> <name>` (free, on-device
 `hyperframes remove-background`; ~15 s for 2.5 s; never HeyGen) → paste the printed fields, add `at`, `side`, `h`.
 
@@ -72,8 +79,7 @@ Everything sits in the platform safe box, x 60–940, y 220–1480 (`layout.safe
 their header, caption, audio line and like column over the rest. Only the paper and the page tints bleed to the
 edges. Captions run x 70–930 (`.cap` left 70, right 150), 80 px a line, two lines at most.
 
-`layoutDefaults`: chapters `split`, gaps `face`. Use `full` for the biggest moments; mix `split` and `desk` for the
-rest so the face stays around; `close` on the hook's first words and the CTA. In split and desk the table is
+`layoutDefaults`: chapters `full`, gaps `full` — the face only where the storyboard puts it (see "The face" above). In split and desk the table is
 masked above the face print (`stageClip`), so camera moves never drag pieces across it.
 Chapter `bg: "black"` puts that cell on a black-grid sheet — use it on 2–3 big beats, never on two chapters in a row. A black object on black paper disappears: keep dark objects on white chapters.
 

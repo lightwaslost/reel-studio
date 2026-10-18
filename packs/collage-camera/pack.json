@@ -228,7 +228,7 @@
     }
   },
   "sound": {
-    "notes": "Dusty lo-fi boom-bap bed (mgaudio lofi, piano, vinyl) under the voice, dipping under hits. Paper + hand foley by material (several takes each, round-robined), all in one room (pipeline/mix.py): contacts dry, air and big hits bloom. Levels by material relative to the voice: measured against the surrounding speech: labels/taps ~12 dB under, flips ~10, slaps ~6, a punch about level with it. Camera moves get air: a whoosh on every pan, a short whip on whips, a long deep whoosh on pull-backs and dives (tools/cam-sfx.mjs writes them into the storyboard from the camera plan).",
+    "notes": "Quiet foley, few cues (creator 2026-10-18: \"every few seconds I hear loud sound effects\"). Only the hits that carry the story are loud enough to notice (punch, stamps, a phone switching off) and they still sit >= 6 dB under the voice's short-term loudness; everything else is either cut or a soft texture 15-20 dB under. Camera: no whoosh on pans/whips, one deep, quiet whoosh on pull-backs and dives (tools/cam-sfx.mjs). Auto cues: stamps and punches only; no chapter rustle, no per-row slaps. Aim for <= 1 cue per 4 s.",
     "music": {
       "intent": "dusty lo-fi boom-bap with piano and vinyl crackle, no vocals",
       "gainDb": -20,
@@ -246,139 +246,83 @@
       }
     },
     "auto": {
-      "minGap": 0.3,
-      "chapter": {
-        "key": "rustle",
-        "when": "change",
-        "gainDb": -14
-      },
-      "logos": {
-        "key": "slap"
-      },
-      "map": {
-        "key": "flip"
-      },
-      "image": {
-        "key": "flip"
-      },
-      "stat": {
-        "key": "slap"
-      },
-      "checklist": {
-        "key": "tap"
-      },
-      "chain": {
-        "key": "slap"
-      },
-      "title": {
-        "key": "slap"
-      },
-      "clipping": {
-        "key": "rustle"
-      },
+      "minGap": 0.6,
       "stamp": {
         "key": "stamp"
       },
-      "boxes": {
-        "key": "slap"
-      },
-      "comment": {
-        "key": "slap"
-      },
-      "object": {
-        "key": "flip"
-      },
       "verbs": {
-        "press": {
-          "key": "click"
-        },
         "punch": {
           "key": "punch"
-        },
-        "drop": {
-          "key": "slap"
-        },
-        "pinch": {
-          "key": "slide"
-        },
-        "point": {
-          "key": "tap"
-        },
-        "tap": {
-          "key": "tap"
-        },
-        "flick": {
-          "key": "swish"
         }
       }
     },
     "materials": {
       "pop": {
-        "gainDb": -11,
+        "gainDb": -21,
         "send": 0.12
       },
       "tap": {
-        "gainDb": -5,
+        "gainDb": -17,
         "send": 0.12
       },
       "click": {
-        "gainDb": -1,
+        "gainDb": -4,
         "send": 0.1
       },
       "slap": {
-        "gainDb": -5,
+        "gainDb": -17,
         "send": 0.2
       },
       "stamp": {
-        "gainDb": -5,
+        "gainDb": -13.5,
         "send": 0.22
       },
       "punch": {
-        "gainDb": -9,
+        "gainDb": -15.5,
         "send": 0.28
       },
       "flip": {
-        "gainDb": -6,
+        "gainDb": -18,
         "send": 0.25
       },
       "rustle": {
-        "gainDb": -10,
+        "gainDb": -22,
         "send": 0.3
       },
       "slide": {
-        "gainDb": -9,
+        "gainDb": -20,
         "send": 0.3
       },
       "tape": {
-        "gainDb": -6,
+        "gainDb": -18,
         "send": 0.18
       },
       "snip": {
-        "gainDb": -5,
+        "gainDb": -17,
         "send": 0.15
       },
       "peel": {
-        "gainDb": -8,
+        "gainDb": -20,
         "send": 0.15
       },
       "swish": {
-        "gainDb": -12,
+        "gainDb": -22,
         "send": 0.45
       },
       "sparkle": {
-        "gainDb": -30,
+        "gainDb": -34,
         "send": 0.5
       },
       "whoosh": {
-        "gainDb": -9,
+        "gainDb": -17,
         "send": 0.4
       },
       "whip": {
-        "gainDb": -8,
+        "gainDb": -16,
         "send": 0.35
       },
       "dive": {
-        "gainDb": -8,
+        "gainDb": -17,
         "send": 0.45
       }
     },
@@ -458,8 +402,8 @@
   },
   "engine": true,
   "layoutDefaults": {
-    "inChapter": "split",
-    "between": "face"
+    "inChapter": "full",
+    "between": "full"
   },
   "library": {
     "texture": [
