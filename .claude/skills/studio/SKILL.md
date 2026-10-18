@@ -143,7 +143,7 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
 - **HeyGen web-UI exports can be letterboxed even for a portrait photo avatar** (Avatar V, 2026-10-17: 1080×1920 with
   the picture 1080×604 at y 658). Find the box with `cropdetect` on a negated frame and crop before ingest.
 - **Re-voicing a finished reel**: retime the old storyboard to the new `words_cut.json` by aligning the two transcripts
-  on their letters (not word indices: "Open AI" vs "OpenAI", "$23" vs "twenty-three dollars"), then hand-check
+  on their letters (not word indices: "Open AI" vs "OpenAI", "USD 23" written with a dollar sign vs "twenty-three dollars"), then hand-check
   chapter edges against sentence ends. Edges next to a number word drift. Retime `until` on set-piece rows too
   (the evidence board's `until` = the last chapter it carries into), or the board leaves early and the top goes blank.
 - **HeyGen UI exports can also come back landscape 1920×1080 with no bars** (white-hoodie Avatar V, 2026-10-18,
