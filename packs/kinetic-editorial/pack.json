@@ -1,0 +1,308 @@
+{
+  "name": "kinetic-editorial",
+  "label": "Kinetic Editorial",
+  "reference": "EarnEdits-style tech explainers (Pinterest pins p08, p10, p25)",
+  "summary": "A tech explainer that never holds still: the camera drifts through every shot, key words build and act out what they mean (they shatter, flip, slam, blur), the background flips colour per chapter, real footage goes big, and the speaker rotates between a cut-out, a close-up card, a corner bubble and a phone screen.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "dark": "#0C0D10",
+    "dark2": "#16181D",
+    "light": "#ECE8E0",
+    "ink": "#111214",
+    "paper": "#F6F4EF",
+    "red": "#E8231F",
+    "redDeep": "#9E0F12",
+    "yellow": "#FFD21F",
+    "blue": "#0A7CFF",
+    "green": "#30D158",
+    "text": "#FFFFFF",
+    "muted": "rgba(255,255,255,0.62)"
+  },
+  "fonts": {
+    "display": {
+      "family": "Archivo Black",
+      "style": "normal",
+      "files": {
+        "400": "fonts/ArchivoBlack-400.woff2"
+      }
+    },
+    "serif": {
+      "family": "Instrument Serif",
+      "style": "italic",
+      "files": {
+        "400": "fonts/InstrumentSerif-400i.woff2"
+      }
+    },
+    "text": {
+      "family": "Inter",
+      "style": "normal",
+      "files": {
+        "600": "fonts/Inter-600.woff2",
+        "800": "fonts/Inter-800.woff2"
+      }
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "style": "normal",
+      "files": {
+        "700": "fonts/JetBrainsMono-700.woff2"
+      }
+    }
+  },
+  "layout": {
+    "source": {
+      "w": 1920,
+      "h": 1080,
+      "fx": 980,
+      "fy": 400
+    },
+    "caption": {
+      "left": 60,
+      "right": 140,
+      "lineH": 58
+    },
+    "layouts": {
+      "none": {
+        "zone": {
+          "x": 60,
+          "y": 220,
+          "w": 880,
+          "h": 1060
+        },
+        "capTop": 1300,
+        "capLines": 2,
+        "faceVisible": false
+      },
+      "cut": {
+        "face": {
+          "x": 120,
+          "y": 415,
+          "w": 760,
+          "h": 855
+        },
+        "zone": {
+          "x": 60,
+          "y": 220,
+          "w": 880,
+          "h": 1060
+        },
+        "capTop": 1300,
+        "capLines": 2
+      },
+      "bubble": {
+        "face": {
+          "x": 680,
+          "y": 240,
+          "w": 260,
+          "h": 260,
+          "radius": 130
+        },
+        "zone": {
+          "x": 60,
+          "y": 220,
+          "w": 880,
+          "h": 1060
+        },
+        "capTop": 1300,
+        "capLines": 2
+      },
+      "face": {
+        "face": {
+          "x": 90,
+          "y": 250,
+          "w": 820,
+          "h": 980,
+          "radius": 36
+        },
+        "capTop": 1300,
+        "capLines": 2
+      },
+      "phone": {
+        "face": {
+          "x": 250,
+          "y": 290,
+          "w": 500,
+          "h": 940,
+          "radius": 70
+        },
+        "zone": {
+          "x": 60,
+          "y": 220,
+          "w": 880,
+          "h": 1060
+        },
+        "capTop": 1300,
+        "capLines": 2
+      }
+    },
+    "faceFrames": {
+      "cut": {
+        "w": 760,
+        "h": 855,
+        "x": 120,
+        "y": 415,
+        "matteCrop": {
+          "w": 960,
+          "h": 1080,
+          "scale": 0.75
+        }
+      },
+      "bubble": {
+        "x": 680,
+        "y": 240,
+        "w": 260,
+        "h": 260,
+        "radius": 130,
+        "k": 0.42,
+        "fx": 130,
+        "fy": 112
+      },
+      "face": {
+        "x": 90,
+        "y": 250,
+        "w": 820,
+        "h": 980,
+        "radius": 36,
+        "k": 1,
+        "fx": 410,
+        "fy": 360,
+        "punch": {
+          "k": 1.3,
+          "fy": 340
+        }
+      },
+      "phone": {
+        "x": 250,
+        "y": 290,
+        "w": 500,
+        "h": 940,
+        "radius": 70,
+        "screen": 22,
+        "k": 0.9,
+        "fx": 228,
+        "fy": 330
+      }
+    }
+  },
+  "layoutDefaults": {
+    "inChapter": "none",
+    "between": "face"
+  },
+  "pacing": {
+    "eventsPer10s": [
+      8,
+      14
+    ],
+    "captionMaxWords": 4,
+    "captionMaxSeconds": 1.8,
+    "minChapterSeconds": 1,
+    "maxRowsPerChapter": 6,
+    "hookFullFaceMax": 0,
+    "faceShare": [
+      0.2,
+      0.3
+    ]
+  },
+  "jumpCuts": "There are none to hide: the face changes framing (cut-out, card, bubble, phone) on chapter edges and punches in on key words.",
+  "motion": {
+    "layout": {
+      "duration": 0.4,
+      "ease": "expo.out"
+    },
+    "camera": {
+      "zoomPerSec": 0.022,
+      "maxZoom": 1.06,
+      "drift": 14,
+      "float": 4
+    },
+    "transition": 0.32
+  },
+  "sound": {
+    "notes": "Subtle (creator, 2026-10-18): SFX sit well under the voice (cue peaks ≥ 6 dB below voice peaks) and only meaningful hits get one — whoosh on camera moves, whip on footage flying in, riser into a reveal, a cinematic hit on the hero slam, a glitch on HACKED, tape on the caution tape, power-down/up on a restart. Ambient moves at −17…−19 dB, hits −14…−16, the one hero boom −11…−12. Music bed −20 dB, ducked.",
+    "music": {
+      "intent": "dark tech drive, pulsing synth bass, no vocals",
+      "gainDb": -20
+    },
+    "auto": {
+      "minGap": 0.6,
+      "chapter": {
+        "key": "whoosh",
+        "gainDb": -19,
+        "when": "change"
+      },
+      "footage": {
+        "key": "whip",
+        "gainDb": -17
+      },
+      "image": {
+        "key": "swish",
+        "gainDb": -18
+      },
+      "tape": {
+        "key": "tape",
+        "gainDb": -14
+      },
+      "check": {
+        "key": "ding",
+        "gainDb": -17
+      }
+    },
+    "thin": {
+      "runGap": 0.9
+    }
+  },
+  "components": [
+    "words",
+    "footage",
+    "image",
+    "tape",
+    "check",
+    "chip",
+    "fileicon",
+    "logo",
+    "bubbles",
+    "redact",
+    "browser",
+    "comment"
+  ],
+  "gallery": {
+    "tagline": "Words that act out what you say, big footage, a camera that never stops.",
+    "bestFor": [
+      "tech news",
+      "explainers with real footage",
+      "\"X just did Y\" stories",
+      "money and product news"
+    ],
+    "tags": [
+      "fast",
+      "kinetic type",
+      "colour flips",
+      "big footage",
+      "cut-out face"
+    ],
+    "references": [
+      {
+        "creator": "EarnEdits",
+        "platform": "pinterest",
+        "url": "https://www.pinterest.com/pin/e1_AfqPShztMejqxA8AirqX0csMfA51q8vmy2YXlIJgX0g8Y1NvvOoq7w/",
+        "title": "Apple just raised prices overnight"
+      },
+      {
+        "creator": "EarnEdits",
+        "platform": "pinterest",
+        "url": "https://www.pinterest.com/pin/e1_AfqPShyxB_6Xn52k5lPFawvTSWj3Yc1URtfNX_YHIws8NoB9fEt4jQ/",
+        "title": "Can AI replace motion designers"
+      },
+      {
+        "creator": "EarnEdits",
+        "platform": "pinterest",
+        "url": "https://www.pinterest.com/pin/e1_AfqPShyOkOzdj41gEi0sBaGxgVWR6yWLn5iDYyGQ91ABrnc3DRGggg/",
+        "title": "Inventions documentary"
+      }
+    ]
+  }
+}

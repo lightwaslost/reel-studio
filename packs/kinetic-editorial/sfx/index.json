@@ -1,0 +1,164 @@
+[
+ {
+  "key": "whoosh",
+  "file": "kinetic-editorial-whoosh.wav",
+  "sync": 0.3,
+  "gainOffsetDb": 0,
+  "description": "camera drift / push between shots (air) (mgaudio)",
+  "variants": [
+   "kinetic-editorial-whoosh-2.wav",
+   "kinetic-editorial-whoosh-3.wav"
+  ]
+ },
+ {
+  "key": "whip",
+  "file": "kinetic-editorial-whip.wav",
+  "sync": 0.17,
+  "gainOffsetDb": 0,
+  "description": "whip-pan: footage or a card flies in (mgaudio)",
+  "variants": [
+   "kinetic-editorial-whip-2.wav",
+   "kinetic-editorial-whip-3.wav"
+  ]
+ },
+ {
+  "key": "swish",
+  "file": "kinetic-editorial-swish.wav",
+  "sync": 0.132,
+  "gainOffsetDb": 0,
+  "description": "small object swishes in (mgaudio)",
+  "variants": [
+   "kinetic-editorial-swish-2.wav"
+  ]
+ },
+ {
+  "key": "riser",
+  "file": "kinetic-editorial-riser.wav",
+  "sync": 1.4,
+  "gainOffsetDb": 0,
+  "description": "tension riser into a reveal (sync = its end) (mgaudio)"
+ },
+ {
+  "key": "riser-long",
+  "file": "kinetic-editorial-riser-long.wav",
+  "sync": 2.2,
+  "gainOffsetDb": 0,
+  "description": "long riser into the hero slam (sync = its end) (mgaudio)"
+ },
+ {
+  "key": "slam",
+  "file": "kinetic-editorial-slam.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "word slam: cinematic hit (mgaudio)",
+  "variants": [
+   "kinetic-editorial-slam-2.wav"
+  ]
+ },
+ {
+  "key": "boom",
+  "file": "kinetic-editorial-boom.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "hero hit with sub tail (mgaudio)"
+ },
+ {
+  "key": "hit",
+  "file": "kinetic-editorial-hit.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "soft impact (a card lands) (mgaudio)",
+  "variants": [
+   "kinetic-editorial-hit-2.wav"
+  ]
+ },
+ {
+  "key": "glitch",
+  "file": "kinetic-editorial-glitch.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "digital glitch burst (mgaudio)",
+  "variants": [
+   "kinetic-editorial-glitch-2.wav"
+  ]
+ },
+ {
+  "key": "crack",
+  "file": "kinetic-editorial-crack.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "glass crack (glitch-crunch) (mgaudio)"
+ },
+ {
+  "key": "tape",
+  "file": "kinetic-editorial-tape.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "caution tape whipped across (mgaudio)",
+  "variants": [
+   "kinetic-editorial-tape-2.wav"
+  ]
+ },
+ {
+  "key": "tick",
+  "file": "kinetic-editorial-tick.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "a word lands (soft UI tick) (mgaudio)",
+  "variants": [
+   "kinetic-editorial-tick-2.wav"
+  ]
+ },
+ {
+  "key": "type",
+  "file": "kinetic-editorial-type.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "keyboard keys (typing a comment) (mgaudio)"
+ },
+ {
+  "key": "click",
+  "file": "kinetic-editorial-click.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "button click (mgaudio)"
+ },
+ {
+  "key": "ding",
+  "file": "kinetic-editorial-ding.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "positive ding (update OK) (mgaudio)"
+ },
+ {
+  "key": "powerdown",
+  "file": "kinetic-editorial-powerdown.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "phone powers off (mgaudio)"
+ },
+ {
+  "key": "powerup",
+  "file": "kinetic-editorial-powerup.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "phone powers on (CRT on) (mgaudio)"
+ },
+ {
+  "key": "pop",
+  "file": "kinetic-editorial-pop.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "chip / bubble pops in (mgaudio)",
+  "variants": [
+   "kinetic-editorial-pop-2.wav"
+  ]
+ },
+ {
+  "key": "blur",
+  "file": "kinetic-editorial-blur.wav",
+  "sync": 0.64,
+  "gainOffsetDb": 0,
+  "description": "word dissolves (reverse air) (mgaudio)"
+ }
+]
