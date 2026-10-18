@@ -24,6 +24,9 @@ and the storyboard (what each line shows). Keep them separate — punch goes on 
    NOT Eleven v3/v4), at most 1–2 per script — many breaks cause artefacts.
 3. **Normalise everything:** spell numbers, dates, money, units and abbreviations the way they should be said
    ("September thirtieth", "twenty-three dollars", "F-B-I" if it is mispronounced).
+3b. **Avoid heteronyms** (words spelled the same, said two ways): "live" (liv / lyve), "read", "lead", "close",
+   "tear", "wind", "minute". The clone read "hacked, live on stage" as "liv" (ios-jailbreak, 2026-10-18). Rephrase
+   ("on stage, in front of everyone") instead of respelling, which can sound odd.
 4. **Emphasis:** capitalise ONE word on models that honour it (Eleven v4); never fake emphasis with fragments.
 5. **Pace with the speed setting** (ElevenLabs 0.7–1.2; HeyGen 0.5–2.0), never by cramming words. Target 3.3–3.5
    words/s; measure the take's real duration.
