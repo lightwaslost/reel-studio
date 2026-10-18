@@ -1,18 +1,38 @@
 // Publish every style pack that has a sample render into the gallery app (gallery/).
-// usage: node pipeline/gallery-sync.mjs [--demo chips-supply-chain]
-// For pack P the sample is projects/<demo>-<P>/out/final.mp4, or projects/<demo>/out/final.mp4 when that
-// project was made with P. Writes gallery/public/samples/<P>.{mp4,jpg} and gallery/data/packs.json.
+// usage: node pipeline/gallery-sync.mjs [--demo chips-supply-chain] [--pack a,b]
+// For pack P the sample is projects/<demo>-<P>, projects/<demo> or a shadow projects/<demo>--<variant>
+// (lib/util.mjs demoProject) made with P. Writes gallery/public/samples/<P>.{mp4,teaser.mp4,webp} and
+// gallery/data/packs.json. Each entry records its `demo`; packs with no render for this demo (or left out by
+// --pack) keep their previous entry, so a run for one demo never drops another demo's styles.
 import fs from "node:fs";
 import path from "node:path";
-import { PACKS, ROOT, parseArgs, readJson, round, run, writeJson } from "./lib/util.mjs";
+import { PACKS, ROOT, demoProject, parseArgs, readJson, round, run, writeJson } from "./lib/util.mjs";
 
 const args = parseArgs();
 const demo = args.demo || "chips-supply-chain";
 const outDir = path.join(ROOT, "gallery", "public", "samples");
 fs.mkdirSync(outDir, { recursive: true });
 
+const dataFile = path.join(ROOT, "gallery", "data", "packs.json");
+const prev = fs.existsSync(dataFile) ? readJson(dataFile) : { packs: [] };
+const prevBy = new Map(prev.packs.map((p) => [p.name, { demo: prev.demo, ...p }]));
+const only = args.pack ? new Set(String(args.pack).split(",")) : null;
+
+const meta = (pack) => ({
+  label: pack.label,
+  summary: pack.summary,
+  tagline: pack.gallery?.tagline || pack.summary,
+  bestFor: pack.gallery?.bestFor || [],
+  tags: pack.gallery?.tags || [],
+  references: pack.gallery?.references || [],
+  components: pack.components || [],
+  pacing: pack.pacing || {},
+  soundNotes: pack.sound?.notes || "",
+  jumpCuts: pack.jumpCuts || "",
+});
+
 const packs = [];
-for (const name of fs.readdirSync(PACKS)) {
+for (const name of fs.readdirSync(PACKS).sort()) {
   const pf = path.join(PACKS, name, "pack.json");
   if (!fs.existsSync(pf)) continue;
   const pack = readJson(pf);
@@ -21,13 +41,19 @@ for (const name of fs.readdirSync(PACKS)) {
     console.warn(`skip ${name}: gallery copy not written yet`);
     continue;
   }
-  const candidates = [path.join(ROOT, "projects", `${demo}-${name}`), path.join(ROOT, "projects", demo)];
-  const proj = candidates.find((d) => {
-    const st = path.join(d, "state.json");
-    return fs.existsSync(path.join(d, "out", "final.mp4")) && fs.existsSync(st) && (readJson(st).pack || "infographic-build") === name;
-  });
+  // Keep the previous sample (and its demo), with the copy refreshed from pack.json, which may have grown since.
+  const keep = () => {
+    const old = prevBy.get(name);
+    if (!old || !fs.existsSync(path.join(ROOT, "gallery", "public", old.sample.video))) return false;
+    return packs.push({ ...old, ...meta(pack), sample: old.sample, demo: old.demo });
+  };
+  if (only && !only.has(name)) {
+    keep();
+    continue;
+  }
+  const proj = demoProject(demo, name);
   if (!proj) {
-    console.warn(`skip ${name}: no sample render`);
+    if (!keep()) console.warn(`skip ${name}: no sample render`);
     continue;
   }
   const src = path.join(proj, "out", "final.mp4");
@@ -46,18 +72,10 @@ for (const name of fs.readdirSync(PACKS)) {
   const duration = Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4]).trim());
   packs.push({
     name,
-    label: pack.label,
-    summary: pack.summary,
-    tagline: pack.gallery?.tagline || pack.summary,
-    bestFor: pack.gallery?.bestFor || [],
-    tags: pack.gallery?.tags || [],
-    references: pack.gallery?.references || [],
-    components: pack.components || [],
-    pacing: pack.pacing || {},
-    soundNotes: pack.sound?.notes || "",
-    jumpCuts: pack.jumpCuts || "",
+    demo,
+    ...meta(pack),
     sample: { video: `/samples/${name}.mp4`, teaser: `/samples/${name}.teaser.mp4`, poster: `/samples/${name}.webp`, duration: round(duration, 1), sizeMB: round(fs.statSync(mp4).size / 1e6, 1) },
   });
 }
-writeJson(path.join(ROOT, "gallery", "data", "packs.json"), { demo, generatedAt: new Date().toISOString(), packs });
+writeJson(dataFile, { demo: prev.demo || demo, generatedAt: new Date().toISOString(), packs });
 console.log(`gallery: ${packs.length} packs → gallery/data/packs.json`);

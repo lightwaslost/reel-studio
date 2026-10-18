@@ -155,9 +155,10 @@ carries every boundary for free.
   called it "nice". Watch for: a tight follow-camera crops board text at the edges (keep ~8% margin around the
   framed item); a set piece's last beat needs ≥ 1 s on screen before its chapter flips away.
 - Gallery: new blocks go to `pipeline/lib/blocks.mjs` (canonical list) and get demo clips via
-  `node pipeline/gallery-blocks.mjs --demo <slug> --pack <pack>`; entries remember their demo reel, but clip files
-  are shared per block id across demos (open bug: one demo can overwrite or drop another's), so review the
-  blocks.json diff. Set pieces nested inside a board row are not candidates; add their entries by hand. Deploy: build `gallery/`, `npx vercel deploy --prod`.
+  `node pipeline/gallery-blocks.mjs --demo <slug> --pack <pack>`; entries remember their demo reel, clip files are
+  named per block id, so a run only fills ids no other demo holds (`--replace` overrides); review the blocks.json
+  diff. A sample on a new demo: `node pipeline/gallery-sync.mjs --demo <slug> --pack <pack>` (other packs keep theirs;
+  add the demo's label to `DEMOS` in `gallery/lib/packs.ts`). Set pieces nested inside a board row are not candidates; add their entries by hand. Deploy: build `gallery/`, `npx vercel deploy --prod`.
 
 
 ## Open pack issues seen at G0 (2026-10-15, chips tests)

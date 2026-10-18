@@ -145,9 +145,11 @@ itself and the next `build.mjs` wipes them: before rebuilding a reel the creator
 - **Library parts can be the wrong object** (the head-noun trap; `pick-` tags): see `references/asset-library.md`.
 - **Review approvals**: one G2 Approve didn't save on the real page although the mock passed (unresolved). If an
   approval doesn't arrive, read `gates/<g>` with ArtifactData before assuming no answer.
-- **Style gallery**: https://reelstudio-gallery.vercel.app (reel-styles.vercel.app still works). Block clips from
-  different demo reels share file names, and re-running `gallery-blocks.mjs` for one demo can overwrite or drop
-  another's (open bug). Check the `gallery/data/blocks.json` diff before deploying.
+- **Style gallery**: https://reelstudio-gallery.vercel.app (reel-styles.vercel.app still works). Styles can sit on
+  different demo reels: `gallery-sync.mjs --demo <slug> --pack a,b` updates only those packs (others keep their
+  sample; shadow projects `<slug>--<variant>` are found), and `gallery-blocks.mjs --demo <slug>` only fills block ids
+  no other demo holds (`--replace` to take them; `pack.json gallery.skipBlocks` to leave out beats that are all
+  third-party footage). Still check the `gallery/data/blocks.json` diff before deploying.
 - **HeyGen web exports of a landscape avatar in a portrait project are letterboxed** (1080×1920 with white bars, the
   picture 1080×608 at y 656). Crop the bars off before ingest; to pace a slow take, `setpts=PTS/1.12` + `atempo=1.12`
   keeps the lips in sync. The face then only works as the `split` print, so lean on `full` chapters. Through the API,

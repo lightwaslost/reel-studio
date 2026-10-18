@@ -104,3 +104,16 @@ export function slugify(s) {
 }
 
 export const round = (n, d = 3) => Math.round(n * 10 ** d) / 10 ** d;
+
+// The demo render of pack `name` for demo reel `demo`: projects/<demo>-<name>, projects/<demo>, or a shadow
+// project projects/<demo>--<variant> (style tests) — whichever has out/final.mp4 and state.pack === name.
+export function demoProject(demo, name) {
+  const dirs = [path.join(ROOT, "projects", `${demo}-${name}`), path.join(ROOT, "projects", demo)];
+  const projects = path.join(ROOT, "projects");
+  if (fs.existsSync(projects))
+    for (const d of fs.readdirSync(projects).sort()) if (d.startsWith(`${demo}--`)) dirs.push(path.join(projects, d));
+  return dirs.find((d) => {
+    const st = path.join(d, "state.json");
+    return fs.existsSync(path.join(d, "out", "final.mp4")) && fs.existsSync(st) && (readJson(st).pack || "infographic-build") === name;
+  });
+}

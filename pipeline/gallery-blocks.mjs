@@ -1,14 +1,16 @@
 // Publish every pack's content blocks to the gallery: for each pack's demo render, one poster + a 2.5 s loop per
 // canonical block (pipeline/lib/blocks.mjs), cut from the beat where that block lands.
-// usage: node pipeline/gallery-blocks.mjs [--demo chips-supply-chain] [--pack <name>]
-// Reads projects/<demo>-<pack>/{storyboard.json, out/final.mp4}. Writes gallery/public/blocks/<pack>/<block>.{jpg,mp4}
+// usage: node pipeline/gallery-blocks.mjs [--demo chips-supply-chain] [--pack <name>] [--replace]
+// Reads {storyboard.json, out/final.mp4} of the pack's demo project (lib/util.mjs demoProject: <demo>-<pack>,
+// <demo>, or a shadow <demo>--<variant>). Writes gallery/public/blocks/<pack>/<block>.{jpg,mp4}
 // and gallery/data/blocks.json. Re-cuts only when the render is newer than the existing cut.
-// A style can show blocks from several demo reels: entries carry `demo`, and a run for one demo keeps the
-// entries other demos contributed (e.g. grid-collage's board/chat/cctv/price/timeline come from openai-spy).
+// A style can show blocks from several demo reels: entries carry `demo` (missing = the file's top-level demo).
+// Clip files are named per block id, so a run for one demo never touches a block another demo already holds
+// (e.g. grid-collage's board/chat/cctv/price/timeline come from openai-spy); --replace lets this demo take them.
 import fs from "node:fs";
 import path from "node:path";
 import { BLOCKS, blockOf } from "./lib/blocks.mjs";
-import { PACKS, ROOT, parseArgs, readJson, round, run, writeJson } from "./lib/util.mjs";
+import { PACKS, ROOT, demoProject, parseArgs, readJson, round, run, writeJson } from "./lib/util.mjs";
 
 const args = parseArgs();
 const demo = args.demo || "chips-supply-chain";
@@ -27,10 +29,7 @@ const subTimes = (row) =>
 for (const name of fs.readdirSync(PACKS)) {
   if (args.pack && args.pack !== name) continue;
   if (!fs.existsSync(path.join(PACKS, name, "pack.json"))) continue;
-  const proj = [path.join(ROOT, "projects", `${demo}-${name}`), path.join(ROOT, "projects", demo)].find((d) => {
-    const st = path.join(d, "state.json");
-    return fs.existsSync(path.join(d, "out", "final.mp4")) && fs.existsSync(st) && (readJson(st).pack || "infographic-build") === name;
-  });
+  const proj = demoProject(demo, name);
   if (!proj) continue;
   const src = path.join(proj, "out", "final.mp4");
   const sb = readJson(path.join(proj, "storyboard.json"));
@@ -38,24 +37,27 @@ for (const name of fs.readdirSync(PACKS)) {
 
   // Candidate beats per block: the moment the row's last element has landed (like stills.mjs), inside its chapter.
   const cands = new Map();
+  // pack.json gallery.skipBlocks: block ids not to cut (e.g. a beat that is all third-party footage full-frame)
+  const skip = new Set(readJson(path.join(PACKS, name, "pack.json")).gallery?.skipBlocks || []);
   for (const ch of sb.chapters)
     for (const row of ch.rows) {
       const b = blockOf(row.type);
-      if (!b) continue;
+      if (!b || skip.has(b)) continue;
       const times = [row.at, ...subTimes(row)].filter(Number.isFinite);
       const first = times.length ? Math.min(...times) : ch.start;
       const last = times.length ? Math.max(...times) : ch.start;
       const shot = Math.max(first, Math.min(last + 0.6, ch.end - 0.5)); // clear of a block's exit animation
-      const what = (row.countries || []).map((c) => c.label || c.name).join(", ") || row.text || row.name || row.title || row.value || row.lead || (row.items || []).map((i) => i.name || i.text || i.label || i.value).filter(Boolean).slice(0, 3).join(", ") || row.type;
+      const what = (row.countries || []).map((c) => c.label || c.name).join(", ") || row.text || row.name || row.title || row.value || row.lead || (row.items || []).map((i) => i.name || i.text || i.label || i.value).filter(Boolean).slice(0, 3).join(", ") || row.label || row.tag || row.type;
       if (!cands.has(b)) cands.set(b, []);
       cands.get(b).push({ type: row.type, shot, first, what: String(what).slice(0, 60) });
     }
 
   const dir = path.join(outRoot, name);
   fs.mkdirSync(dir, { recursive: true });
-  // Keep blocks that other demo reels contributed; this demo's cuts replace only its own.
-  const entries = Object.fromEntries(Object.entries(prev.packs?.[name]?.blocks || {}).filter(([b, e]) => e.demo && e.demo !== demo && !cands.has(b)));
+  // Keep blocks that other demo reels contributed; this demo re-cuts only its own (and new ids).
+  const entries = Object.fromEntries(Object.entries(prev.packs?.[name]?.blocks || {}).filter(([b, e]) => (e.demo || prev.demo) !== demo && !(args.replace && cands.has(b))));
   for (const [b, list] of cands) {
+    if (entries[b]) continue; // held by another demo reel
     // the beat with the most elements landed tends to read best; ties → the earliest
     const c = list.sort((x, y) => y.shot - y.first - (x.shot - x.first) || x.shot - y.shot)[0];
     const webp = path.join(dir, `${b}.webp`), mp4 = path.join(dir, `${b}.mp4`);
@@ -73,5 +75,5 @@ for (const name of fs.readdirSync(PACKS)) {
   console.log(`${name}: ${Object.keys(entries).length} blocks (${Object.keys(entries).join(", ")})`);
 }
 
-writeJson(dataFile, { demo, generatedAt: new Date().toISOString(), blocks: BLOCKS.map(({ id, label, when }) => ({ id, label, when })), packs });
+writeJson(dataFile, { demo: prev.demo || demo, generatedAt: new Date().toISOString(), blocks: BLOCKS.map(({ id, label, when }) => ({ id, label, when })), packs });
 console.log(`→ ${path.relative(ROOT, dataFile)}`);

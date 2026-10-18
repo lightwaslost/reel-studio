@@ -20,6 +20,10 @@ export const BLOCKS = [
   { id: "cctv", label: "CCTV / surveillance", when: "camera footage, security, someone was watched", types: ["cctv"] },
   { id: "price", label: "Price tag", when: "what something costs, said as a price", types: ["pricetag"] },
   { id: "timeline", label: "Timeline", when: "dated events in order", types: ["timeline"] },
+  { id: "clip", label: "Footage print", when: "real footage of what's described: a demo, a stage, a screen recording", types: ["clip"] },
+  { id: "prints", label: "Screenshot prints", when: "one to three screens or frames shown side by side, ticked or crossed", types: ["prints"] },
+  { id: "poweroff", label: "Phone screen", when: "a phone action the speaker describes: slide to power off, a restart", types: ["poweroff"] },
+  { id: "browser", label: "Website", when: "a website or download page, e.g. a scam page to avoid", types: ["browser"] },
   { id: "cta", label: "Call to action", when: "comment / follow / DM ending", types: ["comment", "commentCta", "end", "cta", "report"] },
 ];
 
