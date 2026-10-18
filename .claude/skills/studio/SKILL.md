@@ -82,6 +82,11 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
   tabs), the bottom 440 px (username, caption, audio, nav bar) and the right 140 px (like / comment / share), and
   we keep 60 px off the left edge. Captions, labels, stamps, key graphics and the face print go inside; paper,
   texture and background bleed. `verify.mjs` FAILs pack geometry that leaves the box.
+- **On-screen text never repeats the caption**: a label strip saying "FULL CONTROL" over the caption "THEY GOT
+  FULL CONTROL OF" read as duplicated and confusing (creator, 2026-10-18). Labels only add what isn't spoken (a name,
+  place, number); at most one text element besides the caption at once.
+- **The face moves**: one small print for the whole reel felt static (creator, 2026-10-18). Rotate 3–4 framings
+  (close-up punch-in on key words, cut-out in the scene, corner bubble while footage plays, face inside a screen).
 - **Graphics illustrate what is said**: show the logo, map, photo or number of what's being said. A style is a skin,
   never decoration standing in for content.
 - **Only facts the speaker said**, unless enrichment is on with a source per fact. On-screen numbers read as the
