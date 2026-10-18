@@ -24,6 +24,10 @@ and the storyboard (what each line shows). Keep them separate — punch goes on 
    NOT Eleven v3/v4), at most 1–2 per script — many breaks cause artefacts.
 3. **Normalise everything:** spell numbers, dates, money, units and abbreviations the way they should be said
    ("September thirtieth", "twenty-three dollars", "F-B-I" if it is mispronounced).
+3a. **Commas in the hook become pauses.** "…just got hacked, on stage, in front of everyone." came out with a
+   0.38 s gap after "hacked" that the creator called weird (ios-jailbreak, 2026-10-18). Write the hook as one
+   flowing clause ("…just got hacked on stage in front of everyone."), and cut TTS/avatar takes with
+   `roughcut.mjs --pauses clean --max-gap 0.3`, which shrinks word gaps over 0.3 s to 0.2 s.
 3b. **Avoid heteronyms** (words spelled the same, said two ways): "live" (liv / lyve), "read", "lead", "close",
    "tear", "wind", "minute". The clone read "hacked, live on stage" as "liv" (ios-jailbreak, 2026-10-18). Rephrase
    ("on stage, in front of everyone") instead of respelling, which can sound odd.

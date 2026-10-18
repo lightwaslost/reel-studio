@@ -84,6 +84,16 @@ Files below are relative to `projects/<slug>/` unless they say otherwise.
    wait. To collect: `ArtifactData get` `gates/g1` → `review/feedback-g1.json` →
    `node pipeline/apply-review.mjs <slug> g1 <file>` → act on its `todo`.
 7. **Storyboard** — read `packs/<pack>/STORYBOARD.md` + `pack.json`; write `storyboard.json` from `words_cut.json`.
+   **The script decides the visuals, not the pack's menu** (creator, 2026-10-18: ios-jailbreak leaned on stock
+   blocks: a game controller for "full control", VS cards, a generic title). Before picking any block:
+   - Write a visual brief per spoken line in `storyboard.brief.md`: what the line literally says → the most
+     specific picture of it. Order of preference: real footage or screenshots of that exact thing (the
+     research media) → a generated image of that exact thing → a library object → a stock block. A metaphor
+     (controller, VS card) only where the line itself is a metaphor.
+   - Test each beat with the sound off: would a viewer know what is being said? If not, change the visual.
+   - If no block can show it, build the component (pack-authoring.md), as the `clip` block was built for
+     ios-jailbreak. A missing component is a reason to make one, not to fall back to a stock card.
+   - No more than two stock blocks (title, boxes, checklist, stamp) in a row.
    With `enrich` on, research entities and add only facts that sharpen what was said, each with `source`.
    Show the beat sheet table (examples.md) before building.
 8. **Assets + build** — `node pipeline/assets.mjs <slug>` (logos, images, SFX cues, music → `assets.json` with

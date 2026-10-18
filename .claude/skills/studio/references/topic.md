@@ -82,7 +82,7 @@ First run: `projects/openai-spy` (2026-10-15) — every number below was measure
 
 ## 4 · Into the edit pipeline
 - `ingest.mjs <avatar.mp4> --slug … --pack …` (HeyGen gives 25 fps; ingest normalises to 30) → `transcribe.mjs`
-  → `roughcut.mjs --pauses clean` (trims only long pauses; the TTS or the creator already placed the rest). Whisper slips on brand words
+  → `roughcut.mjs --pauses clean --max-gap 0.3` (trims only long pauses; the TTS or the creator already placed the rest). Whisper slips on brand words
   ("Comment SPY" → "Comments spy"): fix via `edits.json.fix` by word index, and **check the index** — a broad
   match also capitalised the hook's "spy".
 - Skip G1 (nothing to rough-cut) and G0 when the creator already chose the style with the script.
