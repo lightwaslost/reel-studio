@@ -114,3 +114,12 @@ A creator's instant clone at `similarity_boost` 0.9 copied the accent too hard (
 0.45 lost the voice. Turbo/flash v2.5 with `language_code: "en"` sounded less like him. Make 4–5 two-line test
 clips across similarity 0.45–0.9 and let the creator pick before voicing the full script. A HeyGen voice "linked to
 ElevenLabs" is the same clone, so it doesn't fix accent. The lasting fix is a Professional clone (30+ min of audio).
+
+## Dialling the accent: v3 audio tag beat similarity (measured 2026-10-18)
+On an accent-revealing line ("think, three, very, worried, world, watching"), the creator picked **`eleven_v3` with the
+tag `[speaking English with a soft, light Indian accent]`** in front of the text, on his clone (default settings).
+Similarity-only versions on multilingual_v2 read as neutral or American; Fish Audio's own clone (s2.1-pro-free)
+read as strongly Indian, and passing it through ElevenLabs speech-to-speech only softened it partly. A local accent classifier
+(speechbrain `Jzuluaga/accent-id-commonaccent_ecapa`, softmax of its cosine scores × 30) agreed in direction but is
+noisy on 10 s clips; the creator's ear decides. Cost: about 1 credit per spoken character; the tag itself cost
+almost nothing (99 characters including the tag were billed as 44).
