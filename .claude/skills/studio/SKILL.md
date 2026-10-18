@@ -115,6 +115,10 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
   (the evidence board's `until` = the last chapter it carries into), or the board leaves early and the top goes blank.
 - **A chapter id equal to a row id breaks carries** (`MG_ERROR gcCarry … 'carries'` in `hyperframes check`). Keep ids unique.
 - **Renders need several GB free**: `render.mjs` refuses below that. Clear `~/.npm/_cacache` or other download caches.
+- **Music follows the story, not the pack**: a pack's default bed (grid-collage = lo-fi boom-bap) felt random under a
+  spy/true-crime story. Set `storyboard.audio.music = {intent, gainDb}` to override. ElevenLabs Music
+  (`POST /v1/music`, `music_length_ms`, `force_instrumental`) made fitting 46 s beds; mix each one under the voice
+  for the creator to pick, then add the winner to `library/music/index.json` (moods + licence) so `assets.mjs` finds it.
 - **Python's SSL certificates are broken on this machine**: fetch with curl.
 - **Run each reel in a fresh session** where possible. A long conversation is re-sent on every step and costs more.
 
