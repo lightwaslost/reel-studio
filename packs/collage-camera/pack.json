@@ -360,6 +360,7 @@
   "gallery": {
     "tagline": "Grid-collage on one big table, filmed: the camera pans, whips, pulls back over the pile and dives into photos and clips; footage goes full-frame, the face shows up in four framings.",
     "teaserAt": 20,
+    "skipBlocks": ["clip"],
     "bestFor": [
       "tech and hacking news with real footage",
       "investigations and \"how X happened\" stories",

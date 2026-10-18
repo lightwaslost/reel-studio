@@ -16,7 +16,7 @@ export default function BlocksPage() {
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-2">{rows.length} blocks · {Object.keys(blockPacks).length} styles</p>
         <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">What you say decides the block. The style decides how it looks.</h1>
         <p className="max-w-2xl text-lg text-ink-2">
-          Name a company and a logo appears; name countries and a map lights up. Each row is one kind of block, cut from the same 101-second clip in every style that has it.
+          Name a company and a logo appears; name countries and a map lights up. Each row is one kind of block, cut from each style's demo reels.
         </p>
       </section>
 

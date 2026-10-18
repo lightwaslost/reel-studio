@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SamplePlayer, VideoLoop } from "@/components/VideoLoop";
-import { COMPONENT_NAMES, getPack, packs, referenceUrl } from "@/lib/packs";
+import { COMPONENT_NAMES, PLATFORM_NAMES, demoOf, getPack, packs, referenceUrl } from "@/lib/packs";
 import { blocksOf } from "@/lib/blocks";
 
 export function generateStaticParams() {
@@ -21,6 +21,7 @@ export default async function StylePage({ params }: PageProps<"/styles/[name]">)
   if (!p) notFound();
   const [lo, hi] = p.pacing.eventsPer10s || [];
   const facts = [
+    { k: "Sample", v: demoOf(p).long },
     lo !== undefined && { k: "Graphics", v: `${lo}–${hi} new elements every 10 seconds` },
     p.pacing.hookFullFaceMax && { k: "Hook", v: `Full-screen face for the first ${p.pacing.hookFullFaceMax}s` },
     p.jumpCuts && { k: "Jump cuts", v: p.jumpCuts },
@@ -82,7 +83,7 @@ export default async function StylePage({ params }: PageProps<"/styles/[name]">)
         <section className="grid gap-5">
           <div className="grid gap-1">
             <h2 className="font-display text-2xl font-bold tracking-tight">Blocks in this style</h2>
-            <p className="text-ink-2">Each kind of on-screen block as this style draws it, cut from the sample. <Link href="/blocks" className="underline underline-offset-4 hover:text-ink">Compare every style →</Link></p>
+            <p className="text-ink-2">Each kind of on-screen block as this style draws it, cut from its demo reels. <Link href="/blocks" className="underline underline-offset-4 hover:text-ink">Compare every style →</Link></p>
           </div>
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
             {blocks.map((b) => (
@@ -125,7 +126,7 @@ export default async function StylePage({ params }: PageProps<"/styles/[name]">)
             {others.map((r) => (
               <li key={referenceUrl(r)} className="grid content-start gap-2">
                 <a href={referenceUrl(r)} target="_blank" rel="noopener noreferrer" className="grid aspect-[9/16] place-items-center rounded-2xl border border-line bg-sheet p-4 text-center text-sm hover:border-ink-2">
-                  Watch on {r.platform === "x" ? "X" : r.platform} ↗
+                  Watch on {PLATFORM_NAMES[r.platform] || r.platform} ↗
                 </a>
                 <p className="text-sm"><span className="font-semibold">{r.creator}</span>{r.title ? ` · ${r.title}` : ""}</p>
               </li>

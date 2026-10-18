@@ -1,6 +1,6 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T19:20:09.493Z",
+  "generatedAt": "2026-10-18T17:42:02.322Z",
   "blocks": [
     {
       "id": "logos",
@@ -75,7 +75,7 @@
     {
       "id": "chat",
       "label": "Chat window",
-      "when": "someone asked an AI or sent a message \u2014 the exact prompt"
+      "when": "someone asked an AI or sent a message — the exact prompt"
     },
     {
       "id": "cctv",
@@ -91,6 +91,26 @@
       "id": "timeline",
       "label": "Timeline",
       "when": "dated events in order"
+    },
+    {
+      "id": "clip",
+      "label": "Footage print",
+      "when": "real footage of what's described: a demo, a stage, a screen recording"
+    },
+    {
+      "id": "prints",
+      "label": "Screenshot prints",
+      "when": "one to three screens or frames shown side by side, ticked or crossed"
+    },
+    {
+      "id": "poweroff",
+      "label": "Phone screen",
+      "when": "a phone action the speaker describes: slide to power off, a restart"
+    },
+    {
+      "id": "browser",
+      "label": "Website",
+      "when": "a website or download page, e.g. a scam page to avoid"
     },
     {
       "id": "cta",
@@ -193,14 +213,14 @@
         },
         "map": {
           "type": "map",
-          "what": "India \u00b7 expanding",
+          "what": "India · expanding",
           "at": 85.04,
           "poster": "/blocks/editorial-broll/map.webp",
           "video": "/blocks/editorial-broll/map.mp4"
         },
         "chain": {
           "type": "chain",
-          "what": "Japan, USA, Nether\u00adlands",
+          "what": "Japan, USA, Nether­lands",
           "at": 92.57,
           "poster": "/blocks/editorial-broll/chain.webp",
           "video": "/blocks/editorial-broll/chain.mp4"
@@ -219,7 +239,7 @@
       "blocks": {
         "headline": {
           "type": "title",
-          "what": "2 \u00b7 The machines",
+          "what": "2 · The machines",
           "at": 31.9,
           "poster": "/blocks/infographic-build/headline.webp",
           "video": "/blocks/infographic-build/headline.mp4"
@@ -254,7 +274,7 @@
         },
         "chain": {
           "type": "steps",
-          "what": "Japan, USA, Nether\u00adlands",
+          "what": "Japan, USA, Nether­lands",
           "at": 92.57,
           "poster": "/blocks/infographic-build/chain.webp",
           "video": "/blocks/infographic-build/chain.mp4"
@@ -362,14 +382,14 @@
         },
         "stamp": {
           "type": "chips",
-          "what": "Designs \u2713, Manufactures \u2717",
+          "what": "Designs ✓, Manufactures ✗",
           "at": 62.17,
           "poster": "/blocks/product-dark/stamp.webp",
           "video": "/blocks/product-dark/stamp.mp4"
         },
         "chain": {
           "type": "chain",
-          "what": "Japan, USA, Nether\u00adlands",
+          "what": "Japan, USA, Nether­lands",
           "at": 92.57,
           "poster": "/blocks/product-dark/chain.webp",
           "video": "/blocks/product-dark/chain.mp4"
@@ -1108,55 +1128,6 @@
     "grid-collage": {
       "label": "Grid Collage",
       "blocks": {
-        "map": {
-          "type": "map",
-          "what": "Japan, USA, Netherlands, Taiwan, Korea, China",
-          "at": 7.06,
-          "poster": "/blocks/grid-collage/map.webp",
-          "video": "/blocks/grid-collage/map.mp4"
-        },
-        "list": {
-          "type": "checklist",
-          "what": "Before the chip",
-          "at": 16.3,
-          "poster": "/blocks/grid-collage/list.webp",
-          "video": "/blocks/grid-collage/list.mp4"
-        },
-        "logos": {
-          "type": "logos",
-          "what": "The machines",
-          "at": 37.9,
-          "poster": "/blocks/grid-collage/logos.webp",
-          "video": "/blocks/grid-collage/logos.mp4"
-        },
-        "chain": {
-          "type": "chain",
-          "what": "The real risk",
-          "at": 92.6,
-          "poster": "/blocks/grid-collage/chain.webp",
-          "video": "/blocks/grid-collage/chain.mp4"
-        },
-        "compare": {
-          "type": "boxes",
-          "what": "Nvidia, TSMC",
-          "at": 64.7,
-          "poster": "/blocks/grid-collage/compare.webp",
-          "video": "/blocks/grid-collage/compare.mp4"
-        },
-        "quote": {
-          "type": "clipping",
-          "what": "Think of them as the companies that make the software that N",
-          "at": 72,
-          "poster": "/blocks/grid-collage/quote.webp",
-          "video": "/blocks/grid-collage/quote.mp4"
-        },
-        "cta": {
-          "type": "comment",
-          "what": "comment",
-          "at": 97.7,
-          "poster": "/blocks/grid-collage/cta.webp",
-          "video": "/blocks/grid-collage/cta.mp4"
-        },
         "board": {
           "type": "board",
           "what": "Evidence board: device, prompts, CCTV, bag",
@@ -1175,7 +1146,7 @@
         },
         "cctv": {
           "type": "cctv",
-          "what": "OCT 05 13:20 \u00b7 zoom on the TV",
+          "what": "OCT 05 13:20 · zoom on the TV",
           "at": 25.2,
           "poster": "/blocks/grid-collage/cctv.webp",
           "video": "/blocks/grid-collage/cctv.mp4",
@@ -1183,7 +1154,7 @@
         },
         "price": {
           "type": "pricetag",
-          "what": "$23 \u00b7 the \"sophisticated\" device",
+          "what": "$23 · the \"sophisticated\" device",
           "at": 38.7,
           "poster": "/blocks/grid-collage/price.webp",
           "video": "/blocks/grid-collage/price.mp4",
@@ -1191,11 +1162,218 @@
         },
         "timeline": {
           "type": "timeline",
-          "what": "Sep 30 \u2192 Oct 5 \u2192 Oct 9",
+          "what": "Sep 30 → Oct 5 → Oct 9",
           "at": 32.2,
           "poster": "/blocks/grid-collage/timeline.webp",
           "video": "/blocks/grid-collage/timeline.mp4",
           "demo": "openai-spy"
+        },
+        "map": {
+          "type": "map",
+          "what": "Japan, USA, Netherlands, Taiwan, Korea, China",
+          "at": 7.06,
+          "demo": "chips-supply-chain",
+          "poster": "/blocks/grid-collage/map.webp",
+          "video": "/blocks/grid-collage/map.mp4"
+        },
+        "list": {
+          "type": "checklist",
+          "what": "Before the chip",
+          "at": 16.3,
+          "demo": "chips-supply-chain",
+          "poster": "/blocks/grid-collage/list.webp",
+          "video": "/blocks/grid-collage/list.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "The machines",
+          "at": 37.9,
+          "demo": "chips-supply-chain",
+          "poster": "/blocks/grid-collage/logos.webp",
+          "video": "/blocks/grid-collage/logos.mp4"
+        },
+        "chain": {
+          "type": "chain",
+          "what": "The real risk",
+          "at": 92.6,
+          "demo": "chips-supply-chain",
+          "poster": "/blocks/grid-collage/chain.webp",
+          "video": "/blocks/grid-collage/chain.mp4"
+        },
+        "compare": {
+          "type": "boxes",
+          "what": "Nvidia, TSMC",
+          "at": 64.7,
+          "demo": "chips-supply-chain",
+          "poster": "/blocks/grid-collage/compare.webp",
+          "video": "/blocks/grid-collage/compare.mp4"
+        },
+        "quote": {
+          "type": "clipping",
+          "what": "Think of them as the companies that make the software that N",
+          "at": 72,
+          "demo": "chips-supply-chain",
+          "poster": "/blocks/grid-collage/quote.webp",
+          "video": "/blocks/grid-collage/quote.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 97.7,
+          "demo": "chips-supply-chain",
+          "poster": "/blocks/grid-collage/cta.webp",
+          "video": "/blocks/grid-collage/cta.mp4"
+        },
+        "clip": {
+          "type": "clip",
+          "what": "off and on again",
+          "at": 19.4,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/grid-collage/clip.webp",
+          "video": "/blocks/grid-collage/clip.mp4"
+        },
+        "prints": {
+          "type": "prints",
+          "what": "the hackers, the owner",
+          "at": 16.51,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/grid-collage/prints.webp",
+          "video": "/blocks/grid-collage/prints.mp4"
+        },
+        "poweroff": {
+          "type": "poweroff",
+          "what": "the crazy part",
+          "at": 17.65,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/grid-collage/poweroff.webp",
+          "video": "/blocks/grid-collage/poweroff.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "STILL HACKED",
+          "at": 24.95,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/grid-collage/stamp.webp",
+          "video": "/blocks/grid-collage/stamp.mp4"
+        },
+        "headline": {
+          "type": "title",
+          "what": "Don't panic yet",
+          "at": 32.02,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/grid-collage/headline.webp",
+          "video": "/blocks/grid-collage/headline.mp4"
+        },
+        "browser": {
+          "type": "browser",
+          "what": "iOS 27 jailbreak",
+          "at": 36.38,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/grid-collage/browser.webp",
+          "video": "/blocks/grid-collage/browser.mp4"
+        }
+      }
+    },
+    "collage-camera": {
+      "label": "Collage Camera",
+      "blocks": {
+        "board": {
+          "type": "board",
+          "what": "Calif: a security company, iPhone 18 Pro, fully updated",
+          "at": 12.21,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/collage-camera/board.webp",
+          "video": "/blocks/collage-camera/board.mp4"
+        },
+        "prints": {
+          "type": "prints",
+          "what": "the hackers, the owner",
+          "at": 16.51,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/collage-camera/prints.webp",
+          "video": "/blocks/collage-camera/prints.mp4"
+        },
+        "poweroff": {
+          "type": "poweroff",
+          "what": "the crazy part",
+          "at": 17.65,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/collage-camera/poweroff.webp",
+          "video": "/blocks/collage-camera/poweroff.mp4"
+        },
+        "stamp": {
+          "type": "stamp",
+          "what": "STILL HACKED",
+          "at": 24.95,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/collage-camera/stamp.webp",
+          "video": "/blocks/collage-camera/stamp.mp4"
+        },
+        "logos": {
+          "type": "logos",
+          "what": "iMessage",
+          "at": 28.78,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/collage-camera/logos.webp",
+          "video": "/blocks/collage-camera/logos.mp4"
+        },
+        "browser": {
+          "type": "browser",
+          "what": "iOS 27 jailbreak",
+          "at": 36.38,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/collage-camera/browser.webp",
+          "video": "/blocks/collage-camera/browser.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 40.9,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/collage-camera/cta.webp",
+          "video": "/blocks/collage-camera/cta.mp4"
+        }
+      }
+    },
+    "float-screens": {
+      "label": "Float Screens",
+      "blocks": {
+        "stamp": {
+          "type": "stamp",
+          "what": "don't trust",
+          "at": 36.38,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/float-screens/stamp.webp",
+          "video": "/blocks/float-screens/stamp.mp4"
+        }
+      }
+    },
+    "kinetic-editorial": {
+      "label": "Kinetic Editorial",
+      "blocks": {
+        "photo": {
+          "type": "image",
+          "what": "image",
+          "at": 24.92,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/kinetic-editorial/photo.webp",
+          "video": "/blocks/kinetic-editorial/photo.mp4"
+        },
+        "browser": {
+          "type": "browser",
+          "what": "iOS 27 jailbreak",
+          "at": 37.36,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/kinetic-editorial/browser.webp",
+          "video": "/blocks/kinetic-editorial/browser.mp4"
+        },
+        "cta": {
+          "type": "comment",
+          "what": "comment",
+          "at": 41.06,
+          "demo": "ios-jailbreak",
+          "poster": "/blocks/kinetic-editorial/cta.webp",
+          "video": "/blocks/kinetic-editorial/cta.mp4"
         }
       }
     }

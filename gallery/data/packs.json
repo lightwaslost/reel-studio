@@ -1,8 +1,9 @@
 {
   "demo": "chips-supply-chain",
-  "generatedAt": "2026-10-14T19:19:53.363Z",
+  "generatedAt": "2026-10-18T17:44:12.806Z",
   "packs": [
     {
+      "demo": "chips-supply-chain",
       "name": "archive-doc",
       "label": "Archive Documentary",
       "summary": "A premium documentary on film paper: what you say becomes archive material — real logos inked onto specimen cards, an old atlas that tints the countries you name red, photos as archival prints (one subject kept in colour, crash zooms, handwritten arrows), typewritten lists over patent drawings, ink line-art that draws itself, a gilded frame for the hero beat — everything ticking on 3s with grain and flicker; your face stays a clean mounted print.",
@@ -62,6 +63,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "cel-boil",
       "label": "Cel Boil",
       "summary": "Hand-made frame-by-frame cel animation for what you say: name a company and its real logo pops onto a hand-inked card, name countries and a map traced in boiling ink gets them hand-coloured, photos sit under a boiling ink frame, numbers explode out of starbursts — all on warm paper, on 2s, with the face clean in a boiling frame.",
@@ -122,6 +124,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "cinematic-trend",
       "label": "Cinematic trend",
       "summary": "Full-frame warm A-roll with big titles that sit behind the speaker's head, glassy icons and kinetic serif type; for logo/map beats the frame flips to a warm off-white stage with the speaker in an arch-masked window below.",
@@ -182,6 +185,97 @@
       }
     },
     {
+      "name": "collage-camera",
+      "demo": "ios-jailbreak",
+      "label": "Collage Camera",
+      "summary": "The grid-collage evidence look, filmed: every beat lies on one big table the size of many screens, and a stop-motion camera (12 fps) pans, whips, pulls back over the pile and dives into photos and clips between beats instead of flipping cards; real footage fills the frame for its key second, the face appears as a close-up, a print on screen or a photo lying on the table, and big sheets (black grid, kraft, newsprint, yellow) change the ground from beat to beat.",
+      "tagline": "Grid-collage on one big table, filmed: the camera pans, whips, pulls back over the pile and dives into photos and clips; footage goes full-frame, the face shows up in four framings.",
+      "bestFor": [
+        "tech and hacking news with real footage",
+        "investigations and \"how X happened\" stories",
+        "explainers that need a lot of beats without feeling repetitive"
+      ],
+      "tags": [
+        "collage",
+        "stop-motion",
+        "graph paper",
+        "moving camera",
+        "zoom-through",
+        "12 fps"
+      ],
+      "references": [
+        {
+          "creator": "Rafizal Fasha (@_rfzl)",
+          "platform": "pinterest",
+          "url": "https://in.pinterest.com/pin/701506079484616383/",
+          "title": ".ANIMATION//MOTION STUDY 04"
+        },
+        {
+          "creator": "Rafizal Fasha (@_rfzl)",
+          "platform": "pinterest",
+          "url": "https://in.pinterest.com/pin/701506079484616353/",
+          "title": ".ANIMATION//MOTION STUDY 03"
+        },
+        {
+          "creator": "Rafizal Fasha (@_rfzl)",
+          "platform": "pinterest",
+          "url": "https://in.pinterest.com/pin/701506079485041854/",
+          "title": ".ANIMATION//MOTION STUDY 09"
+        },
+        {
+          "creator": "Rafizal Fasha (@_rfzl)",
+          "platform": "pinterest",
+          "url": "https://in.pinterest.com/pin/701506079484616412/",
+          "title": ".ANIMATION//MOTION STUDY 05"
+        }
+      ],
+      "components": [
+        "object",
+        "logos",
+        "map",
+        "image",
+        "stat",
+        "checklist",
+        "chain",
+        "title",
+        "clipping",
+        "stamp",
+        "boxes",
+        "comment",
+        "board",
+        "chat",
+        "cctv",
+        "pricetag",
+        "timeline",
+        "clip",
+        "prints",
+        "poweroff",
+        "browser",
+        "reporter"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          3,
+          6
+        ],
+        "captionMaxWords": 5,
+        "captionMaxSeconds": 2.4,
+        "minChapterSeconds": 2.5,
+        "maxRowsPerChapter": 4,
+        "hookFullFaceMax": 2.5
+      },
+      "soundNotes": "Quiet foley, few cues (creator 2026-10-18: \"every few seconds I hear loud sound effects\"). Only the hits that carry the story are loud enough to notice (punch, stamps, a phone switching off) and they still sit >= 6 dB under the voice's short-term loudness; everything else is either cut or a soft texture 15-20 dB under. Camera: no whoosh on pans/whips, one deep, quiet whoosh on pull-backs and dives (tools/cam-sfx.mjs). Auto cues: stamps and punches only; no chapter rustle, no per-row slaps. Aim for <= 1 cue per 4 s.",
+      "jumpCuts": "Hard layout cuts on the 12 fps grid; a graph-paper sheet sweeps over switches into or out of a full-page beat; big beats hard-cut the page to a black grid (chapter bg: \"black\").",
+      "sample": {
+        "video": "/samples/collage-camera.mp4",
+        "teaser": "/samples/collage-camera.teaser.mp4",
+        "poster": "/samples/collage-camera.webp",
+        "duration": 43.2,
+        "sizeMB": 4.2
+      }
+    },
+    {
+      "demo": "chips-supply-chain",
       "name": "cyber-hud",
       "label": "Cyber HUD",
       "summary": "Film-UI / HUD for what you say: name a company and its real logo is scanned and locked in target brackets, name countries and a tactical map locks onto each with coordinates, figures roll into readouts, lists type into a system log, and a broken chain throws a red alert — cyan linework on teal-black with bloom and scanlines, the face clean in a HUD frame.",
@@ -242,6 +336,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "editorial-broll",
       "label": "Editorial B-roll",
       "summary": "B-roll carries the story: full-bleed footage and clean product shots fill most of the screen while the speaker appears in short bursts. Captions are tiny mono pills low in frame. Serif headlines sit over the footage with red tag boxes stacking under them, and explanations move onto cream paper: condensed titles, browser-window cards and yellow highlighter that marks words as they are said.",
@@ -325,6 +420,89 @@
       }
     },
     {
+      "name": "float-screens",
+      "demo": "ios-jailbreak",
+      "label": "Float Screens",
+      "summary": "The speaker stays big on a dark stage while the phones, X posts and notifications they talk about float around them in 3D: tilting in, stacking back, blowing up full-frame for their key second. Something changes every second, but the face is always the anchor.",
+      "tagline": "You stay big on screen while the phones, posts and alerts you talk about float around you in 3D, tilt in, stack up and blow up full-frame.",
+      "bestFor": [
+        "tech and AI news with screen footage",
+        "app, hack and leak stories",
+        "avatar reels that need the face on screen"
+      ],
+      "tags": [
+        "3D cards",
+        "floating phones",
+        "big face",
+        "punch-ins",
+        "dark stage"
+      ],
+      "references": [
+        {
+          "creator": "prakharparsai7",
+          "platform": "pinterest",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShwvHv3TiDUzIwqnqOBAbAqrDD0uIJEGbihjmTVcaDHJvIsq/",
+          "title": "talking head plus cards"
+        },
+        {
+          "creator": "prakharparsai7",
+          "platform": "pinterest",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShyDeJa0d9Icl_buHTPfVLhyFV6W7w0FHlmgZ4DOnoGqtxnL/",
+          "title": "card swap edit"
+        },
+        {
+          "creator": "CREATIVE_KINGS_STUDIO",
+          "platform": "pinterest",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShxfVtJDdDlcmT4bMfYMmcMMRz0bu1lKCwKCg7TWZwU3PlAV/",
+          "title": "serif word-pop talking head"
+        },
+        {
+          "creator": "TarZan_styles",
+          "platform": "pinterest",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShx28120L4VgbSs4vHcXpT575l8nNuFtrRS4qKm3mavnXgrpBA/",
+          "title": "chats floating off a 3D phone"
+        },
+        {
+          "creator": "Riley Brown",
+          "platform": "x",
+          "url": "https://x.com/rileybrown/status/2111616349071913051",
+          "title": "talking head in a 3D room"
+        }
+      ],
+      "components": [
+        "phone",
+        "window",
+        "xpost",
+        "photo",
+        "notif",
+        "word",
+        "badge",
+        "stamp",
+        "punch"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          6,
+          10
+        ],
+        "captionMaxWords": 3,
+        "captionMaxSeconds": 1.6,
+        "minChapterSeconds": 1.5,
+        "maxRowsPerChapter": 6,
+        "hookFullFaceMax": 2.5
+      },
+      "soundNotes": "Subtle (creator 2026-10-18): only meaningful hits, every cue ≥ 6 dB under the voice. Soft whoosh per screen (−18), notification chime (−16), a low hit on stamps (−13), whoosh-cinematic on full-frame (−17). No clicks on words, no pops on badges. Music per story at −20 dB, ducked.",
+      "jumpCuts": "layout moves of the face card, punch-in hard cuts (1.15–1.24×) on punch lines, and screens that cover the move",
+      "sample": {
+        "video": "/samples/float-screens.mp4",
+        "teaser": "/samples/float-screens.teaser.mp4",
+        "poster": "/samples/float-screens.webp",
+        "duration": 43.2,
+        "sizeMB": 2.2
+      }
+    },
+    {
+      "demo": "chips-supply-chain",
       "name": "grid-collage",
       "label": "Grid Collage",
       "summary": "A minimal collage stop-motion on boiling graph paper: what you name appears as ONE real photo cut-out in colour, centred on a table or in a yellow ring, and a black-and-white hand does what you say to it — points, presses, punches (yellow starburst), drops it in, holds it up, flicks it away; logos, maps, numbers and quotes are cut-out cards in the same language, everything on a 12 fps step with a hard black-grid invert on the big beats.",
@@ -379,7 +557,16 @@
         "clipping",
         "stamp",
         "boxes",
-        "comment"
+        "comment",
+        "board",
+        "chat",
+        "cctv",
+        "pricetag",
+        "timeline",
+        "clip",
+        "prints",
+        "poweroff",
+        "browser"
       ],
       "pacing": {
         "eventsPer10s": [
@@ -392,7 +579,7 @@
         "maxRowsPerChapter": 4,
         "hookFullFaceMax": 2.5
       },
-      "soundNotes": "Dusty lo-fi boom-bap bed (mgaudio lofi, piano, vinyl) ducked under the voice; paper + hand foley one-shots (slap, flip, punch, click, swish, sparkle) levelled to -16 LUFS short-term.",
+      "soundNotes": "Dusty lo-fi boom-bap bed (mgaudio lofi, piano, vinyl) under the voice, dipping under hits. Paper + hand foley by material (several takes each, round-robined), all in one room (pipeline/mix.py): contacts dry, air and big hits bloom. Levels by material relative to the voice: measured against the surrounding speech: labels/taps ~12 dB under, flips ~10, slaps ~6, a punch about level with it.",
       "jumpCuts": "Hard layout cuts on the 12 fps grid; a graph-paper sheet sweeps over switches into or out of a full-page beat; big beats hard-cut the page to a black grid (chapter bg: \"black\").",
       "sample": {
         "video": "/samples/grid-collage.mp4",
@@ -403,6 +590,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "infographic-build",
       "label": "Infographic build",
       "summary": "Face in a framed box at the top over a brand gradient; below it an infographic grows piece by piece, each piece landing on the word that names it. No jump-cut energy — the build is the energy.",
@@ -474,6 +662,85 @@
       }
     },
     {
+      "name": "kinetic-editorial",
+      "demo": "ios-jailbreak",
+      "label": "Kinetic Editorial",
+      "summary": "A tech explainer that never holds still: the camera drifts through every shot, key words build and act out what they mean (they shatter, flip, slam, blur), the background flips colour per chapter, real footage goes big, and the speaker rotates between a cut-out, a close-up card, a corner bubble and a phone screen.",
+      "tagline": "Words that act out what you say, big footage, a camera that never stops.",
+      "bestFor": [
+        "tech news",
+        "explainers with real footage",
+        "\"X just did Y\" stories",
+        "money and product news"
+      ],
+      "tags": [
+        "fast",
+        "kinetic type",
+        "colour flips",
+        "big footage",
+        "cut-out face"
+      ],
+      "references": [
+        {
+          "creator": "EarnEdits",
+          "platform": "pinterest",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShztMejqxA8AirqX0csMfA51q8vmy2YXlIJgX0g8Y1NvvOoq7w/",
+          "title": "Apple just raised prices overnight"
+        },
+        {
+          "creator": "EarnEdits",
+          "platform": "pinterest",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShyxB_6Xn52k5lPFawvTSWj3Yc1URtfNX_YHIws8NoB9fEt4jQ/",
+          "title": "Can AI replace motion designers"
+        },
+        {
+          "creator": "EarnEdits",
+          "platform": "pinterest",
+          "url": "https://www.pinterest.com/pin/e1_AfqPShyOkOzdj41gEi0sBaGxgVWR6yWLn5iDYyGQ91ABrnc3DRGggg/",
+          "title": "Inventions documentary"
+        }
+      ],
+      "components": [
+        "words",
+        "footage",
+        "image",
+        "tape",
+        "check",
+        "chip",
+        "fileicon",
+        "logo",
+        "bubbles",
+        "redact",
+        "browser",
+        "comment"
+      ],
+      "pacing": {
+        "eventsPer10s": [
+          8,
+          14
+        ],
+        "captionMaxWords": 4,
+        "captionMaxSeconds": 1.8,
+        "minChapterSeconds": 1,
+        "maxRowsPerChapter": 6,
+        "hookFullFaceMax": 0,
+        "faceShare": [
+          0.2,
+          0.3
+        ]
+      },
+      "soundNotes": "Subtle (creator, 2026-10-18): SFX sit well under the voice (cue peaks ≥ 6 dB below voice peaks) and only meaningful hits get one — whoosh on camera moves, whip on footage flying in, riser into a reveal, a cinematic hit on the hero slam, a glitch on HACKED, tape on the caution tape, power-down/up on a restart. Ambient moves at −17…−19 dB, hits −14…−16, the one hero boom −11…−12. Music bed −20 dB, ducked.",
+      "jumpCuts": "There are none to hide: the face changes framing (cut-out, card, bubble, phone) on chapter edges and punches in on key words.",
+      "sample": {
+        "video": "/samples/kinetic-editorial.mp4",
+        "teaser": "/samples/kinetic-editorial.teaser.mp4",
+        "poster": "/samples/kinetic-editorial.webp",
+        "duration": 43.2,
+        "sizeMB": 2.2
+      }
+    },
+    {
+      "demo": "chips-supply-chain",
       "name": "paper-collage",
       "label": "Paper Collage",
       "summary": "A cut-and-paste magazine collage on kraft paper for what you say: the company you name is slapped on as its real logo on a scissor-cut sticker, the countries you name are cut from red paper and pasted onto a newspaper atlas, photos become halftone cut-outs, numbers and headlines are constructivist ransom chips, your own sentence becomes a newsprint clipping with highlighter, all moving on a 12 fps stop-motion step around your taped photo.",
@@ -534,6 +801,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "pixel-diorama",
       "label": "Pixel diorama",
       "summary": "Faceless and fully animated: a lamp-lit clay/voxel room where a blocky orange creature sits at a laptop, a tiny white pet perches in the notch, and the laptop screen does the explaining with live UI — checklists ticking, diffs, dialogs, logos. A taped paper title names each scene; the voiceover lands as orange sticker words.",
@@ -594,6 +862,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "pixel-quest",
       "label": "Pixel Quest",
       "summary": "8-bit pixel art for what you say: name a company and its real logo pops onto a pixel card, name countries and a pixel world map lights them up, photos become dithered Game Boy-style stills, numbers drop in with LEVEL UP, all on a strict 180-pixel grid in a 32-colour palette with a CRT finish and RPG dialog-box captions.",
@@ -654,6 +923,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "product-dark",
       "label": "Product dark",
       "summary": "Dark grid stage, one lime accent. The layout flips every 2–4 s between a full-frame face punch-in, a split (graphic on top, face as a rounded card below) and graphic-only beats. Kinetic type with an italic-serif emphasis voice, inspector cards, leader-line callouts, a typed comment-box CTA.",
@@ -732,6 +1002,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "shape-morph",
       "label": "Shape Morph",
       "summary": "One hero shape runs through the whole reel and becomes what the speaker names: the outline of each country, a card the company's real logo settles onto, a window onto the real photo, the glyphs of the number said — Apple-keynote morphing (A → circle → B, squash on contact) with flat colour fields blooming from it, the face clean below.",
@@ -791,6 +1062,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "sketch-split",
       "label": "Sketch split",
       "summary": "Top half is a sheet of warm paper with a hand-drawn infographic: wobbly ink outlines, pastel fills, a heavy caps title with a red pencil underline. Bottom half is the speaker, framed low so the head sits under the paper. One serif word of caption at a time floats on the wall between the two. Panels hard-cut every 5 to 15 seconds over a continuous soft music bed.",
@@ -877,6 +1149,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "split-broll",
       "label": "Split B-roll",
       "summary": "B-roll, logos and article clippings fill the top 58 % of the frame; the presenter sits underneath, joined by a black seam that carries a tiny 1–3-word caption. Every few seconds it breaks out: full-face with a two-tier sans + italic-serif line, full-frame footage with a giant stat, or a numbered list card (#02 in lime beside a face picture-in-picture).",
@@ -951,6 +1224,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "sticker-explainer",
       "label": "Sticker Explainer",
       "summary": "A PaperClip-style explainer board: whatever the speaker names lands on a cool dotted board as a die-cut sticker — the company's real logo, the photo of the thing, pins on a flat map of the countries named, the number counting up — linked by dashed arrows and highlighter swipes, with the face as a white-bordered photo below.",
@@ -1010,6 +1284,7 @@
       }
     },
     {
+      "demo": "chips-supply-chain",
       "name": "vlog-series",
       "label": "Vlog series",
       "summary": "A daily-vlog episode: hard cuts every 2–3 s between the speaker, punch-ins and wide handheld B-roll, opened by a stacked serif series card (name, day counter, mascot inset). Sparse overlays only — tracker-style stat cards with a hand-drawn route, small yellow name tags, and a mascot reaction insert for the gag beats.",
