@@ -45,8 +45,9 @@ function cutoutSrc(row, ctx) {
   return { src: `assets/media/cut-${name}.png`, photo };
 }
 
-// The map is projected for the zone of the layout the chapter uses (split: 960 × 830 at 60,150; full: 960 × 1380).
-const ZONES = { split: { x: 60, y: 150, w: 960, h: 830 }, full: { x: 60, y: 170, w: 960, h: 1380 } };
+// The map is projected for the zone of the layout the chapter uses (pack.json → layout.layouts.<split|full>.zone).
+const GEO = JSON.parse(fs.readFileSync(new URL("./pack.json", import.meta.url), "utf8")).layout.layouts;
+const ZONES = { split: GEO.split.zone, full: GEO.full.zone };
 
 export const components = {
   // Logos: {title?, items[{name, label?, at, wikidata?, domain?}]} — the real logos printed on scissor-cut stickers.

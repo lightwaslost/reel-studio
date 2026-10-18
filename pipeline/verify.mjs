@@ -3,6 +3,7 @@
 // before a human has to watch it.
 //
 //   node pipeline/verify.mjs <slug> [--json-only]
+//   node pipeline/verify.mjs --safe-packs        (the `safe` leg over every pack in packs/)
 //
 // Reads projects/<slug>/{storyboard.json, audio.json, out/final.mp4} and the pack's layout geometry.
 // Writes projects/<slug>/review/verify.json and prints one line per leg: PASS / WARN / FAIL.
@@ -21,13 +22,17 @@
 //   speed     peak on-screen travel of graphics (block matching on the most active frames): > 80 px/frame at
 //             30 fps strobes without motion blur (warn; render has no shutter yet — see pipeline/shutter.mjs).
 //   scenes    no magenta (MG scene error) frame in the final.
+//   safe      the pack's layout geometry (zones, caption bands as built from styles.css, face prints) sits inside
+//             the platform safe box x 60–940, y 220–1480 (lib/safe-area.mjs) and no caption overlaps the face or a
+//             zone — FAIL otherwise. `node pipeline/verify.mjs --safe-packs` runs this leg over every pack.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { decodeFrames, energySeries, rhythmStats } from "./analyze-ref.mjs";
 import { layoutTimeline } from "./lib/compose-kit.mjs";
 import { magentaShare } from "./lib/mg-gate.mjs";
-import { ffprobeJson, loadPack, parseArgs, projectDir, readJson, writeJson } from "./lib/util.mjs";
+import { checkPack, fmtRect } from "./lib/safe-area.mjs";
+import { ffprobeJson, loadPack, PACKS, parseArgs, projectDir, readJson, writeJson } from "./lib/util.mjs";
 
 const r2 = (x) => Math.round(x * 100) / 100;
 
@@ -308,6 +313,10 @@ export async function verify(slug) {
   const mag = await magentaFrames(final);
   legs.push(leg("scenes", mag.length ? "FAIL" : "PASS", mag.length ? `magenta (MG scene error) at ${mag.slice(0, 8).map((m) => `${m.at}s`).join(", ")}` : "no magenta frames", { magenta: mag }));
 
+  // safe: platform UI covers the edges (creator rule 2026-10-18)
+  const sf = checkPack(path.join(PACKS, sb.pack || state.pack));
+  legs.push(leg("safe", sf.violations.length ? "FAIL" : "PASS", sf.violations.length ? sf.violations.slice(0, 6).map((v) => `${v.layout} ${v.kind} ${fmtRect(v.rect)}: ${v.why}`).join("; ") : `${sf.rects.length} zones / caption bands / face prints inside x 60–940, y 220–1480, captions clear`, { violations: sf.violations }));
+
   const verdict = legs.some((l) => l.state === "FAIL") ? "FAIL" : legs.some((l) => l.state === "WARN") ? "WARN" : "PASS";
   const report = { slug, pack: sb.pack || state.pack, duration: r2(D), verdict, legs, at: new Date().toISOString() };
   writeJson(path.join(dir, "review", "verify.json"), report);
@@ -317,8 +326,18 @@ export async function verify(slug) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = parseArgs();
   const slug = args._[0];
+  if (args["safe-packs"]) {
+    let bad = 0;
+    for (const p of fs.readdirSync(PACKS).filter((d) => fs.existsSync(path.join(PACKS, d, "pack.json"))).sort()) {
+      const r = checkPack(path.join(PACKS, p));
+      if (r.violations.length) bad++;
+      console.log(`${r.violations.length ? "FAIL" : "PASS"}  ${p}${r.violations.length ? ` (${r.violations.length})` : ""}`);
+      for (const v of r.violations) console.log(`      ${v.layout} ${v.kind} ${fmtRect(v.rect)}: ${v.why}${v.approx ? " (caption x not found in styles.css: full width assumed)" : ""}`);
+    }
+    process.exit(bad ? 1 : 0);
+  }
   if (!slug) {
-    console.log("usage: node pipeline/verify.mjs <slug>");
+    console.log("usage: node pipeline/verify.mjs <slug>   |   node pipeline/verify.mjs --safe-packs");
     process.exit(1);
   }
   const rep = await verify(slug);

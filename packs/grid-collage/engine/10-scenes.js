@@ -7,7 +7,9 @@
   const W = 1080, H = 1920;
   const R = () => window.REEL;
   const layoutAt = (t) => { let cur = R().layouts[0].layout; for (const l of R().layouts) if (l.at <= t + 1e-6) cur = l.layout; return cur; };
-  const zoneAt = (t) => R().geometry[layoutAt(t + 0.01)].zone || { x: 60, y: 120, w: 960, h: 860 };
+  const zoneAt = (t) => R().geometry[layoutAt(t + 0.01)].zone || { x: 60, y: 220, w: 880, h: 590 };
+  // a layout's zone before the chapter's time is known (prepare): sizes pieces for the box they will land in
+  const zoneOf = (full) => R()?.geometry?.[full ? 'full' : 'split']?.zone || { x: 60, y: 220, w: 880, h: 590 };
   const seedOf = (s) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h) % 9973; };
   const fit = (c, s, font, maxW, size) => { for (let z = size; z > 24; z -= 4) { c.font = font.replace('$', z); if (c.measureText(s).width <= maxW) return z; } return 24; };
   const domReady = () => new Promise((r) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', r) : r()));
@@ -128,7 +130,7 @@
           }
         } else if (row.photo) img = await P.load(row.photo);
         const src = silhouette ? P.trim(img) : img;
-        const zw = 960, maxW = zw * (row.w || (silhouette ? 0.7 : 0.82)), maxH = 620 * (row.h || 1);
+        const zz = zoneOf(row.full), maxW = zz.w * (row.w || (silhouette ? 0.7 : 0.82)), maxH = Math.min(620, zz.h * 0.75) * (row.h || 1);
         const s = Math.min(maxW / src.width, maxH / src.height), w = src.width * s, h = src.height * s;
         const ht = row.mode ? P.halftone(src, w, h, row.mode) : (() => { const q = P.off(w, h); q.getContext('2d').drawImage(src, 0, 0, w, h); return q; })();   // colour photo kept (hero objects stay in colour)
         let piece;
@@ -306,7 +308,7 @@
     async prepare(el, row) {
       await P.base();
       const items = row.items || [], n = items.length, cols = n <= 1 ? 1 : n <= 4 ? 2 : 3, rows = Math.ceil(n / cols);
-      const z = { w: 960, h: 830 - (row.title ? 110 : 0) }, cw = n === 1 ? 640 : (z.w - (cols - 1) * 50) / cols - 16, ch = Math.min(n === 1 ? 420 : 300, (z.h - (rows - 1) * 70) / rows - 60);
+      const zz = zoneOf(row.full), z = { w: zz.w, h: zz.h - (row.title ? 110 : 0) }, cw = n === 1 ? 640 : (z.w - (cols - 1) * 50) / cols - 16, ch = Math.min(n === 1 ? 420 : 300, (z.h - (rows - 1) * 70) / rows - 60);
       const stickers = await Promise.all(items.map(async (it, i) => {
         const card = P.off(cw, ch), x = card.getContext('2d'), seed = seedOf(it.name) + i;
         x.translate(cw / 2, ch / 2); P.cutQuad(x, cw - 10, ch - 10, seed, 7); x.fillStyle = '#FBF8F1'; x.fill();
@@ -515,7 +517,7 @@
     const s = k === 0 ? 1.25 : k === 1 ? 0.98 : 1;
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
     c.font = '400 120px "Anton"'; c.letterSpacing = '6px'; const tw = c.measureText(String(text).toUpperCase()).width; c.letterSpacing = '0px';
-    const sc = Math.min(1, 860 / (tw + 120)); c.scale(sc, sc);
+    const sc = Math.min(1, 780 / (tw + 120)); c.scale(sc, sc);   // ≤ 780 px wide: inside the 880 px safe zone, rotation included
     const w = tw + 110, h = 190, ink = P.off(w + 20, h + 20), ix = ink.getContext('2d');
     ix.translate((w + 20) / 2, (h + 20) / 2); ix.strokeStyle = ix.fillStyle = ink0;
     ix.lineWidth = 12; ix.strokeRect(-w / 2, -h / 2, w, h); ix.lineWidth = 4; ix.strokeRect(-w / 2 + 18, -h / 2 + 18, w - 36, h - 36);
@@ -587,7 +589,8 @@
       // the engraved hand slides in from the left and taps under the word
       const km = P.ks(t, t0 + (chars.length + 3) / 12 - box.start); if (km < -2) return;
       const PATH = [[-560, 40], [-180, 12], [-30, 0], [0, 0]], p = PATH[P.clamp(km + 2, 0, 3)], poke = (km === 2 || km === 6) ? 22 : 0;
-      const tx = z.x + z.w / 2 - total / 2 - 20, ty = cy + size * 0.55;
+      // tip under the first letter, so the hand itself lies inside the zone (the left 60 px are platform-unsafe)
+      const tx = z.x + z.w / 2 - total / 2 + ws[0] * 0.7, ty = cy + size * 0.62;
       P.piece(c, P.I.maniR, tx + p[0] + poke, ty + p[1], { ax: P.I.maniTip[0], ay: P.I.maniTip[1], rot: -0.15, s: 0.62, lift: km < 1 ? 0.5 : 0, id: id + 5, t, ...P.boil(km < 1) });
     },
   });

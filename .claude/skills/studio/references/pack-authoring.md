@@ -45,6 +45,16 @@ sfxHtml, fontFaces, tokens, esc, norm, round, readPackFile(f), packDir, chapters
 ## 4. Captions and faces (the user's hard rules)
 - Each layout gets its own caption band. **Budget two lines**: `capTop + 2 × font-size × line-height` must stay
   above the face box / below the graphics. The template originally overlapped the face on a two-line wrap.
+- **Platform safe box: x 60–940, y 220–1480** on 1080 × 1920 (creator rule, 2026-10-18). Reels, TikTok and
+  Shorts draw their header over the top 220 px, username / caption / audio / nav over the bottom 440 px and the
+  like column over the right 140 px. Every layout's zone, caption band (as built: the `.cap` left/right from
+  styles.css, `capTop + capLines × line height`) and face print (its rotated bounding box) must sit inside it,
+  and must not overlap each other. Paper, texture, page tints and full-frame footage may bleed. Engine scenes take
+  sizes from the zone, never from 1080 or 960 (grid-collage hardcoded both: hop slots, logo and cut-out sizes, the
+  map's projection box). Rubber stamps ≤ 780 px wide so the −8° tilt stays inside 880. Check:
+  `node pipeline/verify.mjs --safe-packs` (or the `safe` leg on a reel). grid-collage is the reference:
+  split zone 60,220 880 × 590 · captions 830–990 · face print 800 × 444 at 100,1016 (−1°, bottom edge ≈ 1467);
+  full zone 60,220 880 × 1070 · captions 1312–1472.
 - `chunkCaptions(..., { layoutAt })` splits captions at layout switches so a caption never rides into the next
   layout's face or graphics.
 - Face crops: set the box per layout and `face.objectPosition` per video; check eyes-to-chin + headroom in stills.
@@ -156,3 +166,20 @@ carries every boundary for free.
 - paper-collage: `breakText` (STOP stamp) has no position option and can cover a chain card.
 - pixel-quest: light-blue logos dither to near-invisible on white (Applied Materials, Tokyo Electron).
 - infographic-build: transparent library cut-outs in `image` rows render on black; rows stack, so stills repeat.
+
+## Open work: packs outside the platform safe box (2026-10-18, `verify.mjs --safe-packs`)
+grid-collage passes. Every other pack fails and needs its geometry re-laid inside x 60–940, y 220–1480:
+- archive-doc: split face print to y 1750; captions run to x 1010 and, in face/full, below 1480; face print from y 170.
+- cel-boil: split face 60–1020 to y 1852; captions to x 1010, face/full captions below 1480.
+- cinematic-trend: zone from y 90 to x 990.
+- cyber-hud, pixel-quest: face 18–1062 to y 1902; captions x 30–1050; face-layout captions below 1480.
+- editorial-broll: paper box y 150 to x 1010; caption pills have no x in styles.css (check by eye), split pill overlaps the paper box.
+- infographic-build: face from y 96 to x 972; zone to x 980 and y 1520; caption bands to x 1020 / 990.
+- paper-collage: same old geometry grid-collage had (zone from y 150 to x 1020, face to y 1764, captions to 1764).
+- pixel-diorama: caption band to x 1020 and y 1548.
+- product-dark: zones from y 110; `low` / `half` faces to the bottom edge; caption x unknown; `half` caption overlaps face and zone.
+- shape-morph: face 60–1020 to y 1872; captions to x 1010 and below 1480; `full` caption overlaps the face.
+- sketch-split: caption x unknown (full width assumed).
+- split-broll: split face is full-width to the bottom; captions to x 1020; full/list captions at 1690.
+- sticker-explainer: face 60–1020 to y 1866; captions to x 1020 and below 1480.
+- vlog-series: captions at 1560–1734 (bottom UI) and to x 990.

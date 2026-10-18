@@ -313,7 +313,7 @@
       const kIn = ks(t, row.start), kOut = ks(t, (row.until ?? 1e9) - 4 / 12), f = kOut >= 0 ? P.cardFlip(kOut, true) : null;
       if (kOut >= 0 && !f) return;
       const sIn = kIn < 3 ? [1.25, 1.08, 0.98][Math.max(0, kIn)] : 1;
-      c.save(); c.beginPath(); c.rect(z.x - 10, z.y - 10, z.w + 20, z.h + 20); c.clip();
+      c.save(); c.beginPath(); c.rect(z.x, z.y, z.w, z.h); c.clip();
       c.translate(z.x + z.w / 2, z.y + z.h / 2); if (f) { c.scale(f.sx, 1); c.rotate(f.rot); } c.scale(cam.s * sIn, cam.s * sIn); c.translate(-cam.x, -cam.y);
       drawBoardBg(c, -10, -10, BW + 20, est.worldH + 20, t, 31);
       // strings first (under the pieces), then the pieces in order, then the hand on top
@@ -333,7 +333,7 @@
 
   // ------------------------------------------------------------------ standalone chapter blocks
   // row times are reel seconds; box = the chapter window. Each draws centred in the chapter's zone.
-  function inZone(c, box, fn) { const z = zoneAt(box.start); c.save(); c.beginPath(); c.rect(z.x - 10, z.y - 10, z.w + 20, z.h + 20); c.clip(); fn(z); c.restore(); }
+  function inZone(c, box, fn) { const z = zoneAt(box.start); c.save(); c.beginPath(); c.rect(z.x, z.y, z.w, z.h); c.clip(); fn(z); c.restore(); }   // the zone is inside the platform safe box: clip to it exactly
   const envIn = (t, at, kind, id) => enterOf(kind, ks(t, at), hash(id, 3) < 0.5 ? -1 : 1);
   const outFlip = (t, box) => P.cardFlip(ks(t, box.end - 4 / 12), true);
 

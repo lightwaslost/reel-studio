@@ -11,7 +11,7 @@
   const W = 1080, H = 1920;
   const R = () => window.REEL;
   const layoutAt = (t) => { let cur = R().layouts[0].layout; for (const l of R().layouts) if (l.at <= t + 1e-6) cur = l.layout; return cur; };
-  const zoneAt = (t) => R().geometry[layoutAt(t + 0.01)].zone || { x: 60, y: 150, w: 960, h: 830 };
+  const zoneAt = (t) => R().geometry[layoutAt(t + 0.01)].zone || { x: 60, y: 220, w: 880, h: 590 };
   const seedOf = (s) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h) % 9973; };
   const clear = (c) => { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); c.setTransform(c.canvas.width / W, 0, 0, c.canvas.height / H, 0, 0); P.noShadow(c); c.globalAlpha = 1; };
   const K = (t) => Math.floor(t * 12 + 1e-4), ks = (t, t0) => K(t) - Math.round(t0 * 12);
@@ -86,8 +86,14 @@
   // chapter boundary computes exactly the same rect and the hand-off is pixel-continuous.
   function restGeom(row, o, z, full, id) {
     const stage = row.stage || (id % 2 ? 'ring' : 'table');
-    const boxW = z.w * (row.s ?? (full ? 0.72 : 0.6)), boxH = z.h * (full ? 0.42 : 0.56), sc = Math.min(boxW / o.width, boxH / o.height);
-    const ow = o.width * sc, oh = o.height * sc, cx = z.x + z.w / 2;
+    // punch / hold: the fist or palm lands beside the object, so the object is smaller and moves away from the
+    // hand's side until the fist (~260 px past the contact) or palm (~380) stays inside the zone — the platform's
+    // like column covers the right 140 px of the frame
+    const sideHand = row.verb === 'punch' || row.verb === 'hold';
+    const boxW = z.w * (row.s ?? (sideHand ? (full ? 0.55 : 0.5) : (full ? 0.72 : 0.6))), boxH = z.h * (full ? 0.42 : 0.56), sc = Math.min(boxW / o.width, boxH / o.height);
+    const ow = o.width * sc, oh = o.height * sc, side = row.from === 'left' ? -1 : 1;
+    const reach = row.verb === 'punch' ? ow * 0.42 + 30 + 260 : ow * 0.1 + 380;
+    const cx = z.x + z.w / 2 - (sideHand ? side * Math.min(z.w * 0.16, Math.max(0, z.w / 2 + reach - z.w)) : 0);
     const gy = stage === 'table' ? z.y + z.h * (full ? 0.66 : 0.8) : 0;
     const cy = stage === 'table' ? gy + 26 - oh / 2 : z.y + z.h * (full ? 0.46 : 0.5);
     return { cx, cy, ow, oh, sc, gy, stage };

@@ -100,13 +100,17 @@ Files below are relative to `projects/<slug>/` unless they say otherwise.
    source + licence), then `node pipeline/build.mjs <slug>` (runs the pack's `prepare.mjs` first if it has one).
    Fix every storyboard `⚠`; tell the user about anything missing (e.g. no music track).
 9. **Visual check** — `node pipeline/stills.mjs <slug>`, tile a few stills and look: overlaps, cut-off text,
-   empty zones, logo quality, captions touching the face or a graphic, face crops. Fix and rebuild before anyone
+   empty zones, logo quality, captions touching the face or a graphic, face crops. Draw the safe box on the tiles
+   (`drawbox=x=60:y=220:w=880:h=1260` at 1080 × 1920; `30:110:440:630` on 540 × 960 stills): every caption, label,
+   stamp, clip print, board view, CTA and the face print sits inside it. Platform UI covers the rest. A hand may
+   reach in from the edge, but its fingertip or fist and the object it acts on stay inside. Reel-wide layers
+   (boards, carries) are missing from stills: check those on preview frames. Fix and rebuild before anyone
    sees it — the creator should only ever review a clean storyboard.
 10. **G2 · storyboard** (skip with `--express`) — `review.mjs --gate g2`, publish to the same artifact, wait,
    collect `gates/g2` → `apply-review.mjs g2` → revise flagged beats; republish with `--round <n+1>` if changed.
 11. **Preview + G3** — `node pipeline/render.mjs <slug> --preview` (540p); `review.mjs --gate g3`; collect
     `gates/g3` + `comments` → `apply-review.mjs g3`; fix each note and mark it `resolved`; repeat until approved.
 12. **Final** — `node pipeline/render.mjs <slug>` → `out/final.mp4` (1080×1920, −14 LUFS) + `captions.srt`.
-    Then `node pipeline/verify.mjs <slug>` (rhythm, rest, variety, carry, audio, speed, scenes): fix any FAIL,
+    Then `node pipeline/verify.mjs <slug>` (rhythm, rest, variety, carry, audio, speed, scenes, safe): fix any FAIL,
     mention WARNs in the report.
     Report in the format from examples.md and offer to copy it to `~/Downloads`.

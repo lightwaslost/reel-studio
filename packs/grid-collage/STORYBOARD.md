@@ -12,9 +12,13 @@ figures → `stat` … as in every pack. Never a hand or object that isn't in th
 ## Layouts (hard cuts on the 12 fps grid)
 | layout | what shows | zone for the beat | caption strip |
 |---|---|---|---|
-| `split` | the beat on graph paper above, the face as a white-bordered print below (780 × 580 at y 1160, punched in 1.35×) | x 60–1020, y 150–980 | 1010 |
-| `face` | the print fills the page | — | 1640 |
-| `full` | one full-page beat, the print put away | x 60–1020, y 170–1550 | 1630 |
+| `split` | the beat on graph paper above, the face as a white-bordered print below (800 × 444 at x 100, y 1016, punched in 1.35×) | x 60–940, y 220–810 | 830–990 |
+| `face` | the print fills the page (800 × 1060 at x 100, y 228) | — | 1312–1472 |
+| `full` | one full-page beat, the print put away | x 60–940, y 220–1290 | 1312–1472 |
+
+Everything sits in the platform safe box, x 60–940, y 220–1480 (`layout.safe`): Reels, TikTok and Shorts draw
+their header, caption, audio line and like column over the rest. Only the paper and the page tints bleed to the
+edges. Captions run x 70–930 (`.cap` left 70, right 150), 80 px a line, two lines at most.
 
 `layoutDefaults`: chapters `split`, gaps `face`. Use `full` for the 1–3 biggest moments (the hero).
 Chapter `bg: "black"` hard-cuts the page to a black grid for that chapter — use it on 2–3 big beats, never on two
@@ -74,6 +78,7 @@ Bed: dusty lo-fi boom-bap (piano, vinyl) generated per reel.
 
 ## Layout rules (hard)
 1. Captions never cover the face or any element; object beats are clipped to their zone in split layouts.
+   Nothing that matters leaves the safe box (x 60–940, y 220–1480); `verify.mjs` FAILs a layout that does.
 2. The face stays clean video.
 3. Only facts the speaker said; only objects the speaker named or clearly implied.
 

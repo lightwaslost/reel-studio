@@ -13,6 +13,6 @@
 canvas[id^="gcboard-"] { z-index: 2; pointer-events: none; }   /* evidence boards (40-setpieces.js): with the chapters, above the face print */
 /* captions: black label strips, white bold sans caps */
 #caps { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-.cap { position: absolute; left: 70px; right: 70px; text-align: center; line-height: 1.6; transform-origin: 50% 50%; }
+.cap { position: absolute; left: 70px; right: 150px; text-align: center; line-height: 1.6; transform-origin: 50% 50%; }
 .cap span { background: var(--ink); color: var(--paper); font: 400 50px "Bebas Neue", sans-serif; text-transform: uppercase; letter-spacing: 2px;
   padding: 4px 18px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 5px 6px 0 rgba(20,20,20,.25); }

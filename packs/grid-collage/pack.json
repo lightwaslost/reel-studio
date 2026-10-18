@@ -66,57 +66,70 @@
     "layouts": {
       "split": {
         "face": {
-          "x": 150,
-          "y": 1160,
-          "w": 780,
-          "h": 580,
+          "x": 100,
+          "y": 1016,
+          "w": 800,
+          "h": 444,
           "rot": -1
         },
         "zone": {
           "x": 60,
-          "y": 150,
-          "w": 960,
-          "h": 830
+          "y": 220,
+          "w": 880,
+          "h": 590
         },
         "stage": 1,
-        "capTop": 1010,
+        "capTop": 830,
         "capLines": 2,
         "faceScale": 1.35,
         "faceOrigin": "50% 40%"
       },
       "face": {
         "face": {
-          "x": 110,
-          "y": 170,
-          "w": 860,
-          "h": 1380,
+          "x": 100,
+          "y": 228,
+          "w": 800,
+          "h": 1060,
           "rot": 0.8
         },
         "stage": 0,
-        "capTop": 1640,
+        "capTop": 1312,
         "capLines": 2
       },
       "full": {
         "face": {
-          "x": 150,
-          "y": 1160,
-          "w": 780,
-          "h": 580,
+          "x": 100,
+          "y": 1016,
+          "w": 800,
+          "h": 444,
           "rot": -1,
           "hide": true
         },
         "zone": {
           "x": 60,
-          "y": 170,
-          "w": 960,
-          "h": 1380
+          "y": 220,
+          "w": 880,
+          "h": 1070
         },
         "stage": 1,
-        "capTop": 1630,
+        "capTop": 1312,
         "capLines": 2,
         "faceScale": 1.35,
         "faceOrigin": "50% 40%"
       }
+    },
+    "caption": {
+      "left": 70,
+      "right": 150,
+      "lineH": 80,
+      "note": "styles.css .cap: 50 px Bebas, line-height 1.6 \u2192 80 px a line; capLines lines from capTop"
+    },
+    "safe": {
+      "x": 60,
+      "y": 220,
+      "w": 880,
+      "h": 1260,
+      "note": "platform UI (Reels / TikTok / Shorts) covers the rest; captions, zones and the face print stay inside"
     }
   },
   "pacing": {

@@ -62,7 +62,7 @@
     const dur = it.dur ?? 0.5, until = it.until ?? it.at + 2.5;
     if (tq < it.at || tq >= until + 4 * STEP) return;
     // slots: the zone's two top corners, then inwards (clear of a hand coming down the middle)
-    const size = 172, col = [0, 3, 1, 2][it.slot % 4], sx = 60 + 40 + size / 2 + col * ((W - 200 - size) / 3), sy = 150 + 14 + size / 2;
+    const z = window.GCO.zoneAt(it.at), size = 172, col = [0, 3, 1, 2][it.slot % 4], sx = z.x + 40 + size / 2 + col * ((z.w - 80 - size) / 3), sy = z.y + 14 + size / 2;
     const s1 = size / Math.max(g.ow, g.oh);
     const h = Mv.hop(tq, it.at, it.at + dur, { x: g.cx, y: g.cy }, { x: sx, y: sy }, { height: 220, curve: Mv.ease.cubicInOut });
     const k = Mv.ease.cubicInOut(Mv.seg(tq, it.at, it.at + dur));
