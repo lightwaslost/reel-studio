@@ -123,3 +123,8 @@ read as strongly Indian, and passing it through ElevenLabs speech-to-speech only
 (speechbrain `Jzuluaga/accent-id-commonaccent_ecapa`, softmax of its cosine scores × 30) agreed in direction but is
 noisy on 10 s clips; the creator's ear decides. Cost: about 1 credit per spoken character; the tag itself cost
 almost nothing (99 characters including the tag were billed as 44).
+
+## Pace on eleven_v3 (measured 2026-10-18, ios-jailbreak)
+`speed: 1.1` on eleven_v3 barely changed the length: 140 words came out 44.3–46.6 s at 1.0 and 43.6–44.7 s at
+1.1 (about 3.2 words/s either way). Take-to-take variation is as large as the setting. To go faster, generate more
+takes and keep the quickest, or cut words; never speed the audio up afterwards.

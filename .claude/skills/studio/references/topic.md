@@ -14,6 +14,17 @@ The steps, in order. The sections below and the craft files hold the details.
    voice-only ingest, which is not built yet).
 6. **Edit**: run `edit.md` stages 1–2 on the avatar video, skip G0/G1, then continue from stage 7, with the
    storyboard built around the story's set pieces (§4).
+**Run two tracks in parallel once the script is locked** (the creator asked for this, 2026-10-18). Voice and
+storyboard don't depend on each other: the storyboard needs the script's sentences, the set pieces and the assets,
+not the avatar.
+- Track A (voice → avatar): test clips → full takes → pick → word timings of the take (ElevenLabs Scribe
+  `/v1/speech-to-text`, `timestamps_granularity=word`) → `faces.wav` cut at sentence ends → the creator renders it
+  in the HeyGen UI.
+- Track B (storyboard, starts right after the script pick): set pieces, beats per sentence, layouts and face
+  chapters, source media downloaded and trimmed, music bed options. Draft `at` values from the take's word
+  timings; once the avatar is ingested and rough-cut, re-derive every `at` from `words_cut.json` (match by word).
+  Pick the face chapters in Track B first, since `faces.wav` is cut from them.
+Don't wait for the avatar to start Track B; by the time the mp4 comes back, the storyboard should be ready to build.
 
 The creator doesn't film: a topic becomes a script, the script becomes their cloned voice, the voice drives their
 HeyGen avatar, and the avatar video goes through the normal edit (G0 direction → storyboard → render → verify).
