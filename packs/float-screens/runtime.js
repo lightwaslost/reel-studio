@@ -10,7 +10,7 @@
 
   // ---------- face card: layout moves (card rect + tilt + inner crop) ----------
   const geo = R.face.geo;
-  const faceState = (g) => ({ left: g.left, top: g.top, width: g.width, height: g.height, rotationY: g.ry, rotationX: g.rx, rotation: g.rz });
+  const faceState = (g) => ({ left: g.left, top: g.top, width: g.width, height: g.height, rotationY: g.ry, rotationX: g.rx, rotation: g.rz, borderRadius: g.radius });
   const innerState = (g) => ({ x: g.ix, y: g.iy, scale: g.is });
   const spotState = (g) => ({ left: g.left + g.width / 2, top: g.top + g.height * 0.42 });
   gsap.set(face, { transformPerspective: P, transformOrigin: "50% 50%" });
@@ -32,6 +32,25 @@
     tl.to(face, { rotationY: g.ry, duration: d * 0.7, ease: "power2.inOut" }, l.at + d * 0.5);
     tl.fromTo("#faceSheen", { xPercent: -160 }, { xPercent: 160, duration: 0.7, ease: "power2.inOut" }, l.at + d * 0.4);
   });
+
+  // the card leans away as a screen lands beside it, then settles
+  for (const n of R.nudges || []) {
+    tl.to(face, { x: n.dir * 30, scale: 0.97, duration: 0.22, ease: "power2.out" }, n.t);
+    tl.to(face, { x: 0, scale: 1, duration: 0.7, ease: "power2.inOut" }, n.t + 0.22);
+  }
+
+  // cutout framing: once the card has landed on the cutout rect, its background melts away (the matte takes over),
+  // screens pass behind the speaker; on the way out the card comes back first, then moves
+  const cut = $("cutWrap"), cutPush = $("cutPush");
+  for (const w of R.cutWins || []) {
+    if (!cut) break;
+    const tIn = w.at + M.layout.duration * 0.85;
+    tl.fromTo(cut, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut", immediateRender: false }, tIn);
+    tl.to(face, { opacity: 0, duration: 0.3, ease: "power1.inOut" }, tIn + 0.05);
+    tl.fromTo(cutPush, { scale: 1 }, { scale: 1.04, duration: Math.max(0.2, w.until - tIn), ease: "none", immediateRender: false }, tIn);
+    tl.set(face, { opacity: 1 }, w.until - 0.02);
+    tl.to(cut, { opacity: 0, duration: 0.12 }, w.until - 0.02);
+  }
 
   // slow push-in + punch-in hard cuts (piecewise keys: tween between keys, set on cuts)
   const pk = R.push;
@@ -83,6 +102,11 @@
       if (k.full !== undefined) tl.to(el.querySelector(".fs-body"), { "--chrome": k.full ? 0 : 1, duration: k.dur * 0.6 }, k.t);
       if (k.full !== undefined) el.classList.toggle("can-full", true);
     });
+    // hidden outside its life (opacity 0 still counts for layout audits and hit-testing)
+    const life0 = s.keys[0].t, last = s.keys[s.keys.length - 1];
+    tl.set(el, { visibility: "hidden" }, 0);
+    tl.set(el, { visibility: "visible" }, Math.max(0, life0 - 0.001));
+    if (last.o === 0 && !last.set) tl.set(el, { visibility: "hidden" }, last.t + last.dur + 0.01);
     const f = s.float;
     tl.fromTo(flt, { y: -f.y, rotation: -f.rz, rotationY: -f.ry }, { y: f.y, rotation: f.rz, rotationY: f.ry, duration: f.per / 2, ease: "sine.inOut", yoyo: true, repeat: f.n * 2 - 1, immediateRender: false }, f.start);
     if (s.sheen !== null) {

@@ -24,8 +24,10 @@ notifications and words they talk about float around them, tilt in, stack back a
 | `face` | big, centred (800 × 1010) | pops only, over the chest | punch lines, rests, the hook's first second |
 | `side-r` / `side-l` | 560 × 900 on the right / left | a tall column on the other side (406 × 1030) | **phones and portrait clips**, X posts with portrait video |
 | `low` | wide strip at the bottom (800 × 400) | the top 840 × 590 | **landscape footage**, windows, stage video |
-| `mini` | small card bottom-right (284 × 314) | hero screen 720 × 1030 | the hero screen of the reel; automatic during `full` |
-Alternate side-r / side-l / low so the face keeps moving. Don't put a landscape window in a side layout (it
+| `mini` | round bubble bottom-right (300 × 300) | hero screen 720 × 1030 | the hero screen of the reel; automatic during `full` |
+| `cutout` | the speaker **cut out** (local matte, `prepare.mjs`), 840 × 945 | main screens pass **behind** the head (820 × 560 on top); pops in front over the chest | the wow beat, 1–2 per reel: a landscape clip floating behind the creator |
+Rotate 3–4 framings so the face keeps moving (ios-jailbreak--bold: face → low → face punch → side-r → bubble →
+cutout → face → side-l → bubble → face → side-r → cutout). Don't put a landscape window in a side layout (it
 comes out 406 wide).
 
 ## Components (rows)
@@ -43,7 +45,8 @@ Pops (one at a time in the pop slot, ~1.7 s, auto-scaled to fit):
 | `badge` | `text`, `icon`: dot / check / x, `tone`: plain / accent / alert / blue |
 | `stamp` | `text` (slams in, −8°, jolts) |
 | `notif` | `app`, `title`, `body`, `icon`: messages / alert / settings / lock |
-Face: `punch` `{at, until?, zoom}` (clamped per layout: face 1.24, side 1.2, low 1.08, mini none).
+Face: `punch` `{at, until?, zoom}` (clamped per layout: face 1.24, side 1.2, cutout 1.12, low 1.08, mini none).
+The card also leans away (30 px, 0.97×) on every main-screen entrance that isn't a layout move.
 
 Every row: `at` (onset of the word that names it, from words_cut.json; ≥ its chapter's start), `until?`, `enter`
 (swing / rise / drop / flip / zoom / slide for screens; pop / rise / drop / slam for pops), `slot?`, `tilt?`, `rz?`.
@@ -51,6 +54,10 @@ Every row: `at` (onset of the word that names it, from words_cut.json; ≥ its c
 `src` paths are relative to the project and are logged by you in `assets.json` with source + licence.
 
 ## Rules (hard)
+0. **Never the same words twice on screen** (creator, 2026-10-18): a `word` or `stamp` REPLACES the caption for
+   its beat — compose drops the caption chunks inside its window, so set its `at` on the first word it shows and
+   `until` just after the last. `badge`, window titles and `notif` only carry what is NOT spoken (a name, an
+   event, a file name, a number on screen).
 1. **Captions** live in their own band (y 1322–1454) under everything; nothing else goes below y 1300.
 2. **Face fully visible**: pops sit over the chest, never the face; check the punch crops in stills.
 3. **The script decides the visuals**: real footage of the exact thing first (research media), then a photo,
