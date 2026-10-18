@@ -117,6 +117,11 @@ project under its real folder's name (a folder called `build` showed up as "buil
 itself and the next `build.mjs` wipes them: before rebuilding a reel the creator played with, ask what they changed
 (or diff the build) and carry it into `storyboard.json`. Without HyperFrames nothing changes; the pipeline never depends on it.
 
+**Invoked from inside a reel's HyperFrames folder** (the app's assistant; build.mjs links this skill into
+`projects/<slug>/hyperframes/<slug>/.claude/skills/studio`): the repo root is the folder holding `pipeline/` and
+`packs/`, four levels up from the reel folder. Run every command from there, and treat the reel folder as the build of
+`<slug>`: change `projects/<slug>/storyboard.json` and rebuild, rather than hand-editing the built page.
+
 ## Known gotchas (measured; keep adding)
 - **Snapshots don't draw reel-wide layers** (carries, evidence boards): `stills.mjs` and `hyperframes snapshot` skip
   them, so review those beats on frames from the 540p preview render.

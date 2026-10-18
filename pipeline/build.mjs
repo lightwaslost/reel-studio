@@ -245,6 +245,15 @@ writeJson(path.join(out, "package.json"), {
   scripts: { check: "npx --yes hyperframes@0.8.124 check", render: "npx --yes hyperframes@0.8.124 render", dev: "npx --yes hyperframes@0.8.124 preview" },
 });
 
+// The HyperFrames app's assistant works inside this folder and reads skills from .claude/skills (Claude Code) or
+// .agents/skills (Codex): link our studio skill in, so it knows the pipeline, packs and the creator's rules.
+for (const d of [".claude", ".agents"]) {
+  const link = path.join(out, d, "skills", "studio");
+  fs.mkdirSync(path.dirname(link), { recursive: true });
+  fs.rmSync(link, { force: true });
+  fs.symlinkSync(path.join(ROOT, ".claude", "skills", "studio"), link);
+}
+
 markStage(slug, "build", { warnings });
 console.log(`built ${path.join(out, "index.html")} · ${D}s · ${chunks.length} caption chunks · ${sb.chapters.length} chapters`);
 for (const w of warnings) console.warn(`⚠ ${w}`);
