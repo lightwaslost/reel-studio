@@ -28,6 +28,9 @@ and the storyboard (what each line shows). Keep them separate — punch goes on 
    0.38 s gap after "hacked" that the creator called weird (ios-jailbreak, 2026-10-18). Write the hook as one
    flowing clause ("…just got hacked on stage in front of everyone."), and cut TTS/avatar takes with
    `roughcut.mjs --pauses clean --max-gap 0.3`, which shrinks word gaps over 0.3 s to 0.2 s.
+   Trimming the gaps did not fix it: each comma phrase still ended on a falling pitch, so the line sounded like
+   three broken mini-sentences. Only a re-read without the commas fixed it. Check the hook by ear before the
+   avatar render; it is the one line that can't be patched later without a new render.
 3b. **Avoid heteronyms** (words spelled the same, said two ways): "live" (liv / lyve), "read", "lead", "close",
    "tear", "wind", "minute". The clone read "hacked, live on stage" as "liv" (ios-jailbreak, 2026-10-18). Rephrase
    ("on stage, in front of everyone") instead of respelling, which can sound odd.
