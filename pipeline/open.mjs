@@ -4,9 +4,9 @@
 // With the HyperFrames Mac app installed: opens the reel's build in the app (timeline, scrubbing, its own chat).
 // Without the app, or with --browser: starts the HyperFrames preview studio in the browser.
 // Without a build: plays out/final.mp4 (or the preview) instead.
-// The project shows under the reel's name through projects/<slug>/hyperframes/<slug> (made by build.mjs).
-// Edits made in HyperFrames change the built page only; the next build.mjs run replaces them, so carry any change
-// you want to keep back into storyboard.json.
+// The build's real folder is projects/<slug>/hyperframes/<slug> (build.mjs; `build` links to it), so HyperFrames
+// shows the reel's name. The Mac app imports a COPY into ~/.hyperframes-studio/<name>: edits made in the app live
+// there (recents.json → importedFrom points back here), never in our build. Carry changes into storyboard.json.
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs, projectDir, run } from "./lib/util.mjs";
@@ -17,7 +17,7 @@ const slug = args._[0];
 if (!slug) throw new Error("usage: node pipeline/open.mjs <slug> [--browser] [--stop]");
 const dir = projectDir(slug);
 const build = path.join(dir, "build");
-const link = path.join(dir, "hyperframes", slug);
+const link = path.join(dir, "hyperframes", slug);   // the real build folder (older builds: a link to ../build)
 
 if (!fs.existsSync(path.join(build, "index.html"))) {
   const video = ["final.mp4", "preview.mp4"].map((f) => path.join(dir, "out", f)).find((f) => fs.existsSync(f));
@@ -26,9 +26,8 @@ if (!fs.existsSync(path.join(build, "index.html"))) {
   run("open", [video]);
   process.exit(0);
 }
-if (!fs.existsSync(link)) {
-  fs.mkdirSync(path.dirname(link), { recursive: true });
-  fs.symlinkSync("../build", link);
+if (!fs.existsSync(link) || fs.lstatSync(link).isSymbolicLink()) {
+  throw new Error(`${slug}: built before the named-folder layout — re-run: node pipeline/build.mjs ${slug}`);
 }
 
 if (args.stop) {
@@ -44,4 +43,4 @@ if (app && !args.browser) {
   run("npx", ["--yes", HF, "preview", "--background", link]);
   console.log(`${slug} is in the HyperFrames studio in your browser; stop it with: node pipeline/open.mjs ${slug} --stop`);
 }
-console.log("Changes made there are overwritten by the next build.mjs; keep the ones you want in storyboard.json.");
+console.log("Edits made in HyperFrames stay in its own copy; tell Claude which ones to keep so they go into storyboard.json.");

@@ -17,8 +17,18 @@ const words = readJson(path.join(dir, "transcript", "words_cut.json"));
 const { cutDuration } = readJson(path.join(dir, "cuts.json"));
 const { components } = await import(path.join(PACKS, packName, "components.mjs"));
 
+// The built page lives in projects/<slug>/hyperframes/<slug>, and `build` is a link to it. The HyperFrames Mac app
+// imports a project as a copy named after its real folder, so a real folder called `build` showed up as "build 16".
+// Everything else keeps using projects/<slug>/build through the link.
 const out = path.join(dir, "build");
-fs.rmSync(out, { recursive: true, force: true });
+const real = path.join(dir, "hyperframes", slug);
+fs.rmSync(real, { recursive: true, force: true });
+if (fs.existsSync(out) && !fs.lstatSync(out).isSymbolicLink()) fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(real, { recursive: true });
+if (!fs.existsSync(out)) {
+  fs.rmSync(out, { force: true });   // a dangling link
+  fs.symlinkSync(path.join("hyperframes", slug), out);
+}
 fs.mkdirSync(path.join(out, "assets", "logos"), { recursive: true });
 fs.mkdirSync(path.join(out, "assets", "fonts"), { recursive: true });
 fs.copyFileSync(path.join(dir, "media", "cut.mp4"), path.join(out, "assets", "cut.mp4"));
@@ -234,17 +244,6 @@ writeJson(path.join(out, "package.json"), {
   type: "module",
   scripts: { check: "npx --yes hyperframes@0.8.124 check", render: "npx --yes hyperframes@0.8.124 render", dev: "npx --yes hyperframes@0.8.124 preview" },
 });
-
-// HyperFrames names a project after its folder, and every build folder is called `build`. A link named after the
-// reel (projects/<slug>/hyperframes/<slug> → ../build) makes the HyperFrames app and preview show the reel's name.
-// Optional: nothing in the pipeline reads it. Open it with `node pipeline/open.mjs <slug>`.
-const hfLink = path.join(projectDir(slug), "hyperframes", slug);
-try {
-  fs.mkdirSync(path.dirname(hfLink), { recursive: true });
-  if (!fs.existsSync(hfLink)) fs.symlinkSync("../build", hfLink);
-} catch (e) {
-  warnings.push(`hyperframes link not made: ${e.message}`);
-}
 
 markStage(slug, "build", { warnings });
 console.log(`built ${path.join(out, "index.html")} · ${D}s · ${chunks.length} caption chunks · ${sb.chapters.length} chapters`);
