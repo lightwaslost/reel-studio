@@ -1,0 +1,162 @@
+[
+ {
+  "key": "pop",
+  "file": "collage-camera-pop.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "label tacked onto the page (short sticker contact) (mgaudio)",
+  "variants": [
+   "collage-camera-pop-2.wav",
+   "collage-camera-pop-3.wav"
+  ]
+ },
+ {
+  "key": "slap",
+  "file": "collage-camera-slap.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "cut-out slapped onto the page (mgaudio)",
+  "variants": [
+   "collage-camera-slap-2.wav",
+   "collage-camera-slap-3.wav"
+  ]
+ },
+ {
+  "key": "flip",
+  "file": "collage-camera-flip.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "card flip (page turn) (mgaudio)",
+  "variants": [
+   "collage-camera-flip-2.wav",
+   "collage-camera-flip-3.wav"
+  ]
+ },
+ {
+  "key": "rustle",
+  "file": "collage-camera-rustle.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "paper rustle (mgaudio)",
+  "variants": [
+   "collage-camera-rustle-2.wav",
+   "collage-camera-rustle-3.wav"
+  ]
+ },
+ {
+  "key": "slide",
+  "file": "collage-camera-slide.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "sheet sliding over paper (mgaudio)",
+  "variants": [
+   "collage-camera-slide-2.wav"
+  ]
+ },
+ {
+  "key": "tape",
+  "file": "collage-camera-tape.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "tape strip pulled and pressed (mgaudio)",
+  "variants": [
+   "collage-camera-tape-2.wav"
+  ]
+ },
+ {
+  "key": "snip",
+  "file": "collage-camera-snip.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "scissor snip (mgaudio)",
+  "variants": [
+   "collage-camera-snip-2.wav"
+  ]
+ },
+ {
+  "key": "peel",
+  "file": "collage-camera-peel.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "sticker peeled off (mgaudio)",
+  "variants": [
+   "collage-camera-peel-2.wav"
+  ]
+ },
+ {
+  "key": "punch",
+  "file": "collage-camera-punch.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "fist punch impact (mgaudio)"
+ },
+ {
+  "key": "click",
+  "file": "collage-camera-click.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "button press click (mgaudio)"
+ },
+ {
+  "key": "swish",
+  "file": "collage-camera-swish.wav",
+  "sync": 0.121,
+  "gainOffsetDb": 0,
+  "description": "hand swish in (mgaudio)",
+  "variants": [
+   "collage-camera-swish-2.wav"
+  ]
+ },
+ {
+  "key": "sparkle",
+  "file": "collage-camera-sparkle.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "yellow sparks (mgaudio)"
+ },
+ {
+  "key": "tap",
+  "file": "collage-camera-tap.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "finger tap (mgaudio)"
+ },
+ {
+  "key": "stamp",
+  "file": "collage-camera-stamp.wav",
+  "sync": 0.0,
+  "gainOffsetDb": 0,
+  "description": "rubber stamp (mgaudio)"
+ },
+ {
+  "key": "whoosh",
+  "file": "collage-camera-whoosh.wav",
+  "sync": 0.3,
+  "gainOffsetDb": 0,
+  "description": "camera pan across the table (mgaudio)",
+  "variants": [
+   "collage-camera-whoosh-2.wav",
+   "collage-camera-whoosh-3.wav"
+  ]
+ },
+ {
+  "key": "whip",
+  "file": "collage-camera-whip.wav",
+  "sync": 0.162,
+  "gainOffsetDb": 0,
+  "description": "camera whip pan (mgaudio)",
+  "variants": [
+   "collage-camera-whip-2.wav"
+  ]
+ },
+ {
+  "key": "dive",
+  "file": "collage-camera-dive.wav",
+  "sync": 0.55,
+  "gainOffsetDb": 0,
+  "description": "camera pull-back / dive (deep) (mgaudio)",
+  "variants": [
+   "collage-camera-dive-2.wav"
+  ]
+ }
+]

@@ -1,0 +1,475 @@
+{
+  "name": "collage-camera",
+  "label": "Collage Camera",
+  "reference": "grid-collage (Rafizal Fasha-style collage stop-motion) filmed by a moving camera: refs x03 zoom-into-a-phone, p17 pull back to a wall of clips, p25 2.5D push-in desk collage (docs/research/2026-10-18-dynamic-styles.md, direction 1)",
+  "summary": "The grid-collage evidence look, filmed: every beat lies on one big table the size of many screens, and a stop-motion camera (12 fps) pans, whips, pulls back over the pile and dives into photos and clips between beats instead of flipping cards; real footage fills the frame for its key second, the face appears as a close-up, a print on screen or a photo lying on the table, and big sheets (black grid, kraft, newsprint, yellow) change the ground from beat to beat.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#F5F5F2",
+    "paper": "#FAFAF7",
+    "ink": "#141414",
+    "red": "#F2B705",
+    "accent": "#F2B705",
+    "text": "#141414",
+    "surface": "#EDEDEA"
+  },
+  "fonts": {
+    "display": {
+      "family": "Anton",
+      "style": "normal",
+      "files": {
+        "400": "fonts/Anton-400.woff2"
+      }
+    },
+    "alt": {
+      "family": "Bebas Neue",
+      "style": "normal",
+      "files": {
+        "400": "fonts/BebasNeue-400.woff2"
+      }
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "style": "normal",
+      "files": {
+        "500": "fonts/IBMPlexMono-500.woff2",
+        "600": "fonts/IBMPlexMono-600.woff2"
+      }
+    },
+    "serif": {
+      "family": "Playfair Display",
+      "style": "normal",
+      "files": {
+        "900": "fonts/PlayfairDisplay-900.woff2"
+      }
+    },
+    "hand": {
+      "family": "Caveat",
+      "style": "normal",
+      "files": {
+        "700": "fonts/Caveat-700.woff2"
+      }
+    }
+  },
+  "layout": {
+    "faceObjectPosition": "50% 42%",
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920
+    },
+    "layouts": {
+      "split": {
+        "face": {
+          "x": 100,
+          "y": 1016,
+          "w": 800,
+          "h": 444,
+          "rot": -1
+        },
+        "zone": {
+          "x": 60,
+          "y": 220,
+          "w": 880,
+          "h": 590
+        },
+        "stage": 1,
+        "capTop": 830,
+        "capLines": 2,
+        "faceScale": 1.35,
+        "faceOrigin": "50% 40%",
+        "stageClip": 1000
+      },
+      "face": {
+        "face": {
+          "x": 100,
+          "y": 228,
+          "w": 800,
+          "h": 1060,
+          "rot": 0.8
+        },
+        "stage": 0,
+        "capTop": 1312,
+        "capLines": 2,
+        "punch": 1.12
+      },
+      "full": {
+        "face": {
+          "x": 100,
+          "y": 1016,
+          "w": 800,
+          "h": 444,
+          "rot": -1,
+          "hide": true
+        },
+        "zone": {
+          "x": 60,
+          "y": 220,
+          "w": 880,
+          "h": 1070
+        },
+        "stage": 1,
+        "capTop": 1312,
+        "capLines": 2,
+        "faceScale": 1.35,
+        "faceOrigin": "50% 40%"
+      },
+      "close": {
+        "face": {
+          "x": 60,
+          "y": 220,
+          "w": 880,
+          "h": 1070,
+          "rot": 0
+        },
+        "stage": 0,
+        "capTop": 1312,
+        "capLines": 2,
+        "faceScaleMin": 1.3,
+        "faceOrigin": "50% 32%",
+        "facePosition": "50% 30%",
+        "punch": 1.16
+      },
+      "desk": {
+        "face": {
+          "x": 320,
+          "y": 946,
+          "w": 600,
+          "h": 333,
+          "rot": 2.5,
+          "world": true
+        },
+        "zone": {
+          "x": 60,
+          "y": 220,
+          "w": 880,
+          "h": 700
+        },
+        "stage": 1,
+        "capTop": 1312,
+        "capLines": 2,
+        "faceScale": 1.2,
+        "faceOrigin": "50% 40%",
+        "stageClip": 932
+      },
+      "phone": {
+        "face": {
+          "x": 290,
+          "y": 300,
+          "w": 500,
+          "h": 900,
+          "rot": -4
+        },
+        "stage": 0,
+        "capTop": 1312,
+        "capLines": 2,
+        "faceScale": 1,
+        "faceOrigin": "50% 30%",
+        "frame": "phone",
+        "punch": 1.15
+      },
+      "corner": {
+        "face": {
+          "x": 520,
+          "y": 1050,
+          "w": 400,
+          "h": 222,
+          "rot": 3
+        },
+        "zone": {
+          "x": 60,
+          "y": 220,
+          "w": 880,
+          "h": 800
+        },
+        "stage": 1,
+        "stageClip": 1035,
+        "capTop": 1312,
+        "capLines": 2,
+        "faceScale": 1.25,
+        "faceOrigin": "50% 40%"
+      }
+    },
+    "caption": {
+      "left": 70,
+      "right": 150,
+      "lineH": 80,
+      "note": "styles.css .cap: 50 px Bebas, line-height 1.6 → 80 px a line; capLines lines from capTop"
+    },
+    "safe": {
+      "x": 60,
+      "y": 220,
+      "w": 880,
+      "h": 1260,
+      "note": "platform UI (Reels / TikTok / Shorts) covers the rest; captions, zones and the face print stay inside"
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      3,
+      6
+    ],
+    "captionMaxWords": 5,
+    "captionMaxSeconds": 2.4,
+    "minChapterSeconds": 2.5,
+    "maxRowsPerChapter": 4,
+    "hookFullFaceMax": 2.5
+  },
+  "jumpCuts": "Hard layout cuts on the 12 fps grid; a graph-paper sheet sweeps over switches into or out of a full-page beat; big beats hard-cut the page to a black grid (chapter bg: \"black\").",
+  "motion": {
+    "layout": {
+      "duration": 0,
+      "ease": "none"
+    }
+  },
+  "sound": {
+    "notes": "Dusty lo-fi boom-bap bed (mgaudio lofi, piano, vinyl) under the voice, dipping under hits. Paper + hand foley by material (several takes each, round-robined), all in one room (pipeline/mix.py): contacts dry, air and big hits bloom. Levels by material relative to the voice: measured against the surrounding speech: labels/taps ~12 dB under, flips ~10, slaps ~6, a punch about level with it. Camera moves get air: a whoosh on every pan, a short whip on whips, a long deep whoosh on pull-backs and dives (tools/cam-sfx.mjs writes them into the storyboard from the camera plan).",
+    "music": {
+      "intent": "dusty lo-fi boom-bap with piano and vinyl crackle, no vocals",
+      "gainDb": -20,
+      "generate": {
+        "recipe": "lofi",
+        "flavor": "boombap",
+        "keys": "piano",
+        "vinyl": true,
+        "energy": {
+          "full": 0.8,
+          "split": 0.5,
+          "face": 0.4
+        },
+        "default": 0.4
+      }
+    },
+    "auto": {
+      "minGap": 0.3,
+      "chapter": {
+        "key": "rustle",
+        "when": "change",
+        "gainDb": -14
+      },
+      "logos": {
+        "key": "slap"
+      },
+      "map": {
+        "key": "flip"
+      },
+      "image": {
+        "key": "flip"
+      },
+      "stat": {
+        "key": "slap"
+      },
+      "checklist": {
+        "key": "tap"
+      },
+      "chain": {
+        "key": "slap"
+      },
+      "title": {
+        "key": "slap"
+      },
+      "clipping": {
+        "key": "rustle"
+      },
+      "stamp": {
+        "key": "stamp"
+      },
+      "boxes": {
+        "key": "slap"
+      },
+      "comment": {
+        "key": "slap"
+      },
+      "object": {
+        "key": "flip"
+      },
+      "verbs": {
+        "press": {
+          "key": "click"
+        },
+        "punch": {
+          "key": "punch"
+        },
+        "drop": {
+          "key": "slap"
+        },
+        "pinch": {
+          "key": "slide"
+        },
+        "point": {
+          "key": "tap"
+        },
+        "tap": {
+          "key": "tap"
+        },
+        "flick": {
+          "key": "swish"
+        }
+      }
+    },
+    "materials": {
+      "pop": {
+        "gainDb": -11,
+        "send": 0.12
+      },
+      "tap": {
+        "gainDb": -5,
+        "send": 0.12
+      },
+      "click": {
+        "gainDb": -1,
+        "send": 0.1
+      },
+      "slap": {
+        "gainDb": -5,
+        "send": 0.2
+      },
+      "stamp": {
+        "gainDb": -5,
+        "send": 0.22
+      },
+      "punch": {
+        "gainDb": -9,
+        "send": 0.28
+      },
+      "flip": {
+        "gainDb": -6,
+        "send": 0.25
+      },
+      "rustle": {
+        "gainDb": -10,
+        "send": 0.3
+      },
+      "slide": {
+        "gainDb": -9,
+        "send": 0.3
+      },
+      "tape": {
+        "gainDb": -6,
+        "send": 0.18
+      },
+      "snip": {
+        "gainDb": -5,
+        "send": 0.15
+      },
+      "peel": {
+        "gainDb": -8,
+        "send": 0.15
+      },
+      "swish": {
+        "gainDb": -12,
+        "send": 0.45
+      },
+      "sparkle": {
+        "gainDb": -30,
+        "send": 0.5
+      },
+      "whoosh": {
+        "gainDb": -9,
+        "send": 0.4
+      },
+      "whip": {
+        "gainDb": -8,
+        "send": 0.35
+      },
+      "dive": {
+        "gainDb": -8,
+        "send": 0.45
+      }
+    },
+    "thin": {
+      "window": 0.04,
+      "runGap": 1.2,
+      "every": 2,
+      "midDb": -3
+    }
+  },
+  "components": [
+    "object",
+    "logos",
+    "map",
+    "image",
+    "stat",
+    "checklist",
+    "chain",
+    "title",
+    "clipping",
+    "stamp",
+    "boxes",
+    "comment",
+    "board",
+    "chat",
+    "cctv",
+    "pricetag",
+    "timeline",
+    "clip",
+    "prints",
+    "poweroff",
+    "browser",
+    "reporter"
+  ],
+  "gallery": {
+    "tagline": "Grid-collage on one big table, filmed: the camera pans, whips, pulls back over the pile and dives into photos and clips; footage goes full-frame, the face shows up in four framings.",
+    "teaserAt": 20,
+    "bestFor": [
+      "tech and hacking news with real footage",
+      "investigations and \"how X happened\" stories",
+      "explainers that need a lot of beats without feeling repetitive"
+    ],
+    "tags": [
+      "collage",
+      "stop-motion",
+      "graph paper",
+      "moving camera",
+      "zoom-through",
+      "12 fps"
+    ],
+    "references": [
+      {
+        "creator": "Rafizal Fasha (@_rfzl)",
+        "platform": "pinterest",
+        "url": "https://in.pinterest.com/pin/701506079484616383/",
+        "title": ".ANIMATION//MOTION STUDY 04"
+      },
+      {
+        "creator": "Rafizal Fasha (@_rfzl)",
+        "platform": "pinterest",
+        "url": "https://in.pinterest.com/pin/701506079484616353/",
+        "title": ".ANIMATION//MOTION STUDY 03"
+      },
+      {
+        "creator": "Rafizal Fasha (@_rfzl)",
+        "platform": "pinterest",
+        "url": "https://in.pinterest.com/pin/701506079485041854/",
+        "title": ".ANIMATION//MOTION STUDY 09"
+      },
+      {
+        "creator": "Rafizal Fasha (@_rfzl)",
+        "platform": "pinterest",
+        "url": "https://in.pinterest.com/pin/701506079484616412/",
+        "title": ".ANIMATION//MOTION STUDY 05"
+      }
+    ]
+  },
+  "engine": true,
+  "layoutDefaults": {
+    "inChapter": "split",
+    "between": "face"
+  },
+  "library": {
+    "texture": [
+      "paper grain overlay",
+      "crumpled paper texture",
+      "dust scratches overlay texture"
+    ],
+    "background": [
+      "pick-kraft",
+      "pick-news"
+    ]
+  }
+}
