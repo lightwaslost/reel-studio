@@ -108,6 +108,14 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
 - **Pack names describe the style, never the creator** who inspired it, because packs get applied to other people's
   footage. The gallery never hosts reference videos.
 
+## Playing with a reel in HyperFrames (optional)
+Our engine renders with HyperFrames, so every build is a HyperFrames project. `node pipeline/open.mjs <slug>` opens
+it in the HyperFrames Mac app if installed (timeline, scrubbing), else in the browser preview, else plays the
+render. It shows under the reel's name through `projects/<slug>/hyperframes/<slug>` (build.mjs makes that link;
+HyperFrames names projects after their folder, and every build folder is `build`). Edits made there change the built
+page only and the next `build.mjs` replaces them: ask the creator what they changed and carry it into
+`storyboard.json`. Without HyperFrames nothing changes; the pipeline never depends on it.
+
 ## Known gotchas (measured; keep adding)
 - **Snapshots don't draw reel-wide layers** (carries, evidence boards): `stills.mjs` and `hyperframes snapshot` skip
   them, so review those beats on frames from the 540p preview render.

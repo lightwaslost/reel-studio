@@ -235,6 +235,17 @@ writeJson(path.join(out, "package.json"), {
   scripts: { check: "npx --yes hyperframes@0.8.124 check", render: "npx --yes hyperframes@0.8.124 render", dev: "npx --yes hyperframes@0.8.124 preview" },
 });
 
+// HyperFrames names a project after its folder, and every build folder is called `build`. A link named after the
+// reel (projects/<slug>/hyperframes/<slug> → ../build) makes the HyperFrames app and preview show the reel's name.
+// Optional: nothing in the pipeline reads it. Open it with `node pipeline/open.mjs <slug>`.
+const hfLink = path.join(projectDir(slug), "hyperframes", slug);
+try {
+  fs.mkdirSync(path.dirname(hfLink), { recursive: true });
+  if (!fs.existsSync(hfLink)) fs.symlinkSync("../build", hfLink);
+} catch (e) {
+  warnings.push(`hyperframes link not made: ${e.message}`);
+}
+
 markStage(slug, "build", { warnings });
 console.log(`built ${path.join(out, "index.html")} · ${D}s · ${chunks.length} caption chunks · ${sb.chapters.length} chapters`);
 for (const w of warnings) console.warn(`⚠ ${w}`);

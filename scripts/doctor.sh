@@ -48,6 +48,11 @@ if have npx; then
     opt hyperframes "browser not cached yet — run: npx --yes $HF_VERSION browser ensure"
   fi
 else miss npx "not installed — ships with node"; fi
+if [ -d /Applications/HyperFrames.app ] || [ -d "$HOME/Applications/HyperFrames.app" ]; then
+  ok "hyperframes app" "installed · node pipeline/open.mjs <slug> opens a reel on its timeline"
+else
+  opt "hyperframes app" "optional — without it, open.mjs uses the browser preview"
+fi
 
 # ─────────────────────── transcription (pick one) ───────────────────────
 section "Transcription — one of these two is required"
