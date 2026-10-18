@@ -391,5 +391,39 @@
     },
   });
 
+  // clip: {src (sprite sheet: frames left→right, top→bottom), frames, cols, fw, fh, at, label?, tag?, rot?, w?, enter?,
+  // loop?, zoom?{from, to, u?, v?}} — real footage as a stop-motion print: one frame per drawing (the pack's 12 fps),
+  // white border, two tape strips, an optional blinking tag ("LIVE"); holds its last frame when it runs out (or loops).
+  MG.scene('gcClip', {
+    async preload() { await P.base(); return {}; },
+    async prepare(el, row) { const st = {}; try { if (row.src) st.img = await P.load(row.src); } catch (e) { console.warn('gcClip', e.message); } return st; },
+    draw(c, tw, row, box, _s, est) {
+      clear(c); const t = tw + box.start, id = seedOf(row.id || 'clip'), f = outFlip(t, box); if (!f || !est?.img) return;
+      inZone(c, box, (z) => {
+        const at = row.at ?? box.start + 0.2, e = envIn(t, at, row.enter || 'slap', id); if (!e) return;
+        const ar = row.fw / row.fh, maxH = z.h * 0.9 - (row.label ? 80 : 0);
+        let w = z.w * (row.w ?? 0.9), h = w / ar; if (h > maxH) { h = maxH; w = h * ar; }
+        const n = Math.max(0, K(t) - Math.round(at * 12)), fi = row.loop ? n % row.frames : Math.min(n, row.frames - 1);
+        const sx = (fi % row.cols) * row.fw, sy = Math.floor(fi / row.cols) * row.fh;
+        const zm = row.zoom ? row.zoom.from + (row.zoom.to - row.zoom.from) * Math.min(1, n / row.frames) : 1;
+        const cw = row.fw / zm, ch = row.fh / zm, ox = (row.fw - cw) * (row.zoom?.u ?? 0.5), oy = (row.fh - ch) * (row.zoom?.v ?? 0.5);
+        c.translate(z.x + z.w / 2 + e.dx, z.y + z.h / 2 - (row.label ? 34 : 0) + e.dy); c.rotate((row.rot ?? -1.5) * DEG + e.rot + f.rot); c.scale(f.sx * e.sx * e.s, e.s);
+        const [jx, jy] = P.jit(id, t, 1.2, 12); c.translate(jx, jy);
+        const b = 16, bw = w + 2 * b, bh = h + 2 * b;
+        P.shadow(c, 0.1, 0.3); c.fillStyle = PAPER; c.fillRect(-bw / 2, -bh / 2, bw, bh); P.noShadow(c);
+        c.save(); c.beginPath(); c.rect(-w / 2, -h / 2, w, h); c.clip(); c.drawImage(est.img, sx + ox, sy + oy, cw, ch, -w / 2, -h / 2, w, h); c.restore();
+        tape(c, -bw * 0.3, -bh / 2, 150, -0.22, id + 3, t); tape(c, bw * 0.3, -bh / 2, 150, 0.18, id + 4, t);
+        if (row.tag) {
+          c.save(); c.font = MONO(30, 600); const s = row.tag.toUpperCase(), tw2 = c.measureText(s).width;
+          c.fillStyle = 'rgba(0,0,0,.66)'; rrect(c, -w / 2 + 18, -h / 2 + 18, tw2 + 70, 50, 8); c.fill();
+          if (K(t) % 12 < 8) { c.fillStyle = '#E5322D'; c.beginPath(); c.arc(-w / 2 + 44, -h / 2 + 43, 10, 0, 2 * PI); c.fill(); }
+          c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.fillText(s, -w / 2 + 62, -h / 2 + 45); c.restore();
+        }
+        if (row.label && n >= 2) { c.save(); c.translate(0, bh / 2 + 44); c.rotate(-2 * DEG); c.font = '400 52px "Bebas Neue"'; c.letterSpacing = '3px'; const s = row.label.toUpperCase(), tw2 = c.measureText(s).width;
+          P.tornStrip(c, tw2 + 50, 72, id + 6, 6); c.fillStyle = INK; c.fill(); c.fillStyle = PAPER; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, 0, 3); c.restore(); }
+      });
+    },
+  });
+
   window.GCS = { drawChat, chatLayout, drawCctv, cctvLayout, drawTag, drawTimeline, stampMark, pushpin, string, tape };
 })();

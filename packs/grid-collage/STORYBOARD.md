@@ -125,3 +125,15 @@ big on `full` (use a `full` chapter for the reveal). build.mjs warns "at=… out
 | `cctv` | the photo on a CCTV monitor: REC dot, running timestamp, scanlines, noise, zoom box steps in | `file`, `stamp?` "OCT 05 13:20:47", `cam?`, `at`, `zoom?{u, v, r, at}`, `label?` |
 | `pricetag` | the photo with a paper price tag slapped on (starburst) | `file?`, `value`, `sub?`, `at`, `photoAt?`, `size?` |
 | `timeline` | dated label strips slapped on a line, a marker hops along, an optional stamp | `items[{date, text?, at}]`, `stamp?{index, text, at}` |
+
+### `clip` — real footage as a stop-motion print (added 2026-10-18, ios-jailbreak)
+News footage (a demo video, a stage clip) plays inside a white-bordered print with tape, one frame per drawing at
+12 fps, so it moves like the rest of the pack. Make the sprite sheet first:
+`packs/grid-collage/tools/clip-sheet.sh <video> <start> <dur> <frame width> media/clips/<name>.jpg` → paste the
+printed fields into the row. Keep clips 2–4 s and frame width 540–720 (sheets stay under 8192 px wide).
+```json
+{ "type": "clip", "file": "media/clips/reboot.jpg", "frames": 36, "cols": 13, "fw": 600, "fh": 1066,
+  "at": 19.2, "tag": "live · paris", "label": "restarted", "zoom": { "from": 1, "to": 1.12, "u": 0.5, "v": 0.4 } }
+```
+`loop: true` repeats instead of holding the last frame. Record each clip's source and licence in `assets.json`
+(news footage from X: credit the poster, `licence: "news use, unverified"`).

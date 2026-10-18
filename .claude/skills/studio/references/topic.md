@@ -24,7 +24,7 @@ not the avatar.
   chapters, source media downloaded and trimmed, music bed options. Draft `at` values from the take's word
   timings; once the avatar is ingested and rough-cut, re-derive every `at` from `words_cut.json` (match by word).
   Pick the face chapters in Track B first, since `faces.wav` is cut from them.
-Don't wait for the avatar to start Track B; by the time the mp4 comes back, the storyboard should be ready to build.
+Run Track B in a **subagent** (Agent tool, general-purpose) with the locked script, the take's word timings, the media list and the pack, so the main session stays free for the voice, the creator's questions and the HeyGen hand-off (creator's request, 2026-10-18). Don't wait for the avatar to start Track B; by the time the mp4 comes back, the storyboard should be ready to build.
 
 The creator doesn't film: a topic becomes a script, the script becomes their cloned voice, the voice drives their
 HeyGen avatar, and the avatar video goes through the normal edit (G0 direction → storyboard → render → verify).

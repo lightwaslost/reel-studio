@@ -107,6 +107,8 @@ export const components = {
   cctv: (row, ctx) => mg("gcCctv", { ...row, src: row.asset ? ctx.asset(row.asset) : null }),
   // Price tag slapped on a photo: {file?, value, sub?, at, photoAt?}
   pricetag: (row, ctx) => mg("gcPriceTag", { ...row, src: row.asset ? ctx.asset(row.asset) : null }),
+  // Real footage as a stop-motion print: {file (sprite sheet from clip-sheet.sh), frames, cols, fw, fh, at, label?, tag?, zoom?, loop?}
+  clip: (row, ctx) => mg("gcClip", { ...row, src: row.asset ? ctx.asset(row.asset) : null }),
   // Timeline strip: {items[{date, text?, at}], stamp?{index, text, at}}
   timeline: (row) => mg("gcTimeline", row),
   // Evidence board: drawn by compose.mjs as one reel-wide layer (it outlives its chapter), so nothing in the chapter.
