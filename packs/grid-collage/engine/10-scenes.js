@@ -510,14 +510,14 @@
   // ---------------------------------------------------------------- stamp: red rubber-stamp ink
   // k = steps since impact. Lands at 1.25× and settles; ink has speckled voids (seeded) like a real stamp.
   const PI = Math.PI;
-  function stamp(c, text, x, y, rot, k, seed) {
+  function stamp(c, text, x, y, rot, k, seed, ink0 = '#141414') {
     if (k < 0) return;
     const s = k === 0 ? 1.25 : k === 1 ? 0.98 : 1;
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
     c.font = '400 120px "Anton"'; c.letterSpacing = '6px'; const tw = c.measureText(String(text).toUpperCase()).width; c.letterSpacing = '0px';
     const sc = Math.min(1, 860 / (tw + 120)); c.scale(sc, sc);
     const w = tw + 110, h = 190, ink = P.off(w + 20, h + 20), ix = ink.getContext('2d');
-    ix.translate((w + 20) / 2, (h + 20) / 2); ix.strokeStyle = ix.fillStyle = '#141414';
+    ix.translate((w + 20) / 2, (h + 20) / 2); ix.strokeStyle = ix.fillStyle = ink0;
     ix.lineWidth = 12; ix.strokeRect(-w / 2, -h / 2, w, h); ix.lineWidth = 4; ix.strokeRect(-w / 2 + 18, -h / 2 + 18, w - 36, h - 36);
     ix.font = '400 120px "Anton"'; ix.letterSpacing = '6px'; ix.textAlign = 'center'; ix.textBaseline = 'middle'; ix.fillText(String(text).toUpperCase(), 0, 8);
     ix.globalCompositeOperation = 'destination-out';
@@ -529,7 +529,7 @@
     draw(c, t, row, box) {
       clear(c);
       const z = zoneAt(box.start), k = P.ks(t, (row.at ?? box.start + 0.2) - box.start);
-      stamp(c, row.text, z.x + z.w / 2, z.y + z.h * 0.45, -8 * DEG, k, seedOf(sel(row)));
+      stamp(c, row.text, z.x + z.w / 2, z.y + z.h * 0.45, -8 * DEG, k, seedOf(sel(row)), row.ink);   // ink: e.g. '#E5322D' on black pages / dark footage, where black ink vanishes
       if (k >= 0 && k < 2) P.flecks(c, [[z.x + z.w * 0.2, z.y + z.h * 0.55, -1, 0.5], [z.x + z.w * 0.8, z.y + z.h * 0.35, 1, -0.5]], k, seedOf(sel(row)) + 1, 6);
     },
   });

@@ -58,11 +58,13 @@ the finger flicks it away at `outAt`. Every object leaves with a card flip over 
 | `chain` | cards on a string; `breakAt` cuts it, a black stamp lands | `items[{text, sub?, at}]`, `breakAt?`, `breakIndex?`, `breakText?` |
 | `title` | ransom words on a yellow bar | `text`, `at` |
 | `clipping` | newsprint scrap with yellow highlighter on the phrases | `text` (verbatim), `label?`, `marks[{phrase, at}]`, `at` |
-| `stamp` | black rubber stamp | `text`, `at` |
+| `stamp` | black rubber stamp | `text`, `at`, `ink?` (e.g. `"#E5322D"`: black ink vanishes on black pages and dark footage) |
 | `boxes` | two–four pasted cards | `title?`, `items[{label, sub?, at}]`, `vs?` |
 | `comment` | keyword in ransom chips, COMMENT strip | `keyword`, `at` |
 
 Mix them: object beats for things you can hold, blocks for names, numbers, lists and sentences.
+A chapter's rows all play for the whole chapter, layered in order: a `stamp` row after a `clip` or `object` row
+slams onto it ("STILL HACKED" over the restart footage). Use that instead of a sub-second stamp-only chapter.
 
 ## Sound
 Kit (`sfx/`, mgaudio): slap, flip, rustle, pop, punch, click, swish, sparkle, tap, stamp — levelled to −16 LUFS
@@ -83,7 +85,9 @@ A chapter may name the object row of the chapter right before it that should sur
   toilets collect along the top while each new one lands. Consecutive hops fill the next slots.
 - `iris` — a yellow disc opens from the object onto the boundary and drains from the page centre into the next
   beat. Use it when the next beat *is about* this object (the GPU → "Nvidia designs, TSMC makes").
-Only object rows (`type: "object"`) can be carried. The source row holds still at its chapter's end instead of
+Only object rows (`type: "object"`) can be carried. Hop slots are the zone's top corners: skip `hop` when the next beat
+fills them (a wide clip, `boxes`, a title bar). An `iris` between two `split` chapters filled the whole frame yellow
+for several drawings, face print and captions included (ios-jailbreak, 2026-10-18): use iris only into `full`. The source row holds still at its chapter's end instead of
 flipping away. Don't carry every boundary: 2–4 per reel, where the meaning continues.
 
 ## Set pieces (`engine/40-setpieces.js`) — build the story's structure, then hang the beats on it
@@ -108,6 +112,7 @@ big on `full` (use a `full` chapter for the reveal). build.mjs warns "at=… out
 ```
 - World: 1000 wide × `h` (default 1000) tall; `x`, `y` = item centre as fractions, `w` = width fraction. Leave ~40
   units between items so the full-board reveal reads (overlaps are fine only for stamps/tags on their target).
+- Board stamps take `ink` too: a black stamp on a dark photo is unreadable.
 - Item kinds: `photo` (print with a white border, Caveat label in the margin, pushpin), `object` (library cut-out,
   tape, yellow label strip), `chat`, `cctv`, `note` (index card, handwriting), `price` (tag on a string to its
   `target`), `stamp` (rubber stamp on its `target`). `file` paths are copied into the build; `lib` items use the library.
@@ -130,9 +135,12 @@ big on `full` (use a `full` chapter for the reveal). build.mjs warns "at=… out
 News footage (a demo video, a stage clip) plays inside a white-bordered print with tape, one frame per drawing at
 12 fps, so it moves like the rest of the pack. Make the sprite sheet first:
 `packs/grid-collage/tools/clip-sheet.sh <video> <start> <dur> <frame width> media/clips/<name>.jpg` → paste the
-printed fields into the row. Keep clips 2–4 s and frame width 540–720 (sheets stay under 8192 px wide).
+printed fields (incl. `"pad": 2`) into the row. The sheet has a 2 px white border because `assets.mjs` auto-trims dark
+borders off every `file` image, which shifted the frame grid on dark footage. Pre-crop footage to the part that
+matters with ffmpeg first (a laptop's message rows, the phone in a hand); jargon on screen (terminals, file paths)
+stays tiny or cropped out for non-technical audiences. Keep clips 2–4 s and frame width 540–720 (sheets stay under 8192 px wide).
 ```json
-{ "type": "clip", "file": "media/clips/reboot.jpg", "frames": 36, "cols": 13, "fw": 600, "fh": 1066,
+{ "type": "clip", "file": "media/clips/reboot.jpg", "frames": 36, "cols": 13, "fw": 600, "fh": 1066, "pad": 2,
   "at": 19.2, "tag": "live · paris", "label": "restarted", "zoom": { "from": 1, "to": 1.12, "u": 0.5, "v": 0.4 } }
 ```
 `loop: true` repeats instead of holding the last frame. Record each clip's source and licence in `assets.json`

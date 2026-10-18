@@ -106,6 +106,16 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
 - **A truncated `cut.mp4`** (render ends early): rebuild it from `cut.filtergraph`. Don't re-run the rough cut, which
   would shift every time.
 - **Asset swaps need `assets.mjs` again**: rows are cached in `assets.json`.
+- **`assets.mjs` trims dark borders off every `file` image** (cropdetect) and saves a JPG: a sprite sheet lost its
+  frame grid, and a transparent PNG passed as `file` lost its alpha (black box). Clip sheets now carry a white border
+  (`pad`); for cut-outs use `lib.object`, never `file`.
+- **The library never hands the same asset to two rows**: a second `lib.object: "iphone pro max"` fell through to an
+  "Air Max" sneaker. Give the repeat a distinct query and look at the still. Pinterest cut-outs can carry a baked-in
+  checkerboard or a stock-site watermark: check the picked file before building.
+- **`assets.json` marks every `file` row "creator-supplied"** and doesn't log board photos: patch the real source and
+  licence afterwards (ios-jailbreak keeps a re-runnable `research/provenance.mjs`).
+- **`verify.mjs` needs `out/final.mp4`**; on the 540p preview its frame analysis fails. Check rhythm before the final
+  with `beatsOf` from `pipeline/verify.mjs` (ios-jailbreak: 18 beats, CV 0.64).
 - **Library parts can be the wrong object** (the head-noun trap; `pick-` tags): see `references/asset-library.md`.
 - **Review approvals**: one G2 Approve didn't save on the real page although the mock passed (unresolved). If an
   approval doesn't arrive, read `gates/<g>` with ArtifactData before assuming no answer.

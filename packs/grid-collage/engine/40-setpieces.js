@@ -58,18 +58,22 @@
     c.save(); c.translate(jx, jy); c.lineCap = 'round'; c.strokeStyle = STRING; c.lineWidth = 4; c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 4; c.shadowOffsetY = 3;
     c.beginPath(); c.moveTo(a[0], a[1]); for (let i = 1; i <= 24 * u; i++) { const p = pt(i / 24); c.lineTo(p[0], p[1]); } c.stroke(); c.restore();
   }
-  // rubber stamp: double border, condensed caps, ink drop-outs; slams in over 3 drawings
-  function stampMark(c, text, x, y, rot, k, seed, size = 92) {
+  // Rubber stamp (double border, condensed caps, ink drop-outs; slams in over 3 drawings). The worn-ink holes are cut in an offscreen ink layer: cutting them on `c` (destination-out) punched
+  // white holes through whatever was under the stamp (the board photo), which read as noise. `ink` for dark targets.
+  function stampMark(c, text, x, y, rot, k, seed, size = 92, ink = INK) {
     if (k < 0) return;
     const s = [1.6, 1.18, 0.95, 1][Math.min(k, 3)];
-    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
-    c.font = `400 ${size}px "Anton"`; c.letterSpacing = '4px'; const tw = c.measureText(text.toUpperCase()).width, w = tw + 70, h = size * 1.35;
-    c.globalAlpha = k < 1 ? 0.75 : 0.92; c.strokeStyle = INK; c.lineWidth = 9; rrect(c, -w / 2, -h / 2, w, h, 10); c.stroke();
-    c.lineWidth = 3; rrect(c, -w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 6); c.stroke();
-    c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text.toUpperCase(), 0, 4);
-    c.globalCompositeOperation = 'destination-out'; c.globalAlpha = 1;   // worn ink
-    for (let i = 0; i < 70; i++) { c.beginPath(); c.arc((hash(seed, i) - 0.5) * w, (hash(seed + 1, i) - 0.5) * h, 1 + hash(seed + 2, i) * 4, 0, 2 * PI); c.fill(); }
-    c.restore();
+    scratch.font = `400 ${size}px "Anton"`; scratch.letterSpacing = '4px';
+    const tw = scratch.measureText(text.toUpperCase()).width, w = tw + 70, h = size * 1.35;
+    const L = P.off(Math.ceil(w + 20), Math.ceil(h + 20)), ix = L.getContext('2d');
+    ix.translate((w + 20) / 2, (h + 20) / 2); ix.strokeStyle = ix.fillStyle = ink;
+    ix.lineWidth = 9; rrect(ix, -w / 2, -h / 2, w, h, 10); ix.stroke();
+    ix.lineWidth = 3; rrect(ix, -w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 6); ix.stroke();
+    ix.font = `400 ${size}px "Anton"`; ix.letterSpacing = '4px'; ix.textAlign = 'center'; ix.textBaseline = 'middle'; ix.fillText(text.toUpperCase(), 0, 4);
+    ix.globalCompositeOperation = 'destination-out';   // worn ink
+    for (let i = 0; i < 70; i++) { ix.beginPath(); ix.arc((hash(seed, i) - 0.5) * w, (hash(seed + 1, i) - 0.5) * h, 1 + hash(seed + 2, i) * 4, 0, 2 * PI); ix.fill(); }
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.globalAlpha = k < 1 ? 0.75 : 0.92;
+    c.drawImage(L, -(w + 20) / 2, -(h + 20) / 2); c.restore();
   }
   // a chat window: header, user bubbles typing on their words (3 characters per drawing), an assistant "…" bubble
   function chatLayout(item, w) {
@@ -218,7 +222,7 @@
   function drawItem(c, st, all, t, pinT) {
     const it = st.it, at = it.at ?? 0, k = ks(t, at), id = seedOf(it.id), side = hash(id, 3) < 0.5 ? -1 : 1;
     const kind = it.enter || (it.kind === 'price' || it.kind === 'stamp' ? 'slap' : ENTERS[(st.index ?? 0) % ENTERS.length]);
-    if (it.kind === 'stamp') { const [x, y] = posOf(st, all); stampMark(c, it.text || 'STAMP', x, y, (it.rot ?? -10) * DEG, k, id, it.size ?? 76); return; }
+    if (it.kind === 'stamp') { const [x, y] = posOf(st, all); stampMark(c, it.text || 'STAMP', x, y, (it.rot ?? -10) * DEG, k, id, it.size ?? 76, it.ink); return; }
     if (it.kind === 'price') {
       if (k < -1) return; const [x, y] = posOf(st, all), tg = all.find((s) => s.it.id === it.target);
       if (tg && k >= 0) { const [tx, ty] = posOf(tg, all); string(c, [x - st.box.w * 0.34, y], [tx + tg.box.w * 0.18, ty - tg.box.h / 2 + 18], k, id + 4, 3); }
@@ -391,7 +395,7 @@
     },
   });
 
-  // clip: {src (sprite sheet: frames left→right, top→bottom), frames, cols, fw, fh, at, label?, tag?, rot?, w?, enter?,
+  // clip: {src (sprite sheet: frames left→right, top→bottom, offset by pad px), frames, cols, fw, fh, pad?, at, label?, tag?, rot?, w?, enter?,
   // loop?, zoom?{from, to, u?, v?}} — real footage as a stop-motion print: one frame per drawing (the pack's 12 fps),
   // white border, two tape strips, an optional blinking tag ("LIVE"); holds its last frame when it runs out (or loops).
   MG.scene('gcClip', {
@@ -404,7 +408,7 @@
         const ar = row.fw / row.fh, maxH = z.h * 0.9 - (row.label ? 80 : 0);
         let w = z.w * (row.w ?? 0.9), h = w / ar; if (h > maxH) { h = maxH; w = h * ar; }
         const n = Math.max(0, K(t) - Math.round(at * 12)), fi = row.loop ? n % row.frames : Math.min(n, row.frames - 1);
-        const sx = (fi % row.cols) * row.fw, sy = Math.floor(fi / row.cols) * row.fh;
+        const pd = row.pad ?? 0, sx = pd + (fi % row.cols) * row.fw, sy = pd + Math.floor(fi / row.cols) * row.fh;
         const zm = row.zoom ? row.zoom.from + (row.zoom.to - row.zoom.from) * Math.min(1, n / row.frames) : 1;
         const cw = row.fw / zm, ch = row.fh / zm, ox = (row.fw - cw) * (row.zoom?.u ?? 0.5), oy = (row.fh - ch) * (row.zoom?.v ?? 0.5);
         c.translate(z.x + z.w / 2 + e.dx, z.y + z.h / 2 - (row.label ? 34 : 0) + e.dy); c.rotate((row.rot ?? -1.5) * DEG + e.rot + f.rot); c.scale(f.sx * e.sx * e.s, e.s);
