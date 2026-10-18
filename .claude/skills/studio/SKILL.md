@@ -134,6 +134,9 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
   on their letters (not word indices: "Open AI" vs "OpenAI", "$23" vs "twenty-three dollars"), then hand-check
   chapter edges against sentence ends. Edges next to a number word drift. Retime `until` on set-piece rows too
   (the evidence board's `until` = the last chapter it carries into), or the board leaves early and the top goes blank.
+- **HeyGen UI exports can also come back landscape 1920×1080 with no bars** (white-hoodie Avatar V, 2026-10-18,
+  full audio uploaded): ingest as landscape, face `objectPosition` "50% 30%". Its audio ran 54 ms behind our take:
+  cross-correlate, trim the video by the offset and pair it with the clean take (`avatar/source-avatar.mov`).
 - **A chapter id equal to a row id breaks carries** (`MG_ERROR gcCarry … 'carries'` in `hyperframes check`). Keep ids unique.
 - **Renders need several GB free**: `render.mjs` refuses below that. Clear `~/.npm/_cacache` or other download caches.
 - **Music follows the story, not the pack**: a pack's default bed (grid-collage = lo-fi boom-bap) felt random under a
