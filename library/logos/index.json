@@ -117,5 +117,11 @@
     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/TSMC%20wordmark.svg",
     "license": "see Wikimedia Commons file page",
     "fetchedAt": "2026-10-04T18:10:53.425Z"
+  },
+  "imessage": {
+    "source": "simple-icons",
+    "license": "CC0-1.0 (brand trademark applies)",
+    "hex": "34DA50",
+    "fetchedAt": "2026-10-18T12:16:35.308Z"
   }
 }
