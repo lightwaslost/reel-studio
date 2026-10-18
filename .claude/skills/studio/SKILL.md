@@ -38,7 +38,7 @@ Shared references, read when a step needs them:
 |---|---|
 | `references/examples.md` | the shape of every project file, and the formats to show the user (beat sheet, report) |
 | `references/scripts-and-voice.md` | writing spoken text for TTS, and the voice rules |
-| `references/craft/hooks.md`, `craft/scripts.md` | hooks (spoken, first frame, on-screen text) and script structure, retention and CTAs |
+| `references/craft/hooks.md`, `craft/scripts.md` | **read both before writing any script.** Lessons from our own reels (scripts §0), hooks, structure, CTAs, and the format for showing scripts (scripts §7) |
 | `references/craft/voice-elevenlabs.md` | ElevenLabs calls, settings and takes |
 | `references/craft/analysis.md` | taking apart why a reel performed (channel and reference study) |
 | `references/craft/presenter-realism.md` | making an AI presenter look less AI |

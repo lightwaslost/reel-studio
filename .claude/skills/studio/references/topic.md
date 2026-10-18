@@ -4,7 +4,8 @@ The steps, in order. The sections below and the craft files hold the details.
 1. **Topics**: rank what is trending now on Twitter (labs, influencers, builders, by likes) (§1). Offer about 5,
    each with a hook angle, and pull asset images from the top tweets.
 2. **Facts**: verify against the primary source (§1). Unsourceable claims don't go on screen.
-3. **Scripts**: write 3 options with different hook levers (`craft/hooks.md`, `craft/scripts.md`), written for TTS
+3. **Scripts**: always read `craft/scripts.md` (§0 lessons from our reels first) and `craft/hooks.md` before writing.
+   Write 3 options with different hook levers, show them in the `craft/scripts.md` §7 format, written for TTS
    (`scripts-and-voice.md`). The creator picks script, hook and style; this replaces G0.
 4. **Voice**: the creator's ElevenLabs clone (preferred, `craft/voice-elevenlabs.md`) or HeyGen TTS (§3). Measure
    duration, words per second and the longest gap.

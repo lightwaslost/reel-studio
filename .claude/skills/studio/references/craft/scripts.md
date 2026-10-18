@@ -5,6 +5,24 @@ Distilled 2026-10-15 from the ugc-content-creator skill (plus script-structure p
 TTS-writing rules (no fragments, punctuation pauses, spelled numbers, takes) live in
 `../scripts-and-voice.md`; hooks in `hooks.md`. This file is structure, retention and CTA.
 
+## 0 · What our own reels taught us (read first; add to it after every reel)
+- **Reference study, @aiadventureryt (2026-10-15)**: the hits had personal stakes, a mechanism told as a
+  detective chain of picturable steps, and the proof object in frame one; 3.3–3.5 words/s, about 140 words,
+  comment-keyword CTA. The misses opened on a topic label or logo. (Method: `analysis.md`; how to pull the
+  reels: `../topic.md` §2.)
+- **openai-spy (approved, 2026-10-16)**, the model news script. Hook = break a prediction + open a gap:
+  "An OpenAI engineer allegedly asked a chatbot how to build a spy bug. OpenAI's own AI caught him." Then a
+  date-anchored chain (September thirtieth → the chatbot account → cameras → second recorder → arrest), a
+  "wait, what?" contrast ("sophisticated" device = a twenty-three dollar board), the honest catch (no weights
+  taken), CTA "Comment SPY and I'll send you the full FBI complaint". Every beat had one picturable object
+  (recorder, chat window, CCTV still, price tag), which is what made the grid-collage set pieces work.
+- **What went wrong there**: fragments in the spoken text ("Wrapped in toilet paper. The data, encrypted.")
+  broke the TTS flow; fold them into clauses and put the punch on screen.
+- **ios-jailbreak (2026-10-18)**: scripts pasted as one paragraph per option were rejected; use §7.
+- Gap: this is one channel and two of our reels. A deeper study of 2–3 reference channels (analysis.md) would
+  make this section real; offer it when the creator has time.
+
+
 ## 1 · What the platforms reward
 Watch time (completion and rewatches) first, then **shares** (strongest signal, target > 2 % of views),
 **saves** (intent), **comments** (depth). Write for these on purpose: a line worth sending to a friend, a fact
@@ -90,16 +108,39 @@ One CTA per reel, in the last 3–5 s, with a value exchange:
   1 brand). More hashtags dilute.
 - Repurposing across platforms: export without watermarks.
 
-## 7 · Script deliverable format
+## 7 · Showing scripts to the creator (required format)
+The creator rejected scripts shown as one paragraph per option (2026-10-18). Show every option like this, in the
+chat and in `projects/<slug>/research/scripts.md`: labelled sections, **one spoken sentence per line**, a blank line
+between sections. Each option gets its lever, word count and length in its title line.
+
 ```
-TITLE · audience · awareness stage · framework · target 45 s / ~145 words
-Beat | t      | SPOKEN (TTS-clean)            | ON-SCREEN punch      | VISUAL / set piece | loop / device
-H    | 0–3    | …                             | …                    | proof object       | opens L1
-S    | 3–10   | …                             | …                    | …                  | stakes
-...
-CTA  | 42–45  | Comment X and I'll send …     | keyword big          | …                  | closes L1
-Sources: one per factual claim.
+### Option 1 · "Up to date"
+Lever: stakes + break a prediction · 130 words · about 40 s
+
+HOOK (0–3 s)
+Say:      "This iPhone is fully up to date, and hackers own it."
+Screen:   the Settings screen "iOS is up to date · 27.0.1"
+Overlay:  UP TO DATE. STILL HACKED.
+Hook B:   "Apple's newest iPhone just got jailbroken on stage."
+
+SETUP (3–8 s)
+"It's an iPhone eighteen Pro on …"
+
+STORY (8–30 s)
+"On October sixteenth, …"
+"Apple logo, normal passcode, …"
+↻ Re-hook: "And that wasn't even the scariest demo."
+"On another iPhone, …"
+
+PAYOFF + CATCH (30–37 s)
+"Calif hasn't released any of it, …"
+
+CTA (37–40 s)
+"Comment JAILBREAK and I'll send you all four demo videos."
 ```
+Then, under all options: the sources (one per fact), which facts were left out as unverified, and the set pieces
+the visuals hang on. The beat table (beat · time · spoken · on-screen punch · set piece · loop) is for the
+storyboard, written after the pick, not for the creator.
 
 ## 8 · Before generating voice
 - [ ] Word count within target; one idea per ~10 s; framework named.
