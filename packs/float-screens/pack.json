@@ -1,0 +1,438 @@
+{
+  "name": "float-screens",
+  "label": "Float Screens",
+  "reference": "talking head + floating cards edits (Pinterest editor portfolios p09/p19/p27, p16 floating chats, x04)",
+  "summary": "The speaker stays big on a dark stage while the phones, X posts and notifications they talk about float around them in 3D: tilting in, stacking back, blowing up full-frame for their key second. Something changes every second, but the face is always the anchor.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "theme": {
+    "bg": "#0d0f12",
+    "bg2": "#2a2f36",
+    "surface": "#16181c",
+    "card": "#ffffff",
+    "ink": "#0f1419",
+    "text": "#ffffff",
+    "textMuted": "rgba(255,255,255,0.62)",
+    "accent": "#c6ff3d",
+    "alert": "#ff3b30",
+    "blue": "#0a84ff",
+    "green": "#30d158"
+  },
+  "fonts": {
+    "ui": {
+      "family": "Inter",
+      "style": "normal",
+      "files": {
+        "500": "fonts/Inter-500.woff2",
+        "700": "fonts/Inter-700.woff2",
+        "800": "fonts/Inter-800.woff2"
+      }
+    },
+    "serif": {
+      "family": "Instrument Serif",
+      "style": "italic",
+      "files": {
+        "400": "fonts/InstrumentSerif-400i.woff2"
+      }
+    },
+    "display": {
+      "family": "Archivo Black",
+      "style": "normal",
+      "files": {
+        "400": "fonts/ArchivoBlack-400.woff2"
+      }
+    }
+  },
+  "layoutDefaults": {
+    "inChapter": "side-r",
+    "between": "face"
+  },
+  "layout": {
+    "faceObjectPosition": "50% 40%",
+    "source": {
+      "w": 1920,
+      "h": 1080,
+      "fx": 960,
+      "fy": 430,
+      "note": "face focal point in the a-roll (px); per reel: storyboard.face.focus [fx, fy]"
+    },
+    "caption": {
+      "left": 70,
+      "right": 150,
+      "lineH": 66,
+      "note": "styles.css .cap: Inter 800 56px, line-height 1.18 → 66 px a line"
+    },
+    "full": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1300,
+      "note": "a screen's full-bleed moment: footage bleeds to the top/side edges (platform UI covers footage, never text); its bottom stops above the caption band"
+    },
+    "layouts": {
+      "face": {
+        "face": {
+          "x": 110,
+          "y": 236,
+          "w": 800,
+          "h": 1010,
+          "rot": 1.2
+        },
+        "crop": {
+          "s": 0.95,
+          "fy": 540
+        },
+        "punchMax": 1.24,
+        "faceBox": [
+          330,
+          390,
+          680,
+          890
+        ],
+        "slots": {
+          "pop": {
+            "x": 120,
+            "y": 930,
+            "w": 780,
+            "h": 300
+          },
+          "side": {
+            "x": 76,
+            "y": 260,
+            "w": 250,
+            "h": 560
+          }
+        },
+        "capTop": 1322,
+        "capLines": 2
+      },
+      "side-r": {
+        "face": {
+          "x": 360,
+          "y": 280,
+          "w": 560,
+          "h": 900,
+          "rot": 1.2
+        },
+        "crop": {
+          "s": 0.84,
+          "fy": 540
+        },
+        "punchMax": 1.2,
+        "zone": {
+          "x": 70,
+          "y": 240,
+          "w": 420,
+          "h": 1050
+        },
+        "slots": {
+          "main": {
+            "x": 74,
+            "y": 250,
+            "w": 406,
+            "h": 1030
+          },
+          "back": {
+            "x": 96,
+            "y": 320,
+            "w": 300,
+            "h": 600
+          },
+          "pop": {
+            "x": 380,
+            "y": 900,
+            "w": 520,
+            "h": 200
+          }
+        },
+        "capTop": 1322,
+        "capLines": 2
+      },
+      "side-l": {
+        "face": {
+          "x": 80,
+          "y": 280,
+          "w": 560,
+          "h": 900,
+          "rot": 1.2
+        },
+        "crop": {
+          "s": 0.84,
+          "fy": 540
+        },
+        "punchMax": 1.2,
+        "zone": {
+          "x": 510,
+          "y": 240,
+          "w": 420,
+          "h": 1050
+        },
+        "slots": {
+          "main": {
+            "x": 520,
+            "y": 250,
+            "w": 406,
+            "h": 1030
+          },
+          "back": {
+            "x": 604,
+            "y": 320,
+            "w": 300,
+            "h": 600
+          },
+          "pop": {
+            "x": 100,
+            "y": 900,
+            "w": 520,
+            "h": 200
+          }
+        },
+        "capTop": 1322,
+        "capLines": 2
+      },
+      "low": {
+        "face": {
+          "x": 110,
+          "y": 860,
+          "w": 800,
+          "h": 400,
+          "rot": 1.2
+        },
+        "crop": {
+          "s": 0.6,
+          "fy": 420
+        },
+        "punchMax": 1.08,
+        "zone": {
+          "x": 70,
+          "y": 236,
+          "w": 860,
+          "h": 610
+        },
+        "slots": {
+          "main": {
+            "x": 80,
+            "y": 244,
+            "w": 840,
+            "h": 590
+          },
+          "back": {
+            "x": 96,
+            "y": 262,
+            "w": 470,
+            "h": 330
+          },
+          "pop": {
+            "x": 110,
+            "y": 680,
+            "w": 800,
+            "h": 170
+          }
+        },
+        "capTop": 1322,
+        "capLines": 2
+      },
+      "mini": {
+        "face": {
+          "x": 636,
+          "y": 946,
+          "w": 284,
+          "h": 314,
+          "rot": 1.2
+        },
+        "crop": {
+          "s": 0.45,
+          "fy": 430
+        },
+        "punchMax": 1.0,
+        "zone": {
+          "x": 70,
+          "y": 236,
+          "w": 860,
+          "h": 1050
+        },
+        "slots": {
+          "main": {
+            "x": 90,
+            "y": 244,
+            "w": 720,
+            "h": 1030
+          },
+          "back": {
+            "x": 80,
+            "y": 300,
+            "w": 280,
+            "h": 560
+          },
+          "pop": {
+            "x": 90,
+            "y": 1110,
+            "w": 520,
+            "h": 160
+          }
+        },
+        "capTop": 1322,
+        "capLines": 2
+      }
+    }
+  },
+  "pacing": {
+    "eventsPer10s": [
+      6,
+      10
+    ],
+    "captionMaxWords": 3,
+    "captionMaxSeconds": 1.6,
+    "minChapterSeconds": 1.5,
+    "maxRowsPerChapter": 6,
+    "hookFullFaceMax": 2.5
+  },
+  "jumpCuts": "layout moves of the face card, punch-in hard cuts (1.15–1.24×) on punch lines, and screens that cover the move",
+  "motion": {
+    "layout": {
+      "duration": 0.55,
+      "ease": "expo.inOut"
+    },
+    "enter": {
+      "duration": 0.5,
+      "ease": "expo.out"
+    },
+    "exit": {
+      "duration": 0.32,
+      "ease": "power3.in"
+    },
+    "back": {
+      "duration": 0.45,
+      "ease": "expo.inOut"
+    },
+    "full": {
+      "duration": 0.45,
+      "ease": "expo.inOut"
+    },
+    "pop": {
+      "duration": 0.34,
+      "ease": "back.out(2)"
+    },
+    "float": {
+      "amp": 7,
+      "rot": 0.8,
+      "tilt": 2.2,
+      "period": [
+        2.4,
+        3.4
+      ]
+    },
+    "camera": {
+      "rotY": 2.2,
+      "rotX": 1.2,
+      "move": 6,
+      "push": 0.012
+    },
+    "facePush": 0.03,
+    "perspective": 1500
+  },
+  "sound": {
+    "notes": "Air and UI: soft whooshes as screens swing in, a deeper whoosh for full-frame blow-ups, iOS-like notification chime, ticks on word pops, a bass hit on stamps. Cues 6–14 dB under the voice. Heist-drive music bed at −20 dB, ducked.",
+    "music": {
+      "intent": "heist drive",
+      "gainDb": -20
+    },
+    "auto": {
+      "minGap": 0.3,
+      "phone": {
+        "key": "whoosh",
+        "gainDb": -12
+      },
+      "window": {
+        "key": "whoosh",
+        "gainDb": -12
+      },
+      "xpost": {
+        "key": "whoosh-short",
+        "gainDb": -11
+      },
+      "photo": {
+        "key": "whoosh-short",
+        "gainDb": -12
+      },
+      "notif": {
+        "key": "notification",
+        "gainDb": -11
+      },
+      "word": {
+        "key": "click-soft",
+        "gainDb": -10
+      },
+      "badge": {
+        "key": "pop",
+        "gainDb": -12
+      },
+      "stamp": {
+        "key": "impact-bass-1",
+        "gainDb": -9
+      }
+    }
+  },
+  "components": [
+    "phone",
+    "window",
+    "xpost",
+    "photo",
+    "notif",
+    "word",
+    "badge",
+    "stamp",
+    "punch"
+  ],
+  "gallery": {
+    "tagline": "You stay big on screen while the phones, posts and alerts you talk about float around you in 3D, tilt in, stack up and blow up full-frame.",
+    "teaserAt": 8,
+    "bestFor": [
+      "tech and AI news with screen footage",
+      "app, hack and leak stories",
+      "avatar reels that need the face on screen"
+    ],
+    "tags": [
+      "3D cards",
+      "floating phones",
+      "big face",
+      "punch-ins",
+      "dark stage"
+    ],
+    "references": [
+      {
+        "creator": "prakharparsai7",
+        "platform": "pinterest",
+        "url": "https://www.pinterest.com/pin/e1_AfqPShwvHv3TiDUzIwqnqOBAbAqrDD0uIJEGbihjmTVcaDHJvIsq/",
+        "title": "talking head plus cards"
+      },
+      {
+        "creator": "prakharparsai7",
+        "platform": "pinterest",
+        "url": "https://www.pinterest.com/pin/e1_AfqPShyDeJa0d9Icl_buHTPfVLhyFV6W7w0FHlmgZ4DOnoGqtxnL/",
+        "title": "card swap edit"
+      },
+      {
+        "creator": "CREATIVE_KINGS_STUDIO",
+        "platform": "pinterest",
+        "url": "https://www.pinterest.com/pin/e1_AfqPShxfVtJDdDlcmT4bMfYMmcMMRz0bu1lKCwKCg7TWZwU3PlAV/",
+        "title": "serif word-pop talking head"
+      },
+      {
+        "creator": "TarZan_styles",
+        "platform": "pinterest",
+        "url": "https://www.pinterest.com/pin/e1_AfqPShx28120L4VgbSs4vHcXpT575l8nNuFtrRS4qKm3mavnXgrpBA/",
+        "title": "chats floating off a 3D phone"
+      },
+      {
+        "creator": "Riley Brown",
+        "platform": "x",
+        "url": "https://x.com/rileybrown/status/2111616349071913051",
+        "title": "talking head in a 3D room"
+      }
+    ]
+  }
+}

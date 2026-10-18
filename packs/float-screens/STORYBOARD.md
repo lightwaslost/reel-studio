@@ -1,0 +1,63 @@
+# Storyboarding for `float-screens`
+
+You turn `transcript/words_cut.json` (cut-timeline times) into `storyboard.json` for this pack.
+The look in one line: the speaker stays big as a 3D face card on a dark stage, and the phones, X posts, windows,
+notifications and words they talk about float around them, tilt in, stack back and blow up full-frame.
+
+## Motion grammar (what the pack does for you)
+- **Face card**: never full-bleed (a 1080p landscape a-roll goes soft at 9:16). It moves between layouts with a
+  0.55 s expo move and a small 3D swing, breathes ±4 px, pushes in 3 % over every hold, and hard-cuts to a tighter
+  crop on `punch` rows (with a 1-frame flash).
+- **Screens** enter with a 3D move (`enter`), float (finite yoyo: ±7 px, ±0.8°, ±2° tilt), and when the next main
+  screen arrives the old one **slides back into the stack** (back slot: smaller, dimmed, behind the face card).
+  The one after that sends it away. A screen whose `until` runs past its chapter is **carried** into the next
+  layout (declare `carry` on that chapter).
+- **Full-frame moment**: `full: {at, until}` on a main screen blows it up to the whole top of the frame for its key
+  second (the face drops to a small card bottom-right), then it returns.
+- **Camera**: the whole world drifts (±2° yaw, ±1° pitch, ±6 px, up to 1.2 % push) between chapter edges.
+  `rest: true` on a chapter holds the camera still.
+- Something changes every ~1–1.5 s: aim for 6–10 events per 10 s (screen, pop, punch, layout move).
+
+## Layouts (chapter `layout`; gaps between chapters are `face`)
+| layout | face card | screens go | use for |
+|---|---|---|---|
+| `face` | big, centred (800 × 1010) | pops only, over the chest | punch lines, rests, the hook's first second |
+| `side-r` / `side-l` | 560 × 900 on the right / left | a tall column on the other side (406 × 1030) | **phones and portrait clips**, X posts with portrait video |
+| `low` | wide strip at the bottom (800 × 400) | the top 840 × 590 | **landscape footage**, windows, stage video |
+| `mini` | small card bottom-right (284 × 314) | hero screen 720 × 1030 | the hero screen of the reel; automatic during `full` |
+Alternate side-r / side-l / low so the face keeps moving. Don't put a landscape window in a side layout (it
+comes out 406 wide).
+
+## Components (rows)
+Main screens (one at a time in the main slot; the previous one goes to the back slot):
+| type | props |
+|---|---|
+| `phone` | `src` (clip or image), `mediaStart`, `zoom` + `pos` (crop into a filmed phone: hand-held clips need `zoom` ≈ 1.8), `label?` |
+| `window` | `src`, `title`, `mediaStart`, `pos`, `zoom`, `aspect?` |
+| `xpost` | `name`, `handle`, `verified?`, `date?`, `text?` (**verbatim only**), `src` (the post's own video/photo), `avatar?` |
+| `photo` | `src`, `caption?` |
+Pops (one at a time in the pop slot, ~1.7 s, auto-scaled to fit):
+| type | props |
+|---|---|
+| `word` | `text` (the key word), `lead?` (small line above), `style`: `serif` (accent italic, default) / `block` (accent box) / `alert` (red box) |
+| `badge` | `text`, `icon`: dot / check / x, `tone`: plain / accent / alert / blue |
+| `stamp` | `text` (slams in, −8°, jolts) |
+| `notif` | `app`, `title`, `body`, `icon`: messages / alert / settings / lock |
+Face: `punch` `{at, until?, zoom}` (clamped per layout: face 1.24, side 1.2, low 1.08, mini none).
+
+Every row: `at` (onset of the word that names it, from words_cut.json; ≥ its chapter's start), `until?`, `enter`
+(swing / rise / drop / flip / zoom / slide for screens; pop / rise / drop / slam for pops), `slot?`, `tilt?`, `rz?`.
+**Write `enter` on every row and never repeat it on consecutive rows** (verify's variety leg reads it).
+`src` paths are relative to the project and are logged by you in `assets.json` with source + licence.
+
+## Rules (hard)
+1. **Captions** live in their own band (y 1322–1454) under everything; nothing else goes below y 1300.
+2. **Face fully visible**: pops sit over the chest, never the face; check the punch crops in stills.
+3. **The script decides the visuals**: real footage of the exact thing first (research media), then a photo,
+   then a word/badge. A word pop repeats the spoken key word; it never adds a claim.
+4. **Only facts the speaker said**; X post text only verbatim from the post.
+
+## Sound
+Auto cues per row type (pack.json `sound.auto`): whoosh for screens, notification chime, click on words, pop on
+badges, bass hit on stamps. Add `audio.sfx` `whoosh-cinematic` (−13 dB) on each `full.at`. Music: set
+`audio.music` to the story's mood (heist / tech-thriller beds suit hack stories) at −20 dB.
