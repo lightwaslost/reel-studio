@@ -103,6 +103,7 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
   this session ("Approved G1 … Please continue the edit"): read `gates/<g>`, run `apply-review.mjs`, reply in the
   thread, continue. Visual review stays on that page; the terminal can't show real images.
 - **Scripts written for TTS**: no fragments, spelled-out numbers, punctuation-shaped pauses; punch goes on screen.
+- **SFX audible but never louder than the voice**: whooshes on every camera move felt like constant loud hits (ios-jailbreak--cam, 2026-10-18). Keep SFX peaks about 6 dB under the voice, fewer cues, loud only on meaningful hits.
 - **Audible SFX (packs set −6…−14 dB)**: cues at −24 dB were inaudible. Master to −14 LUFS with a true-peak limiter.
 - **Pack names describe the style, never the creator** who inspired it, because packs get applied to other people's
   footage. The gallery never hosts reference videos.
