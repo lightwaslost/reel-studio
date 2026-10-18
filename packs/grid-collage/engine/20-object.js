@@ -90,7 +90,7 @@
     // hand's side until the fist (~260 px past the contact) or palm (~380) stays inside the zone — the platform's
     // like column covers the right 140 px of the frame
     const sideHand = row.verb === 'punch' || row.verb === 'hold';
-    const boxW = z.w * (row.s ?? (sideHand ? (full ? 0.55 : 0.5) : (full ? 0.72 : 0.6))), boxH = z.h * (full ? 0.42 : 0.56), sc = Math.min(boxW / o.width, boxH / o.height);
+    const boxW = z.w * (row.s ?? (sideHand ? (full ? 0.55 : 0.5) : (full ? 0.72 : 0.6))), boxH = z.h * (row.sh ?? (full ? 0.42 : 0.56)), sc = Math.min(boxW / o.width, boxH / o.height);
     const ow = o.width * sc, oh = o.height * sc, side = row.from === 'left' ? -1 : 1;
     const reach = row.verb === 'punch' ? ow * 0.42 + 30 + 260 : ow * 0.1 + 380;
     const cx = z.x + z.w / 2 - (sideHand ? side * Math.min(z.w * 0.16, Math.max(0, z.w / 2 + reach - z.w)) : 0);

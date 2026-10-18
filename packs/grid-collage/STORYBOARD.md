@@ -44,6 +44,7 @@ punch-in off for that stretch so nobody is cropped out of the print.
 | `from` | `left` · `right` (default) | side the hand comes from |
 | `label` | short text | a label strip under the object (yellow on the table / on black pages) |
 | `burst` | true | yellow starburst behind the object (hero beats; `punch` makes its own on impact) |
+| `s`, `sh` | 0–1 | object box as a fraction of the zone width / height (defaults: full 0.72 or 0.55 with a side hand, height 0.42). Keep `s` ≤ 0.52 on `punch` in `full`: a bigger object pushes the fist past x 940 |
 
 Verbs: **point** — the finger arrives beside the object and holds; **tap** — the same, tapping twice on `handAt`;
 **press** — a finger from above presses it down (the object squashes); **punch** — a fist from the side hits it on
@@ -150,3 +151,16 @@ stays tiny or cropped out for non-technical audiences. Keep clips 2–4 s and fr
 ```
 `loop: true` repeats instead of holding the last frame. Record each clip's source and licence in `assets.json`
 (news footage from X: credit the poster, `licence: "news use, unverified"`).
+
+### Drawn screens and prints (added 2026-10-18, ios-jailbreak) — when the line names a screen, show that screen
+| type | looks like | props |
+|---|---|---|
+| `prints` | 1–3 frames/screenshots as white-bordered prints side by side, fitted to one height; label strip under each; a ticked yellow disc or red cross on a corner; a stamp on a print | `items[{id, file, label?, at, enter?, mark? "tick"\|"cross", markAt?, stamp?{text, at, ink?, size?}}]` |
+| `poweroff` | a drawn iPhone "slide to power off" screen as a print: the knob steps across, then the screen cuts to black (lead-in to a restart clip) | `at`, `slideAt`, `slideEnd`, `offAt`, `label?`, `labelAt?` |
+| `browser` | a drawn too-good-to-be-true download page (no brand UI): address types on, headline, fake ★★★★★ badge, pulsing DOWNLOAD button, red stamp slams across, red cross on the button | `at`, `url`, `title`, `sub?`, `badge?`, `badgeAt?`, `button?`, `buttonAt?`, `stamp?{text, at, ink?}`, `crossAt?` |
+
+`prints` files are project paths (frames cut with ffmpeg into `evidence/`); they are copied into the build directly, so
+`assets.mjs` doesn't trim or log them: add a row per print to `assets.json` (ios-jailbreak: `research/provenance.mjs`).
+Keep URLs on `browser` under ~22 characters or they run out of the address bar. Sound: prints flip/slap on land, stamp →
+`stamp`, mark → `pop`/`click`; poweroff → `slap`, `slide` on slideAt, `click` on offAt; browser → `slap`, `pop` (badge),
+`click` (button), `stamp`, `pop` (cross).

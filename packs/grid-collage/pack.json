@@ -316,7 +316,11 @@
     "chat",
     "cctv",
     "pricetag",
-    "timeline"
+    "timeline",
+    "clip",
+    "prints",
+    "poweroff",
+    "browser"
   ],
   "gallery": {
     "tagline": "Minimal collage stop-motion on boiling graph paper: one real object per idea, a black-and-white hand does the verb \u2014 point, press, punch, drop \u2014 with yellow starbursts.",

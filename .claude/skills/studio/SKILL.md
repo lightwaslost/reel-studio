@@ -149,6 +149,11 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
   spy/true-crime story. Set `storyboard.audio.music = {intent, gainDb}` to override. ElevenLabs Music
   (`POST /v1/music`, `music_length_ms`, `force_instrumental`) made fitting 46 s beds; mix each one under the voice
   for the creator to pick, then add the winner to `library/music/index.json` (moods + licence) so `assets.mjs` finds it.
+- **Regenerating `storyboard.json` drops its asset links**: `assets.mjs` writes `asset`/`libAsset` into the
+  storyboard rows. After any re-run of a storyboard generator (e.g. `research/storyboard-src.mjs`), run `assets.mjs` (and
+  `provenance.mjs`) again before `build.mjs`, or every clip and object renders blank (ios-jailbreak 2026-10-18).
+- **Re-voiced hook over old lips**: when only the audio of a line is replaced, make every chapter of that line `full`
+  (no face print) and let the face first appear at the next `split` chapter after the splice.
 - **Python's SSL certificates are broken on this machine**: fetch with curl.
 - **Run each reel in a fresh session** where possible. A long conversation is re-sent on every step and costs more.
 

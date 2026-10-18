@@ -21,6 +21,17 @@ function libPart(node, kind, ctx) {
   return { src: ctx.asset(id), rec };
 }
 
+// A project file (relative to the project, or absolute) copied into build/assets/media; returns its build path.
+function copyFile(f) {
+  if (!f) return null;
+  const dir = projectDir(process.argv[2]), abs = path.isAbsolute(f) ? f : path.join(dir, f);
+  if (!fs.existsSync(abs)) return null;
+  const name = `print-${path.basename(abs)}`;
+  fs.mkdirSync(path.join(dir, "build", "assets", "media"), { recursive: true });
+  fs.copyFileSync(abs, path.join(dir, "build", "assets", "media", name));
+  return `assets/media/${name}`;
+}
+
 const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const mg = (scene, row, extra = "") => `<canvas class="mg gc" id="${row.id || ""}" data-mg-scene="${scene}" data-mg-row="${esc(JSON.stringify(row))}" ${extra}></canvas>`;
 
@@ -110,6 +121,12 @@ export const components = {
   pricetag: (row, ctx) => mg("gcPriceTag", { ...row, src: row.asset ? ctx.asset(row.asset) : null }),
   // Real footage as a stop-motion print: {file (sprite sheet from clip-sheet.sh), frames, cols, fw, fh, at, label?, tag?, zoom?, loop?}
   clip: (row, ctx) => mg("gcClip", { ...row, src: row.asset ? ctx.asset(row.asset) : null }),
+  // Prints side by side: {items[{file, label?, at, mark? 'tick'|'cross', markAt?, stamp?{text, at, ink?}}]} — files copied into the build
+  prints: (row) => mg("gcPrints", { ...row, items: (row.items || []).map((it) => ({ ...it, src: it.src || copyFile(it.file) })) }),
+  // Drawn "slide to power off" phone screen: {at, slideAt, slideEnd, offAt, label?, labelAt?}
+  poweroff: (row) => mg("gcPowerOff", row),
+  // Drawn download web page: {at, url, title, sub?, badge?, badgeAt?, button?, buttonAt?, stamp?{text, at, ink?}, crossAt?}
+  browser: (row) => mg("gcBrowser", row),
   // Timeline strip: {items[{date, text?, at}], stamp?{index, text, at}}
   timeline: (row) => mg("gcTimeline", row),
   // Evidence board: drawn by compose.mjs as one reel-wide layer (it outlives its chapter), so nothing in the chapter.

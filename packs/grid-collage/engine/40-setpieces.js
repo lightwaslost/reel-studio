@@ -429,5 +429,137 @@
     },
   });
 
+  // ------------------------------------------------------------------ prints: one to three photos side by side
+  // {items[{src, label?, at, enter?, rot?, mark?: 'tick'|'cross', markAt?, stamp?{text, at, ink?, size?, rot?}}]} —
+  // screenshots / frames as white-bordered prints, fitted to one height across the zone; each lands on its `at`,
+  // a label strip under it, a ticked yellow disc or a red cross on its corner on `markAt`, a stamp on `stamp.at`.
+  function markGlyph(c, kind, x, y, k) {
+    if (k < 0) return; const s = [1.5, 1.1, 1][Math.min(k, 2)];
+    c.save(); c.translate(x, y); c.scale(s, s); P.shadow(c, 0.05, 0.25);
+    c.fillStyle = kind === 'cross' ? PAPER : P.YEL; c.beginPath(); c.arc(0, 0, 58, 0, 2 * PI); c.fill(); P.noShadow(c);
+    c.lineWidth = 6; c.strokeStyle = INK; c.stroke();
+    c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = 15;
+    if (kind === 'cross') { c.strokeStyle = '#E5322D'; c.beginPath(); c.moveTo(-26, -26); c.lineTo(26, 26); c.moveTo(26, -26); c.lineTo(-26, 26); c.stroke(); }
+    else { c.strokeStyle = INK; c.beginPath(); c.moveTo(-28, 2); c.lineTo(-8, 24); c.lineTo(30, -22); c.stroke(); }
+    c.restore();
+  }
+  function labelStrip(c, text, y, seed) {
+    c.save(); c.translate(0, y); c.rotate(-2 * DEG); c.font = '400 52px "Bebas Neue"'; c.letterSpacing = '3px'; const s = text.toUpperCase(), tw2 = c.measureText(s).width;
+    P.tornStrip(c, tw2 + 50, 72, seed, 6); c.fillStyle = INK; c.fill(); c.fillStyle = PAPER; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, 0, 3); c.restore();
+  }
+  MG.scene('gcPrints', {
+    async preload() { await P.base(); return {}; },
+    async prepare(el, row) { const imgs = []; for (const it of row.items || []) { try { imgs.push(it.src ? await P.load(it.src) : null); } catch (e) { console.warn('gcPrints', e.message); imgs.push(null); } } return { imgs }; },
+    draw(c, tw, row, box, _s, est) {
+      clear(c); const t = tw + box.start, id = seedOf(row.id || 'prints'), f = outFlip(t, box); if (!f || !est) return;
+      inZone(c, box, (z) => {
+        const items = row.items || [], n = items.length, b = 14, gap = 56, lab = 96;
+        const ars = items.map((_, i) => est.imgs[i] ? est.imgs[i].width / est.imgs[i].height : 1);
+        const H = Math.min(z.h - lab - 70, (z.w * 0.92 - gap * (n - 1) - 2 * b * n) / ars.reduce((a, x) => a + x, 0), row.maxH ?? 1e9);
+        const ws = ars.map((a) => a * H), tot = ws.reduce((a, w) => a + w + 2 * b, 0) + gap * (n - 1);
+        let x0 = z.x + z.w / 2 - tot / 2; const cy = z.y + (z.h - lab) / 2 + 20;
+        items.forEach((it, i) => {
+          const w = ws[i], bw = w + 2 * b, bh = H + 2 * b, cx = x0 + bw / 2; x0 += bw + gap;
+          const iid = id + 131 * (i + 1), at = it.at ?? box.start + 0.2, e = envIn(t, at, it.enter || (i % 2 ? 'slap' : 'flip'), iid); if (!e) return;
+          c.save(); c.translate(cx + e.dx, cy + e.dy); c.rotate((it.rot ?? (i % 2 ? 2 : -2.5)) * DEG + e.rot + f.rot); c.scale(f.sx * e.sx * e.s, e.s);
+          const [jx, jy] = P.jit(iid, t, 1.2, 12); c.translate(jx, jy);
+          P.shadow(c, e.moving ? 0.35 : 0.1, 0.3); c.fillStyle = PAPER; c.fillRect(-bw / 2, -bh / 2, bw, bh); P.noShadow(c);
+          if (est.imgs[i]) c.drawImage(est.imgs[i], -w / 2, -H / 2, w, H);
+          tape(c, 0, -bh / 2, 150, i % 2 ? 0.12 : -0.16, iid + 3, t);
+          if (it.label && ks(t, at) >= 2) labelStrip(c, it.label, bh / 2 + 46, iid + 6);
+          if (it.mark) markGlyph(c, it.mark, bw / 2 - 30, bh / 2 - 60, ks(t, it.markAt ?? at + 0.5));
+          if (it.stamp) stampMark(c, it.stamp.text, 0, it.stamp.y ?? 0, (it.stamp.rot ?? -10) * DEG, ks(t, it.stamp.at), iid + 9, it.stamp.size ?? 60, it.stamp.ink);
+          c.restore();
+        });
+      });
+    },
+  });
+
+  // ------------------------------------------------------------------ power-off: the phone's "slide to power off" screen
+  // {at, slideAt, slideEnd, offAt, label?, labelAt?} — a drawn phone screen as a print (no footage of it exists): the
+  // slider knob steps across between slideAt and slideEnd (one step per drawing), then the screen cuts to black on offAt.
+  function powerGlyph(c, x, y, r, col) {
+    c.save(); c.strokeStyle = col; c.lineWidth = r * 0.22; c.lineCap = 'round';
+    c.beginPath(); c.arc(x, y, r, -PI / 2 + 0.75, -PI / 2 - 0.75 + 2 * PI); c.stroke();
+    c.beginPath(); c.moveTo(x, y - r * 1.25); c.lineTo(x, y - r * 0.2); c.stroke(); c.restore();
+  }
+  MG.scene('gcPowerOff', {
+    async preload() { await P.base(); return {}; },
+    draw(c, tw, row, box) {
+      clear(c); const t = tw + box.start, id = seedOf(row.id || 'poweroff'), f = outFlip(t, box); if (!f) return;
+      inZone(c, box, (z) => {
+        const at = row.at ?? box.start + 0.1, e = envIn(t, at, row.enter || 'slap', id); if (!e) return;
+        const lab = row.label ? 90 : 0, sh = Math.min(z.h - lab - 60, 900), sw = Math.min(z.w * 0.8, sh * 1.05), b = 16, bw = sw + 2 * b, bh = sh + 2 * b;
+        c.translate(z.x + z.w / 2 + e.dx, z.y + (z.h - lab) / 2 + 14 + e.dy); c.rotate((row.rot ?? -1.5) * DEG + e.rot + f.rot); c.scale(f.sx * e.sx * e.s, e.s);
+        const [jx, jy] = P.jit(id, t, 1.2, 12); c.translate(jx, jy);
+        P.shadow(c, e.moving ? 0.35 : 0.1, 0.3); c.fillStyle = PAPER; c.fillRect(-bw / 2, -bh / 2, bw, bh); P.noShadow(c);
+        c.save(); c.beginPath(); c.rect(-sw / 2, -sh / 2, sw, sh); c.clip();
+        const off = row.offAt != null && t >= row.offAt;
+        if (off) { c.fillStyle = '#000'; c.fillRect(-sw / 2, -sh / 2, sw, sh); }
+        else {
+          const g = c.createLinearGradient(-sw / 2, -sh / 2, sw / 2, sh / 2); g.addColorStop(0, '#16112b'); g.addColorStop(0.55, '#3b2f73'); g.addColorStop(1, '#6d5fb5'); c.fillStyle = g; c.fillRect(-sw / 2, -sh / 2, sw, sh);
+          c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 3; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-sw / 2, sh * (0.1 + i * 0.2)); c.bezierCurveTo(-sw * 0.1, sh * (-0.2 + i * 0.2), sw * 0.1, sh * (0.4 + i * 0.1), sw / 2, sh * (-0.3 + i * 0.25)); c.stroke(); }
+          c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(-sw / 2, -sh / 2, sw, sh);                                // the dimmed power-off backdrop
+          c.fillStyle = '#fff'; c.font = '600 30px "IBM Plex Mono"'; c.textBaseline = 'middle'; c.fillText('11:12', -sw / 2 + 34, -sh / 2 + 36);
+          const pw = sw - 70, ph = Math.min(130, sh * 0.23), px = -pw / 2, py = -sh / 2 + sh * 0.2, r = ph / 2 - 9;
+          c.fillStyle = 'rgba(255,255,255,.3)'; rrect(c, px, py, pw, ph, ph / 2); c.fill();
+          const n = Math.max(1, Math.round(((row.slideEnd ?? at + 1) - (row.slideAt ?? at + 0.3)) * 12)), u = Math.min(1, Math.max(0, ks(t, row.slideAt ?? at + 0.3) / n)), ue = 1 - (1 - u) ** 2;
+          c.save(); c.globalAlpha = Math.max(0, 1 - ue * 1.6); c.fillStyle = '#fff'; c.font = `400 ${Math.round(ph * 0.46)}px "Bebas Neue"`; c.letterSpacing = '2px'; c.textAlign = 'center'; c.fillText('SLIDE TO POWER OFF', px + pw / 2 + ph * 0.4, py + ph / 2 + 2); c.restore();
+          const kx = px + 9 + r + ue * (pw - 18 - 2 * r), ky = py + ph / 2;
+          c.fillStyle = 'rgba(255,255,255,.55)'; rrect(c, px + 4, py + 4, kx - px + r, ph - 8, (ph - 8) / 2); c.fill();
+          c.fillStyle = '#fff'; c.beginPath(); c.arc(kx, ky, r, 0, 2 * PI); c.fill(); powerGlyph(c, kx, ky + 3, r * 0.42, '#E5322D');
+          const cy2 = sh / 2 - sh * 0.2; c.fillStyle = 'rgba(255,255,255,.3)'; c.beginPath(); c.arc(0, cy2, 46, 0, 2 * PI); c.fill();
+          c.strokeStyle = '#fff'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(-14, cy2 - 14); c.lineTo(14, cy2 + 14); c.moveTo(14, cy2 - 14); c.lineTo(-14, cy2 + 14); c.stroke();
+          c.fillStyle = '#fff'; c.font = '500 26px "IBM Plex Mono"'; c.textAlign = 'center'; c.fillText('Cancel', 0, cy2 + 76);
+        }
+        c.restore();
+        tape(c, -bw * 0.3, -bh / 2, 150, -0.2, id + 3, t); tape(c, bw * 0.3, -bh / 2, 150, 0.16, id + 4, t);
+        if (row.label && t >= (row.labelAt ?? at + 0.2)) labelStrip(c, row.label, bh / 2 + 46, id + 6);
+      });
+    },
+  });
+
+  // ------------------------------------------------------------------ browser: a too-good-to-be-true download page
+  // {at, url, title, sub?, badgeAt?, buttonAt?, button?, stamp?{text, at, ink?}, crossAt?} — a browser card (no brand
+  // UI): the address types on, the headline, a fake five-star badge pops on badgeAt, the DOWNLOAD button pulses from
+  // buttonAt, a red stamp slams across on stamp.at, a red cross lands on the button on crossAt.
+  MG.scene('gcBrowser', {
+    async preload() { await P.base(); return {}; },
+    draw(c, tw, row, box) {
+      clear(c); const t = tw + box.start, id = seedOf(row.id || 'browser'), f = outFlip(t, box); if (!f) return;
+      inZone(c, box, (z) => {
+        const at = row.at ?? box.start + 0.1, e = envIn(t, at, row.enter || 'slap', id); if (!e) return;
+        const w = Math.min(z.w * 0.94, 860), h = Math.min(z.h * 0.86, 900);
+        c.translate(z.x + z.w / 2 + e.dx, z.y + z.h / 2 + e.dy); c.rotate((row.rot ?? 1.5) * DEG + e.rot + f.rot); c.scale(f.sx * e.sx * e.s, e.s);
+        const [jx, jy] = P.jit(id, t, 1.2, 12); c.translate(jx, jy);
+        const L = -w / 2, T = -h / 2, bar = 96;
+        P.shadow(c, e.moving ? 0.35 : 0.1, 0.3); c.fillStyle = PAPER; rrect(c, L, T, w, h, 22); c.fill(); P.noShadow(c);
+        c.lineWidth = 5; c.strokeStyle = INK; rrect(c, L, T, w, h, 22); c.stroke();
+        c.fillStyle = '#E4E4DF'; rrect(c, L + 2.5, T + 2.5, w - 5, bar, 20); c.fill(); c.fillRect(L + 2.5, T + bar - 20, w - 5, 22);
+        c.beginPath(); c.moveTo(L, T + bar); c.lineTo(L + w, T + bar); c.stroke();
+        ['#141414', '#141414', '#141414'].forEach((col, i) => { c.beginPath(); c.arc(L + 40 + i * 34, T + bar / 2, 11, 0, 2 * PI); c.lineWidth = 4; c.stroke(); });
+        c.fillStyle = '#fff'; rrect(c, L + 150, T + 22, w - 180, bar - 44, (bar - 44) / 2); c.fill(); c.lineWidth = 3; c.stroke();
+        const url = row.url || 'free-download.site', nch = Math.min(url.length, Math.max(0, ks(t, at) * 3));
+        c.fillStyle = INK; c.font = MONO(28); c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(url.slice(0, nch) + (nch < url.length && K(t) % 2 ? '|' : ''), L + 180, T + bar / 2 + 1);
+        // headline + sub
+        c.textAlign = 'center'; c.font = '400 92px "Anton"'; c.letterSpacing = '1px';
+        const lines = wrap(c, (row.title || 'FREE DOWNLOAD').toUpperCase(), w - 90); let y = T + bar + 92;
+        for (const ln of lines) { c.fillText(ln, 0, y); y += 104; }
+        if (row.sub) { c.font = '400 50px "Bebas Neue"'; c.letterSpacing = '3px'; c.fillStyle = '#555'; c.fillText(row.sub.toUpperCase(), 0, y - 20); y += 50; }
+        // badge
+        const kb = ks(t, row.badgeAt ?? at + 0.6), by = y + 50;
+        if (kb >= 0) { c.save(); c.translate(0, by); c.scale(...(kb < 2 ? [[1.4, 1.4], [1.08, 1.08]][kb] : [1, 1])); P.starburst(c, -250, 0, 80, Math.min(kb, 3), id + 2, { n: 12 });
+          c.fillStyle = P.YEL; c.font = '400 64px "Anton"'; c.letterSpacing = '6px'; c.fillText('★★★★★', 20, 0);
+          c.fillStyle = INK; c.font = MONO(26, 600); c.letterSpacing = '0px'; c.fillText(row.badge || '4.9 · 2,000,000 downloads', 20, 52); c.restore(); }
+        // button
+        const kn = ks(t, row.buttonAt ?? at + 1), btnY = h / 2 - 150, pulse = kn >= 0 ? (K(t) % 6 < 3 ? 1.07 : 1) : 1;
+        c.save(); c.translate(0, btnY); c.scale(pulse, pulse); P.shadow(c, 0.05, 0.3); c.fillStyle = P.YEL; rrect(c, -290, -62, 580, 124, 62); c.fill(); P.noShadow(c);
+        c.lineWidth = 6; c.strokeStyle = INK; c.stroke(); c.fillStyle = INK; c.font = '400 70px "Anton"'; c.letterSpacing = '4px'; c.fillText((row.button || '⬇ DOWNLOAD').toUpperCase(), 0, 4); c.restore();
+        if (row.crossAt != null) markGlyph(c, 'cross', 270, btnY - 40, ks(t, row.crossAt));
+        if (row.stamp) stampMark(c, row.stamp.text, 0, row.stamp.y ?? -40, (row.stamp.rot ?? -14) * DEG, ks(t, row.stamp.at), id + 9, row.stamp.size ?? 150, row.stamp.ink ?? '#E5322D');
+      });
+    },
+  });
+
   window.GCS = { drawChat, chatLayout, drawCctv, cctvLayout, drawTag, drawTimeline, stampMark, pushpin, string, tape };
 })();
