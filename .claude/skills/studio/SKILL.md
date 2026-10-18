@@ -150,7 +150,10 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
   full audio uploaded): ingest as landscape, face `objectPosition` "50% 30%". Its audio ran 54 ms behind our take:
   cross-correlate, trim the video by the offset and pair it with the clean take (`avatar/source-avatar.mov`).
 - **A chapter id equal to a row id breaks carries** (`MG_ERROR gcCarry … 'carries'` in `hyperframes check`). Keep ids unique.
-- **Renders need several GB free**: `render.mjs` refuses below that. Clear `~/.npm/_cacache` or other download caches.
+- **Renders need several GB free**: `render.mjs` refuses below that, and three parallel renders brought the disk to
+  2.4 GB (2026-10-18). HyperFrames keeps a frame cache in `$TMPDIR/hyperframes-extract-cache-501` (3 GB); entries
+  older than an hour are safe to delete. Old shadow projects (`projects/*--dir-*`, finished style tests) are the next
+  biggest; ask before deleting anything else, and never delete a tracked file (`git ls-files projects`).
 - **Music follows the story, not the pack**: a pack's default bed (grid-collage = lo-fi boom-bap) felt random under a
   spy/true-crime story. Set `storyboard.audio.music = {intent, gainDb}` to override. ElevenLabs Music
   (`POST /v1/music`, `music_length_ms`, `force_instrumental`) made fitting 46 s beds; mix each one under the voice
@@ -161,6 +164,13 @@ mod (`mods/reel-studio`) puts a confirm pop-up in front of HeyGen, ElevenLabs an
 - **Re-voiced hook over old lips**: when only the audio of a line is replaced, make every chapter of that line `full`
   (no face print) and let the face first appear at the next `split` chapter after the splice.
 - **Python's SSL certificates are broken on this machine**: fetch with curl.
+- **Trying several styles on one reel**: one subagent per style, each in its own new pack and a shadow project
+  `projects/<slug>--<style>/` copied from the real one; never two agents in one pack or project. If the real project
+  is still being rebuilt, make the agents wait for a marker file (`projects/<slug>/.rebuild-done`). Creator feedback
+  given mid-run goes to every running agent with SendMessage.
+- **Series intro/outro (researched, not built)**: hook first, then a 0.8 s sting (name + episode no. + one sound),
+  a corner badge top-left inside the safe box, a short sign-off that loops into the hook, end card ≤ 1.2 s. Never an
+  intro before the hook. `docs/research/2026-10-18-series-intro-outro.md`; this creator's choices are in preferences.md.
 - **Run each reel in a fresh session** where possible. A long conversation is re-sent on every step and costs more.
 
 ## Keep this skill current

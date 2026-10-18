@@ -22,6 +22,9 @@ and give the strongest G0 stills. The others are layout packs: face plus graphic
 | cinematic-trend | big titles slide behind your head, glassy icons | trend or lifestyle talking heads | yes |
 | vlog-series | a daily vlog episode: series card, hard cuts, stat cards, a mascot gag | personal series | yes |
 | pixel-diorama | no face: a voxel room acts out the script | faceless; cosy explainers | no |
+| collage-camera (engine, new) | grid-collage filmed: one big table, a 12 fps camera pans, whips, pulls back and dives into clips; footage goes full-frame; face in short framings (close-up, cut-out reporter, inside a phone) | tech or hack news with real footage, investigations | yes, ~20 % |
+| float-screens (engine, new) | phones, X posts and alerts float and tilt in 3D; key clips blow up full-frame; the face appears big (close-up, cut-out, inside a phone) | tech, AI, hack and leak news with screen footage | yes, ~25 % |
+| kinetic-editorial (engine, new) | words act out what's said (shatter, stamp, flip, slam), colour-field flips per chapter, big footage, camera always drifting | "X just did Y" tech news with real footage | yes, ~20 % |
 
 Picking three for G0:
 - **safe** = `creators/<h>/brand.json → defaultPack`, unless it clearly doesn't fit;
@@ -32,3 +35,10 @@ Notes from G0 runs, true for that topic only (chips supply chain, 2026-10-15):
 - archive-doc and paper-collage gave the strongest stills.
 - infographic-build was weakest at G0 (small graphics, an empty lower half); give it one dense row per chapter.
 - Open pack bugs that showed in stills are listed at the end of `pack-authoring.md`.
+
+Notes from ios-jailbreak (tech hack news, 2026-10-18):
+- grid-collage alone read as repetitive: locked camera, one entrance grammar, footage small, one face framing
+  (`docs/research/2026-10-18-dynamic-styles.md`). The three new packs were built to fix that, side by side on the
+  same reel; first scores: kinetic-editorial 6.4/10 (jury), float-screens 5.9 before fixes, collage-camera not scored.
+- References worth studying: EarnEdits (Pinterest) for tech explainers; refs and sheets in
+  `projects/style-research-2026-10-18/`.
