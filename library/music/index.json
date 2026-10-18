@@ -1,0 +1,39 @@
+[
+  {
+    "file": "suspense-investigation-01.mp3",
+    "title": "Investigation documentary bed (46 s)",
+    "moods": [
+      "suspense",
+      "suspenseful",
+      "investigation",
+      "documentary",
+      "thriller",
+      "tension",
+      "true-crime",
+      "spy",
+      "dark"
+    ],
+    "bpm": null,
+    "license": "ElevenLabs Music, generated on the Creator plan (commercial use)",
+    "source": "elevenlabs music API, prompt: Netflix investigation documentary bed, pulsing low synth, heartbeat kick, eerie strings"
+  },
+  {
+    "file": "heist-drive-01.mp3",
+    "title": "Heist drive bed (46 s)",
+    "moods": [
+      "heist",
+      "tech",
+      "hacking",
+      "cyber",
+      "energetic",
+      "driving",
+      "tension",
+      "news",
+      "thriller",
+      "momentum"
+    ],
+    "bpm": null,
+    "license": "ElevenLabs Music, generated on the Creator plan (commercial use)",
+    "source": "elevenlabs music API, prompt: Heist movie energy: driving staccato strings, punchy modern percussion, ticking clock, cyberpunk synth stabs, high momentum, instrumental, no vocals"
+  }
+]
