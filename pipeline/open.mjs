@@ -5,8 +5,8 @@
 // Without the app, or with --browser: starts the HyperFrames preview studio in the browser.
 // Without a build: plays out/final.mp4 (or the preview) instead.
 // The build's real folder is projects/<slug>/hyperframes/<slug> (build.mjs; `build` links to it), so HyperFrames
-// shows the reel's name. The Mac app imports a COPY into ~/.hyperframes-studio/<name>: edits made in the app live
-// there (recents.json → importedFrom points back here), never in our build. Carry changes into storyboard.json.
+// shows the reel's name. The Mac app adds it as a LINK in ~/.hyperframes-studio/<name> → this folder, so edits made
+// in the app change the build itself, and the next build.mjs wipes them. Carry changes into storyboard.json first.
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs, projectDir, run } from "./lib/util.mjs";
@@ -43,4 +43,4 @@ if (app && !args.browser) {
   run("npx", ["--yes", HF, "preview", "--background", link]);
   console.log(`${slug} is in the HyperFrames studio in your browser; stop it with: node pipeline/open.mjs ${slug} --stop`);
 }
-console.log("Edits made in HyperFrames stay in its own copy; tell Claude which ones to keep so they go into storyboard.json.");
+console.log("Edits in HyperFrames change this build directly and the next rebuild wipes them; tell Claude which to keep so they go into storyboard.json.");
