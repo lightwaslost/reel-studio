@@ -97,6 +97,16 @@ else
   note "created .env from .env.example — every key in it is optional; see README.md"
 fi
 
+# ──────────────────────── preferences ────────────────────────
+step "Your studio preferences"
+PREFS=.claude/skills/studio/preferences.md
+if [ -f "$PREFS" ]; then
+  note "$PREFS already exists, left untouched"
+else
+  cp .claude/skills/studio/preferences.example.md "$PREFS"
+  note "created $PREFS: /studio saves your choices here (voice, avatar, music, spend) and reads them every run"
+fi
+
 # ─────────────────────── optional extras ───────────────────────
 step "Optional extras (skipped if the prerequisites are absent)"
 if [ -d library/.venv-cutout ]; then

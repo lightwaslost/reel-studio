@@ -152,6 +152,13 @@ Everything runs locally. `bash scripts/setup.sh` installs all of it on macOS or 
 
 Bold = required. *Italic* = optional; without it exactly one feature turns off and the rest still works.
 
+## Your preferences
+
+`/studio` remembers how you like things done in `.claude/skills/studio/preferences.md`: your voice and its
+settings, your avatar, how much of your face to show, music moods, what it may spend, where finished files go.
+Setup creates the file from `preferences.example.md`. It stays on your machine (gitignored). Claude reads it every
+run and adds a line whenever you state a preference or pick one option over another. You can edit it by hand.
+
 ## API keys
 
 **None are required.** With an empty `.env`, `/studio` transcribes locally with whisper.cpp, draws on the assets

@@ -34,3 +34,6 @@ library/images/usage.jsonl
 pages/*/
 !pages/.gitkeep
 mods/*/.open-review
+
+# the installer's own studio preferences (template: preferences.example.md)
+.claude/skills/studio/preferences.md

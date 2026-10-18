@@ -10,6 +10,17 @@ The work runs as scripts in `pipeline/`. Every project lives in `projects/<slug>
 records what is done, so `/studio <slug>` resumes a project at its first unfinished stage or open review gate.
 Run `bash scripts/doctor.sh` when something is missing; it says what each gap disables.
 
+## Preferences: read first, keep current
+`preferences.md` (beside this file) holds this user's own choices: voice, avatar, spend, music, delivery, how to talk.
+It is gitignored, so each install has its own; `scripts/setup.sh` creates it from `preferences.example.md`, and if it
+is missing, copy the template yourself and tell the user it exists.
+- **Read it at the start of every run.** It overrides the defaults in this skill. It never overrides the standing
+  rules below.
+- **Write to it as you go.** When the user states a preference, corrects a choice or picks one option over others,
+  add or update one line in the matching section with the date, the choice and why. Tell them in a few words
+  ("saved to your preferences"). Remove lines they reverse.
+- Lessons that would help every user go in this skill instead, and get committed.
+
 ## Pick the mode, then read only that file
 
 | The user… | Mode | Read |
