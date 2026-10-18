@@ -103,25 +103,26 @@ export async function compose(api) {
   const faceKeys = [];
   for (const l of chapterLayouts) faceKeys.push({ at: l.at, layout: l.layout });
   for (const f of fulls) {
+    if (G[layoutAt0(f.at + 0.01)].faceVisible === false) { f.faceFree = true; continue; } // face-free beat: no bubble
     faceKeys.push({ at: f.at, layout: "mini", full: true });
     if (f.until < D - 0.1) faceKeys.push({ at: f.until, layout: layoutAt0(f.until), full: true });
   }
   faceKeys.sort((a, b) => a.at - b.at);
   const faceLayouts = faceKeys.filter((k, i, a) => {
     // inside a full window the face stays mini even if a chapter starts there
-    const inFull = fulls.some((f) => k.at > f.at + 1e-3 && k.at < f.until - 1e-3);
+    const inFull = fulls.some((f) => !f.faceFree && k.at > f.at + 1e-3 && k.at < f.until - 1e-3);
     return !(inFull && !k.full);
   }).filter((k, i, a) => i === 0 || k.layout !== a[i - 1].layout);
   const layoutAt = (t) => { let cur = faceLayouts[0].layout; for (const l of faceLayouts) if (l.at <= t + 1e-6) cur = l.layout; return cur; };
 
   // face card geometry per layout: card rect, tilt, and the inner crop (translate + scale of the 1920×1080 a-roll)
   const SRC = L.source;
-  const tiltOf = { face: { ry: 0, rx: 0 }, "side-r": { ry: -7, rx: 0 }, "side-l": { ry: 7, rx: 0 }, low: { ry: 0, rx: 6 }, mini: { ry: 0, rx: 0 }, cutout: { ry: 0, rx: 0 } };
+  const tiltOf = { face: { ry: 0, rx: 0 }, "side-r": { ry: -7, rx: 0 }, "side-l": { ry: 7, rx: 0 }, low: { ry: 0, rx: 6 }, mini: { ry: 0, rx: 0 }, cutout: { ry: 0, rx: 0 }, none: { ry: 0, rx: 0 }, inphone: { ry: -8, rx: 0 } };
   const faceGeo = {};
   for (const [name, g] of Object.entries(G)) {
     const f = g.face, s = g.crop.s, cy = focus[1] + (g.crop.fy - SRC.fy);
     faceGeo[name] = {
-      left: f.x, top: f.y, width: f.w, height: f.h, radius: f.radius ?? 44, cutout: !!g.cutout, rz: name === "side-l" || name === "low" ? -(f.rot || 0) : f.rot || 0, ...tiltOf[name] || { ry: 0, rx: 0 },
+      left: f.x, top: f.y, width: f.w, height: f.h, radius: f.radius ?? 44, cutout: !!g.cutout, o: f.hide ? 0 : 1, phone: g.phone ? 1 : 0, rz: name === "side-l" || name === "low" ? -(f.rot || 0) : f.rot || 0, ...tiltOf[name] || { ry: 0, rx: 0 },
       ix: r1(f.w / 2 - focus[0] * s), iy: r1(f.h / 2 - cy * s), is: s, punchMax: g.punchMax ?? 1.15,
     };
   }
@@ -162,7 +163,9 @@ export async function compose(api) {
     const g0 = G[lay0];
     const slotName = g0.slots[s.slot] ? s.slot : g0.slots.main && s.kind === "main" ? "main" : "pop";
     if (!g0.slots[s.slot]) warnings.push(`${s.id}: layout "${lay0}" has no "${s.slot}" slot — using ${slotName}`);
-    const slotRect = g0.slots[slotName] || g0.slots.pop;
+    // kinetic words and stamps replace the caption, so they take the caption band (never over a screen or the face)
+    const kinetic = s.type === "word" || s.type === "stamp";
+    const slotRect = kinetic && !row.slot ? L.band : g0.slots[slotName] || g0.slots.pop;
     // media + base rect
     const m = media(row.src);
     let aspect = 1;
@@ -196,7 +199,8 @@ export async function compose(api) {
       const txt = String(row.text || "");
       const estW = s.type === "notif" ? 640 : txt.length * em + (s.type === "badge" ? 110 : s.type === "word" && row.style !== "serif" && row.style ? 60 : s.type === "stamp" ? 90 : 80);
       const rot = s.type === "stamp" ? 1.12 : 1;
-      const fitS = Math.min(1, (base.w * 0.94) / (estW * rot), s.type === "notif" ? base.w / 640 : 1);
+      const estH = s.type === "word" ? (row.lead ? 46 : 0) + (row.style === "serif" || !row.style ? 122 + 40 : 104) : s.type === "stamp" ? 150 * rot : s.type === "badge" ? 66 : 150;
+      const fitS = Math.min(1, (base.w * 0.94) / (estW * rot), (base.h * 0.98) / estH, s.type === "notif" ? base.w / 640 : 1);
       if (fitS < 0.999) body = `<div class="fs-fit" style="transform:scale(${r3(fitS)})">${body}</div>`;
     }
 
@@ -246,6 +250,7 @@ export async function compose(api) {
       if (fulls.some((f) => f.s === s && Math.abs(f.until - l.at) < 0.01)) continue;
       if (fulls.some((f) => l.at > f.at - 0.01 && l.at < f.until + 0.01)) continue; // someone else's blow-up
       const next = screens.find((o) => o !== s && o.kind === "main" && Math.abs(o.at - l.at) < 0.4);
+      if (kinetic) continue; // the band doesn't move with the face
       toSlot(l.at, l.layout, s.kind === "pop" ? "pop" : next ? "back" : curSlot);
     }
     // full-frame moment
@@ -256,7 +261,7 @@ export async function compose(api) {
       if (f.until < s.until - 0.05) keys.push({ t: f.until, dur: M.full.duration, ease: M.full.ease, ...state, w: base.w, h: base.h, full: 0, z: zOf[curSlot] || 30 });
     }
     // exit
-    const ex = s.kind === "pop" ? { s: 0.6, o: 0, y: state.y - 40 } : { x: state.x + side * 300, ry: side * 70, s: state.s * 0.9, o: 0 };
+    const ex = kinetic ? { s: 0.92, o: 0, dur: 0.15 } : s.kind === "pop" ? { s: 0.6, o: 0, y: state.y - 40 } : { x: state.x + side * 300, ry: side * 70, s: state.s * 0.9, o: 0 };
     if (s.until < D - 0.02) keys.push({ t: s.until, dur: M.exit.duration, ease: M.exit.ease, ...state, ...ex });
     // float (finite yoyo, seeded)
     const per = M.float.period[0] + R() * (M.float.period[1] - M.float.period[0]);
@@ -268,12 +273,12 @@ export async function compose(api) {
 
   // ---------- face nudges: the card leans away as a main screen lands (not on layout moves) ----------
   const nudges = screens.filter((x) => x.kind === "main" && !faceLayouts.some((l) => Math.abs(l.at - x.at) < 0.35) && !["mini", "cutout"].includes(layoutAt(x.at + 0.01)))
-    .map((x) => ({ t: r3(x.at), dir: center(x.base).cx < W / 2 ? 1 : -1 }));
+    .map((x) => { const dir = center(x.base).cx < W / 2 ? 1 : -1; return { t: r3(x.at), dir, ry: faceGeo[layoutAt(x.at + 0.01)].ry + dir * 7 }; });
 
   // ---------- cutout framing: the matted speaker (prepare.mjs) replaces the card; screens pass behind ----------
   const cutFile = path.join(dir, "media", "subject", "cutout.json");
   const cutSegs = fs.existsSync(cutFile) ? JSON.parse(fs.readFileSync(cutFile, "utf8")) : [];
-  const cutWins = faceLayouts.map((l, k) => ({ at: l.at, until: faceLayouts[k + 1]?.at ?? D, layout: l.layout })).filter((w) => G[w.layout].cutout);
+  const cutWins = faceLayouts.map((l, k) => ({ at: l.at, until: faceLayouts[k + 1]?.at ?? D, layout: l.layout })).filter((w) => G[w.layout].cutout).map((w) => ({ ...w, nextO: faceLayouts.find((l) => l.at >= w.until - 1e-3) ? faceGeo[faceLayouts.find((l) => l.at >= w.until - 1e-3).layout].o : 1 }));
   if (cutWins.length && !cutSegs.length) warnings.push("cutout chapters but no matte — prepare.mjs did not run");
   fs.mkdirSync(path.join(out, "assets", "subject"), { recursive: true });
   const cutVideos = cutSegs.map((sg, k) => {
@@ -295,7 +300,7 @@ export async function compose(api) {
   // ---------- captions (own band under everything, never on the face or a screen) ----------
   // A kinetic word or stamp REPLACES the caption for its beat (creator rule 2026-10-18: never the same words twice
   // on screen). Chunks are split at those windows' edges and the ones inside are dropped.
-  const kin = screens.filter((x) => x.type === "word" || x.type === "stamp").map((x) => [x.at - 0.12, x.until]);
+  const kin = screens.filter((x) => x.type === "word" || x.type === "stamp").map((x) => [x.at - 0.12, x.until + 0.15]);
   const segOf = (t) => { const k = kin.findIndex(([a, b]) => t >= a && t < b); return k >= 0 ? `k${k}` : `g${kin.filter(([a]) => a <= t).length}`; };
   const allChunks = chunkCaptions(words, { maxWords: pack.pacing.captionMaxWords, maxSec: pack.pacing.captionMaxSeconds, glueShort: true, layoutAt: segOf });
   const chunks = allChunks.filter((c) => !segOf(c[0].start).startsWith("k"));
@@ -329,7 +334,7 @@ ${api.readPackFile("styles.css")}
 <div id="root" data-composition-id="reel" data-start="0" data-width="${W}" data-height="${H}" data-duration="${D}" data-fps="${pack.canvas.fps}">
 <div id="bg"><i id="spot"></i><i id="glow"></i><i id="dots"></i></div>
 <div id="world">
-<div id="face"><div id="faceInner"><div id="facePush"><video id="aroll" src="assets/cut.mp4" data-start="0" data-duration="${D}" data-track-index="0" muted playsinline></video></div></div><i class="face-rim"></i><i class="fs-sheen" id="faceSheen"></i></div>
+<div id="face"><div id="faceInner"><div id="facePush"><video id="aroll" src="assets/cut.mp4" data-start="0" data-duration="${D}" data-track-index="0" muted playsinline></video></div></div><i class="face-rim"></i><i id="faceBezel"><b></b></i><i class="fs-sheen" id="faceSheen"></i></div>
 ${cg ? `<div id="cutWrap" style="left:${cg.x}px;top:${cg.y}px;width:${cg.w}px;height:${cg.h}px;opacity:0"><div id="cutPush" style="transform-origin:50% ${r1((focus[1] - (G.cutout.crop.fy - cg.h / 2 / G.cutout.crop.s)) * G.cutout.crop.s)}px">${cutVideos}</div></div>` : ""}
 ${html.join("\n")}
 </div>

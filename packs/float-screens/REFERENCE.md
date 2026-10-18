@@ -68,3 +68,20 @@ Direction 2 ("BOLD") of `docs/research/2026-10-18-dynamic-styles.md`. Frames and
   to centre.
 - A main screen with `at` before its chapter lands in the previous layout's slot (the hook's window went to the
   face layout's pop slot). Keep `at` ≥ chapter start.
+
+## Creator rules folded in (2026-10-18)
+- **Never the same words twice**: a kinetic word/stamp replaces the caption for its words and takes the caption band.
+- **Face 20–30 %**: `none` chapters carry most of the reel; the face appears big in a close-up, the cut-out
+  (`cutout`, local matte via `prepare.mjs` → `hyperframes remove-background`, ~3.5 s of CoreML per second at
+  720 × 810, cached), the face-in-a-phone (`inphone`) and the CTA.
+- **Subtle SFX**: whooshes −18, chime −16, stamps −13, blow-ups −17; no word/badge cues.
+
+## Jury (rubric.md)
+| round | style | wow | meaning | motion | design | finish | sound | technical | avg |
+|---|---|---|---|---|---|---|---|---|---|
+| v1 (big face most of the time) | 6 | 5 | 7 | 5 | 6 | 5 | 6 | 7 | 5.9 raw, 5.0 capped |
+Hard fails in v1: kinetic labels over the stage window / hoodie (2.2 s, 41.2 s), blow-ups hid the bubble. Fixed:
+words and stamps moved into the caption band; the bubble rides on top during blow-ups; blow-ups inset to the safe
+box and slowed to 0.62 s; card lean 7° with an elastic settle; grain + lime rim light; crisp cut-out edge; the
+restart beat blows the boot screen up full-frame. Not done: whip-pans with motion blur, a turntable for the
+product shot, blur on the back-slot stack. The face-budget rewrite (v4) was not re-judged.

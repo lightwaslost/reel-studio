@@ -18,16 +18,25 @@ notifications and words they talk about float around them, tilt in, stack back a
   `rest: true` on a chapter holds the camera still.
 - Something changes every ~1–1.5 s: aim for 6–10 events per 10 s (screen, pop, punch, layout move).
 
+## Face budget (creator, 2026-10-18)
+The face is on screen only ~20–30 % of the reel, and BIG when it is: a close-up after the hook (the first ~4.6 s
+stay face-free, on footage), 2–3 short mid-reel appearances in interesting framings (`cutout`, `inphone`), and the
+CTA. Every other chapter is `none`: the floating screens, footage and kinetic words carry it. Full-frame blow-ups
+in a `none` chapter don't bring in the bubble.
+
 ## Layouts (chapter `layout`; gaps between chapters are `face`)
 | layout | face card | screens go | use for |
 |---|---|---|---|
+| `none` | hidden | hero screen 780 × 1050 centred; `center` slot for a big word | most of the reel |
+| `inphone` | the face inside a phone (bezel + island, 440 × 898) | small screens at the sides | one mid-reel face beat |
 | `face` | big, centred (800 × 1010) | pops only, over the chest | punch lines, rests, the hook's first second |
 | `side-r` / `side-l` | 560 × 900 on the right / left | a tall column on the other side (406 × 1030) | **phones and portrait clips**, X posts with portrait video |
 | `low` | wide strip at the bottom (800 × 400) | the top 840 × 590 | **landscape footage**, windows, stage video |
 | `mini` | round bubble bottom-right (300 × 300) | hero screen 720 × 1030 | the hero screen of the reel; automatic during `full` |
 | `cutout` | the speaker **cut out** (local matte, `prepare.mjs`), 840 × 945 | main screens pass **behind** the head (820 × 560 on top); pops in front over the chest | the wow beat, 1–2 per reel: a landscape clip floating behind the creator |
-Rotate 3–4 framings so the face keeps moving (ios-jailbreak--bold: face → low → face punch → side-r → bubble →
-cutout → face → side-l → bubble → face → side-r → cutout). Don't put a landscape window in a side layout (it
+ios-jailbreak--bold: none (stage footage, 0–4.7 s) → face close-up + punch (4.7–6.3) → none → cutout with the root
+terminal behind the head (12.8–16.9) → none → inphone "don't panic yet" (31.3–34.2) → none → cutout CTA (40.4–end).
+Face 27 % of 43 s. Don't put a landscape window in a side layout (it
 comes out 406 wide).
 
 ## Components (rows)
@@ -56,7 +65,8 @@ Every row: `at` (onset of the word that names it, from words_cut.json; ≥ its c
 ## Rules (hard)
 0. **Never the same words twice on screen** (creator, 2026-10-18): a `word` or `stamp` REPLACES the caption for
    its beat — compose drops the caption chunks inside its window, so set its `at` on the first word it shows and
-   `until` just after the last. `badge`, window titles and `notif` only carry what is NOT spoken (a name, an
+   `until` just after the last. Words and stamps sit in the caption band itself (y 1300–1470) unless `slot:
+   "center"` (face-free chapters only). `badge`, window titles and `notif` only carry what is NOT spoken (a name, an
    event, a file name, a number on screen).
 1. **Captions** live in their own band (y 1322–1454) under everything; nothing else goes below y 1300.
 2. **Face fully visible**: pops sit over the chest, never the face; check the punch crops in stills.
@@ -65,6 +75,7 @@ Every row: `at` (onset of the word that names it, from words_cut.json; ≥ its c
 4. **Only facts the speaker said**; X post text only verbatim from the post.
 
 ## Sound
-Auto cues per row type (pack.json `sound.auto`): whoosh for screens, notification chime, click on words, pop on
-badges, bass hit on stamps. Add `audio.sfx` `whoosh-cinematic` (−13 dB) on each `full.at`. Music: set
+Subtle (creator, 2026-10-18): only meaningful hits, every cue ≥ 6 dB under the voice. Auto cues: soft whoosh per
+screen (−18), notification chime (−16), low hit on stamps (−13); no clicks on words or pops on badges. Add
+`audio.sfx` `whoosh-cinematic` (−17 dB) on each `full.at`. Music: set
 `audio.music` to the story's mood (heist / tech-thriller beds suit hack stories) at −20 dB.

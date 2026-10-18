@@ -10,7 +10,7 @@
 
   // ---------- face card: layout moves (card rect + tilt + inner crop) ----------
   const geo = R.face.geo;
-  const faceState = (g) => ({ left: g.left, top: g.top, width: g.width, height: g.height, rotationY: g.ry, rotationX: g.rx, rotation: g.rz, borderRadius: g.radius });
+  const faceState = (g) => ({ left: g.left, top: g.top, width: g.width, height: g.height, rotationY: g.ry, rotationX: g.rx, rotation: g.rz, borderRadius: g.radius, opacity: g.o });
   const innerState = (g) => ({ x: g.ix, y: g.iy, scale: g.is });
   const spotState = (g) => ({ left: g.left + g.width / 2, top: g.top + g.height * 0.42 });
   gsap.set(face, { transformPerspective: P, transformOrigin: "50% 50%" });
@@ -21,12 +21,16 @@
       tl.set(face, faceState(g), 0);
       tl.set(inner, innerState(g), 0);
       tl.set(spot, spotState(g), 0);
+      tl.set("#faceBezel", { opacity: g.phone }, 0);
       return;
     }
     const d = M.layout.duration, e = M.layout.ease;
     tl.to(face, { ...faceState(g), duration: d, ease: e }, l.at);
+    // the corner bubble always sits on top (it rides over full-frame screens); every other framing sits under them
+    tl.set(face, { zIndex: l.layout === "mini" ? 60 : 20 }, l.at);
     tl.to(inner, { ...innerState(g), duration: d, ease: e }, l.at);
     tl.to(spot, { ...spotState(g), duration: d * 1.4, ease: "power2.inOut" }, l.at);
+    tl.to("#faceBezel", { opacity: g.phone, duration: d * 0.6 }, l.at + d * 0.4);
     // a short swing on the move: the card turns into the new position and settles
     tl.to(face, { rotationY: g.ry + (k % 2 ? 9 : -9), duration: d * 0.5, ease: "power2.out" }, l.at);
     tl.to(face, { rotationY: g.ry, duration: d * 0.7, ease: "power2.inOut" }, l.at + d * 0.5);
@@ -35,8 +39,9 @@
 
   // the card leans away as a screen lands beside it, then settles
   for (const n of R.nudges || []) {
-    tl.to(face, { x: n.dir * 30, scale: 0.97, duration: 0.22, ease: "power2.out" }, n.t);
-    tl.to(face, { x: 0, scale: 1, duration: 0.7, ease: "power2.inOut" }, n.t + 0.22);
+    const ry0 = n.ry - n.dir * 7;
+    tl.to(face, { x: n.dir * 30, scale: 0.97, rotationY: n.ry, duration: 0.22, ease: "power2.out" }, n.t);
+    tl.to(face, { x: 0, scale: 1, rotationY: ry0, duration: 0.8, ease: "elastic.out(1, 0.55)" }, n.t + 0.22);
   }
 
   // cutout framing: once the card has landed on the cutout rect, its background melts away (the matte takes over),
@@ -48,8 +53,8 @@
     tl.fromTo(cut, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut", immediateRender: false }, tIn);
     tl.to(face, { opacity: 0, duration: 0.3, ease: "power1.inOut" }, tIn + 0.05);
     tl.fromTo(cutPush, { scale: 1 }, { scale: 1.04, duration: Math.max(0.2, w.until - tIn), ease: "none", immediateRender: false }, tIn);
-    tl.set(face, { opacity: 1 }, w.until - 0.02);
-    tl.to(cut, { opacity: 0, duration: 0.12 }, w.until - 0.02);
+    tl.set(face, { opacity: w.nextO }, w.until - 0.02);
+    tl.to(cut, { opacity: 0, duration: w.nextO ? 0.12 : 0.35 }, w.until - 0.02);
   }
 
   // slow push-in + punch-in hard cuts (piecewise keys: tween between keys, set on cuts)
